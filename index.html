@@ -8,8 +8,8 @@
 <meta property="og:title" content="Mathematical Foundations for AI">
 <meta property="og:description" content="An 18-week open course on the mathematics behind AI systems.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FAF9F6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2318181B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23FAF9F6'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#7A1F2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,34 +17,40 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
 <style>
   :root {
-    --paper: #FAF9F6;
-    --paper-2: #F2F0EA;
-    --ink: #18181B;
-    --ink-2: #3F3F46;
-    --muted: #6B6B70;
-    --line: #E4E1D9;
-    --line-strong: #C9C5BA;
+    /* Slide palette (tools/slides/beamer_theme.py) */
+    --paper: #FFFDF8;
+    --paper-2: #F8F2E7;
+    --ink: #2B2B2B;
+    --ink-2: #45413D;
+    --muted: #6E675F;
+    --line: #E7DED0;
+    --line-strong: #D3C4AC;
     --accent: #7A1F2B;
     --accent-deep: #5C1620;
-    --accent-tint: #F3E6E7;
-    --ok: #2F6B3B;
-    --ok-soft: #E8F1E8;
+    --accent-tint: #F6E3E1;
+    --orange: #D9692A;
+    --orange-ink: #B4531C;
+    --gold: #C9A227;
+    --gold-soft: #F3E7C0;
+    --ok: #2E6B3A;
+    --ok-soft: #E4F1E5;
     --display: "Newsreader", Georgia, "Times New Roman", serif;
     --body: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     --wrap: 1180px;
-    --shadow: 0 1px 0 rgba(24,24,27,.04), 0 10px 30px -20px rgba(24,24,27,.4);
+    --shadow: 0 1px 0 rgba(43,43,43,.04), 0 10px 30px -20px rgba(122,31,43,.45);
+    --tri: linear-gradient(90deg, var(--accent) 0 38%, var(--orange-ink) 38% 85%, var(--gold) 85% 100%);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
   ::selection { background: var(--accent-tint); }
-  a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
+  a { color: var(--accent); text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--orange-ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--ink); font-optical-sizing: auto; }
-  h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0 0 .35rem; }
+  h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--accent); font-optical-sizing: auto; }
+  h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0 0 .35rem; color: var(--accent-deep); }
   p { margin: 0 0 1em; }
   .wrap { width: min(100% - 3rem, var(--wrap)); margin-inline: auto; }
   .mono { font-family: var(--mono); }
@@ -54,36 +60,36 @@
 
   .btn { display: inline-flex; align-items: center; gap: .55rem; font: 500 .95rem/1 var(--body); padding: .85rem 1.25rem; border-radius: 2px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; transition: background .15s; }
   .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
-  .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-  .btn.quiet:hover { border-color: var(--ink); background: #fff; color: var(--ink); }
-  .textlink { font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
-  .textlink:hover { border-color: var(--accent); }
+  .btn.quiet { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn.quiet:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .textlink { font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+  .textlink:hover { border-color: var(--orange-ink); }
 
   /* Masthead */
-  .mast { border-bottom: 1px solid var(--line); }
+  .mast { background: var(--accent); border-bottom: 4px solid var(--gold); }
   .mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 64px; }
-  .wordmark { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; font: 400 1.3rem/1 var(--display); letter-spacing: -.01em; color: var(--ink); }
-  .wordmark:hover { color: var(--ink); }
-  .wordmark .sig { color: var(--accent); }
+  .wordmark { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; font: 400 1.3rem/1 var(--display); letter-spacing: -.01em; color: #fff; }
+  .wordmark:hover { color: var(--gold-soft); }
+  .wordmark .sig { color: var(--gold); }
   .mast nav ul { list-style: none; display: flex; gap: 1.8rem; margin: 0; padding: 0; }
-  .mast nav a { font-size: .875rem; color: var(--ink-2); text-decoration: none; }
-  .mast nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+  .mast nav a { font-size: .875rem; color: var(--gold-soft); text-decoration: none; }
+  .mast nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); }
   @media (max-width: 820px) { .mast nav li:not(.keep) { display: none; } }
 
   /* Hero: copy left, a working figure right */
-  .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--ink); }
+  .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
   .hero h1 { font-size: clamp(2.9rem, 6.6vw, 5.6rem); line-height: .95; letter-spacing: -.045em; margin-bottom: 2rem; }
-  .hero h1 i { font-style: italic; color: var(--accent); letter-spacing: -.03em; }
+  .hero h1 i { font-style: italic; color: var(--orange-ink); letter-spacing: -.03em; }
   .hero .lead { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 40ch; margin-bottom: 2rem; }
   .hero .actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
   .spec { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 2.8rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); list-style: none; font: 400 .78rem/1.4 var(--mono); color: var(--muted); }
-  .spec li::before { content: "— "; color: var(--line-strong); }
+  .spec li::before { content: "— "; color: var(--gold); }
   @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
 
-  .plate { margin: 0; background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+  .plate { margin: 0; background: #fff; border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
   .plate-head { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-bottom: 1px solid var(--line); font: 400 .75rem/1.3 var(--mono); color: var(--muted); }
-  .plate-head b { color: var(--ink); font-weight: 500; }
+  .plate-head b { color: var(--accent); font-weight: 600; }
   .plate canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; }
   .plate canvas:active { cursor: grabbing; }
   .plate figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem .9rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
@@ -93,36 +99,36 @@
   section.part { padding: clamp(3.5rem, 7vw, 6rem) 0; border-bottom: 1px solid var(--line); }
   .part .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); }
   .rail { align-self: start; position: sticky; top: 2rem; }
-  .rail .idx { display: block; font: 500 .78rem/1 var(--mono); color: var(--accent); margin-bottom: 1.1rem; }
+  .rail .idx { display: block; font: 500 .78rem/1 var(--mono); color: var(--orange-ink); margin-bottom: 1.1rem; }
   .rail h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 1.1rem; }
   .rail p { color: var(--ink-2); max-width: 34ch; }
   @media (max-width: 860px) { .part .wrap { grid-template-columns: minmax(0, 1fr); } .rail { position: static; } }
 
   /* Why: equations set like marginal notes, one per ruled row */
-  .ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .ledger { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--accent); }
   .ledger > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 2.5rem; padding: 1.8rem 0; border-bottom: 1px solid var(--line); margin: 0; }
   .ledger .eq { font-size: 1.3rem; overflow-x: auto; overflow-y: hidden; padding-top: .2rem; }
-  .ledger .when { display: block; font: 400 .75rem/1.3 var(--mono); color: var(--muted); margin-top: .6rem; }
+  .ledger .when { display: block; font: 400 .75rem/1.3 var(--mono); color: var(--orange-ink); margin-top: .6rem; }
   .ledger p { margin: 0; color: var(--ink-2); font-size: .975rem; }
   @media (max-width: 640px) { .ledger > li { grid-template-columns: minmax(0, 1fr); } }
 
   /* Roadmap: a schedule, read top to bottom */
-  .schedule { border-top: 1px solid var(--ink); }
+  .schedule { border-top: 2px solid var(--accent); }
   .row { border-bottom: 1px solid var(--line); }
   .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: .2rem 1.5rem; align-items: baseline; padding: 1.15rem 0; }
   .row summary::-webkit-details-marker { display: none; }
-  .row .wk { font: 500 .8rem/1.6 var(--mono); color: var(--muted); grid-row: 1 / span 2; }
-  .row .t { font: 400 1.45rem/1.2 var(--display); letter-spacing: -.012em; }
+  .row .wk { font: 500 .8rem/1.6 var(--mono); color: var(--orange-ink); grid-row: 1 / span 2; }
+  .row .t { font: 400 1.45rem/1.2 var(--display); letter-spacing: -.012em; color: var(--accent); }
   .row .s { grid-column: 2; font-size: .9rem; color: var(--muted); }
   .row .state { grid-column: 3; grid-row: 1; font: 400 .75rem/1.6 var(--mono); color: var(--muted); white-space: nowrap; }
   .row .state::after { content: " +"; }
   .row[open] .state::after { content: " −"; }
-  .row summary:hover .t { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .row summary:hover .t { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .row .body { padding: 0 0 1.4rem 7rem; }
   .row ol { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--ink-2); font-size: .95rem; max-width: 62ch; }
   .row ol li { margin: .3rem 0; }
-  .row.live .state { color: var(--accent); }
-  .row.exam { background: var(--paper-2); }
+  .row.live .state { color: var(--orange-ink); font-weight: 500; }
+  .row.exam { background: var(--gold-soft); }
   .row.exam { margin-inline: -.9rem; padding-inline: .9rem; }
   .row.exam .t { font-style: italic; }
   @media (max-width: 640px) {
@@ -134,16 +140,16 @@
   }
 
   /* How a lesson works: prose beside a working sample */
-  .flow { list-style: none; counter-reset: f; margin: 0 0 2.5rem; padding: 0; border-top: 1px solid var(--ink); }
+  .flow { list-style: none; counter-reset: f; margin: 0 0 2.5rem; padding: 0; border-top: 2px solid var(--accent); }
   .flow li { counter-increment: f; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1.2rem 0; border-bottom: 1px solid var(--line); margin: 0; }
-  .flow li::before { content: "0" counter(f); font: 500 .78rem/1.9 var(--mono); color: var(--accent); }
+  .flow li::before { content: "0" counter(f); font: 500 .78rem/1.9 var(--mono); color: var(--orange-ink); }
   .flow p { margin: 0; color: var(--ink-2); font-size: .975rem; }
-  .sample { background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow); font-size: .95rem; }
+  .sample { background: #fff; border: 1px solid var(--line-strong); border-left: 4px solid var(--gold); box-shadow: var(--shadow); font-size: .95rem; }
   .sample .bar { display: flex; gap: 1.4rem; padding: 0 1rem; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); overflow-x: auto; }
   .sample .bar span { padding: .65rem 0 .55rem; white-space: nowrap; border-bottom: 2px solid transparent; }
-  .sample .bar .on { color: var(--ink); border-bottom-color: var(--accent); }
+  .sample .bar .on { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
   .sample .in { padding: 1.3rem 1.3rem 1.1rem; }
-  .sample .qlabel { font: 500 .75rem/1 var(--mono); color: var(--accent); margin-right: .4rem; }
+  .sample .qlabel { font: 600 .75rem/1 var(--mono); color: var(--accent); margin-right: .4rem; }
   .sample form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .9rem; }
   .sample input { font: 400 .95rem/1.3 var(--mono); width: 6.5rem; padding: .55rem .65rem; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper); color: var(--ink); }
   .sample input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--accent-tint); }
@@ -152,11 +158,11 @@
   .sample .fb { margin: .8rem 0 0; padding: .55rem .8rem; border-left: 2px solid; font-size: .9rem; }
   .sample .fb.ok { background: var(--ok-soft); color: var(--ok); }
   .sample .fb.no { background: #F8E8E5; color: #A3271A; }
-  .code { margin: 0 1.3rem 1.3rem; border: 1px solid var(--line); }
-  .code .cbar { display: flex; justify-content: space-between; align-items: center; padding: .55rem .8rem; background: var(--paper-2); border-bottom: 1px solid var(--line); font: 400 .75rem/1 var(--mono); color: var(--muted); }
-  .code pre { margin: 0; padding: .8rem; font: 400 .84rem/1.6 var(--mono); color: var(--ink); overflow-x: auto; }
-  .code pre .c { color: var(--muted); }
-  .code pre.out { border-top: 1px solid var(--line); background: var(--paper); }
+  .code { margin: 0 1.3rem 1.3rem; border: 1px solid #111; border-radius: 6px; overflow: hidden; background: #1E1E1E; }
+  .code .cbar { display: flex; justify-content: space-between; align-items: center; padding: .55rem .8rem; background: #252526; border-bottom: 1px solid #111; font: 400 .75rem/1 var(--mono); color: #858585; }
+  .code pre { margin: 0; padding: .8rem 1rem; font: 400 .84rem/1.6 var(--mono); color: #D4D4D4; overflow-x: auto; }
+  .code pre .c { color: #6A9955; } .code .v { color: #9CDCFE; } .code .n { color: #B5CEA8; } .code .f { color: #DCDCAA; }
+  .code pre.out { border-top: 1px solid #3C3C3C; background: #181818; color: #CCCCCC; }
   .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin: 2.5rem 0 0; border-top: 1px solid var(--line); }
   .parts div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .parts dt { font-weight: 600; font-size: .95rem; }
@@ -164,27 +170,27 @@
   @media (max-width: 640px) { .parts { grid-template-columns: minmax(0, 1fr); } }
 
   /* Outcomes */
-  .clos { margin: 0; border-top: 1px solid var(--ink); }
+  .clos { margin: 0; border-top: 2px solid var(--accent); }
   .clos div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-  .clos dt { font: 500 .8rem/1.9 var(--mono); color: var(--muted); }
+  .clos dt { font: 600 .8rem/1.9 var(--mono); color: var(--orange-ink); }
   .clos dd { margin: 0; font: 400 1.25rem/1.4 var(--display); letter-spacing: -.005em; }
 
   /* Assessment */
-  .grade { border: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; margin: .4rem 0 1rem; }
+  .grade { border: 1px solid var(--accent); border-bottom: 4px solid var(--gold); display: grid; grid-template-columns: 1fr 1fr; margin: .4rem 0 1rem; }
   .grade div { padding: 1rem 1.1rem; }
-  .grade div + div { border-left: 1px solid var(--ink); }
-  .grade b { display: block; font: 400 2.6rem/1 var(--display); letter-spacing: -.03em; margin-bottom: .5rem; }
+  .grade div + div { border-left: 1px solid var(--accent); }
+  .grade b { display: block; font: 400 2.6rem/1 var(--display); letter-spacing: -.03em; margin-bottom: .5rem; color: var(--accent); }
   .grade span { display: block; font-size: .875rem; color: var(--ink-2); }
   .grade small { display: block; margin-top: .4rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
   .formula { font-size: 1.15rem; margin: 1.6rem 0; overflow-x: auto; }
-  .aside { border-left: 2px solid var(--accent); padding: .2rem 0 .2rem 1rem; color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
+  .aside { border-left: 3px solid var(--gold); padding: .2rem 0 .2rem 1rem; color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
   .tools { display: grid; grid-template-columns: 9rem minmax(0, 1fr); margin: 2.6rem 0 0; border-top: 1px solid var(--line); font-size: .95rem; }
   .tools dt, .tools dd { padding: .8rem 0; border-bottom: 1px solid var(--line); margin: 0; }
   .tools dt { font: 400 .78rem/1.9 var(--mono); color: var(--muted); }
   .tools dd { color: var(--ink-2); }
 
   /* References */
-  .refs { list-style: none; counter-reset: r; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .refs { list-style: none; counter-reset: r; margin: 0; padding: 0; border-top: 2px solid var(--accent); }
   .refs li { counter-increment: r; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: .95rem 0; border-bottom: 1px solid var(--line); margin: 0; font-size: .95rem; color: var(--ink-2); }
   .refs li::before { content: "[" counter(r) "]"; font: 400 .78rem/1.9 var(--mono); color: var(--muted); }
 
@@ -195,7 +201,8 @@
   .closing p { color: var(--ink-2); max-width: 44ch; }
   .closing .actions { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.4rem; }
   @media (max-width: 860px) { .closing .wrap { grid-template-columns: minmax(0, 1fr); } }
-  footer { border-top: 1px solid var(--ink); padding: 1.4rem 0 2.6rem; font-size: .82rem; color: var(--muted); }
+  footer { position: relative; background: var(--paper-2); padding: 1.8rem 0 2.6rem; font-size: .82rem; color: var(--muted); }
+  footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--tri); }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
   footer nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
   footer a { color: var(--ink-2); }
@@ -238,7 +245,7 @@
       </div>
       <figure class="plate" aria-label="Interactive figure: two vectors with their dot product, lengths and the angle between them">
         <div class="plate-head"><span><b>Fig. 1</b>&nbsp; The dot product</span><span>Weeks 4–5</span></div>
-        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in black and b in maroon, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
+        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in maroon and b in orange, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
         <figcaption><span>Drag either tip, or use the arrow keys.</span><span class="out" id="vecOut">a·b = —</span></figcaption>
       </figure>
     </div>
@@ -399,9 +406,9 @@
           </div>
           <div class="code">
             <div class="cbar"><span>In [4]</span><span>Python · runs in the page</span></div>
-            <pre><code>A = {2, 4, 6, 8, 10}
-B = {3, 6, 9}
-print(len(A | B))   <span class="c"># count the union directly</span></code></pre>
+            <pre><code><span class="v">A</span> = {<span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">8</span>, <span class="n">10</span>}
+<span class="v">B</span> = {<span class="n">3</span>, <span class="n">6</span>, <span class="n">9</span>}
+<span class="f">print</span>(<span class="f">len</span>(<span class="v">A</span> | <span class="v">B</span>))   <span class="c"># count the union directly</span></code></pre>
             <pre class="out"><code>7</code></pre>
           </div>
         </div>
@@ -503,7 +510,7 @@ print(len(A | B))   <span class="c"># count the union directly</span></code></pr
   var out = document.getElementById('vecOut');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var A_COL = '#18181B', B_COL = '#7A1F2B', PROJ = '#C9C5BA', INK = '#18181B', MUTED = '#6B6B70';
+  var A_COL = '#7A1F2B', B_COL = '#B4531C', PROJ = '#C9A227', GOLD = '#C9A227', INK = '#2B2B2B', MUTED = '#6E675F';
   var R = 5;                      // grid spans [-R, R] on both axes
   var v = { a: [4, 1], b: [2, 3] };
   var size, dpr, drag = null;
@@ -546,7 +553,7 @@ print(len(A | B))   <span class="c"># count the union directly</span></code></pr
     ctx.lineWidth = 1;
     for (var k = -R; k <= R; k++) {
       var p = toPx(k, k);
-      ctx.strokeStyle = k === 0 ? 'rgba(24,24,27,.6)' : 'rgba(24,24,27,.07)';
+      ctx.strokeStyle = k === 0 ? 'rgba(43,43,43,.55)' : 'rgba(122,31,43,.10)';
       ctx.beginPath(); ctx.moveTo(p[0], 0); ctx.lineTo(p[0], size); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, p[1]); ctx.lineTo(size, p[1]); ctx.stroke();
     }
@@ -560,7 +567,7 @@ print(len(A | B))   <span class="c"># count the union directly</span></code></pr
       ['‖a‖ = ' + fmt(na) + '  ‖b‖ = ' + fmt(nb), MUTED],
       ['θ = ' + fmt(deg) + '°', MUTED]
     ];
-    ctx.fillStyle = 'rgba(250,249,246,.94)'; ctx.strokeStyle = '#E4E1D9'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(255,253,248,.94)'; ctx.strokeStyle = '#E7DED0'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.rect(12.5, 12.5, 196, 104); ctx.fill(); ctx.stroke();
     ctx.font = '400 13px "IBM Plex Mono", ui-monospace, monospace';
     lines.forEach(function (l, i) { ctx.fillStyle = l[1]; ctx.fillText(l[0], 26, 38 + i * 22); });
@@ -569,15 +576,15 @@ print(len(A | B))   <span class="c"># count the union directly</span></code></pr
       // projection of b onto a
       var s = dot(a, b) / (na * na), pr = [a[0] * s, a[1] * s];
       var bp = toPx(b[0], b[1]), pp = toPx(pr[0], pr[1]);
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(24,24,27,.4)'; ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(43,43,43,.45)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(bp[0], bp[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]);
       var o = toPx(0, 0);
-      ctx.strokeStyle = PROJ; ctx.lineWidth = 7; ctx.globalAlpha = .7;
+      ctx.strokeStyle = PROJ; ctx.lineWidth = 6; ctx.globalAlpha = .55;
       ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.globalAlpha = 1;
       // angle arc
       var t1 = -Math.atan2(a[1], a[0]), t2 = -Math.atan2(b[1], b[0]);
       var d = t2 - t1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
-      ctx.strokeStyle = INK; ctx.lineWidth = 1.25;
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(o[0], o[1], step * .9, t1, t1 + d, d < 0); ctx.stroke();
       ctx.fillStyle = INK; ctx.font = 'italic 20px Newsreader, Georgia, serif';
       var mid = t1 + d / 2;
