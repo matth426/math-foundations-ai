@@ -38,7 +38,7 @@ The course gives students the mathematical language behind AI and machine learni
 ## What each weekly module will contain
 
 - **Overview:** intended learning outcomes, why the topic matters in AI, time estimate
-- **Concept discussion:** the idea explained by hand with an intuitive explanation, worked example and visual, plus a 5–10 minute video with slides
+- **Concept discussion:** the idea explained by hand with an intuitive explanation, worked example and visual. The 5–10 minute lesson video (with slides) covers the same discussion, so students can read it or watch it
 - **Check your understanding:** a short activity or question with on-page answer input and instant feedback
 - **Python tutorial:** guided NumPy/SciPy code that runs inside the lesson page
 - **Practice quiz:** 8–12 self-checking items mapped to the ILOs, plus seatwork prompts
