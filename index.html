@@ -214,6 +214,8 @@
   .grade-bar .f { background: var(--orange-ink); flex: 1; }
   .grade-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: .95rem; color: var(--muted); }
   .grade-sub strong { color: var(--ink); display: block; }
+  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0; padding: .85rem 1.1rem; font-size: .98rem; }
+  .note strong { color: var(--maroon); }
   .formula {
     font: italic 400 1.15rem/1.5 var(--display); color: var(--maroon); background: #fff; border-left: 4px solid var(--gold);
     padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0 0;
@@ -484,7 +486,7 @@
         <article class="card module"><span class="num">02</span><h3>Lessons</h3><p>Short sections, each with an intuitive explanation, a worked example and a visual.</p></article>
         <article class="card module"><span class="num">03</span><h3>Video</h3><p>Lessons of 5 to 10 minutes recorded by your instructor, with the slides to follow along.</p></article>
         <article class="card module"><span class="num">04</span><h3>Lab</h3><p>A guided Jupyter notebook with NumPy and SciPy, runnable in the browser with Google Colab.</p></article>
-        <article class="card module"><span class="num">05</span><h3>Quiz</h3><p>Eight to twelve short items mapped to the learning outcomes, plus seatwork and recitation prompts.</p></article>
+        <article class="card module"><span class="num">05</span><h3>Quiz</h3><p>Eight to twelve practice items mapped to the learning outcomes, plus seatwork and recitation prompts.</p></article>
         <article class="card module ai"><span class="num">06</span><h3>AI connection</h3><p>One real-world example of the week's math at work inside an AI system.</p></article>
       </div>
     </div>
@@ -509,9 +511,10 @@
     <div class="wrap split">
       <div>
         <span class="eyebrow">Assessment</span>
-        <h2>How your grade is built.</h2>
-        <p>Weekly activities count as much as the exams. Showing up, doing the labs and answering the quizzes carries half of each term.</p>
-        <div class="grade-bar" role="img" aria-label="Final grade: 50 percent midterm score, 50 percent final score">
+        <h2>A suggested grading scheme.</h2>
+        <p>This is a recommended scheme for instructors who adopt the course; adjust it to your own policies. In this scheme, weekly activities count as much as the exams.</p>
+        <p class="note"><strong>Learning on your own?</strong> The quizzes in this open version are for practice only. They are not graded or recorded, so use them to check your understanding as often as you like.</p>
+        <div class="grade-bar" role="img" aria-label="Suggested final grade: 50 percent midterm score, 50 percent final score">
           <div class="m">Midterm score · 50%</div>
           <div class="f">Final score · 50%</div>
         </div>
