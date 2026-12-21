@@ -45,18 +45,12 @@
   <!-- STEP 1 -->
   <section class="step" aria-labelledby="s1">
     <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
-    <p>Read the discussion below <em>or</em> watch the lesson video. Both cover the same material.</p>
-    <div class="tabs" role="tablist" aria-label="Choose how to learn">
-      <button role="tab" id="t-read" aria-controls="p-read" aria-selected="true">Read the discussion</button>
-      <button role="tab" id="t-watch" aria-controls="p-watch" aria-selected="false">Watch the video</button>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week01-lesson1-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 1.1 video: Welcome and how this course works">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
     </div>
-    <div id="p-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
-      <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week01-lesson1-1.mp4" -->
-      <div class="video" data-youtube="" data-src="" data-title="Lesson 1.1 video: Welcome and how this course works">
-        <div><span class="ph-title">Video coming soon</span>The recorded lesson will appear here. Until then, use <b>Read the discussion</b>.</div>
-      </div>
-    </div>
-    <div id="p-read" role="tabpanel" aria-labelledby="t-read">
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
 
       <h3>What this course is about</h3>
       <p>Artificial intelligence (AI) and machine learning (ML) systems process information, recognize patterns, learn from data and make predictions. Underneath every one of these actions is mathematics. This course gives you that mathematical language.</p>
@@ -87,13 +81,13 @@
       <p>Every lesson in this course follows the same three steps, always in this order:</p>
       <figure>
         <svg viewBox="0 0 760 150" role="img" aria-labelledby="flow-t">
-          <title id="flow-t">Lesson flow: 1 Discussion (read or watch), 2 Check your understanding, 3 Python tutorial</title>
+          <title id="flow-t">Lesson flow: 1 Discussion (watch the video, then the notes), 2 Check your understanding, 3 Python tutorial</title>
           <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C9A227"/></marker></defs>
           <g font-family="Newsreader, Georgia, serif">
             <rect x="10" y="20" width="210" height="110" rx="14" fill="#7A1F2B"/>
             <text x="115" y="62" text-anchor="middle" fill="#F3E7C0" font-size="18">Step 1</text>
             <text x="115" y="90" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">Discussion</text>
-            <text x="115" y="114" text-anchor="middle" fill="#F3E7C0" font-size="15" font-style="italic">read it or watch it</text>
+            <text x="115" y="114" text-anchor="middle" fill="#F3E7C0" font-size="15" font-style="italic">watch, then read</text>
             <rect x="275" y="20" width="210" height="110" rx="14" fill="#B4531C"/>
             <text x="380" y="62" text-anchor="middle" fill="#FBE3D2" font-size="18">Step 2</text>
             <text x="380" y="90" text-anchor="middle" fill="#fff" font-size="24" font-weight="600">Check</text>
@@ -109,7 +103,7 @@
         <figcaption>The three steps of every lesson.</figcaption>
       </figure>
       <ol>
-        <li><b>Discussion.</b> The concept is explained by hand, with examples and pictures. You can read it or watch the lesson video. Choose whichever helps you more; they cover the same content.</li>
+        <li><b>Discussion.</b> The concept is explained by hand, with examples and pictures. It opens with the lesson video, followed by written notes that cover the same content for review.</li>
         <li><b>Check your understanding.</b> A short activity where you type or choose your answers and get instant feedback. Do it <em>before</em> any coding, using pen and paper.</li>
         <li><b>Python tutorial.</b> You redo the same mathematics in Python, in code cells that run inside the lesson page.</li>
       </ol>
@@ -137,7 +131,7 @@
       <ul>
         <li><b>Attend every weekend session.</b> Each session covers material you will need the next week, and the lab hour is where you practise with guidance.</li>
         <li><b>Do not miss Weeks 9 and 18.</b> The midterm and final assessments are given within those scheduled sessions.</li>
-        <li><b>Prepare before each session.</b> Read or watch the lesson discussions and try the checks so the session can go deeper.</li>
+        <li><b>Prepare before each session.</b> Watch the lesson videos, skim the notes and try the checks so the session can go deeper.</li>
         <li><b>Submit activities on time.</b> Seatwork, quizzes and laboratory exercises make up half of every score.</li>
         <li><b>Do your own work.</b> Discuss ideas with classmates, but type your own answers and code.</li>
       </ul>

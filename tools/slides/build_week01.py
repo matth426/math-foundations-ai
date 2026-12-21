@@ -80,18 +80,18 @@ Each session is roughly two hours of lecture and one hour of guided lab, where y
 Mark Weeks 9 and 18 in your calendar now: the midterm and final assessments are given inside those sessions.""")
 
     d.frame("How every lesson works", [
-        ("flow", [("Step 1", "Discussion", "read it or watch it"),
+        ("flow", [("Step 1", "Discussion", "watch, then read"),
                   ("Step 2", "Check", "answer by hand"),
                   ("Step 3", "Python", "code it in the page")]),
         ("gap", 0.15),
         ("bullets", [
-            "**Discussion:** the idea explained with examples and pictures. Read it, or watch this kind of video. Same content.",
+            "**Discussion:** a video like this one, then written notes with the same examples and pictures.",
             "**Check your understanding:** a short activity. Type your answers and get instant feedback.",
             "**Python tutorial:** redo the same mathematics in code cells that run inside the lesson page.",
         ], 20),
     ], section=secs[2], notes="""
 [3:30–4:40] Every lesson follows the same three steps, always in this order.
-Step one is the discussion. You can read it on the lesson page, or watch a video like this one. They cover the same content, so pick whichever helps you more.
+Step one is the discussion. It opens with a video like this one, and the written notes right under it cover the same content, so you can review them anytime.
 Step two is a short check. You work it out with pen and paper and type your answers, and the page tells you right away if you're correct.
 Step three is Python. You redo the same mathematics in code, in cells that run right inside the page, so there's nothing to install.
 At the end of each week there's also a practice quiz that scores itself.""")
@@ -147,7 +147,7 @@ If you got those, well done. You'll do this same calculation in Python in Lesson
         ("bullets", [
             "**Attend every weekend session.** Each one builds on the last, and the lab hour is your guided practice.",
             "**Never miss Weeks 9 and 18:** the midterm and final assessments happen there.",
-            "**Prepare before each session:** read or watch the discussions and try the checks.",
+            "**Prepare before each session:** watch the lesson videos and try the checks.",
             "**Submit activities on time:** they make up half of every score.",
             "**Do your own work:** discuss ideas freely, but type your own answers and code.",
         ], 20),
@@ -157,7 +157,7 @@ If you got those, well done. You'll do this same calculation in Python in Lesson
     ], section=secs[4], notes="""
 [7:15–8:15] A few class policies. Attend every weekend session; each one builds on the last, and the lab hour is where you get guided practice.
 Never miss Weeks 9 and 18, because that's when the assessments happen.
-Prepare before each session by reading or watching the discussions and trying the checks.
+Prepare before each session by watching the lesson videos and trying the checks.
 Submit your activities on time, since they're half of every score. And do your own work: talk about ideas with classmates, but type your own answers and code.
 [Instructor: state your specific attendance requirement, late-work rule and where announcements are posted.]""")
 
