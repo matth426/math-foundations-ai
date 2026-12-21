@@ -1,0 +1,58 @@
+# Mathematical Foundations for AI
+
+Open courseware for **Mathematical Foundations for Artificial Intelligence**, a 3-unit course of the Department of Computer Science, College of Computer Studies, Cebu Institute of Technology – University (CIT-U). First offered 1st Semester, SY 2026–2027.
+
+The course gives students the mathematical language behind AI and machine learning: how intelligent systems represent information, recognize patterns, learn from data and make predictions. It stresses intuition, worked examples, visuals and short guided Python exercises over programming proficiency.
+
+## Delivery
+
+- **Format:** 18 weekend sessions of 3 hours (2 h lecture + 1 h lab), 54 hours total
+- **Platforms:** OpenLearning (course site) and Microsoft Teams (live sessions)
+- **Tools:** Python, Jupyter, NumPy, SciPy
+
+## Course Learning Outcomes
+
+1. **CLO1.** Appreciate the importance of the course in relation to the goals of the program, the College and the University.
+2. **CLO2.** Apply basic concepts of set theory, discrete algebra, linear algebra, calculus and numerical methods that underlie AI algorithms.
+3. **CLO3.** Use probability and statistical inference to reason about uncertainty and draw conclusions from data, using Python.
+4. **CLO4.** Formulate, as a team, a simple real-world problem as a mathematical model and evaluate its solution.
+
+## Schedule
+
+| Week | Topic |
+|------|-------|
+| 1 | Course Orientation and Overview |
+| 2–3 | Discrete and Algebraic Foundations |
+| 4–5 | Linear Algebra |
+| 6–8 | Calculus |
+| 9 | Midterm Examination |
+| 10–11 | Probability |
+| 12–13 | Statistical Inference |
+| 14–15 | Numerical Methods |
+| 16–17 | Introduction to Mathematical Modeling (team project) |
+| 18 | Final Examination |
+
+## What each weekly module will contain
+
+- **Overview:** intended learning outcomes, why the topic matters in AI, time estimate
+- **Lessons:** short sections with an intuitive explanation, worked example and visual
+- **Video:** script and slides for 5–10 minute lessons
+- **Lab:** guided Jupyter notebook (starter and solution versions)
+- **Quiz:** 8–12 auto-graded items mapped to the ILOs, plus seatwork prompts
+- **AI connection:** one real-world AI example per week
+
+Content will be added week by week, starting with the Week 1 pilot module.
+
+## Main references
+
+1. Deisenroth, M. P., Faisal, A. A., & Ong, C. S. (2020). *Mathematics for Machine Learning*. Cambridge University Press. https://mml-book.github.io/
+2. Stewart, J. (2020). *Calculus: Early Transcendentals* (9th ed.). Cengage Learning.
+3. Chapra, S. C., & Canale, R. P. (2020). *Numerical Methods for Engineers* (8th ed.). McGraw-Hill Education.
+4. Lay, D. C., Lay, S. R., & McDonald, J. J. (2021). *Linear Algebra and Its Applications* (6th ed.). Pearson.
+5. Strang, G. (2023). *Introduction to Linear Algebra* (6th ed.). Wellesley-Cambridge Press.
+
+## License
+
+This work is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt it for any purpose, including commercially, as long as you give appropriate credit, link to the license and indicate if changes were made. See [LICENSE](LICENSE).
+
+**Suggested attribution:** "Mathematical Foundations for AI" courseware, College of Computer Studies, Cebu Institute of Technology – University, licensed under CC BY 4.0.
