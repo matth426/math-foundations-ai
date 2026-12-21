@@ -44,7 +44,18 @@ The course gives students the mathematical language behind AI and machine learni
 - **Practice quiz:** 8–12 self-checking items mapped to the ILOs, plus seatwork prompts
 - **AI connection:** one real-world AI example per week
 
-Content will be added week by week, starting with the Week 1 pilot module.
+Content is added week by week.
+
+| Week | Module | Status |
+|------|--------|--------|
+| 1 | [Course Orientation and Overview](weeks/week-01/) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+
+## Repository layout
+
+- `index.html`: course landing page
+- `assets/`: shared CSS and JavaScript for the course pages (KaTeX math, self-checking questions, in-page Python via Pyodide)
+- `weeks/week-NN/`: one folder per week, with `slides/`, `videos/`, `lab/` and `openlearning/` subfolders
+- `tools/slides/`: the Beamer-style PowerPoint builder
 
 ## Main references
 
