@@ -1,13 +1,16 @@
 # Mathematical Foundations for AI
 
-Open courseware for **Mathematical Foundations for Artificial Intelligence**, a 3-unit course of the Department of Computer Science, College of Computer Studies, Cebu Institute of Technology – University (CIT-U). First offered 1st Semester, SY 2026–2027.
+Open courseware for **Mathematical Foundations for Artificial Intelligence**, designed to run over one semester (about 5 months). It is a standalone course that can also be adapted to a learning platform such as OpenLearning.
 
 The course gives students the mathematical language behind AI and machine learning: how intelligent systems represent information, recognize patterns, learn from data and make predictions. It stresses intuition, worked examples, visuals and short guided Python exercises over programming proficiency.
+
+**Course website:** https://matth426.github.io/math-foundations-ai/
 
 ## Delivery
 
 - **Format:** 18 weekend sessions of 3 hours (2 h lecture + 1 h lab), 54 hours total
-- **Platforms:** OpenLearning (course site) and Microsoft Teams (live sessions)
+- **Length:** one semester, about 5 months
+- **Platforms:** works standalone or imported into a learning platform such as OpenLearning
 - **Tools:** Python, Jupyter, NumPy, SciPy
 
 ## Course Learning Outcomes
@@ -55,4 +58,4 @@ Content will be added week by week, starting with the Week 1 pilot module.
 
 This work is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You are free to share and adapt it for any purpose, including commercially, as long as you give appropriate credit, link to the license and indicate if changes were made. See [LICENSE](LICENSE).
 
-**Suggested attribution:** "Mathematical Foundations for AI" courseware, College of Computer Studies, Cebu Institute of Technology – University, licensed under CC BY 4.0.
+**Suggested attribution:** "Mathematical Foundations for AI" open courseware, licensed under CC BY 4.0.

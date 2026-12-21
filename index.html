@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical Foundations for AI · Open Courseware</title>
+<meta name="description" content="Open courseware for Mathematical Foundations for Artificial Intelligence: sets, linear algebra, calculus, probability, statistics, numerical methods and modeling, taught with intuition, visuals and Python.">
+<meta property="og:title" content="Mathematical Foundations for AI">
+<meta property="og:description" content="An 18-week open course on the mathematics behind AI and machine learning.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7A1F2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #7A1F2B;
+    --maroon-deep: #5C1620;
+    --orange: #D9692A;
+    --orange-ink: #B4531C; /* orange dark enough for text on cream */
+    --gold: #C9A227;
+    --gold-soft: #F3E7C0;
+    --cream: #FFFDF8;
+    --paper: #F8F2E7;
+    --ink: #2B2B2B;
+    --muted: #5E5A55;
+    --line: #E7DED0;
+    --display: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --radius: 14px;
+    --wrap: 1120px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--maroon); text-underline-offset: 3px; }
+  a:hover { color: var(--orange-ink); }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, h4 { font-family: var(--display); color: var(--maroon); line-height: 1.15; margin: 0 0 .5em; font-weight: 600; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0 0 1em; }
+  .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--maroon); color: #fff; padding: .6rem 1rem; z-index: 100; }
+  .skip:focus { left: 1rem; top: 1rem; color: #fff; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font: 700 .78rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--orange-ink); margin-bottom: 1rem;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 253, 248, .92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--maroon); }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 9px; background: var(--maroon); color: var(--gold);
+    display: grid; place-items: center; font: 600 1.35rem/1 var(--display);
+  }
+  .brand-text { font: 600 1.05rem/1.1 var(--display); }
+  .brand-text small { display: block; font: 600 .7rem/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  .nav ul a:hover { color: var(--maroon); }
+  @media (max-width: 860px) { .nav ul { display: none; } }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .85rem 1.35rem; border-radius: 999px; text-decoration: none;
+    font: 700 1rem/1 var(--body); border: 2px solid transparent; transition: transform .15s, background .15s, color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--maroon); color: #fff; }
+  .btn-primary:hover { background: var(--maroon-deep); color: #fff; }
+  .btn-ghost { border-color: var(--maroon); color: var(--maroon); background: transparent; }
+  .btn-ghost:hover { background: var(--maroon); color: #fff; }
+  .btn-sm { padding: .55rem 1rem; font-size: .9rem; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6.4vw, 5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.02;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em { font-style: italic; color: var(--orange-ink); font-weight: 400; }
+  .hero .lead { margin-bottom: 2rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.2rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 1.8rem; margin: 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); }
+  .facts div { min-width: 90px; }
+  .facts dt { font: 600 1.9rem/1 var(--display); color: var(--maroon); }
+  .facts dd { margin: .3rem 0 0; font-size: .85rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; }
+
+  .viz {
+    position: relative; aspect-ratio: 1 / 1; max-width: 520px; width: 100%; justify-self: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    box-shadow: 0 30px 60px -30px rgba(122, 31, 43, .35), 0 0 0 10px var(--paper);
+  }
+  .viz canvas { width: 100%; height: 100%; display: block; border-radius: 22px; cursor: grab; touch-action: none; }
+  .viz canvas:active { cursor: grabbing; }
+  .viz figcaption {
+    position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    background: rgba(255, 253, 248, .94); border: 1px solid var(--line); border-radius: 10px;
+    padding: .6rem .85rem; font-size: .88rem; color: var(--muted);
+  }
+  .viz figcaption strong { color: var(--maroon); }
+  .viz .loss { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--orange-ink); white-space: nowrap; }
+
+  /* Sections */
+  section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .band { background: var(--paper); border-block: 1px solid var(--line); }
+  .section-head { max-width: 760px; margin-bottom: 2.75rem; }
+
+  /* Why: AI connections */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem;
+  }
+  .conn .math { font: italic 400 1.35rem/1.2 var(--display); color: var(--orange-ink); margin-bottom: .75rem; }
+  .conn h3 { margin-bottom: .35rem; }
+  .conn p { color: var(--muted); margin: 0; }
+
+  /* Roadmap */
+  .roadmap { display: grid; gap: .85rem; counter-reset: topic; }
+  .topic {
+    display: grid; grid-template-columns: 120px 1fr; background: #fff;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .topic .weeks {
+    background: var(--maroon); color: #fff; padding: 1.2rem 1rem; display: flex; flex-direction: column; justify-content: center;
+  }
+  .topic .weeks span { font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); }
+  .topic .weeks b { font: 600 1.7rem/1.1 var(--display); margin-top: .3rem; }
+  .topic.exam .weeks { background: var(--gold); color: var(--ink); }
+  .topic.exam .weeks span { color: var(--maroon-deep); }
+  .topic.project .weeks { background: var(--orange-ink); }
+  .topic details { padding: 1.1rem 1.4rem; }
+  .topic summary {
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; align-items: center;
+  }
+  .topic summary::-webkit-details-marker { display: none; }
+  .topic summary h3 { margin: 0; font-size: 1.25rem; }
+  .topic summary p { margin: 0; color: var(--muted); grid-column: 1; font-size: .98rem; }
+  .topic summary .chev {
+    grid-row: 1 / span 2; grid-column: 2; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--line); display: grid; place-items: center; color: var(--maroon); transition: transform .2s, background .2s;
+  }
+  .topic details[open] .chev { transform: rotate(45deg); background: var(--gold-soft); }
+  .topic ol { margin: 1rem 0 .2rem; padding-left: 1.2rem; color: var(--ink); }
+  .topic ol li { margin-bottom: .3rem; }
+  .topic ol li::marker { color: var(--orange-ink); font-weight: 700; }
+  .tag {
+    display: inline-block; margin-top: .8rem; font: 700 .72rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase;
+    padding: .4rem .65rem; border-radius: 999px; background: var(--gold-soft); color: var(--maroon-deep);
+  }
+  @media (max-width: 600px) { .topic { grid-template-columns: 1fr; } .topic .weeks { flex-direction: row; align-items: baseline; gap: .7rem; padding: .8rem 1.2rem; } .topic .weeks b { margin: 0; font-size: 1.3rem; } }
+
+  /* Module anatomy */
+  .module { position: relative; padding-top: 2.6rem; }
+  .module .num {
+    position: absolute; top: 1.25rem; left: 1.5rem; font: 600 .78rem/1 var(--body); letter-spacing: .14em; color: var(--orange-ink);
+  }
+  .module h3 { font-size: 1.2rem; }
+  .module p { color: var(--muted); margin: 0; font-size: .98rem; }
+  .module.ai { background: var(--maroon); border-color: var(--maroon); }
+  .module.ai h3 { color: #fff; }
+  .module.ai p { color: #F1DCDF; }
+  .module.ai .num { color: var(--gold); }
+
+  /* CLOs */
+  .clos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  @media (max-width: 760px) { .clos { grid-template-columns: 1fr; } }
+  .clo { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: start; }
+  .clo .badge {
+    width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--gold);
+    display: grid; place-items: center; font: 600 1rem/1 var(--display); color: var(--maroon); background: var(--cream);
+  }
+  .clo p { margin: 0; }
+
+  /* Assessment */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+  .grade-bar { display: flex; height: 54px; border-radius: 12px; overflow: hidden; margin: 1.25rem 0 .6rem; font-weight: 700; }
+  .grade-bar div { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .95rem; }
+  .grade-bar .m { background: var(--maroon); flex: 1; }
+  .grade-bar .f { background: var(--orange-ink); flex: 1; }
+  .grade-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: .95rem; color: var(--muted); }
+  .grade-sub strong { color: var(--ink); display: block; }
+  .formula {
+    font: italic 400 1.15rem/1.5 var(--display); color: var(--maroon); background: #fff; border-left: 4px solid var(--gold);
+    padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0 0;
+  }
+  .tools { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .tools li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-weight: 600; font-size: .95rem; }
+  .checklist { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .checklist li { position: relative; padding-left: 1.8rem; margin-bottom: .55rem; }
+  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--orange-ink); font-weight: 700; }
+
+  /* References */
+  .refs { padding-left: 1.3rem; margin: 0; }
+  .refs li { margin-bottom: .75rem; color: var(--muted); }
+  .refs li em { color: var(--ink); }
+
+  /* CTA */
+  .cta {
+    background: var(--maroon); color: #fff; border-radius: 24px; padding: clamp(2rem, 5vw, 3.5rem);
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; position: relative; overflow: hidden;
+  }
+  .cta::after {
+    content: "∑"; position: absolute; right: -1rem; bottom: -5.5rem; font: 400 18rem/1 var(--display); color: rgba(201, 162, 39, .14); pointer-events: none;
+  }
+  .cta h2 { color: #fff; }
+  .cta p { color: #F1DCDF; margin: 0; }
+  .cta .actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: flex-end; position: relative; z-index: 1; }
+  .cta .btn-primary { background: var(--gold); color: var(--ink); }
+  .cta .btn-primary:hover { background: #DDB63A; color: var(--ink); }
+  .cta .btn-ghost { border-color: #fff; color: #fff; }
+  .cta .btn-ghost:hover { background: #fff; color: var(--maroon); }
+  @media (max-width: 820px) { .cta { grid-template-columns: 1fr; } .cta .actions { justify-content: flex-start; } }
+
+  /* Footer */
+  footer { padding: 3rem 0 3.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .93rem; }
+  footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; }
+  @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
+  footer .cc { display: flex; gap: .9rem; align-items: flex-start; }
+  footer .cc-badge {
+    flex: none; font: 700 .78rem/1 var(--body); border: 1.5px solid var(--ink); color: var(--ink); border-radius: 6px; padding: .45rem .55rem; letter-spacing: .04em;
+  }
+  footer nav { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: flex-end; align-content: start; }
+  @media (max-width: 760px) { footer nav { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mathematical Foundations for AI, home">
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-text">Math Foundations for AI<small>Open courseware</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#why">Why math</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#modules">How it works</a></li>
+        <li><a href="#assessment">Assessment</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/matth426/math-foundations-ai">View on GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Open courseware · 18 weeks · 8 topics</span>
+        <h1>The mathematics <em>behind</em> intelligent machines.</h1>
+        <p class="lead">An 18-week course on how AI systems represent information, recognize patterns, learn from data and make predictions. Built on intuition, worked examples, visuals and short guided Python labs.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#roadmap">Explore the roadmap</a>
+          <a class="btn btn-ghost" href="#modules">How each week works</a>
+        </div>
+        <dl class="facts">
+          <div><dt>18</dt><dd>weekend sessions</dd></div>
+          <div><dt>54</dt><dd>contact hours</dd></div>
+          <div><dt>8</dt><dd>topics</dd></div>
+        </dl>
+      </div>
+      <figure class="viz" aria-label="Interactive illustration: two vectors with their dot product, lengths and the angle between them">
+        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in maroon and b in orange, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
+        <figcaption><span><strong>Vectors and the dot product.</strong> Drag the tip of <b style="color:#7A1F2B">a</b> or <b style="color:#B4531C">b</b>.</span><span class="loss" id="vecOut">a·b = —</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why it matters</span>
+        <h2>Every AI system speaks mathematics.</h2>
+        <p class="lead">You don't need to be a mathematician to build AI, but you do need to read its language. Each week ends with one real example of the math at work.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card conn">
+          <div class="math" aria-hidden="true">cos θ = a·b / ‖a‖‖b‖</div>
+          <h3>Search and recommendations</h3>
+          <p>Documents, songs and products become vectors. Cosine similarity finds the ones that point the same way as your query.</p>
+        </article>
+        <article class="card conn">
+          <div class="math" aria-hidden="true">f′(x) = 0</div>
+          <h3>Finding the best answer</h3>
+          <p>Many AI problems ask for the smallest error or the largest score. Derivatives show where a function reaches its maximum or minimum.</p>
+        </article>
+        <article class="card conn">
+          <div class="math" aria-hidden="true">P(spam | words)</div>
+          <h3>Reasoning under uncertainty</h3>
+          <p>Spam filters and medical screening tools use Bayes' theorem to update a belief as each new piece of evidence arrives.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Course roadmap</span>
+        <h2>Eighteen weeks, eight topics.</h2>
+        <p class="lead">From sets and functions to a team modeling project. Open any topic to see its intended learning outcomes.</p>
+      </div>
+
+      <div class="roadmap">
+        <div class="topic">
+          <div class="weeks"><span>Week</span><b>1</b></div>
+          <details>
+            <summary><h3>Course Orientation and Overview</h3><p>Class policies, the role of mathematics in AI, and your first Jupyter notebook.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>State the class policies and guidelines for the weekend schedule, grading and attendance.</li>
+              <li>Explain, in simple terms, the role of mathematics in AI.</li>
+              <li>Run simple calculations in a Jupyter notebook.</li>
+            </ol>
+            <span class="tag">Pilot module · in production</span>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>2–3</b></div>
+          <details>
+            <summary><h3>Discrete and Algebraic Foundations</h3><p>Sets, logic, equations, exponents, logarithms, summation and functions.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Describe sets, subsets and the basic set operations and represent them with Venn diagrams.</li>
+              <li>Use logical statements, connectives and truth tables to reason correctly.</li>
+              <li>Solve linear and quadratic equations and inequalities and work with exponents, logarithms and summation notation.</li>
+              <li>Interpret functions, domain and range, and graphs of linear, quadratic, exponential and logarithmic functions.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>4–5</b></div>
+          <details>
+            <summary><h3>Linear Algebra</h3><p>Data as vectors and matrices, dot products, systems of equations and eigenvectors.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Represent data as vectors and matrices and perform basic operations.</li>
+              <li>Compute dot products and vector lengths (norms) and interpret them geometrically.</li>
+              <li>Multiply matrices and explain what a matrix does to a vector.</li>
+              <li>Solve small systems of linear equations and find matrix inverses.</li>
+              <li>Explain what eigenvalues and eigenvectors mean at a conceptual level.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>6–8</b></div>
+          <details>
+            <summary><h3>Calculus</h3><p>Limits, derivatives, gradients, optimization and the idea of an integral.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Explain limits and the derivative as a rate of change.</li>
+              <li>Differentiate common functions using the power, product, quotient and chain rules.</li>
+              <li>Compute partial derivatives and interpret the gradient as the direction of steepest increase.</li>
+              <li>Find maximum and minimum points of a function using derivatives.</li>
+              <li>Explain the idea of an area under a curve as an integral.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic exam">
+          <div class="weeks"><span>Week</span><b>9</b></div>
+          <details>
+            <summary><h3>Midterm Assessment</h3><p>Covers Topics 1 to 4, given within the scheduled session.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Course orientation, discrete and algebraic foundations, linear algebra and calculus.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>10–11</b></div>
+          <details>
+            <summary><h3>Probability</h3><p>Counting, conditional probability, Bayes' theorem, random variables and distributions.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Apply counting principles and the probability rules to compute probabilities of events.</li>
+              <li>Use conditional probability, independence and Bayes' theorem to update beliefs.</li>
+              <li>Describe discrete and continuous random variables.</li>
+              <li>Compute the expected value and variance.</li>
+              <li>Recognize the Bernoulli, Binomial, Normal and other significant distributions and where they appear in AI.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>12–13</b></div>
+          <details>
+            <summary><h3>Statistical Inference</h3><p>Sampling, the Central Limit Theorem, confidence intervals and hypothesis tests.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Distinguish populations from samples and explain sampling variability.</li>
+              <li>Explain the Law of Large Numbers and the Central Limit Theorem through simulation.</li>
+              <li>Construct and interpret confidence intervals.</li>
+              <li>Perform a hypothesis test and interpret p-values and error types.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic">
+          <div class="weeks"><span>Weeks</span><b>14–15</b></div>
+          <details>
+            <summary><h3>Numerical Methods</h3><p>Floating point, root finding, numerical derivatives and integrals, Monte Carlo.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Identify sources of computational error (round-off and truncation) and explain floating-point behavior.</li>
+              <li>Solve equations numerically using the bisection and Newton–Raphson methods.</li>
+              <li>Approximate derivatives and integrals numerically.</li>
+              <li>Estimate quantities using simple Monte Carlo simulation.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="topic project">
+          <div class="weeks"><span>Weeks</span><b>16–17</b></div>
+          <details>
+            <summary><h3>Introduction to Mathematical Modeling</h3><p>The modeling cycle, Markov chains, difference equations and a team project.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Describe the mathematical modeling cycle: formulation, solution, validation and interpretation.</li>
+              <li>Translate a real-world problem into a mathematical formulation (variables, assumptions, objectives, constraints).</li>
+              <li>Model simple random and changing systems using Markov chains and difference equations.</li>
+              <li>Test a model with sensitivity analysis.</li>
+              <li>Present a team modeling project that communicates assumptions, results and limitations.</li>
+            </ol>
+            <span class="tag">Team project · CLO4</span>
+          </details>
+        </div>
+
+        <div class="topic exam">
+          <div class="weeks"><span>Week</span><b>18</b></div>
+          <details>
+            <summary><h3>Final Assessment</h3><p>Covers Topics 5 to 8 and the modeling project presentation.</p><span class="chev" aria-hidden="true">+</span></summary>
+            <ol>
+              <li>Probability, statistical inference, numerical methods and mathematical modeling.</li>
+              <li>Team modeling project presentation.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="modules">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How each week works</span>
+        <h2>One rhythm, every weekend.</h2>
+        <p class="lead">Each session is three hours: a two-hour lecture and a one-hour guided lab. Every module follows the same six parts, so you always know where to look, and each part maps to a page you can import into a learning platform such as OpenLearning.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card module"><span class="num">01</span><h3>Overview</h3><p>The week's learning outcomes, why the topic matters in AI, and how long it should take.</p></article>
+        <article class="card module"><span class="num">02</span><h3>Lessons</h3><p>Short sections, each with an intuitive explanation, a worked example and a visual.</p></article>
+        <article class="card module"><span class="num">03</span><h3>Video</h3><p>Lessons of 5 to 10 minutes recorded by your instructor, with the slides to follow along.</p></article>
+        <article class="card module"><span class="num">04</span><h3>Lab</h3><p>A guided Jupyter notebook with NumPy and SciPy, runnable in the browser with Google Colab.</p></article>
+        <article class="card module"><span class="num">05</span><h3>Quiz</h3><p>Eight to twelve short items mapped to the learning outcomes, plus seatwork and recitation prompts.</p></article>
+        <article class="card module ai"><span class="num">06</span><h3>AI connection</h3><p>One real-world example of the week's math at work inside an AI system.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="outcomes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Course learning outcomes</span>
+        <h2>What you will be able to do.</h2>
+      </div>
+      <div class="clos">
+        <div class="card clo"><span class="badge">CLO1</span><p>Appreciate the importance of the course in relation to the goals of the program, the College and the University.</p></div>
+        <div class="card clo"><span class="badge">CLO2</span><p>Apply basic concepts of set theory, discrete algebra, linear algebra, calculus and numerical methods that underlie AI algorithms.</p></div>
+        <div class="card clo"><span class="badge">CLO3</span><p>Use probability and statistical inference to reason about uncertainty and draw conclusions from data, using Python.</p></div>
+        <div class="card clo"><span class="badge">CLO4</span><p>Formulate, as a team, a simple real-world problem as a mathematical model and evaluate its solution.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="assessment">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Assessment</span>
+        <h2>How your grade is built.</h2>
+        <p>Weekly activities count as much as the exams. Showing up, doing the labs and answering the quizzes carries half of each term.</p>
+        <div class="grade-bar" role="img" aria-label="Final grade: 50 percent midterm score, 50 percent final score">
+          <div class="m">Midterm score · 50%</div>
+          <div class="f">Final score · 50%</div>
+        </div>
+        <div class="grade-sub">
+          <div><strong>Midterm score</strong>50% activities + 50% midterm assessment (Week 9)</div>
+          <div><strong>Final score</strong>50% activities + 50% final assessment (Week 18)</div>
+        </div>
+        <p class="formula">Final grade = 0.5 · Midterm score + 0.5 · Final score</p>
+      </div>
+      <div>
+        <span class="eyebrow">Tools and platforms</span>
+        <h3>What you'll use</h3>
+        <ul class="tools">
+          <li>Python</li><li>Jupyter</li><li>NumPy</li><li>SciPy</li><li>Google Colab</li>
+        </ul>
+        <ul class="checklist">
+          <li>Programming experience helps but is not required.</li>
+          <li>Labs can run in the browser with Google Colab, so there is nothing to install.</li>
+          <li>Self-paced or instructor-led: every module is plain HTML, slides and notebooks, ready to adapt to OpenLearning or any learning platform.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Main references</span>
+        <h2>Read further.</h2>
+        <p class="lead">The course draws on these texts. <em>Mathematics for Machine Learning</em> is free to read online.</p>
+      </div>
+      <ol class="refs">
+        <li>Deisenroth, M. P., Faisal, A. A., &amp; Ong, C. S. (2020). <em>Mathematics for Machine Learning</em>. Cambridge University Press. <a href="https://mml-book.github.io/">mml-book.github.io</a></li>
+        <li>Stewart, J. (2020). <em>Calculus: Early Transcendentals</em> (9th ed.). Cengage Learning.</li>
+        <li>Chapra, S. C., &amp; Canale, R. P. (2020). <em>Numerical Methods for Engineers</em> (8th ed.). McGraw-Hill Education.</li>
+        <li>Lay, D. C., Lay, S. R., &amp; McDonald, J. J. (2021). <em>Linear Algebra and Its Applications</em> (6th ed.). Pearson.</li>
+        <li>Strang, G. (2023). <em>Introduction to Linear Algebra</em> (6th ed.). Wellesley-Cambridge Press.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top: 0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Open to everyone, free to adapt.</h2>
+          <p>All slides, notebooks and lessons are published under CC BY 4.0. Use them in your own class; just give credit.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/matth426/math-foundations-ai">Browse the materials</a>
+          <a class="btn btn-ghost" href="https://creativecommons.org/licenses/by/4.0/">About the license</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cc">
+      <span class="cc-badge" aria-hidden="true">CC BY 4.0</span>
+      <p style="margin:0">"Mathematical Foundations for AI" open courseware. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#roadmap">Roadmap</a>
+      <a href="#assessment">Assessment</a>
+      <a href="https://github.com/matth426/math-foundations-ai">GitHub</a>
+      <a href="https://github.com/matth426/math-foundations-ai/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('vectors');
+  var out = document.getElementById('vecOut');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var MAROON = '#7A1F2B', ORANGE = '#B4531C', GOLD = '#C9A227', INK = '#2B2B2B';
+  var R = 5;                      // grid spans [-R, R] on both axes
+  var v = { a: [4, 1], b: [2, 3] };
+  var size, dpr, drag = null;
+
+  function toPx(x, y) { return [(x + R) / (2 * R) * size, (R - y) / (2 * R) * size]; }
+  function toWorld(px, py) { return [px / size * 2 * R - R, R - py / size * 2 * R]; }
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1]; }
+  function norm(p) { return Math.hypot(p[0], p[1]); }
+  function fmt(n) { return (Math.round(n * 100) / 100).toString().replace('-', '−'); }
+
+  function resize() {
+    var rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = Math.round(rect.width) || 520;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function arrow(p, color, label) {
+    var o = toPx(0, 0), t = toPx(p[0], p[1]);
+    var ang = Math.atan2(t[1] - o[1], t[0] - o[0]), hl = 14;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(o[0], o[1]);
+    ctx.lineTo(t[0] - Math.cos(ang) * hl * .7, t[1] - Math.sin(ang) * hl * .7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(t[0], t[1]);
+    ctx.lineTo(t[0] - hl * Math.cos(ang - .42), t[1] - hl * Math.sin(ang - .42));
+    ctx.lineTo(t[0] - hl * Math.cos(ang + .42), t[1] - hl * Math.sin(ang + .42));
+    ctx.closePath(); ctx.fill();
+    // drag handle
+    ctx.beginPath(); ctx.arc(t[0], t[1], 9, 0, 7); ctx.globalAlpha = .14; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.font = 'italic 600 22px Fraunces, Georgia, serif';
+    ctx.fillText(label, t[0] + 12 * Math.cos(ang) + 6, t[1] + 12 * Math.sin(ang) - 6);
+  }
+
+  function draw() {
+    var a = v.a, b = v.b, step = size / (2 * R);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+    // grid
+    ctx.lineWidth = 1;
+    for (var k = -R; k <= R; k++) {
+      var p = toPx(k, k);
+      ctx.strokeStyle = k === 0 ? 'rgba(43,43,43,.55)' : 'rgba(122,31,43,.10)';
+      ctx.beginPath(); ctx.moveTo(p[0], 0); ctx.lineTo(p[0], size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, p[1]); ctx.lineTo(size, p[1]); ctx.stroke();
+    }
+    // readout panel
+    var na = norm(a), nb = norm(b);
+    var cos = na && nb ? dot(a, b) / (na * nb) : 0;
+    var deg = na && nb ? Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI : 0;
+    var lines = [
+      ['a = (' + fmt(a[0]) + ', ' + fmt(a[1]) + ')', MAROON],
+      ['b = (' + fmt(b[0]) + ', ' + fmt(b[1]) + ')', ORANGE],
+      ['‖a‖ = ' + fmt(na) + '   ‖b‖ = ' + fmt(nb), INK],
+      ['θ = ' + fmt(deg) + '°', INK]
+    ];
+    ctx.fillStyle = 'rgba(255,253,248,.88)'; ctx.strokeStyle = '#E7DED0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14, 14, 200, 112, 10) : ctx.rect(14, 14, 200, 112); ctx.fill(); ctx.stroke();
+    ctx.font = '600 15px "Source Sans 3", system-ui, sans-serif';
+    lines.forEach(function (l, i) { ctx.fillStyle = l[1]; ctx.fillText(l[0], 28, 42 + i * 24); });
+
+    if (na > 0 && nb > 0) {
+      // projection of b onto a
+      var s = dot(a, b) / (na * na), pr = [a[0] * s, a[1] * s];
+      var bp = toPx(b[0], b[1]), pp = toPx(pr[0], pr[1]);
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(43,43,43,.45)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(bp[0], bp[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]);
+      var o = toPx(0, 0);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.globalAlpha = .55;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.globalAlpha = 1;
+      // angle arc
+      var t1 = -Math.atan2(a[1], a[0]), t2 = -Math.atan2(b[1], b[0]);
+      var d = t2 - t1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(o[0], o[1], step * .9, t1, t1 + d, d < 0); ctx.stroke();
+      ctx.fillStyle = INK; ctx.font = 'italic 18px Fraunces, Georgia, serif';
+      var mid = t1 + d / 2;
+      ctx.fillText('θ', o[0] + Math.cos(mid) * step * 1.25 - 5, o[1] + Math.sin(mid) * step * 1.25 + 6);
+    }
+    arrow(b, ORANGE, 'b');
+    arrow(a, MAROON, 'a');
+
+    out.textContent = 'a·b = ' + fmt(dot(a, b)) + ' · cos θ = ' + fmt(cos);
+  }
+
+  function pick(e) {
+    var r = canvas.getBoundingClientRect();
+    return toWorld((e.clientX - r.left) * size / r.width, (e.clientY - r.top) * size / r.height);
+  }
+  function snap(w) {
+    return [Math.max(-R + .5, Math.min(R - .5, Math.round(w[0] * 2) / 2)), Math.max(-R + .5, Math.min(R - .5, Math.round(w[1] * 2) / 2))];
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    var w = pick(e);
+    var da = Math.hypot(w[0] - v.a[0], w[1] - v.a[1]), db = Math.hypot(w[0] - v.b[0], w[1] - v.b[1]);
+    drag = da <= db ? 'a' : 'b';
+    canvas.setPointerCapture(e.pointerId);
+    v[drag] = snap(w); draw();
+  });
+  canvas.addEventListener('pointermove', function (e) { if (drag) { v[drag] = snap(pick(e)); draw(); } });
+  canvas.addEventListener('pointerup', function () { drag = null; });
+  canvas.addEventListener('pointercancel', function () { drag = null; });
+  // Keyboard: arrows move a, Shift + arrows move b.
+  canvas.addEventListener('keydown', function (e) {
+    var map = { ArrowLeft: [-.5, 0], ArrowRight: [.5, 0], ArrowUp: [0, .5], ArrowDown: [0, -.5] };
+    if (!map[e.key]) return;
+    e.preventDefault();
+    var k = e.shiftKey ? 'b' : 'a';
+    v[k] = snap([v[k][0] + map[e.key][0], v[k][1] + map[e.key][1]]); draw();
+  });
+
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
+})();
+</script>
+</body>
+</html>
