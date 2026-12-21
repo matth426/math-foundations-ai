@@ -4,6 +4,8 @@ Open courseware for **Mathematical Foundations for Artificial Intelligence**, a 
 
 The course gives students the mathematical language behind AI and machine learning: how intelligent systems represent information, recognize patterns, learn from data and make predictions. It stresses intuition, worked examples, visuals and short guided Python exercises over programming proficiency.
 
+**Course website:** https://matth426.github.io/math-foundations-ai/
+
 ## Delivery
 
 - **Format:** 18 weekend sessions of 3 hours (2 h lecture + 1 h lab), 54 hours total
