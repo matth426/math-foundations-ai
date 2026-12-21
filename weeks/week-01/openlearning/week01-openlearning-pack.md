@@ -39,7 +39,7 @@ Equations: use OpenLearning's math/LaTeX option and paste the LaTeX shown betwee
 - C. Check your understanding → Discussion → Python tutorial
 - D. Discussion → Python tutorial → Check your understanding
 
-*Feedback:* Discussion (read or watch), then Check your understanding, then the Python tutorial.
+*Feedback:* Discussion (video, then notes), then Check your understanding, then the Python tutorial.
 
 **Q2.** How is a 3-hour weekend session divided? *(Multiple choice)*
 - A. 3 hours of lecture
