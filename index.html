@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
 <style>
   :root {
     --maroon: #7A1F2B;
@@ -139,7 +141,10 @@
   .card {
     background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem;
   }
-  .conn .math { font: italic 400 1.35rem/1.2 var(--display); color: var(--orange-ink); margin-bottom: .75rem; }
+  .conn .math { font: italic 400 1.35rem/1.2 var(--display); color: var(--orange-ink); margin-bottom: .9rem; min-height: 3.4rem; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; }
+  .conn .math .katex { font-size: 1.12em; white-space: nowrap; }
+  .formula .katex { font-size: 1.05em; }
+  .viz .loss .katex { font-size: 1.05em; }
   .conn h3 { margin-bottom: .35rem; }
   .conn p { color: var(--muted); margin: 0; }
 
@@ -209,6 +214,8 @@
   .grade-bar .f { background: var(--orange-ink); flex: 1; }
   .grade-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: .95rem; color: var(--muted); }
   .grade-sub strong { color: var(--ink); display: block; }
+  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0; padding: .85rem 1.1rem; font-size: .98rem; }
+  .note strong { color: var(--maroon); }
   .formula {
     font: italic 400 1.15rem/1.5 var(--display); color: var(--maroon); background: #fff; border-left: 4px solid var(--gold);
     padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.5rem 0 0;
@@ -307,19 +314,19 @@
       </div>
       <div class="grid-3">
         <article class="card conn">
-          <div class="math" aria-hidden="true">cos θ = a·b / ‖a‖‖b‖</div>
+          <div class="math" data-tex="\cos\theta = \dfrac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}">cos θ = a·b / ‖a‖‖b‖</div>
           <h3>Search and recommendations</h3>
           <p>Documents, songs and products become vectors. Cosine similarity finds the ones that point the same way as your query.</p>
         </article>
         <article class="card conn">
-          <div class="math" aria-hidden="true">f′(x) = 0</div>
+          <div class="math" data-tex="f'(x) = \dfrac{df}{dx} = 0">f′(x) = 0</div>
           <h3>Finding the best answer</h3>
           <p>Many AI problems ask for the smallest error or the largest score. Derivatives show where a function reaches its maximum or minimum.</p>
         </article>
         <article class="card conn">
-          <div class="math" aria-hidden="true">P(spam | words)</div>
+          <div class="math" data-tex="P(S\mid W) = \dfrac{P(W\mid S)\,P(S)}{P(W)}">P(S | W) = P(W | S) P(S) / P(W)</div>
           <h3>Reasoning under uncertainty</h3>
-          <p>Spam filters and medical screening tools use Bayes' theorem to update a belief as each new piece of evidence arrives.</p>
+          <p>Bayes' theorem updates the chance that an email is spam (<i>S</i>) once we see its words (<i>W</i>). Spam filters and medical screening tools work this way.</p>
         </article>
       </div>
     </div>
@@ -479,7 +486,7 @@
         <article class="card module"><span class="num">02</span><h3>Lessons</h3><p>Short sections, each with an intuitive explanation, a worked example and a visual.</p></article>
         <article class="card module"><span class="num">03</span><h3>Video</h3><p>Lessons of 5 to 10 minutes recorded by your instructor, with the slides to follow along.</p></article>
         <article class="card module"><span class="num">04</span><h3>Lab</h3><p>A guided Jupyter notebook with NumPy and SciPy, runnable in the browser with Google Colab.</p></article>
-        <article class="card module"><span class="num">05</span><h3>Quiz</h3><p>Eight to twelve short items mapped to the learning outcomes, plus seatwork and recitation prompts.</p></article>
+        <article class="card module"><span class="num">05</span><h3>Quiz</h3><p>Eight to twelve practice items mapped to the learning outcomes, plus seatwork and recitation prompts.</p></article>
         <article class="card module ai"><span class="num">06</span><h3>AI connection</h3><p>One real-world example of the week's math at work inside an AI system.</p></article>
       </div>
     </div>
@@ -504,9 +511,10 @@
     <div class="wrap split">
       <div>
         <span class="eyebrow">Assessment</span>
-        <h2>How your grade is built.</h2>
-        <p>Weekly activities count as much as the exams. Showing up, doing the labs and answering the quizzes carries half of each term.</p>
-        <div class="grade-bar" role="img" aria-label="Final grade: 50 percent midterm score, 50 percent final score">
+        <h2>A suggested grading scheme.</h2>
+        <p>This is a recommended scheme for instructors who adopt the course; adjust it to your own policies. In this scheme, weekly activities count as much as the exams.</p>
+        <p class="note"><strong>Learning on your own?</strong> The quizzes in this open version are for practice only. They are not graded or recorded, so use them to check your understanding as often as you like.</p>
+        <div class="grade-bar" role="img" aria-label="Suggested final grade: 50 percent midterm score, 50 percent final score">
           <div class="m">Midterm score · 50%</div>
           <div class="f">Final score · 50%</div>
         </div>
@@ -514,7 +522,7 @@
           <div><strong>Midterm score</strong>50% activities + 50% midterm assessment (Week 9)</div>
           <div><strong>Final score</strong>50% activities + 50% final assessment (Week 18)</div>
         </div>
-        <p class="formula">Final grade = 0.5 · Midterm score + 0.5 · Final score</p>
+        <p class="formula" data-tex="\text{Final grade} = \tfrac{1}{2}\,(\text{Midterm score}) + \tfrac{1}{2}\,(\text{Final score})">Final grade = 0.5 · Midterm score + 0.5 · Final score</p>
       </div>
       <div>
         <span class="eyebrow">Tools and platforms</span>
@@ -668,7 +676,10 @@
     arrow(b, ORANGE, 'b');
     arrow(a, MAROON, 'a');
 
-    out.textContent = 'a·b = ' + fmt(dot(a, b)) + ' · cos θ = ' + fmt(cos);
+    var plain = 'a·b = ' + fmt(dot(a, b)) + ' · cos θ = ' + fmt(cos);
+    if (window.katex) {
+      katex.render('\\mathbf{a}\\cdot\\mathbf{b} = ' + fmt(dot(a, b)).replace('−', '-') + ',\\quad \\cos\\theta = ' + fmt(cos).replace('−', '-'), out, { throwOnError: false });
+    } else { out.textContent = plain; }
   }
 
   function pick(e) {
@@ -700,8 +711,18 @@
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  window.addEventListener('DOMContentLoaded', draw);
   resize();
 })();
+</script>
+<script>
+// Render every [data-tex] element with KaTeX once it loads. The plain-text fallback stays if the CDN is unreachable.
+window.addEventListener('DOMContentLoaded', function () {
+  if (!window.katex) return;
+  document.querySelectorAll('[data-tex]').forEach(function (el) {
+    katex.render(el.getAttribute('data-tex'), el, { displayMode: false, throwOnError: false });
+  });
+});
 </script>
 </body>
 </html>
