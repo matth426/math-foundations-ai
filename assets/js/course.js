@@ -258,6 +258,60 @@
     });
   }
 
+
+  /* ---------- Python syntax colours (VS Code Dark+) ---------- */
+  var PY_KW = /^(False|None|True|and|as|def|class|global|in|is|lambda|nonlocal|not|or|del)$/;
+  var PY_CTL = /^(assert|async|await|break|continue|elif|else|except|finally|for|from|if|import|pass|raise|return|try|while|with|yield)$/;
+  var PY_TOKEN = /("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|[rbfRBF]{0,2}"(?:\\.|[^"\\\n])*"?|[rbfRBF]{0,2}'(?:\\.|[^'\\\n])*'?)|(#[^\n]*)|(\b\d[\d_]*\.?\d*(?:[eE][+-]?\d+)?j?\b|\.\d+\b)|([A-Za-z_\u00C0-\uFFFF][\w\u00C0-\uFFFF]*)|([^\sA-Za-z_\d"'#\u00C0-\uFFFF]+|[^\s])|(\s+)/g;
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function highlightPython(src) {
+    var html = '', m, prev = '';
+    PY_TOKEN.lastIndex = 0;
+    while ((m = PY_TOKEN.exec(src)) !== null) {
+      if (m[0] === '') { PY_TOKEN.lastIndex++; continue; }
+      var t = m[0], cls = '';
+      if (m[1]) cls = 'str';
+      else if (m[2]) cls = 'com';
+      else if (m[3]) cls = 'num';
+      else if (m[4]) {
+        if (PY_CTL.test(t)) cls = 'ctl';
+        else if (PY_KW.test(t)) cls = 'kw';
+        else if (prev === 'class') cls = 'cls';
+        else if (prev === 'def' || /^\s*\(/.test(src.slice(PY_TOKEN.lastIndex))) cls = 'fn';
+        else cls = 'var';
+      } else if (m[5]) cls = 'op';
+      html += cls ? '<span class="tok-' + cls + '">' + esc(t) + '</span>' : esc(t);
+      if (!m[6]) prev = t;
+    }
+    return html;
+  }
+  function attachEditor(cell, ta) {
+    var editor = document.createElement('div'); editor.className = 'editor';
+    var gutter = document.createElement('div'); gutter.className = 'gutter'; gutter.setAttribute('aria-hidden', 'true');
+    var nums = document.createElement('div'); gutter.appendChild(nums);
+    var pre = document.createElement('pre'); pre.className = 'hl'; pre.setAttribute('aria-hidden', 'true');
+    var code = document.createElement('code'); pre.appendChild(code);
+    ta.parentNode.insertBefore(editor, ta);
+    editor.appendChild(gutter); editor.appendChild(pre); editor.appendChild(ta);
+    ta.setAttribute('wrap', 'off');
+    function sync() {
+      code.style.transform = 'translate(' + (-ta.scrollLeft) + 'px,' + (-ta.scrollTop) + 'px)';
+      nums.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)';
+    }
+    function update() {
+      code.innerHTML = highlightPython(ta.value) + '\n';
+      var n = ta.value.split('\n').length, s = '';
+      for (var i = 1; i <= n; i++) s += i + '\n';
+      nums.textContent = s;
+      sync();
+    }
+    ta.addEventListener('input', update);
+    ta.addEventListener('scroll', sync);
+    cell.classList.add('hl-on');
+    update();
+    return update;
+  }
+
   function initPython() {
     var cells = document.querySelectorAll('.py-cell');
     if (!cells.length) return;
@@ -280,7 +334,8 @@
       cell.insertBefore(bar, cell.firstChild);
       if (!cell.querySelector('pre.out')) { var pre = document.createElement('pre'); pre.className = 'out'; pre.setAttribute('aria-live', 'polite'); cell.appendChild(pre); }
       run.addEventListener('click', function () { runCell(cell, run); });
-      reset.addEventListener('click', function () { ta.value = original; });
+      var refresh = attachEditor(cell, ta);
+      reset.addEventListener('click', function () { ta.value = original; refresh(); });
       ta.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && (e.shiftKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); run.click(); return; }
         if (e.key === 'Tab' && !e.shiftKey) {
@@ -288,6 +343,7 @@
           var st = ta.selectionStart, en = ta.selectionEnd;
           ta.value = ta.value.slice(0, st) + '    ' + ta.value.slice(en);
           ta.selectionStart = ta.selectionEnd = st + 4;
+          refresh();
         }
       });
     });
