@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2: Sets and Logic · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 2: Sets and Logic. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 2 · Discrete and Algebraic Foundations</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 2 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 2 overview</a></li>
+    <li><a href="lesson-2-1.html">2.1 Sets and subsets</a></li>
+    <li><a href="lesson-2-2.html">2.2 Set operations and Venn diagrams</a></li>
+    <li><a href="lesson-2-3.html">2.3 Logic and truth tables</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 2 · Topic 2, part 1 of 2</span>
+    <h1>Discrete Foundations: Sets and Logic</h1>
+    <p class="lead">Start Topic 2, Discrete and Algebraic Foundations, with the two ideas every AI system leans on to sort and decide: sets, which group things, and logic, which tells true from false.</p>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 3</span><span><b>Practice quiz:</b> 10 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Describe sets and subsets using roster and set-builder notation. <em>(Lesson 2.1)</em></li>
+    <li>Perform the basic set operations and represent them with Venn diagrams. <em>(Lesson 2.2)</em></li>
+    <li>Use logical statements, connectives and truth tables to reason correctly. <em>(Lesson 2.3)</em></li>
+  </ol>
+  <p>This week supports <b>CLO2</b>: applying basic concepts of set theory and discrete algebra that underlie AI algorithms. Week 3 completes Topic 2 with equations and inequalities, exponents and logarithms, summation notation, and functions and their graphs.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-2-1.html"><span class="k">Lesson 2.1</span><h3>Sets and subsets</h3><p>Elements, roster and set-builder form, the empty and universal sets, cardinality, subsets and the <span data-tex="2^n">2ⁿ</span> rule.</p></a>
+    <a class="card" href="lesson-2-2.html"><span class="k">Lesson 2.2</span><h3>Set operations and Venn diagrams</h3><p>Union, intersection, difference and complement, pictured with Venn diagrams and used to count.</p></a>
+    <a class="card" href="lesson-2-3.html"><span class="k">Lesson 2.3</span><h3>Propositions, connectives and truth tables</h3><p>Build compound statements, test them with truth tables and spot valid and invalid reasoning.</p></a>
+    <a class="card" href="quiz.html"><span class="k">Practice</span><h3>Week 2 practice quiz</h3><p>Ten self-scoring questions across all three lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 2.1: discussion or video, then the check</td><td>35 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 2.2: discussion or video, then the check</td><td>40 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 2.3: discussion or video, then the check</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 2.1 to 2.3, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 2 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Before you finish this week</h2>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1" data-key="w2-l1"><label for="c1">Read or watch Lesson 2.1 and complete its check.</label></li>
+    <li><input type="checkbox" id="c2" data-key="w2-l2"><label for="c2">Read or watch Lesson 2.2 and complete its check.</label></li>
+    <li><input type="checkbox" id="c3" data-key="w2-l3"><label for="c3">Read or watch Lesson 2.3 and complete its check.</label></li>
+    <li><input type="checkbox" id="c4" data-key="w2-yt"><label for="c4">Run the Python tutorial in each lesson and pass all three “Your turn” exercises.</label></li>
+    <li><input type="checkbox" id="c5" data-key="w2-quiz"><label for="c5">Take the practice quiz and review any item you missed.</label></li>
+  </ul>
+  <p style="font-size:.92rem;color:var(--muted)">Your ticks are saved in this browser only.</p>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week02-lesson2-1-sets-and-subsets.pptx">Lesson 2.1</a> ·
+      <a href="slides/week02-lesson2-2-set-operations-and-venn-diagrams.pptx">Lesson 2.2</a> ·
+      <a href="slides/week02-lesson2-3-logic-and-truth-tables.pptx">Lesson 2.3</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week02-sets-and-logic.ipynb" download>week02-sets-and-logic.ipynb</a>, all three Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="\in \;\; \notin \;\; \varnothing \;\; \subseteq \;\; \subset \;\; \cup \;\; \cap \;\; A' \;\; \neg \;\; \wedge \;\; \vee \;\; \to \;\; \leftrightarrow \;\; \equiv">∈ ∉ ∅ ⊆ ⊂ ∪ ∩ A′ ¬ ∧ ∨ → ↔ ≡</span></p>
+      <p>Each one is introduced in the lesson where it first appears, with its Python equivalent.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-01/quiz.html">&larr; Week 1 practice quiz</a><a class="btn" href="lesson-2-1.html">2.1 Sets and subsets &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -49,6 +49,7 @@ Content is added week by week.
 | Week | Module | Status |
 |------|--------|--------|
 | 1 | [Course Orientation and Overview](weeks/week-01/) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 2 | [Discrete Foundations: Sets and Logic](weeks/week-02/) (Topic 2, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 
 ## Repository layout
 

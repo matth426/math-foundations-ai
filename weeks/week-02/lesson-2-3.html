@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.3: Propositions, connectives and truth tables · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 2.3: Propositions, connectives and truth tables. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 2 · Discrete and Algebraic Foundations</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 2 pages">
+  <ol>
+    <li><a href="index.html">Week 2 overview</a></li>
+    <li><a href="lesson-2-1.html">2.1 Sets and subsets</a></li>
+    <li><a href="lesson-2-2.html">2.2 Set operations and Venn diagrams</a></li>
+    <li><a href="lesson-2-3.html" aria-current="page">2.3 Logic and truth tables</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 2 · Lesson 2.3</span>
+    <h1>Propositions, connectives and truth tables</h1>
+    <p class="lead">Logic is how a computer, and a careful person, decides whether a statement is true. Build compound statements with connectives and test them with truth tables.</p>
+    <div class="meta"><span><b>Outcome:</b> Use logical statements, connectives and truth tables to reason correctly.</span><span><b>Time:</b> about 45 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <p>Read the discussion below <em>or</em> watch the lesson video. Both cover the same material.</p>
+    <div class="tabs" role="tablist" aria-label="Choose how to learn">
+      <button role="tab" id="t-read" aria-controls="p-read" aria-selected="true">Read the discussion</button>
+      <button role="tab" id="t-watch" aria-controls="p-watch" aria-selected="false">Watch the video</button>
+    </div>
+    <div id="p-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
+      <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week02-lesson2-3.mp4" -->
+      <div class="video" data-youtube="" data-src="" data-title="Lesson 2.3 video: Propositions, connectives and truth tables">
+        <div><span class="ph-title">Video coming soon</span>The recorded lesson will appear here. Until then, use <b>Read the discussion</b>.</div>
+      </div>
+    </div>
+    <div id="p-read" role="tabpanel" aria-labelledby="t-read">
+
+      <h3>Propositions</h3>
+      <p>A <b>proposition</b> is a declarative sentence that is either <b>true</b> (T) or <b>false</b> (F), but not both. Its truth or falsity is its <b>truth value</b>. We name propositions with small letters such as <span data-tex="p">p</span>, <span data-tex="q">q</span> and <span data-tex="r">r</span>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Sentence</th><th>Proposition?</th></tr></thead>
+        <tbody>
+          <tr><td>“7 is a prime number.”</td><td>Yes, true</td></tr>
+          <tr><td>“<span data-tex="2 + 2 = 5">2 + 2 = 5</span>.”</td><td>Yes, false</td></tr>
+          <tr><td>“Is it raining?”</td><td>No, a question</td></tr>
+          <tr><td>“Close the door.”</td><td>No, a command</td></tr>
+          <tr><td>“<span data-tex="x + 3 = 7">x + 3 = 7</span>.”</td><td>No: its truth depends on <span data-tex="x">x</span>, which is not given</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Logical connectives</h3>
+      <p>Connectives join simple propositions into <b>compound</b> ones. Let <span data-tex="p">p</span>: “It is raining” and <span data-tex="q">q</span>: “It is cold.”</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Connective</th><th>Symbol</th><th>Read as</th><th>Example</th><th>True when…</th></tr></thead>
+        <tbody>
+          <tr><td>Negation</td><td><span data-tex="\neg p">¬p</span></td><td>not <span data-tex="p">p</span></td><td>It is not raining.</td><td><span data-tex="p">p</span> is false</td></tr>
+          <tr><td>Conjunction</td><td><span data-tex="p \wedge q">p ∧ q</span></td><td><span data-tex="p">p</span> and <span data-tex="q">q</span></td><td>It is raining and cold.</td><td>both are true</td></tr>
+          <tr><td>Disjunction</td><td><span data-tex="p \vee q">p ∨ q</span></td><td><span data-tex="p">p</span> or <span data-tex="q">q</span></td><td>It is raining or cold.</td><td>at least one is true</td></tr>
+          <tr><td>Conditional</td><td><span data-tex="p \to q">p → q</span></td><td>if <span data-tex="p">p</span>, then <span data-tex="q">q</span></td><td>If it is raining, then it is cold.</td><td>it is <b>not</b> the case that <span data-tex="p">p</span> is true and <span data-tex="q">q</span> false</td></tr>
+          <tr><td>Biconditional</td><td><span data-tex="p \leftrightarrow q">p ↔ q</span></td><td><span data-tex="p">p</span> if and only if <span data-tex="q">q</span></td><td>It is raining if and only if it is cold.</td><td><span data-tex="p">p</span> and <span data-tex="q">q</span> have the same value</td></tr>
+        </tbody>
+      </table></div>
+      <div class="block alert">
+        <div class="block-title">Watch out</div>
+        <div class="block-body"><p>In logic, “or” is <b>inclusive</b>: <span data-tex="p \vee q">p ∨ q</span> is true when both are true. Everyday speech sometimes means “one or the other, but not both”; logic does not.</p></div>
+      </div>
+
+      <h3>Truth tables</h3>
+      <p>A <b>truth table</b> lists every combination of truth values for the simple propositions and the resulting value of the compound one. With two propositions there are <span data-tex="2^2 = 4">2² = 4</span> rows; with <span data-tex="n">n</span> propositions, <span data-tex="2^n">2ⁿ</span> rows.</p>
+      <div class="tbl-wrap"><table style="text-align:center">
+        <thead><tr><th><span data-tex="p">p</span></th><th><span data-tex="q">q</span></th><th><span data-tex="\neg p">¬p</span></th><th><span data-tex="p \wedge q">p ∧ q</span></th><th><span data-tex="p \vee q">p ∨ q</span></th><th><span data-tex="p \to q">p → q</span></th><th><span data-tex="p \leftrightarrow q">p ↔ q</span></th></tr></thead>
+        <tbody>
+          <tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+          <tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td><b>F</b></td><td>F</td></tr>
+          <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+          <tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Understanding the conditional</h3>
+      <p>Think of <span data-tex="p \to q">p → q</span> as a promise: “If you finish the lab (<span data-tex="p">p</span>), then you get a bonus point (<span data-tex="q">q</span>).” The promise is broken only when you finish the lab and do <em>not</em> get the point: <span data-tex="p">p</span> true, <span data-tex="q">q</span> false. If you do not finish the lab, the promise is not broken, whatever happens, so the conditional counts as true.</p>
+      <p>From <span data-tex="p \to q">p → q</span> we can form three related statements:</p>
+      <ul>
+        <li><b>Converse:</b> <span data-tex="q \to p">q → p</span>. “If you get a bonus point, then you finished the lab.”</li>
+        <li><b>Inverse:</b> <span data-tex="\neg p \to \neg q">¬p → ¬q</span>. “If you do not finish the lab, then you do not get a bonus point.”</li>
+        <li><b>Contrapositive:</b> <span data-tex="\neg q \to \neg p">¬q → ¬p</span>. “If you do not get a bonus point, then you did not finish the lab.”</li>
+      </ul>
+      <p>The contrapositive always has the same truth value as the original. The converse and the inverse do <em>not</em>: assuming the converse of a true statement is a common reasoning mistake.</p>
+
+      <h3>Building a bigger truth table</h3>
+      <div class="block example">
+        <div class="block-title">Worked example</div>
+        <div class="block-body">
+          <p>Make the truth table of <span data-tex="(p \wedge q) \to p">(p ∧ q) → p</span> and of <span data-tex="p \wedge \neg p">p ∧ ¬p</span>. Work one column at a time, from the inside out.</p>
+          <div class="tbl-wrap"><table style="text-align:center">
+            <thead><tr><th><span data-tex="p">p</span></th><th><span data-tex="q">q</span></th><th><span data-tex="p \wedge q">p ∧ q</span></th><th><span data-tex="(p \wedge q) \to p">(p ∧ q) → p</span></th><th><span data-tex="\neg p">¬p</span></th><th><span data-tex="p \wedge \neg p">p ∧ ¬p</span></th></tr></thead>
+            <tbody>
+              <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+              <tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+              <tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+            </tbody>
+          </table></div>
+          <p><span data-tex="(p \wedge q) \to p">(p ∧ q) → p</span> is true in every row: it is a <b>tautology</b>. <span data-tex="p \wedge \neg p">p ∧ ¬p</span> is false in every row: it is a <b>contradiction</b>.</p>
+        </div>
+      </div>
+
+      <h3>Logical equivalence and De Morgan's laws</h3>
+      <p>Two compound propositions are <b>logically equivalent</b>, written <span data-tex="\equiv">≡</span>, when they have the same truth value in every row of the truth table. The most useful pair are <b>De Morgan's laws</b>:</p>
+      <div class="math-display" data-tex-display="\neg(p \wedge q) \equiv \neg p \vee \neg q \qquad\qquad \neg(p \vee q) \equiv \neg p \wedge \neg q">¬(p ∧ q) ≡ ¬p ∨ ¬q     ¬(p ∨ q) ≡ ¬p ∧ ¬q</div>
+      <p>“It is not true that it is raining and cold” means “it is not raining or it is not cold.” Compare these with De Morgan's laws for sets in Lesson 2.2: <b>and</b> matches <span data-tex="\cap">∩</span>, <b>or</b> matches <span data-tex="\cup">∪</span>, and <b>not</b> matches the complement. Two more equivalences you will use:</p>
+      <div class="math-display" data-tex-display="p \to q \equiv \neg p \vee q \qquad\qquad p \to q \equiv \neg q \to \neg p">p → q ≡ ¬p ∨ q     p → q ≡ ¬q → ¬p</div>
+
+      <h3>Reasoning correctly</h3>
+      <p>An argument is <b>valid</b> when its conclusion must be true whenever all its premises are true. Two common valid forms are <b>modus ponens</b> and <b>modus tollens</b>:</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Valid: modus ponens</th><th>Valid: modus tollens</th><th>Not valid: affirming the consequent</th></tr></thead>
+        <tbody>
+          <tr><td>If <span data-tex="p">p</span>, then <span data-tex="q">q</span>.<br><span data-tex="p">p</span> is true.<br>So <span data-tex="q">q</span> is true.</td><td>If <span data-tex="p">p</span>, then <span data-tex="q">q</span>.<br><span data-tex="q">q</span> is false.<br>So <span data-tex="p">p</span> is false.</td><td>If <span data-tex="p">p</span>, then <span data-tex="q">q</span>.<br><span data-tex="q">q</span> is true.<br>So <span data-tex="p">p</span> is true. <b>✗</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>The truth table shows why the last one fails: in row 3, <span data-tex="p \to q">p → q</span> and <span data-tex="q">q</span> are both true but <span data-tex="p">p</span> is false.</p>
+
+      <div class="block ai">
+        <div class="block-title">Rules inside a message filter</div>
+        <div class="block-body">
+          <p>Many systems combine model outputs with explicit rules. Let <span data-tex="w">w</span>: “the message contains <i>winner</i>”, <span data-tex="c">c</span>: “the sender is in your contacts.” The rule</p>
+          <div class="math-display" data-tex-display="\text{flag} = w \wedge \neg c">flag = w ∧ ¬c</div>
+          <p>flags a message only when it says <i>winner</i> <b>and</b> comes from an unknown sender. A truth table with <span data-tex="2^2 = 4">2² = 4</span> rows lists exactly which messages are flagged, and De Morgan's law tells us when a message is <em>not</em> flagged: <span data-tex="\neg(w \wedge \neg c) \equiv \neg w \vee c">¬(w ∧ ¬c) ≡ ¬w ∨ c</span>, that is, it does not say <i>winner</i> or it comes from a contact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="A proposition must be a statement that is definitely true or definitely false."
+         data-explain="“The Earth has two moons” is a statement with a definite truth value (false). The others are a command, a question and an open sentence whose truth depends on $x$.">
+      <div class="prompt"><b class="qn">1.</b> Which of these is a proposition?</div>
+      <label class="opt"><input type="radio" value="a"> “Please submit the lab.”</label>
+      <label class="opt"><input type="radio" value="b"> “Did you run the cell?”</label>
+      <label class="opt"><input type="radio" value="c"> “The Earth has two moons.”</label>
+      <label class="opt"><input type="radio" value="d"> “<span data-tex="x &gt; 10">x &gt; 10</span>.”</label>
+    </div>
+
+    <div class="q" data-kind="match"
+         data-hint="p ∨ ¬q is false only when both p and ¬q are false, that is, when p is false and q is true."
+         data-explain="$\neg q$ is F, T, F, T down the rows, so $p \vee \neg q$ is T, T, F, T. It is false only in row 3 ($p$ false, $q$ true).">
+      <div class="prompt"><b class="qn">2.</b> Complete the truth table of <span data-tex="p \vee \neg q">p ∨ ¬q</span>.</div>
+      <div class="match">
+        <span>Row 1: <span data-tex="p">p</span> = T, <span data-tex="q">q</span> = T</span>
+        <select data-answer="T" aria-label="Row 1 value"><option value="">Choose…</option><option value="T">T</option><option value="F">F</option></select>
+        <span>Row 2: <span data-tex="p">p</span> = T, <span data-tex="q">q</span> = F</span>
+        <select data-answer="T" aria-label="Row 2 value"><option value="">Choose…</option><option value="T">T</option><option value="F">F</option></select>
+        <span>Row 3: <span data-tex="p">p</span> = F, <span data-tex="q">q</span> = T</span>
+        <select data-answer="F" aria-label="Row 3 value"><option value="">Choose…</option><option value="T">T</option><option value="F">F</option></select>
+        <span>Row 4: <span data-tex="p">p</span> = F, <span data-tex="q">q</span> = F</span>
+        <select data-answer="T" aria-label="Row 4 value"><option value="">Choose…</option><option value="T">T</option><option value="F">F</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Think of the conditional as a promise. When is it broken?"
+         data-explain="$p \to q$ is false only when $p$ is true and $q$ is false.">
+      <div class="prompt"><b class="qn">3.</b> When is <span data-tex="p \to q">p → q</span> false?</div>
+      <label class="opt"><input type="radio" value="a"> When <span data-tex="p">p</span> is false and <span data-tex="q">q</span> is true</label>
+      <label class="opt"><input type="radio" value="b"> When <span data-tex="p">p</span> is true and <span data-tex="q">q</span> is false</label>
+      <label class="opt"><input type="radio" value="c"> When both are false</label>
+      <label class="opt"><input type="radio" value="d"> When both are true</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="8" data-hint="Each proposition doubles the number of rows."
+         data-explain="Three propositions give $2^3 = 8$ rows.">
+      <div class="prompt"><b class="qn">4.</b> How many rows does the truth table of <span data-tex="(p \vee q) \to \neg r">(p ∨ q) → ¬r</span> have?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Use De Morgan's law: the negation of an “and” is an “or” of negations."
+         data-explain="$\neg(p \wedge q) \equiv \neg p \vee \neg q$: “The model is not accurate or it is not fast.”">
+      <div class="prompt"><b class="qn">5.</b> Which sentence is the negation of “The model is accurate and fast”?</div>
+      <label class="opt"><input type="radio" value="a"> The model is not accurate and not fast.</label>
+      <label class="opt"><input type="radio" value="b"> The model is accurate or fast.</label>
+      <label class="opt"><input type="radio" value="c"> The model is not accurate and it is fast.</label>
+      <label class="opt"><input type="radio" value="d"> The model is not accurate or it is not fast.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="The contrapositive negates both parts and swaps them."
+         data-explain="The contrapositive of $p \to q$ is $\neg q \to \neg p$: “If the photo is not tagged, then no face was detected.” It is equivalent to the original statement.">
+      <div class="prompt"><b class="qn">6.</b> “If a face is detected, then the photo is tagged.” Which statement is its <b>contrapositive</b>?</div>
+      <label class="opt"><input type="radio" value="a"> If the photo is not tagged, then no face was detected.</label>
+      <label class="opt"><input type="radio" value="b"> If the photo is tagged, then a face was detected.</label>
+      <label class="opt"><input type="radio" value="c"> If no face is detected, then the photo is not tagged.</label>
+      <label class="opt"><input type="radio" value="d"> A face is detected and the photo is not tagged.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python has the truth values <code>True</code> and <code>False</code> and the connectives <code>not</code>, <code>and</code> and <code>or</code>. With a short loop, it can build whole truth tables for you.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+
+    <h4>1. Truth values and connectives</h4>
+    <div class="py-cell"><textarea>p = True    # It is raining
+q = False   # It is cold
+
+print("not p   :", not p)
+print("p and q :", p and q)
+print("p or q  :", p or q)
+print("p == q  :", p == q)     # the biconditional p ↔ q</textarea></div>
+    <p>Python has no arrow symbol for <span data-tex="p \to q">p → q</span>, so we use the equivalence <span data-tex="p \to q \equiv \neg p \vee q">p → q ≡ ¬p ∨ q</span>.</p>
+
+    <h4>2. The conditional as a function</h4>
+    <div class="py-cell"><textarea>def implies(p, q):
+    return (not p) or q
+
+print(implies(True, True))
+print(implies(True, False))    # the only False case
+print(implies(False, True))
+print(implies(False, False))</textarea></div>
+
+    <h4>3. A truth table in a loop</h4>
+    <div class="py-cell"><textarea>from itertools import product
+
+def tf(v):
+    return "T" if v else "F"
+
+print("p q | p∧q p∨q p→q p↔q")
+for p, q in product([True, False], repeat=2):
+    print(tf(p), tf(q), "|", tf(p and q), "  ", tf(p or q), "  ",
+          tf((not p) or q), "  ", tf(p == q))</textarea></div>
+    <p><code>product([True, False], repeat=2)</code> produces the four rows in the same order as the table in the discussion. Use <code>repeat=3</code> for three propositions and you get <span data-tex="2^3 = 8">2³ = 8</span> rows.</p>
+
+    <h4>4. Testing equivalence, tautologies and contradictions</h4>
+    <div class="py-cell"><textarea>from itertools import product
+
+rows = list(product([True, False], repeat=2))
+
+# De Morgan: not (p and q)  vs  (not p) or (not q)
+print("De Morgan holds:", all((not (p and q)) == ((not p) or (not q)) for p, q in rows))
+
+# (p ∧ q) → p is a tautology: true in every row
+print("Tautology:", all((not (p and q)) or p for p, q in rows))
+
+# p ∧ ¬p is a contradiction: true in no row
+print("Contradiction:", not any(p and (not p) for p, q in rows))
+
+# The converse is NOT equivalent: compare p → q with q → p
+print("Converse equivalent?", all(((not p) or q) == ((not q) or p) for p, q in rows))</textarea></div>
+    <p><code>all(...)</code> is <code>True</code> when every row passes, and <code>any(...)</code> when at least one does. This is a truth table checked by computer.</p>
+
+    <h4>Your turn</h4>
+    <p>Write the message-filter rule from the AI connection: flag a message when it contains <i>winner</i> (<code>w</code>) <b>and</b> the sender is <b>not</b> a contact (<code>c</code>). Replace <code>None</code> in the function, then press Run. The cell prints the rule's truth table and checks it.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from itertools import product
+
+def flag(w, c):
+    return None     # w and (not c)?
+
+print(" w      c      flag")
+for w, c in product([True, False], repeat=2):
+    print(f"{w!s:6} {c!s:6} {flag(w, c)}")</textarea><script type="text/plain" class="check">
+def _check():
+    from itertools import product as _prod
+    for _w, _c in _prod([True, False], repeat=2):
+        got = flag(_w, _c)
+        if got is None:
+            print("Hint: flag still returns None. Combine w and c with and / not.")
+            return
+        if bool(got) != (_w and not _c):
+            print(f"Hint: for w={_w}, c={_c} the rule should give {_w and not _c}. Check your connectives.")
+            return
+    print("\u2713 Correct. Only one row is flagged: the message says 'winner' and the sender is not a contact.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-2-2.html">&larr; 2.2 Set operations and Venn diagrams</a><a class="btn" href="quiz.html">Practice quiz &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
