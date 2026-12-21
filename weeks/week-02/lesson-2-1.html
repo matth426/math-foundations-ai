@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1: Sets and subsets · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 2.1: Sets and subsets. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 2 · Discrete and Algebraic Foundations</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 2 pages">
+  <ol>
+    <li><a href="index.html">Week 2 overview</a></li>
+    <li><a href="lesson-2-1.html" aria-current="page">2.1 Sets and subsets</a></li>
+    <li><a href="lesson-2-2.html">2.2 Set operations and Venn diagrams</a></li>
+    <li><a href="lesson-2-3.html">2.3 Logic and truth tables</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 2 · Lesson 2.1</span>
+    <h1>Sets and subsets</h1>
+    <p class="lead">The set is the simplest way to say “these things belong together.” Learn how to write sets, count their elements and tell when one set sits inside another.</p>
+    <div class="meta"><span><b>Outcome:</b> Describe sets and subsets using correct notation.</span><span><b>Time:</b> about 35 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <p>Read the discussion below <em>or</em> watch the lesson video. Both cover the same material.</p>
+    <div class="tabs" role="tablist" aria-label="Choose how to learn">
+      <button role="tab" id="t-read" aria-controls="p-read" aria-selected="true">Read the discussion</button>
+      <button role="tab" id="t-watch" aria-controls="p-watch" aria-selected="false">Watch the video</button>
+    </div>
+    <div id="p-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
+      <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week02-lesson2-1.mp4" -->
+      <div class="video" data-youtube="" data-src="" data-title="Lesson 2.1 video: Sets and subsets">
+        <div><span class="ph-title">Video coming soon</span>The recorded lesson will appear here. Until then, use <b>Read the discussion</b>.</div>
+      </div>
+    </div>
+    <div id="p-read" role="tabpanel" aria-labelledby="t-read">
+
+      <h3>What is a set?</h3>
+      <p>A <b>set</b> is a well-defined collection of distinct objects. The objects are called its <b>elements</b> (or members). “Well-defined” means that for any object we can say clearly whether it belongs to the set or not. “The even numbers from 1 to 10” is a set; “the good numbers” is not, because “good” is a matter of opinion.</p>
+      <p>We name sets with capital letters and list the elements between braces:</p>
+      <div class="math-display" data-tex-display="A = \{2, 4, 6, 8, 10\}">A = {2, 4, 6, 8, 10}</div>
+      <p>The symbol <span data-tex="\in">∈</span> means “is an element of” and <span data-tex="\notin">∉</span> means “is not an element of.” So <span data-tex="6 \in A">6 ∈ A</span> and <span data-tex="7 \notin A">7 ∉ A</span>.</p>
+      <div class="block">
+        <div class="block-title">Two rules about sets</div>
+        <div class="block-body">
+          <p><b>Order does not matter</b> and <b>repeats do not count</b>. These all describe the same set:</p>
+          <div class="math-display" data-tex-display="\{1, 2, 3\} = \{3, 1, 2\} = \{1, 1, 2, 3, 3\}">{1, 2, 3} = {3, 1, 2} = {1, 1, 2, 3, 3}</div>
+        </div>
+      </div>
+
+      <h3>Two ways to describe a set</h3>
+      <p>In <b>roster form</b> we list every element, as above. In <b>set-builder form</b> we state the rule that the elements follow:</p>
+      <div class="math-display" data-tex-display="E = \{\, x \mid x \text{ is an even whole number and } 0 &lt; x &lt; 10 \,\}">E = { x | x is an even whole number and 0 &lt; x &lt; 10 }</div>
+      <p>Read the bar <span data-tex="\mid">|</span> as “such that.” In roster form, <span data-tex="E = \{2, 4, 6, 8\}">E = {2, 4, 6, 8}</span>. Set-builder form is handy when a set is large or infinite, such as the set of all real numbers greater than 5: <span data-tex="\{\, x \in \mathbb{R} \mid x &gt; 5 \,\}">{x ∈ ℝ | x &gt; 5}</span>.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Symbol</th><th>Set</th><th>Elements</th></tr></thead>
+        <tbody>
+          <tr><td><span data-tex="\mathbb{N}">ℕ</span></td><td>Natural numbers</td><td>1, 2, 3, …</td></tr>
+          <tr><td><span data-tex="\mathbb{Z}">ℤ</span></td><td>Integers</td><td>…, −2, −1, 0, 1, 2, …</td></tr>
+          <tr><td><span data-tex="\mathbb{Q}">ℚ</span></td><td>Rational numbers</td><td>fractions such as <span data-tex="\tfrac{1}{2}">1/2</span> and <span data-tex="-\tfrac{3}{4}">−3/4</span></td></tr>
+          <tr><td><span data-tex="\mathbb{R}">ℝ</span></td><td>Real numbers</td><td>every point on the number line, including <span data-tex="\sqrt{2}">√2</span> and <span data-tex="\pi">π</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>The empty set, the universal set and cardinality</h3>
+      <ul>
+        <li>The <b>empty set</b> <span data-tex="\varnothing">∅</span> (also written <span data-tex="\{\}">{}</span>) has no elements. The set of months with 32 days is empty.</li>
+        <li>The <b>universal set</b> <span data-tex="U">U</span> contains every object under discussion. If we are talking about the digits, <span data-tex="U = \{0, 1, 2, \ldots, 9\}">U = {0, 1, 2, …, 9}</span>.</li>
+        <li>The <b>cardinality</b> <span data-tex="|A|">|A|</span> is the number of elements in <span data-tex="A">A</span>. For <span data-tex="A = \{2, 4, 6, 8, 10\}">A = {2, 4, 6, 8, 10}</span>, <span data-tex="|A| = 5">|A| = 5</span>, and <span data-tex="|\varnothing| = 0">|∅| = 0</span>. A set with a countable, limited number of elements is <b>finite</b>; <span data-tex="\mathbb{N}">ℕ</span> is <b>infinite</b>.</li>
+      </ul>
+      <div class="block alert">
+        <div class="block-title">Watch out</div>
+        <div class="block-body"><p>Repeats do not count, so <span data-tex="|\{a, b, b, c\}| = 3">|{a, b, b, c}| = 3</span>, not 4. Also, <span data-tex="\{\varnothing\}">{∅}</span> is <em>not</em> empty: it is a set with one element, the empty set.</p></div>
+      </div>
+
+      <h3>Subsets</h3>
+      <p><span data-tex="A">A</span> is a <b>subset</b> of <span data-tex="B">B</span>, written <span data-tex="A \subseteq B">A ⊆ B</span>, when <b>every</b> element of <span data-tex="A">A</span> is also an element of <span data-tex="B">B</span>. If <span data-tex="A \subseteq B">A ⊆ B</span> and <span data-tex="B">B</span> has at least one element that is not in <span data-tex="A">A</span>, then <span data-tex="A">A</span> is a <b>proper subset</b>, written <span data-tex="A \subset B">A ⊂ B</span>.</p>
+      <div class="block example">
+        <div class="block-title">Worked example</div>
+        <div class="block-body">
+          <p>Let <span data-tex="B = \{1, 2, 3, 4\}">B = {1, 2, 3, 4}</span>.</p>
+          <ul>
+            <li><span data-tex="\{1, 3\} \subseteq B">{1, 3} ⊆ B</span>, and it is a proper subset: <span data-tex="\{1, 3\} \subset B">{1, 3} ⊂ B</span>.</li>
+            <li><span data-tex="\{1, 5\} \not\subseteq B">{1, 5} ⊄ B</span>, because <span data-tex="5 \notin B">5 ∉ B</span>. One missing element is enough.</li>
+            <li><span data-tex="B \subseteq B">B ⊆ B</span>: every set is a subset of itself (but not a proper subset).</li>
+            <li><span data-tex="\varnothing \subseteq B">∅ ⊆ B</span>: the empty set is a subset of every set, since it has no element that could fail the test.</li>
+          </ul>
+        </div>
+      </div>
+      <p>Two sets are <b>equal</b> when they have exactly the same elements. A neat test: <span data-tex="A = B">A = B</span> exactly when <span data-tex="A \subseteq B">A ⊆ B</span> and <span data-tex="B \subseteq A">B ⊆ A</span>.</p>
+
+      <h3>How many subsets?</h3>
+      <p>Each element of a set is either <em>in</em> a subset or <em>out</em> of it: two choices per element. So a set with <span data-tex="n">n</span> elements has</p>
+      <div class="math-display" data-tex-display="2 \times 2 \times \cdots \times 2 = 2^n \text{ subsets.}">2 × 2 × … × 2 = 2ⁿ subsets.</div>
+      <p>For <span data-tex="\{a, b, c\}">{a, b, c}</span>, <span data-tex="2^3 = 8">2³ = 8</span>: <span data-tex="\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}">∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}</span>. The set of all subsets of <span data-tex="A">A</span> is called the <b>power set</b> of <span data-tex="A">A</span>.</p>
+
+      <div class="block ai">
+        <div class="block-title">Sets of words, sets of labels</div>
+        <div class="block-body">
+          <p>A text classifier keeps a <b>vocabulary</b>: the set of words it knows. A message becomes the set of words it contains, and the system checks which of them belong to the vocabulary. The possible answers form a set too: <span data-tex="\{\text{spam}, \text{not spam}\}">{spam, not spam}</span>. When we choose which <b>features</b> (input columns) a model should use, every possible choice is a subset of all the features, so a dataset with 10 features has <span data-tex="2^{10} = 1024">2¹⁰ = 1024</span> possible feature subsets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Write the set in roster form first: odd whole numbers between 1 and 9."
+         data-explain="$\{x \mid x \text{ is odd and } 1 &lt; x &lt; 9\} = \{3, 5, 7\}$. So $7$ is an element and $9$ is not.">
+      <div class="prompt"><b class="qn">1.</b> Let <span data-tex="S = \{\, x \mid x \text{ is an odd whole number and } 1 &lt; x &lt; 9 \,\}">S = {x | x is an odd whole number and 1 &lt; x &lt; 9}</span>. Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="1 \in S">1 ∈ S</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="7 \in S">7 ∈ S</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="9 \in S">9 ∈ S</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="4 \in S">4 ∈ S</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="Repeats do not count."
+         data-explain="The distinct elements are $a, e, i, o$, so $|V| = 4$.">
+      <div class="prompt"><b class="qn">2.</b> Find <span data-tex="|V|">|V|</span> for <span data-tex="V = \{a, e, e, i, o, o, o\}">V = {a, e, e, i, o, o, o}</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Check every element of the left-hand set against the right-hand set."
+         data-explain="$\{2, 6\} \subseteq \{2, 4, 6\}$ because both 2 and 6 are in $\{2, 4, 6\}$. In (a), 3 is missing; in (b), the sets are equal, so the subset is not proper; in (d), 0 is missing.">
+      <div class="prompt"><b class="qn">3.</b> Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\{1, 3\} \subseteq \{1, 2\}">{1, 3} ⊆ {1, 2}</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\{1, 2\} \subset \{2, 1\}">{1, 2} ⊂ {2, 1}</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\{2, 6\} \subseteq \{2, 4, 6\}">{2, 6} ⊆ {2, 4, 6}</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\{0\} \subseteq \{1, 2, 3\}">{0} ⊆ {1, 2, 3}</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-hint="Each element is either in or out of a subset."
+         data-explain="$2^4 = 16$ subsets, including $\varnothing$ and the set itself.">
+      <div class="prompt"><b class="qn">4.</b> How many subsets does <span data-tex="\{\text{red}, \text{green}, \text{blue}, \text{alpha}\}">{red, green, blue, alpha}</span> have?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Is there any element of ∅ that is missing from A?"
+         data-explain="The empty set has no elements, so nothing can fail the subset test: $\varnothing \subseteq A$ for every set $A$.">
+      <div class="prompt"><b class="qn">5.</b> Is the empty set <span data-tex="\varnothing">∅</span> a subset of <span data-tex="A = \{5, 10\}">A = {5, 10}</span>?</div>
+      <label class="opt"><input type="radio" value="a"> No, because <span data-tex="\varnothing">∅</span> is not listed inside <span data-tex="A">A</span></label>
+      <label class="opt"><input type="radio" value="b"> No, because <span data-tex="\varnothing">∅</span> has no elements</label>
+      <label class="opt"><input type="radio" value="c"> Only if <span data-tex="A">A</span> is empty too</label>
+      <label class="opt"><input type="radio" value="d"> Yes, the empty set is a subset of every set</label>
+    </div>
+
+    <div class="q" data-kind="open"
+         data-explain="Sample answer: “The set of labels a photo app can give, {cat, dog, bird}. A photo tagged {cat, dog} uses a subset of those labels.”">
+      <div class="prompt"><b class="qn">6.</b> Give one example of a set an AI system might use, written in roster form, and one subset of it.</div>
+      <textarea rows="3" style="width:100%;font:inherit;padding:.5rem;border:1px solid #cdbfa9;border-radius:8px;background:var(--cream)" aria-label="Your answer"></textarea>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python has a built-in <code>set</code> type that follows the same rules as the sets in the discussion. Run the cells in order and compare the output with your answers from Step 2.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+
+    <h4>1. Making a set</h4>
+    <div class="py-cell"><textarea>A = {2, 4, 6, 8, 10}
+V = {"a", "e", "e", "i", "o", "o", "o"}
+
+print(A)
+print(V)          # repeats disappear, and the order may change
+print(len(V))     # cardinality |V|</textarea></div>
+    <p>Braces make a set, and <code>len</code> gives its cardinality. Python removed the repeated letters on its own, so <code>len(V)</code> is 4.</p>
+
+    <h4>2. Membership: ∈ and ∉</h4>
+    <div class="py-cell"><textarea>A = {2, 4, 6, 8, 10}
+
+print(6 in A)        # 6 ∈ A
+print(7 in A)        # 7 ∈ A ?
+print(7 not in A)    # 7 ∉ A</textarea></div>
+
+    <h4>3. Set-builder form in Python</h4>
+    <div class="py-cell"><textarea># E = { x | x is an even whole number and 0 < x < 10 }
+E = {x for x in range(1, 10) if x % 2 == 0}
+print(E)
+
+# S = { x | x is an odd whole number and 1 < x < 9 }
+S = {x for x in range(2, 9) if x % 2 == 1}
+print(S)</textarea></div>
+    <p>This is called a <b>set comprehension</b>. It reads almost like set-builder notation: “<code>x</code> for each <code>x</code> from 1 to 9, if <code>x</code> is even.” Remember that <code>range(1, 10)</code> stops before 10.</p>
+
+    <h4>4. The empty set and equal sets</h4>
+    <div class="py-cell"><textarea>empty = set()       # {} on its own makes a dictionary, not a set
+print(len(empty))
+
+print({1, 2, 3} == {3, 1, 2})
+print({1, 2, 3} == {1, 1, 2, 3, 3})</textarea></div>
+
+    <h4>5. Subsets: ⊆ and ⊂</h4>
+    <div class="py-cell"><textarea>B = {1, 2, 3, 4}
+
+print({1, 3} <= B)     # ⊆  subset
+print({1, 3} < B)      # ⊂  proper subset
+print(B <= B, B < B)   # B ⊆ B is True, B ⊂ B is False
+print({1, 5} <= B)     # 5 is missing
+print(set() <= B)      # ∅ ⊆ B</textarea></div>
+    <p>Python uses <code>&lt;=</code> for <span data-tex="\subseteq">⊆</span> and <code>&lt;</code> for <span data-tex="\subset">⊂</span>. You can also write <code>{1, 3}.issubset(B)</code>.</p>
+
+    <h4>6. Counting all the subsets</h4>
+    <div class="py-cell"><textarea>from itertools import combinations
+
+S = ["a", "b", "c"]
+subsets = []
+for k in range(len(S) + 1):            # subsets of size 0, 1, 2, 3
+    for combo in combinations(S, k):
+        subsets.append(set(combo))
+
+for s in subsets:
+    print(s if s else "∅")
+print("Number of subsets:", len(subsets), "  2 ** 3 =", 2 ** 3)</textarea></div>
+    <p>Change <code>S</code> to four elements and run it again. Do you get <span data-tex="2^4 = 16">2⁴ = 16</span>?</p>
+
+    <h4>Your turn</h4>
+    <p>A tiny text classifier knows only the words in <code>vocabulary</code>. Complete the code so that <code>words</code> is the <b>set</b> of words in the message, <code>n_unique</code> is its cardinality, and <code>all_known</code> is <code>True</code> exactly when every word of the message is in the vocabulary. Replace each <code>None</code>, then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>vocabulary = {"free", "win", "prize", "meeting", "today", "lunch", "now", "claim"}
+message = "claim your free prize now claim now"
+
+words = None       # hint: set(message.split())
+n_unique = None    # the cardinality of words
+all_known = None   # is words a subset of vocabulary?
+
+print("Words:", words)
+print("Unique words:", n_unique)
+print("All words known:", all_known)</textarea><script type="text/plain" class="check">
+def _check():
+    want_words = {"claim", "your", "free", "prize", "now"}
+    if words is None or n_unique is None or all_known is None:
+        print("Hint: replace every None with an expression.")
+        return
+    if set(words) != want_words or not isinstance(words, set):
+        print("Hint: words should be the set of words in the message. Try set(message.split()).")
+        return
+    if n_unique != 5:
+        print("Hint: n_unique should be the cardinality of words. Use len(words).")
+        return
+    if all_known is not False:
+        print("Hint: all_known should test words <= vocabulary. Is 'your' in the vocabulary?")
+        return
+    print("\u2713 Correct. The message has 5 unique words, and 'your' is not in the vocabulary, so it is not a subset.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">&larr; Week 2 overview</a><a class="btn" href="lesson-2-2.html">2.2 Set operations and Venn diagrams &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

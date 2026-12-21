@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2: Set operations and Venn diagrams · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 2.2: Set operations and Venn diagrams. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 2 · Discrete and Algebraic Foundations</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 2 pages">
+  <ol>
+    <li><a href="index.html">Week 2 overview</a></li>
+    <li><a href="lesson-2-1.html">2.1 Sets and subsets</a></li>
+    <li><a href="lesson-2-2.html" aria-current="page">2.2 Set operations and Venn diagrams</a></li>
+    <li><a href="lesson-2-3.html">2.3 Logic and truth tables</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 2 · Lesson 2.2</span>
+    <h1>Set operations and Venn diagrams</h1>
+    <p class="lead">Combine sets with union, intersection, difference and complement, picture each one with a Venn diagram, and use the diagram to count.</p>
+    <div class="meta"><span><b>Outcome:</b> Perform the basic set operations and represent them with Venn diagrams.</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <p>Read the discussion below <em>or</em> watch the lesson video. Both cover the same material.</p>
+    <div class="tabs" role="tablist" aria-label="Choose how to learn">
+      <button role="tab" id="t-read" aria-controls="p-read" aria-selected="true">Read the discussion</button>
+      <button role="tab" id="t-watch" aria-controls="p-watch" aria-selected="false">Watch the video</button>
+    </div>
+    <div id="p-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
+      <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week02-lesson2-2.mp4" -->
+      <div class="video" data-youtube="" data-src="" data-title="Lesson 2.2 video: Set operations and Venn diagrams">
+        <div><span class="ph-title">Video coming soon</span>The recorded lesson will appear here. Until then, use <b>Read the discussion</b>.</div>
+      </div>
+    </div>
+    <div id="p-read" role="tabpanel" aria-labelledby="t-read">
+
+      <h3>Venn diagrams</h3>
+      <p>A <b>Venn diagram</b> draws the universal set <span data-tex="U">U</span> as a rectangle and each set as a circle inside it. Where two circles overlap, the elements belong to both sets. Throughout this lesson we use one running example:</p>
+      <div class="math-display" data-tex-display="U = \{1, 2, \ldots, 10\}, \qquad A = \{2, 4, 6, 8, 10\}, \qquad B = \{3, 6, 9\}">U = {1, …, 10}, A = {2, 4, 6, 8, 10}, B = {3, 6, 9}</div>
+      <figure>
+        <svg viewBox="0 0 320 200" role="img" aria-label="Venn diagram of A and B with every element of U placed in its region" style="display:block;max-width:420px;margin:auto"><defs><clipPath id="fig-ex-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-ex-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-ex-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-ex-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text><text x="91" y="100" text-anchor="middle" font-size="16" fill="#2B2B2B">2, 4</text><text x="91" y="120" text-anchor="middle" font-size="16" fill="#2B2B2B">8, 10</text><text x="160" y="110" text-anchor="middle" font-size="16" fill="#2B2B2B">6</text><text x="229" y="110" text-anchor="middle" font-size="16" fill="#2B2B2B">3, 9</text><text x="264" y="186" text-anchor="middle" font-size="16" fill="#2B2B2B">1, 5, 7</text></svg>
+        <figcaption><span data-tex="A">A</span> is the even numbers and <span data-tex="B">B</span> the multiples of 3. Only 6 is in both. 1, 5 and 7 are in neither.</figcaption>
+      </figure>
+
+      <h3>The four basic operations</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Operation</th><th>Notation</th><th>Meaning: the elements that are…</th><th>Running example</th></tr></thead>
+        <tbody>
+          <tr><td><b>Union</b></td><td><span data-tex="A \cup B">A ∪ B</span></td><td>in <span data-tex="A">A</span> <b>or</b> in <span data-tex="B">B</span> (or both)</td><td><span data-tex="\{2, 3, 4, 6, 8, 9, 10\}">{2, 3, 4, 6, 8, 9, 10}</span></td></tr>
+          <tr><td><b>Intersection</b></td><td><span data-tex="A \cap B">A ∩ B</span></td><td>in <span data-tex="A">A</span> <b>and</b> in <span data-tex="B">B</span></td><td><span data-tex="\{6\}">{6}</span></td></tr>
+          <tr><td><b>Difference</b></td><td><span data-tex="A - B">A − B</span></td><td>in <span data-tex="A">A</span> but <b>not</b> in <span data-tex="B">B</span></td><td><span data-tex="\{2, 4, 8, 10\}">{2, 4, 8, 10}</span></td></tr>
+          <tr><td><b>Complement</b></td><td><span data-tex="A'">A′</span></td><td>in <span data-tex="U">U</span> but <b>not</b> in <span data-tex="A">A</span></td><td><span data-tex="\{1, 3, 5, 7, 9\}">{1, 3, 5, 7, 9}</span></td></tr>
+        </tbody>
+      </table></div>
+      <p>The shaded part of each diagram is the result of the operation:</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin:1rem 0 1.4rem">
+        <figure style="margin:0"><svg viewBox="0 0 320 200" role="img" aria-label="Union: both circles shaded" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="fig-u-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-u-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-u-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-u-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="125" cy="104" r="66" fill="#F0B086"/><circle cx="195" cy="104" r="66" fill="#F0B086"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg><figcaption><span data-tex="A \cup B">A ∪ B</span>, union</figcaption></figure>
+        <figure style="margin:0"><svg viewBox="0 0 320 200" role="img" aria-label="Intersection: only the overlap shaded" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="fig-i-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-i-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-i-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-i-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="195" cy="104" r="66" fill="#F0B086" clip-path="url(#fig-i-a)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg><figcaption><span data-tex="A \cap B">A ∩ B</span>, intersection</figcaption></figure>
+        <figure style="margin:0"><svg viewBox="0 0 320 200" role="img" aria-label="Difference: the part of A outside B shaded" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="fig-d-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-d-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-d-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-d-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="125" cy="104" r="66" fill="#F0B086" mask="url(#fig-d-nb)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg><figcaption><span data-tex="A - B">A − B</span>, difference</figcaption></figure>
+        <figure style="margin:0"><svg viewBox="0 0 320 200" role="img" aria-label="Complement: everything outside A shaded" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="fig-c-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-c-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-c-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-c-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><rect x="6" y="6" width="308" height="188" fill="#F0B086" mask="url(#fig-c-na)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg><figcaption><span data-tex="A'">A′</span>, complement</figcaption></figure>
+      </div>
+      <p>Note that <span data-tex="A - B">A − B</span> and <span data-tex="B - A">B − A</span> are different: here <span data-tex="B - A = \{3, 9\}">B − A = {3, 9}</span>. The complement always depends on the universal set; <span data-tex="A'">A′</span> is sometimes written <span data-tex="A^c">Aᶜ</span> or <span data-tex="U - A">U − A</span>.</p>
+      <p>Two sets with no elements in common are <b>disjoint</b>: <span data-tex="A \cap B = \varnothing">A ∩ B = ∅</span>. Their circles are drawn apart, without overlap. The even and odd digits are disjoint.</p>
+
+      <h3>Combining operations</h3>
+      <p>Operations can be chained. Work inside parentheses first, just as in arithmetic.</p>
+      <div class="block example">
+        <div class="block-title">Worked example</div>
+        <div class="block-body">
+          <p>With the running example, find <span data-tex="(A \cup B)'">(A ∪ B)′</span> and <span data-tex="A' \cap B'">A′ ∩ B′</span>.</p>
+          <div class="math-display" data-tex-display="(A \cup B)' = U - \{2, 3, 4, 6, 8, 9, 10\} = \{1, 5, 7\}">(A ∪ B)′ = U − {2, 3, 4, 6, 8, 9, 10} = {1, 5, 7}</div>
+          <div class="math-display" data-tex-display="A' \cap B' = \{1, 3, 5, 7, 9\} \cap \{1, 2, 4, 5, 7, 8, 10\} = \{1, 5, 7\}">A′ ∩ B′ = {1, 3, 5, 7, 9} ∩ {1, 2, 4, 5, 7, 8, 10} = {1, 5, 7}</div>
+          <p>Both give the region outside the two circles, the numbers that are in <em>neither</em> set.</p>
+        </div>
+      </div>
+      <div class="block">
+        <div class="block-title">De Morgan's laws for sets</div>
+        <div class="block-body">
+          <div class="math-display" data-tex-display="(A \cup B)' = A' \cap B' \qquad\qquad (A \cap B)' = A' \cup B'">(A ∪ B)′ = A′ ∩ B′     (A ∩ B)′ = A′ ∪ B′</div>
+          <p>“Not in (A or B)” is the same as “not in A and not in B.” You will meet the same laws for logic in Lesson 2.3.</p>
+        </div>
+      </div>
+
+      <h3>Counting with Venn diagrams</h3>
+      <p>If we simply add <span data-tex="|A|">|A|</span> and <span data-tex="|B|">|B|</span>, the elements in the overlap are counted twice. Subtracting the overlap once fixes this:</p>
+      <div class="math-display" data-tex-display="|A \cup B| = |A| + |B| - |A \cap B|">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+      <p>Check with the running example: <span data-tex="|A \cup B| = 5 + 3 - 1 = 7">|A ∪ B| = 5 + 3 − 1 = 7</span>, and indeed <span data-tex="A \cup B">A ∪ B</span> has 7 elements.</p>
+      <div class="block example">
+        <div class="block-title">Worked example: a viewing survey</div>
+        <div class="block-body">
+          <p>A streaming service surveys 50 users. 30 watched a comedy (<span data-tex="C">C</span>), 20 watched a drama (<span data-tex="D">D</span>), and 8 watched both. Fill the Venn diagram from the <b>inside out</b>:</p>
+          <ol>
+            <li>Both: <span data-tex="|C \cap D| = 8">|C ∩ D| = 8</span>.</li>
+            <li>Comedy only: <span data-tex="30 - 8 = 22">30 − 8 = 22</span>. Drama only: <span data-tex="20 - 8 = 12">20 − 8 = 12</span>.</li>
+            <li>At least one: <span data-tex="|C \cup D| = 30 + 20 - 8 = 42">|C ∪ D| = 30 + 20 − 8 = 42</span>.</li>
+            <li>Neither: <span data-tex="50 - 42 = 8">50 − 42 = 8</span>.</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 320 200" role="img" aria-label="Venn diagram of the viewing survey with counts 22, 8, 12 and 8 outside" style="display:block;max-width:420px;margin:auto"><defs><clipPath id="fig-survey-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="fig-survey-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="fig-survey-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="fig-survey-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">C</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">D</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text><text x="91" y="110" text-anchor="middle" font-size="16" fill="#2B2B2B">22</text><text x="160" y="110" text-anchor="middle" font-size="16" fill="#2B2B2B">8</text><text x="229" y="110" text-anchor="middle" font-size="16" fill="#2B2B2B">12</text><text x="264" y="186" text-anchor="middle" font-size="16" fill="#2B2B2B">8 neither</text></svg>
+            <figcaption>Each number is a <em>count</em> of users, not an element.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="block ai">
+        <div class="block-title">Filters, recommendations and data splits</div>
+        <div class="block-body">
+          <ul>
+            <li>A search filter such as “tag <i>python</i> AND tag <i>beginner</i>” returns an <b>intersection</b>; “<i>python</i> OR <i>statistics</i>” returns a <b>union</b>.</li>
+            <li>A recommender can suggest the movies a similar user liked that you have not seen: <span data-tex="\text{Liked}_{\text{other}} - \text{Seen}_{\text{you}}">Liked(other) − Seen(you)</span>, a <b>difference</b>.</li>
+            <li>When a model is tested, the training set and the test set must be <b>disjoint</b>: <span data-tex="\text{Train} \cap \text{Test} = \varnothing">Train ∩ Test = ∅</span>. Otherwise the test only checks what the model has already seen.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>For questions 2 to 4, use <span data-tex="U = \{1, 2, \ldots, 8\}">U = {1, 2, …, 8}</span>, <span data-tex="P = \{1, 2, 3, 4\}">P = {1, 2, 3, 4}</span> and <span data-tex="Q = \{3, 4, 5, 6\}">Q = {3, 4, 5, 6}</span>.</p>
+
+    <div class="q" data-kind="match"
+         data-hint="Union shades everything in either circle; intersection only the overlap; difference one circle minus the overlap; complement everything outside a circle."
+         data-explain="Diagram 1 is $A \cap B$. Diagram 2 is $B - A$. Diagram 3 is $(A \cup B)'$, the region outside both circles. Diagram 4 is $A \cup B$.">
+      <div class="prompt"><b class="qn">1.</b> Match each shaded diagram with the set it shows.</div>
+      <div class="match">
+        <span><b>Diagram 1</b><svg viewBox="0 0 320 200" role="img" aria-label="Diagram 1" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="q-1-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="q-1-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="q-1-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="q-1-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="195" cy="104" r="66" fill="#F0B086" clip-path="url(#q-1-a)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg></span>
+        <select data-answer="i" aria-label="Set shown in diagram 1"><option value="">Choose…</option><option value="u">A ∪ B</option><option value="i">A ∩ B</option><option value="d">B − A</option><option value="n">(A ∪ B)′</option></select>
+        <span><b>Diagram 2</b><svg viewBox="0 0 320 200" role="img" aria-label="Diagram 2" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="q-2-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="q-2-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="q-2-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="q-2-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="195" cy="104" r="66" fill="#F0B086" mask="url(#q-2-na)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg></span>
+        <select data-answer="d" aria-label="Set shown in diagram 2"><option value="">Choose…</option><option value="u">A ∪ B</option><option value="i">A ∩ B</option><option value="d">B − A</option><option value="n">(A ∪ B)′</option></select>
+        <span><b>Diagram 3</b><svg viewBox="0 0 320 200" role="img" aria-label="Diagram 3" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="q-3-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="q-3-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="q-3-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="q-3-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><rect x="6" y="6" width="308" height="188" fill="#F0B086" mask="url(#q-3-nab)"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg></span>
+        <select data-answer="n" aria-label="Set shown in diagram 3"><option value="">Choose…</option><option value="u">A ∪ B</option><option value="i">A ∩ B</option><option value="d">B − A</option><option value="n">(A ∪ B)′</option></select>
+        <span><b>Diagram 4</b><svg viewBox="0 0 320 200" role="img" aria-label="Diagram 4" style="display:block;max-width:240px;margin:auto"><defs><clipPath id="q-4-a"><circle cx="125" cy="104" r="66"/></clipPath><mask id="q-4-nb"><rect width="320" height="200" fill="#fff"/><circle cx="195" cy="104" r="66" fill="#000"/></mask><mask id="q-4-na"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/></mask><mask id="q-4-nab"><rect width="320" height="200" fill="#fff"/><circle cx="125" cy="104" r="66" fill="#000"/><circle cx="195" cy="104" r="66" fill="#000"/></mask></defs><rect x="6" y="6" width="308" height="188" fill="#fff" stroke="#7A1F2B" stroke-width="2"/><circle cx="125" cy="104" r="66" fill="#F0B086"/><circle cx="195" cy="104" r="66" fill="#F0B086"/><circle cx="125" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><circle cx="195" cy="104" r="66" fill="none" stroke="#7A1F2B" stroke-width="2.5"/><text x="73" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">A</text><text x="237" y="48" font-size="20" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">B</text><text x="16" y="28" font-size="18" font-style="italic" fill="#7A1F2B" font-family="Newsreader,serif">U</text></svg></span>
+        <select data-answer="u" aria-label="Set shown in diagram 4"><option value="">Choose…</option><option value="u">A ∪ B</option><option value="i">A ∩ B</option><option value="d">B − A</option><option value="n">(A ∪ B)′</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="List the union first, or use |P| + |Q| − |P ∩ Q|."
+         data-explain="$P \cup Q = \{1, 2, 3, 4, 5, 6\}$, so $|P \cup Q| = 6$. With the formula: $4 + 4 - 2 = 6$.">
+      <div class="prompt"><b class="qn">2.</b> Find <span data-tex="|P \cup Q|">|P ∪ Q|</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Keep the elements of P that are not in Q."
+         data-explain="$P - Q = \{1, 2\}$, because 3 and 4 are also in $Q$.">
+      <div class="prompt"><b class="qn">3.</b> What is <span data-tex="P - Q">P − Q</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\{1, 2\}">{1, 2}</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\{3, 4\}">{3, 4}</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\{5, 6\}">{5, 6}</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\{1, 2, 5, 6\}">{1, 2, 5, 6}</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="The complement is taken inside U = {1, …, 8}."
+         data-explain="$Q' = U - Q = \{1, 2, 7, 8\}$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="Q'">Q′</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\{1, 2\}">{1, 2}</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\{7, 8\}">{7, 8}</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\{1, 2, 7, 8\}">{1, 2, 7, 8}</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\{3, 4, 5, 6\}">{3, 4, 5, 6}</span></label>
+    </div>
+
+    <p>For questions 5 and 6: in a class of 40 students, 25 use Python, 18 use a spreadsheet, and 10 use both.</p>
+    <div class="q" data-kind="num" data-answer="33" data-hint="|A ∪ B| = |A| + |B| − |A ∩ B|."
+         data-explain="$25 + 18 - 10 = 33$ students use at least one of the two.">
+      <div class="prompt"><b class="qn">5.</b> How many students use at least one of the two tools?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+    <div class="q" data-kind="num" data-answer="7" data-hint="Subtract your answer to question 5 from the class size."
+         data-explain="$40 - 33 = 7$ students use neither tool.">
+      <div class="prompt"><b class="qn">6.</b> How many students use neither tool?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Disjoint sets share no elements."
+         data-explain="Training and test sets must not share examples, so $\text{Train} \cap \text{Test} = \varnothing$: they are disjoint.">
+      <div class="prompt"><b class="qn">7.</b> A model's training set and test set should share no examples. In set language, they should be…</div>
+      <label class="opt"><input type="radio" value="a"> equal</label>
+      <label class="opt"><input type="radio" value="b"> disjoint</label>
+      <label class="opt"><input type="radio" value="c"> complements of the universal set</label>
+      <label class="opt"><input type="radio" value="d"> subsets of each other</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python's sets have an operator for each operation. Run the cells in order and compare the output with the running example and your answers from Step 2.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+
+    <h4>1. Union, intersection and difference</h4>
+    <div class="py-cell"><textarea>U = set(range(1, 11))     # {1, 2, ..., 10}
+A = {2, 4, 6, 8, 10}
+B = {3, 6, 9}
+
+print("A ∪ B =", A | B)
+print("A ∩ B =", A & B)
+print("A − B =", A - B)       # Python may list the elements in any order
+print("B − A =", B - A)</textarea></div>
+    <p>The operators are <code>|</code> for union, <code>&amp;</code> for intersection and <code>-</code> for difference. The words <code>A.union(B)</code>, <code>A.intersection(B)</code> and <code>A.difference(B)</code> do the same.</p>
+
+    <h4>2. Complement and disjoint sets</h4>
+    <div class="py-cell"><textarea>U = set(range(1, 11))
+A = {2, 4, 6, 8, 10}
+B = {3, 6, 9}
+
+print("A′ =", U - A)            # the complement is U minus A
+print("(A ∪ B)′ =", U - (A | B))
+
+evens = {0, 2, 4, 6, 8}
+odds = {1, 3, 5, 7, 9}
+print("Evens and odds disjoint?", evens.isdisjoint(odds))
+print("A and B disjoint?", A.isdisjoint(B))</textarea></div>
+    <p>Python has no universal set of its own, so we always write the complement as <code>U - A</code>.</p>
+
+    <h4>3. Checking De Morgan's law</h4>
+    <div class="py-cell"><textarea>U = set(range(1, 11))
+A = {2, 4, 6, 8, 10}
+B = {3, 6, 9}
+
+left = U - (A | B)              # (A ∪ B)′
+right = (U - A) & (U - B)       # A′ ∩ B′
+print(left, right, left == right)</textarea></div>
+    <p>Change <code>A</code> and <code>B</code> to any sets inside <code>U</code> and run it again. The two sides always agree.</p>
+
+    <h4>4. Counting with the union formula</h4>
+    <div class="py-cell"><textarea>A = {2, 4, 6, 8, 10}
+B = {3, 6, 9}
+
+print(len(A | B))                          # count the union directly
+print(len(A) + len(B) - len(A & B))        # |A| + |B| − |A ∩ B|
+
+# The viewing survey: only the counts are known
+total, comedy, drama, both = 50, 30, 20, 8
+at_least_one = comedy + drama - both
+print("Comedy only:", comedy - both)
+print("Drama only:", drama - both)
+print("At least one:", at_least_one)
+print("Neither:", total - at_least_one)</textarea></div>
+
+    <h4>Your turn</h4>
+    <p>Two users of a movie app liked these titles. Replace each <code>None</code> with a set operation: <code>both_liked</code> holds the titles both users liked, <code>either_liked</code> the titles at least one liked, and <code>suggest_to_ana</code> the titles Ben liked that Ana has not liked. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>ana = {"Up", "Coco", "Frozen", "Moana", "Cars"}
+ben = {"Coco", "Moana", "Shrek", "Up", "Brave"}
+
+both_liked = None
+either_liked = None
+suggest_to_ana = None
+
+print("Both liked:", both_liked)
+print("Either liked:", either_liked)
+print("Suggest to Ana:", suggest_to_ana)</textarea><script type="text/plain" class="check">
+def _check():
+    want = {"both_liked": ana & ben, "either_liked": ana | ben, "suggest_to_ana": ben - ana}
+    names = {"both_liked": "an intersection", "either_liked": "a union", "suggest_to_ana": "a difference (which set comes first?)"}
+    for name, value in want.items():
+        got = globals().get(name)
+        if got is None:
+            print(f"Hint: {name} is still None. It should be {names[name]}.")
+            return
+        if set(got) != value:
+            print(f"Hint: {name} is not right yet. It should be {names[name]}.")
+            return
+    print("\u2713 All three are correct: 3 titles in common, 7 liked by at least one, and suggest Shrek and Brave to Ana.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-2-1.html">&larr; 2.1 Sets and subsets</a><a class="btn" href="lesson-2-3.html">2.3 Logic and truth tables &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

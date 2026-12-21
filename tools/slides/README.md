@@ -8,10 +8,12 @@ Equations are native PowerPoint equations, so fractions stay editable.
 ```
 pip install python-pptx lxml      # and install pandoc (converts LaTeX to PowerPoint equations)
 python tools/slides/build_week01.py
+python tools/slides/build_week02.py
 ```
 
 - `beamer_theme.py`: the reusable theme (`Deck`, frame elements, LaTeX to PowerPoint equations).
-- `build_week01.py`: Week 1 content and speaker notes. Copy it for each new week.
+- `build_week01.py`, `build_week02.py`: each week's content and speaker notes. Copy one for each new week.
+- Frame elements include bullets, text, equations, blocks, code, tables, columns, flow boxes and `venn` (a two-set Venn diagram drawn with native, editable shapes, with any region shaded).
 
 Fonts: headings use **Newsreader** and body text **Source Serif 4** (free from Google Fonts).
 Install both before opening the decks, or PowerPoint will substitute another font. Equations use Cambria Math.

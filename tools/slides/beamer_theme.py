@@ -10,6 +10,7 @@ Usage: see build_week01.py. Requires python-pptx, lxml and pandoc on PATH.
 import copy
 import functools
 import io
+import math
 import re
 import subprocess
 import zipfile
@@ -336,6 +337,7 @@ class Deck:
            ("table", [header], [[row]], col_widths_in or None)
            ("cols", [left elements], [right elements])
            ("flow", [(heading, title, caption), ...])  boxes joined by arrows
+           ("venn", shade, height_in, {region: text})  two-set Venn diagram; see _venn
            ("gap", inches)
         """
         s = self._new()
@@ -393,6 +395,8 @@ class Deck:
             return self._flow(s, it[1], x, y, w)
         if kind == "table":
             return self._table(s, it[1], it[2], it[3] if len(it) > 3 else None, x, y, w)
+        if kind == "venn":
+            return self._venn(s, it[1], it[2] if len(it) > 2 else 2.6, it[3] if len(it) > 3 else {}, x, y, w)
         raise ValueError(kind)
 
     def _bullets(self, s, items, x, y, w, size):
@@ -528,6 +532,80 @@ class Deck:
                 p = tf.paragraphs[0]
                 _rich(p, text, size, WHITE if r == 0 else INK,
                       font=HEAD_FONT if r == 0 else BODY_FONT, bold=(r == 0))
+        return y + h
+
+    def _venn(self, s, shade, height_in, labels, x, y, w):
+        """Two-set Venn diagram drawn with native shapes, so it stays editable.
+        shade: "A", "B", "AB" (intersection), "AuB" (union), "A-B", "B-A",
+               "A'" (complement of A), "(AuB)'" (outside both) or "" for none.
+        labels: optional text per region: "A-B", "AB", "B-A", "out"."""
+        h = Inches(height_in)
+        vw = int(h * 1.6)
+        vx = x + (w - vw) // 2
+        r = int(h * 0.36)
+        d = int(r * 1.05)
+        cy = y + h // 2
+        c1 = vx + vw // 2 - d // 2
+        c2 = c1 + d
+        a = math.atan2(math.sqrt(r * r - (d / 2) ** 2), d / 2)
+
+        def arc(cx, t0, t1, n=40):
+            return [(int(cx + r * math.cos(t0 + (t1 - t0) * k / n)), int(cy + r * math.sin(t0 + (t1 - t0) * k / n)))
+                    for k in range(n + 1)]
+
+        regions = {
+            "AB": arc(c1, -a, a) + arc(c2, math.pi - a, math.pi + a),
+            "A-B": arc(c1, a, 2 * math.pi - a) + arc(c2, math.pi + a, math.pi - a),
+            "B-A": arc(c2, math.pi + a, 3 * math.pi - a) + arc(c1, a, -a),
+            "AuB": arc(c1, a, 2 * math.pi - a) + arc(c2, math.pi + a, 3 * math.pi - a),
+            "A": arc(c1, 0, 2 * math.pi, 80),
+            "B": arc(c2, 0, 2 * math.pi, 80),
+        }
+        shade_fill = RGBColor(0xF0, 0xB0, 0x86)
+
+        def poly(pts, fill):
+            ff = s.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
+            ff.add_line_segments(pts[1:], close=True)
+            shp = ff.convert_to_shape()
+            shp.fill.solid()
+            shp.fill.fore_color.rgb = fill
+            shp.line.fill.background()
+            shp.shadow.inherit = False
+            return shp
+
+        uni = _rect(s, vx, y, vw, h, shade_fill if shade in ("A'", "(AuB)'") else WHITE)
+        uni.line.color.rgb = MAROON
+        uni.line.width = Pt(1.5)
+        if shade == "A'":
+            poly(regions["A"], WHITE)
+        elif shade == "(AuB)'":
+            poly(regions["AuB"], WHITE)
+        elif shade:
+            poly(regions[shade], shade_fill)
+        for cx in (c1, c2):
+            o = s.shapes.add_shape(MSO_SHAPE.OVAL, cx - r, cy - r, 2 * r, 2 * r)
+            o.fill.background()
+            o.line.color.rgb = MAROON
+            o.line.width = Pt(2)
+            o.shadow.inherit = False
+
+        def label(text, lx, ly, size=18, color=INK, font=BODY_FONT, bold=False, italic=False):
+            tw, th = Inches(1.6), Inches(0.45)
+            tb = s.shapes.add_textbox(int(lx - tw / 2), int(ly - th / 2), tw, th)
+            tf = tb.text_frame
+            tf.word_wrap = True
+            tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = tf.paragraphs[0]
+            p.alignment = PP_ALIGN.CENTER
+            _rich(p, text, size, color, font=font, bold=bold, italic=italic)
+
+        label("A", c1 - r * 0.75, cy - r * 0.95, 22, MAROON, HEAD_FONT, italic=True)
+        label("B", c2 + r * 0.75, cy - r * 0.95, 22, MAROON, HEAD_FONT, italic=True)
+        label("U", vx + Inches(0.3), y + Inches(0.25), 20, MAROON, HEAD_FONT, italic=True)
+        spots = {"A-B": (c1 - r * 0.5, cy), "AB": ((c1 + c2) / 2, cy), "B-A": (c2 + r * 0.5, cy),
+                 "out": (vx + vw - Inches(0.8), y + h - Inches(0.3))}
+        for k, t in labels.items():
+            label(t, *spots[k], 16)
         return y + h
 
     def save(self, path):
