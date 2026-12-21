@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathematical Foundations for AI · CIT-U College of Computer Studies</title>
+<title>Mathematical Foundations for AI · Open Courseware</title>
 <meta name="description" content="Open courseware for Mathematical Foundations for Artificial Intelligence: sets, linear algebra, calculus, probability, statistics, numerical methods and modeling, taught with intuition, visuals and Python.">
 <meta property="og:title" content="Mathematical Foundations for AI">
-<meta property="og:description" content="An 18-week open course on the mathematics behind AI and machine learning. CIT-U College of Computer Studies.">
+<meta property="og:description" content="An 18-week open course on the mathematics behind AI and machine learning.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#7A1F2B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%E2%88%87%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -114,7 +114,8 @@
     background: #fff; border: 1px solid var(--line); border-radius: 22px;
     box-shadow: 0 30px 60px -30px rgba(122, 31, 43, .35), 0 0 0 10px var(--paper);
   }
-  .viz canvas { width: 100%; height: 100%; display: block; border-radius: 22px; cursor: crosshair; }
+  .viz canvas { width: 100%; height: 100%; display: block; border-radius: 22px; cursor: grab; touch-action: none; }
+  .viz canvas:active { cursor: grabbing; }
   .viz figcaption {
     position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -258,8 +259,8 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Mathematical Foundations for AI, home">
-      <span class="brand-mark" aria-hidden="true">∇</span>
-      <span class="brand-text">Math Foundations for AI<small>CIT-U · College of Computer Studies</small></span>
+      <span class="brand-mark" aria-hidden="true">Σ</span>
+      <span class="brand-text">Math Foundations for AI<small>Open courseware</small></span>
     </a>
     <nav aria-label="Sections">
       <ul>
@@ -277,7 +278,7 @@
   <section class="hero" id="top">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Open courseware · 1st Semester, SY 2026–2027</span>
+        <span class="eyebrow">Open courseware · 18 weeks · 8 topics</span>
         <h1>The mathematics <em>behind</em> intelligent machines.</h1>
         <p class="lead">An 18-week course on how AI systems represent information, recognize patterns, learn from data and make predictions. Built on intuition, worked examples, visuals and short guided Python labs.</p>
         <div class="hero-actions">
@@ -291,9 +292,9 @@
           <div><dt>3</dt><dd>units · no prerequisites</dd></div>
         </dl>
       </div>
-      <figure class="viz" aria-label="Animated illustration: gradient descent finding the lowest point of a loss surface">
-        <canvas id="descent" width="520" height="520" role="img" aria-label="Contour map of a loss function with a point stepping downhill toward the minimum. Click anywhere to restart from that point."></canvas>
-        <figcaption><span><strong>Gradient descent.</strong> Click anywhere to drop a new starting point.</span><span class="loss" id="lossOut">L = —</span></figcaption>
+      <figure class="viz" aria-label="Interactive illustration: two vectors with their dot product, lengths and the angle between them">
+        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in maroon and b in orange, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
+        <figcaption><span><strong>Vectors and the dot product.</strong> Drag the tip of <b style="color:#7A1F2B">a</b> or <b style="color:#B4531C">b</b>.</span><span class="loss" id="vecOut">a·b = —</span></figcaption>
       </figure>
     </div>
   </section>
@@ -312,9 +313,9 @@
           <p>Documents, songs and products become vectors. Cosine similarity finds the ones that point the same way as your query.</p>
         </article>
         <article class="card conn">
-          <div class="math" aria-hidden="true">w ← w − η ∇L(w)</div>
-          <h3>How models learn</h3>
-          <p>Training a neural network is calculus: follow the gradient of the loss downhill, one small step at a time.</p>
+          <div class="math" aria-hidden="true">f′(x) = 0</div>
+          <h3>Finding the best answer</h3>
+          <p>Many AI problems ask for the smallest error or the largest score. Derivatives show where a function reaches its maximum or minimum.</p>
         </article>
         <article class="card conn">
           <div class="math" aria-hidden="true">P(spam | words)</div>
@@ -339,7 +340,7 @@
           <details>
             <summary><h3>Course Orientation and Overview</h3><p>Class policies, the role of mathematics in AI, and your first Jupyter notebook.</p><span class="chev" aria-hidden="true">+</span></summary>
             <ol>
-              <li>Recite the CIT and CCS VMGO.</li>
+              <li>Recite the institution's vision, mission, goals and objectives (VMGO).</li>
               <li>State the class policies and guidelines for the weekend schedule, grading and attendance.</li>
               <li>Explain, in simple terms, the role of mathematics in AI.</li>
               <li>Run simple calculations in a Jupyter notebook.</li>
@@ -473,7 +474,7 @@
       <div class="section-head">
         <span class="eyebrow">How each week works</span>
         <h2>One rhythm, every weekend.</h2>
-        <p class="lead">Each session is three hours: a two-hour lecture and a one-hour guided lab. Every module on OpenLearning follows the same six parts, so you always know where to look.</p>
+        <p class="lead">Each session is three hours: a two-hour lecture and a one-hour guided lab. Every module follows the same six parts, so you always know where to look, and each part maps to a page you can import into a learning platform such as OpenLearning.</p>
       </div>
       <div class="grid-3">
         <article class="card module"><span class="num">01</span><h3>Overview</h3><p>The week's learning outcomes, why the topic matters in AI, and how long it should take.</p></article>
@@ -521,12 +522,12 @@
         <span class="eyebrow">Tools and platforms</span>
         <h3>What you'll use</h3>
         <ul class="tools">
-          <li>Python</li><li>Jupyter</li><li>NumPy</li><li>SciPy</li><li>Google Colab</li><li>OpenLearning</li><li>Microsoft Teams</li>
+          <li>Python</li><li>Jupyter</li><li>NumPy</li><li>SciPy</li><li>Google Colab</li>
         </ul>
         <ul class="checklist">
           <li>No prerequisites. Programming experience helps but is not required.</li>
           <li>Labs can run in the browser with Google Colab, so there is nothing to install.</li>
-          <li>Live sessions on Microsoft Teams; materials, quizzes and labs on OpenLearning.</li>
+          <li>Self-paced or instructor-led: every module is plain HTML, slides and notebooks, ready to adapt to OpenLearning or any learning platform.</li>
         </ul>
       </div>
     </div>
@@ -569,7 +570,7 @@
   <div class="wrap">
     <div class="cc">
       <span class="cc-badge" aria-hidden="true">CC BY 4.0</span>
-      <p style="margin:0">"Mathematical Foundations for AI" courseware, Department of Computer Science, College of Computer Studies, Cebu Institute of Technology – University. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p style="margin:0">"Mathematical Foundations for AI" open courseware. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </div>
     <nav aria-label="Footer">
       <a href="#roadmap">Roadmap</a>
@@ -582,123 +583,126 @@
 
 <script>
 (function () {
-  var canvas = document.getElementById('descent');
-  var out = document.getElementById('lossOut');
+  var canvas = document.getElementById('vectors');
+  var out = document.getElementById('vecOut');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAROON = '#7A1F2B', ORANGE = '#B4531C', GOLD = '#C9A227', INK = '#2B2B2B';
+  var R = 5;                      // grid spans [-R, R] on both axes
+  var v = { a: [4, 1], b: [2, 3] };
+  var size, dpr, drag = null;
 
-  // Loss surface: a tilted bowl with a gentle ripple, minimum near (0.6, -0.4).
-  function L(x, y) {
-    var a = x - 0.6, b = y + 0.4;
-    return 0.6 * a * a + 1.6 * b * b + 0.35 * a * b + 0.12 * Math.sin(3 * x) * Math.cos(2.5 * y) + 0.15;
-  }
-  function grad(x, y) {
-    var h = 1e-4;
-    return [(L(x + h, y) - L(x - h, y)) / (2 * h), (L(x, y + h) - L(x, y - h)) / (2 * h)];
-  }
-
-  var R = 2.2; // world spans [-R, R]
-  var size, dpr, base;
   function toPx(x, y) { return [(x + R) / (2 * R) * size, (R - y) / (2 * R) * size]; }
   function toWorld(px, py) { return [px / size * 2 * R - R, R - py / size * 2 * R]; }
+  function dot(p, q) { return p[0] * q[0] + p[1] * q[1]; }
+  function norm(p) { return Math.hypot(p[0], p[1]); }
+  function fmt(n) { return (Math.round(n * 100) / 100).toString().replace('-', '−'); }
 
-  function hexToRgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
-  var cLow = hexToRgb('#FFFDF8'), cMid = hexToRgb('#F3E7C0'), cHigh = hexToRgb('#E9C3A3');
-  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
-
-  function drawBase() {
+  function resize() {
     var rect = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     size = Math.round(rect.width) || 520;
     canvas.width = size * dpr; canvas.height = size * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
 
-    // Shaded field at low resolution, then contour lines by marching squares.
-    var n = 90, cell = size / n, vals = [], vmax = 0;
-    for (var j = 0; j <= n; j++) {
-      vals.push([]);
-      for (var i = 0; i <= n; i++) {
-        var w = toWorld(i * cell, j * cell), v = L(w[0], w[1]);
-        vals[j].push(v); if (v > vmax) vmax = v;
-      }
-    }
-    for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
-      var t = Math.min(1, Math.sqrt(vals[j][i] / vmax));
-      var c = t < .5 ? mix(cLow, cMid, t * 2) : mix(cMid, cHigh, (t - .5) * 2);
-      ctx.fillStyle = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
-      ctx.fillRect(i * cell, j * cell, cell + 1, cell + 1);
-    }
-    var levels = [];
-    for (var k = 1; k <= 16; k++) levels.push(0.16 + Math.pow(k / 16, 2) * vmax * 0.9);
+  function arrow(p, color, label) {
+    var o = toPx(0, 0), t = toPx(p[0], p[1]);
+    var ang = Math.atan2(t[1] - o[1], t[0] - o[0]), hl = 14;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(o[0], o[1]);
+    ctx.lineTo(t[0] - Math.cos(ang) * hl * .7, t[1] - Math.sin(ang) * hl * .7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(t[0], t[1]);
+    ctx.lineTo(t[0] - hl * Math.cos(ang - .42), t[1] - hl * Math.sin(ang - .42));
+    ctx.lineTo(t[0] - hl * Math.cos(ang + .42), t[1] - hl * Math.sin(ang + .42));
+    ctx.closePath(); ctx.fill();
+    // drag handle
+    ctx.beginPath(); ctx.arc(t[0], t[1], 9, 0, 7); ctx.globalAlpha = .14; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.font = 'italic 600 22px Fraunces, Georgia, serif';
+    ctx.fillText(label, t[0] + 12 * Math.cos(ang) + 6, t[1] + 12 * Math.sin(ang) - 6);
+  }
+
+  function draw() {
+    var a = v.a, b = v.b, step = size / (2 * R);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+    // grid
     ctx.lineWidth = 1;
-    levels.forEach(function (lv, idx) {
-      ctx.strokeStyle = idx % 4 === 3 ? 'rgba(122,31,43,.45)' : 'rgba(122,31,43,.18)';
-      ctx.beginPath();
-      for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
-        var a = vals[j][i], b = vals[j][i + 1], c2 = vals[j + 1][i + 1], d = vals[j + 1][i];
-        var pts = [];
-        function edge(v1, v2, x1, y1, x2, y2) {
-          if ((v1 < lv) !== (v2 < lv)) { var t = (lv - v1) / (v2 - v1); pts.push([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]); }
-        }
-        var x0 = i * cell, y0 = j * cell;
-        edge(a, b, x0, y0, x0 + cell, y0);
-        edge(b, c2, x0 + cell, y0, x0 + cell, y0 + cell);
-        edge(c2, d, x0 + cell, y0 + cell, x0, y0 + cell);
-        edge(d, a, x0, y0 + cell, x0, y0);
-        if (pts.length >= 2) { ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(pts[1][0], pts[1][1]); }
-        if (pts.length === 4) { ctx.moveTo(pts[2][0], pts[2][1]); ctx.lineTo(pts[3][0], pts[3][1]); }
-      }
-      ctx.stroke();
-    });
-    base = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    for (var k = -R; k <= R; k++) {
+      var p = toPx(k, k);
+      ctx.strokeStyle = k === 0 ? 'rgba(43,43,43,.55)' : 'rgba(122,31,43,.10)';
+      ctx.beginPath(); ctx.moveTo(p[0], 0); ctx.lineTo(p[0], size); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, p[1]); ctx.lineTo(size, p[1]); ctx.stroke();
+    }
+    // readout panel
+    var na = norm(a), nb = norm(b);
+    var cos = na && nb ? dot(a, b) / (na * nb) : 0;
+    var deg = na && nb ? Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI : 0;
+    var lines = [
+      ['a = (' + fmt(a[0]) + ', ' + fmt(a[1]) + ')', MAROON],
+      ['b = (' + fmt(b[0]) + ', ' + fmt(b[1]) + ')', ORANGE],
+      ['‖a‖ = ' + fmt(na) + '   ‖b‖ = ' + fmt(nb), INK],
+      ['θ = ' + fmt(deg) + '°', INK]
+    ];
+    ctx.fillStyle = 'rgba(255,253,248,.88)'; ctx.strokeStyle = '#E7DED0'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14, 14, 200, 112, 10) : ctx.rect(14, 14, 200, 112); ctx.fill(); ctx.stroke();
+    ctx.font = '600 15px "Source Sans 3", system-ui, sans-serif';
+    lines.forEach(function (l, i) { ctx.fillStyle = l[1]; ctx.fillText(l[0], 28, 42 + i * 24); });
+
+    if (na > 0 && nb > 0) {
+      // projection of b onto a
+      var s = dot(a, b) / (na * na), pr = [a[0] * s, a[1] * s];
+      var bp = toPx(b[0], b[1]), pp = toPx(pr[0], pr[1]);
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(43,43,43,.45)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(bp[0], bp[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.setLineDash([]);
+      var o = toPx(0, 0);
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.globalAlpha = .55;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(pp[0], pp[1]); ctx.stroke(); ctx.globalAlpha = 1;
+      // angle arc
+      var t1 = -Math.atan2(a[1], a[0]), t2 = -Math.atan2(b[1], b[0]);
+      var d = t2 - t1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(o[0], o[1], step * .9, t1, t1 + d, d < 0); ctx.stroke();
+      ctx.fillStyle = INK; ctx.font = 'italic 18px Fraunces, Georgia, serif';
+      var mid = t1 + d / 2;
+      ctx.fillText('θ', o[0] + Math.cos(mid) * step * 1.25 - 5, o[1] + Math.sin(mid) * step * 1.25 + 6);
+    }
+    arrow(b, ORANGE, 'b');
+    arrow(a, MAROON, 'a');
+
+    out.textContent = 'a·b = ' + fmt(dot(a, b)) + ' · cos θ = ' + fmt(cos);
   }
 
-  var path = [], pos, lr = 0.09, timer = null, steps = 0;
-  function start(x, y) { pos = [x, y]; path = [pos.slice()]; steps = 0; }
-  function step() {
-    var g = grad(pos[0], pos[1]);
-    pos = [pos[0] - lr * g[0], pos[1] - lr * g[1]];
-    path.push(pos.slice()); steps++;
-    return Math.hypot(g[0], g[1]) > 0.004 && steps < 400;
-  }
-  function render() {
-    ctx.putImageData(base, 0, 0);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = '#D9692A'; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    path.forEach(function (p, i) { var q = toPx(p[0], p[1]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
-    ctx.stroke();
-    path.forEach(function (p, i) {
-      if (i % 3) return;
-      var q = toPx(p[0], p[1]);
-      ctx.fillStyle = '#D9692A'; ctx.beginPath(); ctx.arc(q[0], q[1], 2.6, 0, 7); ctx.fill();
-    });
-    var s = toPx(path[0][0], path[0][1]);
-    ctx.strokeStyle = '#7A1F2B'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s[0], s[1], 6, 0, 7); ctx.stroke();
-    var q = toPx(pos[0], pos[1]);
-    ctx.fillStyle = '#7A1F2B'; ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#C9A227'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 7); ctx.stroke();
-    out.textContent = 'step ' + steps + ' · L = ' + L(pos[0], pos[1]).toFixed(3);
-  }
-  function run() {
-    clearInterval(timer);
-    if (reduce) { while (step()) {} render(); return; }
-    render();
-    timer = setInterval(function () { var more = step(); render(); if (!more) { clearInterval(timer); timer = setTimeout(autoRestart, 2600); } }, 70);
-  }
-  var starts = [[-1.8, 1.7], [1.9, 1.5], [-1.6, -1.9], [2.0, -1.8]], si = 0;
-  function autoRestart() { si = (si + 1) % starts.length; start(starts[si][0], starts[si][1]); run(); }
-
-  canvas.addEventListener('click', function (e) {
+  function pick(e) {
     var r = canvas.getBoundingClientRect();
-    var w = toWorld((e.clientX - r.left) * size / r.width, (e.clientY - r.top) * size / r.height);
-    clearTimeout(timer); start(w[0], w[1]); run();
+    return toWorld((e.clientX - r.left) * size / r.width, (e.clientY - r.top) * size / r.height);
+  }
+  function snap(w) {
+    return [Math.max(-R + .5, Math.min(R - .5, Math.round(w[0] * 2) / 2)), Math.max(-R + .5, Math.min(R - .5, Math.round(w[1] * 2) / 2))];
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    var w = pick(e);
+    var da = Math.hypot(w[0] - v.a[0], w[1] - v.a[1]), db = Math.hypot(w[0] - v.b[0], w[1] - v.b[1]);
+    drag = da <= db ? 'a' : 'b';
+    canvas.setPointerCapture(e.pointerId);
+    v[drag] = snap(w); draw();
   });
-  var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawBase(); render(); }, 150); });
+  canvas.addEventListener('pointermove', function (e) { if (drag) { v[drag] = snap(pick(e)); draw(); } });
+  canvas.addEventListener('pointerup', function () { drag = null; });
+  canvas.addEventListener('pointercancel', function () { drag = null; });
+  // Keyboard: arrows move a, Shift + arrows move b.
+  canvas.addEventListener('keydown', function (e) {
+    var map = { ArrowLeft: [-.5, 0], ArrowRight: [.5, 0], ArrowUp: [0, .5], ArrowDown: [0, -.5] };
+    if (!map[e.key]) return;
+    e.preventDefault();
+    var k = e.shiftKey ? 'b' : 'a';
+    v[k] = snap([v[k][0] + map[e.key][0], v[k][1] + map[e.key][1]]); draw();
+  });
 
-  drawBase(); start(starts[0][0], starts[0][1]); run();
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  resize();
 })();
 </script>
 </body>
