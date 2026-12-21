@@ -11,7 +11,7 @@ The course gives students the mathematical language behind AI and machine learni
 - **Format:** 18 weekend sessions of 3 hours (2 h lecture + 1 h lab), 54 hours total
 - **Length:** one semester, about 5 months
 - **Platforms:** works standalone or imported into a learning platform such as OpenLearning
-- **Tools:** Python, Jupyter, NumPy, SciPy
+- **Tools:** Python, NumPy, SciPy, running in the browser with Pyodide (Jupyter notebooks optional)
 
 ## Course Learning Outcomes
 
@@ -38,10 +38,10 @@ The course gives students the mathematical language behind AI and machine learni
 ## What each weekly module will contain
 
 - **Overview:** intended learning outcomes, why the topic matters in AI, time estimate
-- **Lessons:** short sections with an intuitive explanation, worked example and visual
-- **Video:** script and slides for 5–10 minute lessons
-- **Lab:** guided Jupyter notebook (starter and solution versions)
-- **Quiz:** 8–12 auto-graded items mapped to the ILOs, plus seatwork prompts
+- **Concept discussion:** the idea explained by hand with an intuitive explanation, worked example and visual. The 5–10 minute lesson video (with slides) covers the same discussion, so students can read it or watch it
+- **Check your understanding:** a short activity or question with on-page answer input and instant feedback
+- **Python tutorial:** guided NumPy/SciPy code that runs inside the lesson page
+- **Practice quiz:** 8–12 self-checking items mapped to the ILOs, plus seatwork prompts
 - **AI connection:** one real-world AI example per week
 
 Content will be added week by week, starting with the Week 1 pilot module.
