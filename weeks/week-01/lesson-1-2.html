@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2: Why mathematics matters in AI · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 1.2: Why mathematics matters in AI. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 1 · Course Orientation and Overview</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 1 pages">
+  <ol>
+    <li><a href="index.html">Week 1 overview</a></li>
+    <li><a href="lesson-1-1.html">1.1 How this course works</a></li>
+    <li><a href="lesson-1-2.html" aria-current="page">1.2 Why math matters in AI</a></li>
+    <li><a href="lesson-1-3.html">1.3 First Python calculations</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 1 · Lesson 1.2</span>
+    <h1>Why mathematics matters in AI</h1>
+    <p class="lead">An AI system turns data into decisions. Each step of that journey is mathematics, and each step is a topic in this course.</p>
+    <div class="meta"><span><b>Outcome:</b> Explain, in simple terms, the role of mathematics in AI.</span><span><b>Time:</b> about 50 minutes</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <p>Read the discussion below <em>or</em> watch the lesson video. Both cover the same material.</p>
+    <div class="tabs" role="tablist" aria-label="Choose how to learn">
+      <button role="tab" id="t-read" aria-controls="p-read" aria-selected="true">Read the discussion</button>
+      <button role="tab" id="t-watch" aria-controls="p-watch" aria-selected="false">Watch the video</button>
+    </div>
+    <div id="p-watch" role="tabpanel" aria-labelledby="t-watch" hidden>
+      <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week01-lesson1-2.mp4" -->
+      <div class="video" data-youtube="" data-src="" data-title="Lesson 1.2 video: Why mathematics matters in AI">
+        <div><span class="ph-title">Video coming soon</span>The recorded lesson will appear here. Until then, use <b>Read the discussion</b>.</div>
+      </div>
+    </div>
+    <div id="p-read" role="tabpanel" aria-labelledby="t-read">
+
+      <h3>Mathematics is the language of AI</h3>
+      <p>An AI system does four things: it <b>processes information</b>, <b>recognizes patterns</b>, <b>learns from data</b> and <b>makes predictions</b>. A computer cannot “understand” a photo, a sentence or a list of exam scores directly. It can only work with numbers and rules. Mathematics is how we turn the world into numbers and rules, and how we reason about the answers that come back.</p>
+      <p>At its simplest, a model is a <b>function</b>: it takes an input and returns an output.</p>
+      <div class="math-display" data-tex-display="\underbrace{x}_{\text{input}} \;\longrightarrow\; \boxed{\,f\,} \;\longrightarrow\; \underbrace{y = f(x)}_{\text{prediction}}">x → f → y = f(x)</div>
+      <p>For example, <span data-tex="x">x</span> could be the number of hours a student studied and <span data-tex="y">y</span> the predicted exam score. Everything in this course helps you describe, build, check or compute such functions.</p>
+
+      <h3>A tour of the course, one AI example at a time</h3>
+
+      <div class="block">
+        <div class="block-title">Discrete and algebraic foundations · Weeks 2–3</div>
+        <div class="block-body">
+          <p><b>Sets and logic</b> describe rules and filters. A simple email filter could flag a message when it contains the word “winner” <em>and</em> the sender is <em>not</em> in your contacts:</p>
+          <div class="math-display" data-tex-display="\text{flag} = p \land \lnot q">flag = p AND (NOT q)</div>
+          <p><b>Functions, exponents and logarithms</b> describe how one quantity depends on another, which is exactly what a model is.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Linear algebra · Weeks 4–5</div>
+        <div class="block-body">
+          <p>AI stores data as <b>vectors</b> (lists of numbers) and <b>matrices</b> (tables of numbers). A student can be described by hours studied, attendance and quiz average; a grayscale photo is a matrix of pixel brightness values.</p>
+          <div class="math-display" data-tex-display="\text{student} = \begin{bmatrix} 5 \\ 92 \\ 88 \end{bmatrix} \qquad \text{image} = \begin{bmatrix} 0 & 128 & 255 \\ 64 & 200 & 30 \end{bmatrix}">student = [5, 92, 88]; image = 2×3 table of pixel values</div>
+          <p>Dot products and lengths of vectors measure how <b>similar</b> two items are, which is how recommendation systems find “students like you” or “songs like this one”.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Calculus · Weeks 6–8</div>
+        <div class="block-body">
+          <p>The <b>derivative</b> measures a rate of change: how much the output moves when the input moves a little. When we want the setting that makes a model's error as small as possible, we look for the point where the rate of change is zero:</p>
+          <div class="math-display" data-tex-display="f'(x) = 0 \quad \text{at a minimum or maximum}">f′(x) = 0 at a minimum or maximum</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Probability · Weeks 10–11</div>
+        <div class="block-body">
+          <p>The world is uncertain, so AI predictions come with probabilities: “70% chance of rain”, “95% likely to be spam”. <b>Bayes' theorem</b> updates a belief when new evidence arrives:</p>
+          <div class="math-display" data-tex-display="P(\text{spam} \mid \text{word}) = \frac{P(\text{word} \mid \text{spam})\,P(\text{spam})}{P(\text{word})}">P(spam | word) = P(word | spam) P(spam) / P(word)</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Statistical inference · Weeks 12–13</div>
+        <div class="block-body">
+          <p>We only ever see a <b>sample</b> of data, not the whole population. Inference tells us how far to trust conclusions drawn from a sample, for example whether a new model is really more accurate than the old one or just lucky on this test set. A confidence interval gives a range of plausible values:</p>
+          <div class="math-display" data-tex-display="\bar{x} \pm \text{margin of error}">x̄ ± margin of error</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Numerical methods · Weeks 14–15</div>
+        <div class="block-body">
+          <p>Computers store numbers with limited precision, so they <b>approximate</b>. Even <span data-tex="0.1 + 0.2">0.1 + 0.2</span> is not stored exactly as <span data-tex="0.3">0.3</span>. Numerical methods solve equations step by step and estimate quantities by simulation when exact formulas are out of reach.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Mathematical modeling · Weeks 16–17</div>
+        <div class="block-body">
+          <p>Modeling turns a real-world problem into mathematics: choose the variables, state the assumptions, solve, then check the result against reality. A <b>difference equation</b> describes how something changes from one step to the next, such as a number of app users growing by 10% each month:</p>
+          <div class="math-display" data-tex-display="x_{n+1} = 1.1\,x_n">x(n+1) = 1.1 · x(n)</div>
+          <p><b>Markov chains</b> model systems that move between states at random, such as tomorrow's weather depending on today's.</p>
+        </div>
+      </div>
+
+      <div class="block ai">
+        <div class="block-title">Putting it together</div>
+        <div class="block-body">
+          <p>Think of a phone app that predicts whether a message is spam. It <b>represents</b> the message as numbers (linear algebra), applies <b>rules and functions</b> (discrete and algebraic foundations), <b>adjusts its settings</b> to reduce errors (calculus), outputs a <b>probability</b> (probability), is <b>tested</b> on samples of messages (statistical inference), runs on a computer that <b>approximates</b> (numerical methods), and all of this is one <b>model</b> of a real problem (modeling).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+
+    <div class="q" data-kind="match"
+         data-hint="Re-read the tour: which topic is about tables of numbers, uncertainty, rates of change, samples, approximation and states?"
+         data-explain="Image as a grid → linear algebra. Chance of rain → probability. Smallest error → calculus. Testing on a sample → statistical inference. Computer approximations → numerical methods. Weather from today's state → mathematical modeling (Markov chains).">
+      <div class="prompt"><b class="qn">1.</b> Match each AI task with the mathematics that does the work.</div>
+      <div class="match">
+        <span>Storing a photo as a grid of pixel values</span>
+        <select data-answer="la" aria-label="Topic for storing a photo"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>Saying “70% chance of rain tomorrow”</span>
+        <select data-answer="pr" aria-label="Topic for chance of rain"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>Finding the setting that makes a model's error smallest</span>
+        <select data-answer="ca" aria-label="Topic for smallest error"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>Deciding if a new model is really better, using a sample of test results</span>
+        <select data-answer="st" aria-label="Topic for comparing models"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>Understanding why a computer gets 0.30000000000000004 for 0.1 + 0.2</span>
+        <select data-answer="nm" aria-label="Topic for computer approximation"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>Predicting tomorrow's weather state from today's</span>
+        <select data-answer="mm" aria-label="Topic for weather states"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+        <span>A filter rule: flag if “winner” AND sender NOT in contacts</span>
+        <select data-answer="da" aria-label="Topic for filter rule"><option value="">Choose…</option><option value="da">Discrete and algebraic foundations</option><option value="la">Linear algebra</option><option value="ca">Calculus</option><option value="pr">Probability</option><option value="st">Statistical inference</option><option value="nm">Numerical methods</option><option value="mm">Mathematical modeling</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c"
+         data-hint="Look at the diagram x → f → y."
+         data-explain="A model takes an input and returns an output, so at its simplest it is a function $y = f(x)$.">
+      <div class="prompt"><b class="qn">2.</b> At its simplest, an AI model is best described as…</div>
+      <label class="opt"><input type="radio" value="a"> a set of photos</label>
+      <label class="opt"><input type="radio" value="b"> a list of rules that never change</label>
+      <label class="opt"><input type="radio" value="c"> a function that maps an input to an output</label>
+      <label class="opt"><input type="radio" value="d"> a random number generator</label>
+    </div>
+
+    <div class="q" data-kind="open"
+         data-explain="Sample answer: “A music app represents each song as a vector of numbers (linear algebra), measures how similar songs are with the dot product, and recommends the most similar ones. It also gives each song a probability that I will like it (probability).”">
+      <div class="prompt"><b class="qn">3.</b> In two or three sentences, describe an AI tool you use and name one area of mathematics it depends on.</div>
+      <textarea rows="3" style="width:100%;font:inherit;padding:.5rem;border:1px solid #cdbfa9;border-radius:8px;background:var(--cream)" aria-label="Your answer"></textarea>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python preview</h2></div>
+    <p>You will learn to write Python in Lesson 1.3. For now, just press <b>Run</b> on each cell and read the output. Each one previews a topic from the tour.</p>
+    <p class="py-status">Python loads the first time you press Run.</p>
+
+    <h4>Numerical methods: computers approximate</h4>
+    <div class="py-cell"><textarea>print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)</textarea></div>
+    <p>The computer stores 0.1 and 0.2 with a tiny error, so the sum is not exactly 0.3. You will study why in Weeks 14–15.</p>
+
+    <h4>Linear algebra: a student as a vector</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+# hours studied, attendance (%), quiz average
+ana = np.array([5, 92, 88])
+ben = np.array([3, 85, 80])
+
+print("Difference:", ana - ben)
+print("Distance between them:", round(np.linalg.norm(ana - ben), 2))</textarea></div>
+    <p>A small distance means two students are similar. Vectors and their lengths are the subject of Weeks 4–5.</p>
+
+    <h4>Probability: simulating coin flips</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(1)
+flips = rng.integers(0, 2, size=1000)   # 1 = heads, 0 = tails
+print("Fraction of heads in 1000 flips:", flips.mean())</textarea></div>
+    <p>The fraction lands close to <span data-tex="\tfrac{1}{2}">1/2</span>. Probability (Weeks 10–11) and simulation (Weeks 12–15) explain why.</p>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-1-1.html">&larr; 1.1 How this course works</a><a class="btn" href="lesson-1-3.html">1.3 First Python calculations &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

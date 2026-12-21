@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 1 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&Sigma;</span>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 1 · Course Orientation and Overview</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 1 pages">
+  <ol>
+    <li><a href="index.html">Week 1 overview</a></li>
+    <li><a href="lesson-1-1.html">1.1 How this course works</a></li>
+    <li><a href="lesson-1-2.html">1.2 Why math matters in AI</a></li>
+    <li><a href="lesson-1-3.html">1.3 First Python calculations</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Week 1 · Practice</span>
+    <h1>Week 1 practice quiz</h1>
+    <p class="lead">Ten questions across all three lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="Lesson 1.1: Discussion (read or watch), then Check your understanding, then the Python tutorial.">
+      <div class="prompt"><b class="qn">1.</b> Which is the correct order of the three steps in every lesson?</div>
+      <label class="opt"><input type="radio" value="a"> Discussion → Check your understanding → Python tutorial</label>
+      <label class="opt"><input type="radio" value="b"> Python tutorial → Discussion → Check your understanding</label>
+      <label class="opt"><input type="radio" value="c"> Check your understanding → Discussion → Python tutorial</label>
+      <label class="opt"><input type="radio" value="d"> Discussion → Python tutorial → Check your understanding</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="Each 3-hour session has about 2 hours of lecture and 1 hour of guided laboratory.">
+      <div class="prompt"><b class="qn">2.</b> How is a 3-hour weekend session divided?</div>
+      <label class="opt"><input type="radio" value="a"> 3 hours of lecture</label>
+      <label class="opt"><input type="radio" value="b"> 1 hour of lecture and 2 hours of laboratory</label>
+      <label class="opt"><input type="radio" value="c"> 90 minutes of lecture and 90 minutes of quizzes</label>
+      <label class="opt"><input type="radio" value="d"> 2 hours of lecture and 1 hour of guided laboratory</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="Midterm score $= \tfrac{1}{2}(\text{Activities}) + \tfrac{1}{2}(\text{Midterm assessment})$.">
+      <div class="prompt"><b class="qn">3.</b> In the suggested grading scheme, the midterm score is made up of…</div>
+      <label class="opt"><input type="radio" value="a"> 100% midterm assessment</label>
+      <label class="opt"><input type="radio" value="b"> 50% activities and 50% midterm assessment</label>
+      <label class="opt"><input type="radio" value="c"> 30% activities and 70% midterm assessment</label>
+      <label class="opt"><input type="radio" value="d"> 50% activities and 50% final assessment</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="85" data-points="1"
+         data-explain="Final score $= \frac{92 + 78}{2} = \frac{170}{2} = 85$.">
+      <div class="prompt"><b class="qn">4.</b> Carla's second-half activities average 92 and her final assessment is 78. What is her final score?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="A grayscale image is a matrix (table) of pixel values, which is linear algebra.">
+      <div class="prompt"><b class="qn">5.</b> Which area of mathematics lets an AI system store an image as a grid of numbers?</div>
+      <label class="opt"><input type="radio" value="a"> Probability</label>
+      <label class="opt"><input type="radio" value="b"> Calculus</label>
+      <label class="opt"><input type="radio" value="c"> Linear algebra</label>
+      <label class="opt"><input type="radio" value="d"> Numerical methods</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="Inference uses a sample to draw conclusions about the whole population, such as whether a model is really better.">
+      <div class="prompt"><b class="qn">6.</b> A team tests a new model on 200 sample messages and wants to know whether it is truly better than the old model. Which topic helps most?</div>
+      <label class="opt"><input type="radio" value="a"> Statistical inference</label>
+      <label class="opt"><input type="radio" value="b"> Linear algebra</label>
+      <label class="opt"><input type="radio" value="c"> Discrete and algebraic foundations</label>
+      <label class="opt"><input type="radio" value="d"> Calculus</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The derivative measures a rate of change; where it equals zero we find minimum and maximum points.">
+      <div class="prompt"><b class="qn">7.</b> Which idea from calculus helps find the point where a model's error is smallest?</div>
+      <label class="opt"><input type="radio" value="a"> The confidence interval</label>
+      <label class="opt"><input type="radio" value="b"> The derivative as a rate of change</label>
+      <label class="opt"><input type="radio" value="c"> The truth table</label>
+      <label class="opt"><input type="radio" value="d"> The Markov chain</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="26" data-points="1"
+         data-explain="Exponent first: $2^3 = 8$. Then $3 \times 8 = 24$. Then $2 + 24 = 26$.">
+      <div class="prompt"><b class="qn">8.</b> What does Python print for <code>print(2 + 3 * 2**3)</code>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="<code>%</code> gives the remainder; <code>//</code> gives the whole-number quotient; <code>**</code> is the power.">
+      <div class="prompt"><b class="qn">9.</b> Which Python operator gives the remainder of a division?</div>
+      <label class="opt"><input type="radio" value="a"> <code>//</code></label>
+      <label class="opt"><input type="radio" value="b"> <code>**</code></label>
+      <label class="opt"><input type="radio" value="c"> <code>%</code></label>
+      <label class="opt"><input type="radio" value="d"> <code>^</code></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-points="1"
+         data-explain="$\bar{x} = \frac{4 + 8 + 6 + 10 + 7}{5} = \frac{35}{5} = 7$. In Python: <code>sum(x) / len(x)</code> or <code>np.array(x).mean()</code>.">
+      <div class="prompt"><b class="qn">10.</b> What is the mean of the list <code>[4, 8, 6, 10, 7]</code>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 10</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-1-3.html">&larr; 1.3 First Python calculations</a><a class="btn" href="../../index.html#roadmap">Course roadmap &rarr;</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
