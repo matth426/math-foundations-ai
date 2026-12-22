@@ -203,8 +203,18 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: .6rem; text-ali
 .feedback .why { color: var(--ink); display: block; margin-top: .3rem; }
 .q.correct { border-color: var(--ok); }
 .q.wrong { border-color: var(--bad); }
-.scorebox { position: sticky; bottom: 1rem; background: var(--accent); color: #fff; border-radius: 14px; padding: 1rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; box-shadow: 0 18px 40px -20px rgba(0,0,0,.55); }
-.scorebox .score { font: 500 1rem/1 var(--mono); }
+.scorebox { position: sticky; bottom: 1rem; z-index: 5; background: var(--accent); color: #fff; border-radius: 14px; padding: 1rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; box-shadow: 0 18px 40px -20px rgba(0,0,0,.55); }
+.scorebox .score { font: 500 1rem/1.3 var(--mono); }
+/* Exams */
+.exam-part { margin-top: 3.2rem; scroll-margin-top: 8rem; }
+.exam-results { scroll-margin-top: 8rem; background: #fff; border-radius: 14px; box-shadow: var(--lift); border-top: 5px solid var(--gold); padding: 1.3rem 1.4rem; margin: 1.6rem 0; }
+.exam-results h2 { margin-top: 0; }
+.exam-results .total { font: 500 1.15rem/1.3 var(--mono); color: var(--accent); }
+.exam-results td:not(:first-child) { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.q[data-kind="text"] input[type="text"] { width: min(100%, 24rem); }
+.q .py-cell { margin: .4rem 0 0; }
+.feedback pre { margin: .5rem 0 0; padding: .7rem .9rem; border-radius: 6px; background: var(--code-bg); color: var(--code-fg); font: 400 .85rem/1.55 var(--mono); overflow-x: auto; }
+.feedback pre code { font: inherit; background: none; border: 0; padding: 0; color: inherit; }
 .scorebox .btn { background: var(--gold); border-color: var(--gold); color: var(--ink); }
 .scorebox .btn:hover { background: var(--gold-soft); }
 .scorebox .btn.ghost { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }

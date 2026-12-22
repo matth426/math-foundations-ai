@@ -56,6 +56,7 @@ Content is added week by week.
 | 6 | [Calculus: Limits and Derivatives](weeks/week-06/) (Topic 4, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 7 | [Calculus: Gradients, Maxima and Minima](weeks/week-07/) (Topic 4, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 8 | [Calculus: Area Under a Curve](weeks/week-08/) (Topic 4, part 3) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 9 | Midterm (Topics 1 to 4) | Given in class; not published here |
 
 ## Repository layout
 

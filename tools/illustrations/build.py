@@ -604,6 +604,14 @@ def scenes():
           """.fill{transform-origin:78px 0;animation:fi 7s ease-in-out infinite}@keyframes fi{0%{transform:scaleX(0)}60%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .scan{animation:sc 7s ease-in-out infinite}@keyframes sc{0%{transform:translateX(-264px)}60%,92%{transform:none}100%{transform:translateX(-264px)}}""")
 
+    # Week 9: an exam sheet with four parts; a pencil ticks them one by one, and a flag marks the halfway point
+    rows = "".join(f'<rect x="146" y="{98+i*38}" width="{w}" height="12" rx="6" fill="{c}"/><rect x="104" y="{91+i*38}" width="26" height="26" rx="7" fill="{PAPER}" stroke="{GOLD}" stroke-width="3"/><path class="ok" style="animation-delay:{i*1.3:.1f}s" pathLength="1" d="M110 {104+i*38}l6 6l10 -13" stroke="{MAROON}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' for i, (w, c) in enumerate(((104, PEACH), (84, GOLD_L), (98, PEACH), (70, GOLD_L))))
+    scene("week-09", f"""<rect x="74" y="50" width="206" height="218" rx="16" fill="url(#gFrame)"/><rect x="86" y="66" width="182" height="192" rx="8" fill="{CREAM}"/>{rows}
+<path d="M330 266V74" stroke="{CREAM}" stroke-width="8" stroke-linecap="round"/><path class="wave" d="M334 78C352 66 366 90 388 78V128C366 140 352 116 334 128Z" fill="{ROSE}"/><circle cx="330" cy="70" r="8" fill="{GOLD_L}"/>
+<g class="float b"><g transform="translate(268 196) rotate(35)"><rect x="-9" y="-62" width="18" height="70" fill="{ORANGE}"/><rect x="-9" y="-74" width="18" height="14" rx="4" fill="{ROSE}"/><path d="M-9 8H9L0 30Z" fill="{PEACH}"/><path d="M-3.500 21.500H3.500L0 30Z" fill="{INK}"/></g></g>""",
+          """.ok{stroke-dasharray:1;animation:ok 9s ease-out infinite backwards}@keyframes ok{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}7%,82%{stroke-dashoffset:0;opacity:1}88%,100%{stroke-dashoffset:0;opacity:0}}
+.wave{transform-origin:334px 100px;animation:wv 2.6s ease-in-out infinite alternate}@keyframes wv{from{transform:skewY(-4deg)}to{transform:skewY(5deg)}}""")
+
     # 8.1: wooden columns rise one after another to fill the space under a bridge
     tops = [196, 158, 130, 112, 106, 112, 130, 158, 196]
     cols = "".join(f'<g class="col" style="animation-delay:{i*.18:.2f}s"><rect x="{58+i*34}" y="{y+8}" width="30" height="{258-y}" rx="4" fill="url(#{"gGold" if i % 2 else "gOrange"})"/><path d="M{66+i*34} {y+22}V250" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>' for i, y in enumerate(tops))
@@ -702,6 +710,7 @@ ICONS = {
     "integral": "M15.500 4.500C13 2.500 11.500 4 11.500 8v8c0 4-1.500 5.500-4 3.500M16 9.500h4M18 7.500v4M3.500 14.500h4",
     "accumulate": "M4 10v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-8M4 15.500q2-1.500 4 0t4 0t4 0t4 0M12 3v8M9 8.500l3 3l3-3",
     "between": "M3 18C8 18 9 11 21 12M3 13C7 5 13 4 21 5M7 16.500V8M12 13V5M17 11.800V4.800",
+    "lock": "M6 11h12v9.500H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11M12 14.500v2.500",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
