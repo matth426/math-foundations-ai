@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 16.1: The modeling cycle · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 16.1: The modeling cycle. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-16.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 16 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 16 pages">
+  <ol>
+    <li><a href="index.html">Week 16 overview</a></li>
+    <li><a href="lesson-16-1.html" aria-current="page">16.1 The modeling cycle</a></li>
+    <li><a href="lesson-16-2.html">16.2 Formulation</a></li>
+    <li><a href="lesson-16-3.html">16.3 Difference equations</a></li>
+    <li><a href="lesson-16-4.html">16.4 Markov chains</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 16 · Lesson 16.1</span>
+    <h1>The modeling cycle</h1>
+    <p class="lead">A model turns a real question into mathematics and brings the answer back. It takes four steps, and usually more than one round.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-16-1.svg"><img class="art" src="../../assets/img/lesson-16-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Describe the four steps of the modeling cycle (formulation, solution, validation and interpretation), and use them on a small problem.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week16-lesson16-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 16.1 video: The modeling cycle">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>What is a mathematical model?</h3>
+<p>A city map is not the city. It leaves out the trees, the noise and the people. That is exactly why it is useful: it shows only what you need to find your way.</p>
+<p>A <b>mathematical model</b> is the same kind of thing. It describes a part of the real world with variables, equations and probabilities, and it leaves out the rest. You have already used many models in this course. The Normal distribution is a model for heights, and <span data-tex="\text{distance} = \text{speed} \cdot \text{time}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">distance</mtext><mo>=</mo><mtext mathvariant="normal">speed</mtext><mo>⋅</mo><mtext mathvariant="normal">time</mtext></mrow></semantics></math></span> is a model for a trip.</p>
+<p>In this lesson you learn how such a model is made.</p>
+<div class="block">
+<div class="block-title">The modeling cycle</div>
+<div class="block-body">
+<ol>
+<li><b>Formulation.</b> Turn the question into mathematics: choose variables, make assumptions, and write equations.</li>
+<li><b>Solution.</b> Solve the mathematical problem, by hand or with a computer.</li>
+<li><b>Validation.</b> Compare the answers with the real world. Are they close enough?</li>
+<li><b>Interpretation.</b> Say what the result means for the question, in ordinary words and with its limits.</li>
+</ol>
+<p>If the validation shows a problem, go back to the formulation and improve the model. That is why it is called a <b>cycle</b>.</p>
+</div>
+</div>
+<figure class="ix" data-fig="cycle">
+<div class="ix-static"><svg viewBox="0 0 560 274" style="display:block;margin:auto;max-width:680px" role="img" aria-label="Four boxes in a circle: formulation, solution, validation and interpretation. Arrows lead from one to the next. An extra arrow goes from validation back to formulation."><rect x="1" y="1" width="558" height="272" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-cycle"><rect x="2" y="2" width="556" height="270" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-cycle)"><g></g><g class="ix-live"><g><path d="M212.0 52.0Q280.0 34.0 339.2 50.2" fill="none" stroke="#CDBFA9" stroke-width="3"></path><path d="M346.0 52.0L334.9 54.7L337.8 44.1Z" fill="#CDBFA9"></path></g><g><path d="M442.0 92.0Q458.0 138.0 444.4 175.4" fill="none" stroke="#CDBFA9" stroke-width="3"></path><path d="M442.0 182.0L440.2 170.7L450.6 174.5Z" fill="#CDBFA9"></path></g><g><path d="M346.0 220.0Q280.0 240.0 221.7 222.3" fill="none" stroke="#B4531C" stroke-width="4.5"></path><path d="M214.0 220.0L226.8 217.3L223.2 229.4Z" fill="#B4531C"></path></g><g><path d="M350.0 188.0Q268.0 158.0 218.3 93.5" fill="none" stroke="#CDBFA9" stroke-width="3"></path><path d="M214.0 88.0L224.5 92.6L215.8 99.3Z" fill="#CDBFA9"></path></g><rect x="28.0" y="26.0" width="180.0" height="62.0" fill="#FBF6EC" rx="14" stroke="#E7DED0" stroke-width="1.6"></rect><text x="118.0" y="54.0" text-anchor="middle" font-size="18" font-weight="600" fill="#7A1F2B">Formulation</text><text x="118.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F">make the model</text><rect x="352.0" y="26.0" width="180.0" height="62.0" fill="#FBF6EC" rx="14" stroke="#E7DED0" stroke-width="1.6"></rect><text x="442.0" y="54.0" text-anchor="middle" font-size="18" font-weight="600" fill="#7A1F2B">Solution</text><text x="442.0" y="74.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F">compute</text><rect x="352.0" y="186.0" width="180.0" height="62.0" fill="#FBF6EC" rx="14" stroke="#E7DED0" stroke-width="1.6"></rect><text x="442.0" y="214.0" text-anchor="middle" font-size="18" font-weight="600" fill="#7A1F2B">Validation</text><text x="442.0" y="234.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F">compare with reality</text><rect x="28.0" y="186.0" width="180.0" height="62.0" fill="#7A1F2B" rx="14" stroke="#7A1F2B" stroke-width="1.6"></rect><text x="118.0" y="214.0" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">Interpretation</text><text x="118.0" y="234.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F3E7C0">answer the question</text><text x="324.0" y="133.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">not good enough</text><text x="90.0" y="142.0" text-anchor="middle" font-size="19" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Round 2</text></g></g></svg></div>
+<figcaption>Two rounds of the modeling cycle for the canteen problem below. Move the slider to go through the steps.</figcaption>
+</figure>
+
+<h3>Round 1: a first model</h3>
+<p>Here is a real question: <b>“How long will I wait in the canteen line?”</b> We go through the four steps.</p>
+<div class="block example">
+<div class="block-title">Step 1: formulation</div>
+<div class="block-body">
+<ul>
+<li><b>Variables:</b> <span data-tex="n">n</span> is the number of people in front of you, and <span data-tex="T">T</span> is the waiting time in minutes.</li>
+<li><b>Assumptions:</b> there is one cashier, and every person needs about the same time.</li>
+<li><b>A measured number:</b> you watch the cashier for a while. One person takes about 1.2 minutes.</li>
+</ul>
+<p>So the first model is</p>
+<div class="math-display" data-tex-display="T = 1.2 \, n">T = 1.2 n</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Step 2: solution</div>
+<div class="block-body">
+<p>Here the solution is easy: put in a number. With 5 people in front of you, the model says <span data-tex="T = 1.2 \cdot 5 = 6">T = 1.2 · 5 = 6</span> minutes.</p>
+<p>In other models, this step needs the tools of this course: a system of equations (Lesson 5.1), a derivative (Lesson 7.4), a root (Lesson 14.4) or a simulation (Lesson 15.4).</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Step 3: validation</div>
+<div class="block-body">
+<p>On four days you count the people and use a stopwatch.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>People <span data-tex="n">n</span></th><th><span data-tex="2">2</span></th><th><span data-tex="5">5</span></th><th><span data-tex="8">8</span></th><th><span data-tex="10">10</span></th></tr></thead>
+<tbody>
+<tr><td>Measured (min)</td><td><span data-tex="3.3">3.3</span></td><td><span data-tex="6.7">6.7</span></td><td><span data-tex="10.5">10.5</span></td><td><span data-tex="12.7">12.7</span></td></tr>
+<tr><td>Model <span data-tex="1.2n">1.2n</span></td><td><span data-tex="2.4">2.4</span></td><td><span data-tex="6.0">6.0</span></td><td><span data-tex="9.6">9.6</span></td><td><span data-tex="12.0">12.0</span></td></tr>
+<tr><td>Measured − model</td><td><span data-tex="0.9">0.9</span></td><td><span data-tex="0.7">0.7</span></td><td><span data-tex="0.9">0.9</span></td><td><span data-tex="0.7">0.7</span></td></tr>
+</tbody>
+</table></div>
+<p>The model is not terrible. But look at the last row. <b>All</b> errors are positive, and they have almost the same size. Random errors would be sometimes positive and sometimes negative. So this is a message: the model has forgotten something.</p>
+</div>
+</div>
+
+<h3>Round 2: a better model</h3>
+<p>What takes about 0.8 minutes, no matter how many people there are? Your <b>own</b> order! You also have to pay and take your food. So we change the formulation and add a fixed time:</p>
+<div class="math-display" data-tex-display="T = 0.8 + 1.2 \, n">T = 0.8 + 1.2 n</div>
+<p>The number 0.8 is the mean of the four errors.</p>
+<div class="block">
+<div class="block-title">How good is a model? The mean absolute error</div>
+<div class="block-body">
+<p>For <span data-tex="m">m</span> measured values, take the size of each error and compute the mean:</p>
+<div class="math-display" data-tex-display="\text{MAE} = \frac{\lvert \text{error}_1 \rvert + \lvert \text{error}_2 \rvert + \ldots + \lvert \text{error}_m \rvert}{m}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">MAE</mtext><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><msub><mtext mathvariant="normal">error</mtext><mn>1</mn></msub><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msub><mtext mathvariant="normal">error</mtext><mn>2</mn></msub><mo stretchy="false" form="postfix">|</mo><mo>+</mo><mi>…</mi><mo>+</mo><mo stretchy="false" form="prefix">|</mo><msub><mtext mathvariant="normal">error</mtext><mi>m</mi></msub><mo stretchy="false" form="postfix">|</mo></mrow><mi>m</mi></mfrac></mrow></semantics></math></div>
+<p>The unit is the same as in your data. So you can read it as “on average, the model is wrong by so many minutes”.</p>
+<p><b>Why the absolute value?</b> Without it, positive and negative errors cancel, and a bad model can look perfect.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: compare the two models</div>
+<div class="block-body">
+<p><b>First model:</b> the errors are 0.9, 0.7, 0.9 and 0.7, so <span data-tex="\text{MAE} = \frac{3.2}{4} = 0.8"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">MAE</mtext><mo>=</mo><mfrac><mn>3.2</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.8</mn></mrow></semantics></math></span> minutes.</p>
+<p><b>Second model:</b> it gives 3.2, 6.8, 10.4 and 12.8. The errors are 0.1, −0.1, 0.1 and −0.1, so <span data-tex="\text{MAE} = \frac{0.4}{4} = 0.1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">MAE</mtext><mo>=</mo><mfrac><mn>0.4</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.1</mn></mrow></semantics></math></span> minutes.</p>
+<p>The second model is 8 times better on these data, and the signs are mixed now.</p>
+</div>
+</div>
+<figure class="ix" data-fig="queue">
+<div class="ix-static"><svg viewBox="0 0 500 345" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Four measured waiting times against the number of people in the line, and a straight line for the model. Short vertical bars show the errors."><rect x="1" y="1" width="498" height="343" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-queue"><rect x="2" y="2" width="496" height="341" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-queue)"><g><path d="M10.0 10V335M42.9 10V335M75.8 10V335M108.6 10V335M141.5 10V335M174.4 10V335M207.3 10V335M240.1 10V335M273.0 10V335M305.9 10V335M338.8 10V335M371.6 10V335M404.5 10V335M437.4 10V335M470.3 10V335M10 335.0H490M10 317.9H490M10 300.8H490M10 283.7H490M10 266.6H490M10 249.5H490M10 232.4H490M10 215.3H490M10 198.2H490M10 181.1H490M10 164.0H490M10 146.9H490M10 129.8H490M10 112.8H490M10 95.7H490M10 78.6H490M10 61.5H490M10 44.4H490M10 27.3H490M10 10.2H490" stroke="#F1E8DA"></path><path d="M10 300.8H490M42.9 10V335" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="108.6" y="315.8" text-anchor="middle">2</text><text x="174.4" y="315.8" text-anchor="middle">4</text><text x="240.1" y="315.8" text-anchor="middle">6</text><text x="305.9" y="315.8" text-anchor="middle">8</text><text x="371.6" y="315.8" text-anchor="middle">10</text><text x="437.4" y="315.8" text-anchor="middle">12</text><text x="36.9" y="219.3" text-anchor="end">5</text><text x="36.9" y="133.8" text-anchor="end">10</text><text x="36.9" y="48.4" text-anchor="end">15</text></g><text x="404.5" y="336.8" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">people in front of you</text><text x="88.9" y="28.9" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">minutes</text></g><g class="ix-live"><path d="M42.9 287.1L483.4 12.2" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M108.6 244.4L108.6 246.1" stroke="#B4531C" stroke-width="5" stroke-linecap="round" opacity="0.750"></path><path d="M207.3 186.3L207.3 184.6" stroke="#B4531C" stroke-width="5" stroke-linecap="round" opacity="0.750"></path><path d="M305.9 121.3L305.9 123.0" stroke="#B4531C" stroke-width="5" stroke-linecap="round" opacity="0.750"></path><path d="M371.6 83.7L371.6 82.0" stroke="#B4531C" stroke-width="5" stroke-linecap="round" opacity="0.750"></path><circle cx="108.6" cy="244.4" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="207.3" cy="186.3" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="305.9" cy="121.3" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="371.6" cy="83.7" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Move the line until it fits the four measured points. The orange bars are the errors.</figcaption>
+</figure>
+
+<h3>Use new data for the test</h3>
+<p>Wait a moment. We used the four days to <b>find</b> the number 0.8. So it is no surprise that the second model fits these days. A fair test needs data that the model has never seen.</p>
+<div class="block example">
+<div class="block-title">Worked example: two new days</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>People <span data-tex="n">n</span></th><th><span data-tex="4">4</span></th><th><span data-tex="12">12</span></th></tr></thead>
+<tbody>
+<tr><td>Measured (min)</td><td><span data-tex="5.7">5.7</span></td><td><span data-tex="15.1">15.1</span></td></tr>
+<tr><td>Model <span data-tex="0.8 + 1.2n">0.8 + 1.2n</span></td><td><span data-tex="5.6">5.6</span></td><td><span data-tex="15.2">15.2</span></td></tr>
+</tbody>
+</table></div>
+<p>The errors are 0.1 and −0.1. The model also works on new days. Now you can trust it more.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Step 4: interpretation</div>
+<div class="block-body">
+<p>You have 10 minutes before the next class. How long may the line be?</p>
+<div class="math-display" data-tex-display="0.8 + 1.2 \, n \le 10 \qquad n \le \frac{9.2}{1.2} \approx 7.67"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo>+</mo><mn>1.2</mn><mspace width="0.167em"></mspace><mi>n</mi><mo>≤</mo><mn>10</mn><mspace width="2.0em"></mspace><mi>n</mi><mo>≤</mo><mfrac><mn>9.2</mn><mn>1.2</mn></mfrac><mo>≈</mo><mn>7.67</mn></mrow></semantics></math></div>
+<p>The mathematics says 7.67, but people come in whole numbers. So the answer is: <b>“If there are at most 7 people in front of you, join the line.”</b></p>
+<p>And the limits: this is true for one cashier at normal speed. If a second cashier opens, you need a new model.</p>
+</div>
+</div>
+
+<h3>Three things that go wrong</h3>
+<div class="block alert">
+<div class="block-title">Do not leave the range of your data</div>
+<div class="block-body">
+<p>A puppy weighs 3 kg at the age of 2 months, and it gains 2 kg every month. A straight line describes this very well up to 6 months: <span data-tex="W = 3 + 2(t - 2)">W = 3 + 2(t − 2)</span>. At 6 months you get 11 kg.</p>
+<p>But what about a 5-year-old dog? With <span data-tex="t = 60">t = 60</span> the model says 119 kg! The dog stopped growing long ago, but the line did not. Using a model far outside the range of its data is called <b>extrapolation</b>, and it is dangerous.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Two different checks</div>
+<div class="block-body">
+<ul>
+<li><b>Did I solve the equations right?</b> This is a check of the solution. Look for mistakes in the algebra and in the code.</li>
+<li><b>Did I solve the right equations?</b> This is validation. Only real data can answer it.</li>
+</ul>
+<p>A program without any mistakes can still compute a model that is wrong.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Simple or complicated?</div>
+<div class="block-body">
+<p>You could always add more details: the day of the week, the menu, the mood of the cashier. But every detail needs data, and it makes the model harder to understand.</p>
+<p>So <b>start with the simplest model that could work</b>, and add a detail only when the validation asks for it. The statistician George Box said it like this: “All models are wrong, but some are useful.”</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Training is one step of the cycle</div>
+<div class="block-body">
+<p>Machine learning goes through the same four steps.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Step</th><th>In a machine learning project</th></tr></thead>
+<tbody>
+<tr><td>Formulation</td><td>choose the inputs, the output and the type of model</td></tr>
+<tr><td>Solution</td><td>training: the computer finds the weights that fit the data</td></tr>
+<tr><td>Validation</td><td>test the model on data that it has never seen</td></tr>
+<tr><td>Interpretation</td><td>decide if and where people can use it</td></tr>
+</tbody>
+</table></div>
+<p><b>Example:</b> an app predicts delivery times for food. On the data from the training, its mean absolute error is 2 minutes. On new orders, it is 9 minutes. So the app has memorized the old orders, but it has not learned how deliveries work. Without new data, nobody would have noticed. The answer is to go back to the formulation: use fewer details, or collect more data.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Formulation makes the model, solution computes, validation compares with reality, and interpretation answers the question."
+         data-explain="Assumptions belong to the formulation, and computing is the solution. Comparing with last year is validation. The advice in ordinary words is the interpretation.">
+      <div class="prompt"><b class="qn">1.</b> You want to know how many buses a school trip needs. Which step of the cycle is it?</div>
+      <div class="match">
+        <span>“We assume that 50 students fit into a bus.”</span>
+        <select data-answer="f" aria-label="Match for “We assume that 50 students fit into a bus.”"><option value="">Choose…</option><option value="f">formulation</option><option value="s">solution</option><option value="v">validation</option><option value="i">interpretation</option></select>
+        <span><span data-tex="\frac{180}{50} = 3.6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>180</mn><mn>50</mn></mfrac><mo>=</mo><mn>3.6</mn></mrow></semantics></math></span></span>
+        <select data-answer="s" aria-label="Match for 180/50 = 3.6"><option value="">Choose…</option><option value="f">formulation</option><option value="s">solution</option><option value="v">validation</option><option value="i">interpretation</option></select>
+        <span>“Last year, the same method gave the right number.”</span>
+        <select data-answer="v" aria-label="Match for “Last year, the same method gave the right number.”"><option value="">Choose…</option><option value="f">formulation</option><option value="s">solution</option><option value="v">validation</option><option value="i">interpretation</option></select>
+        <span>“So order 4 buses.”</span>
+        <select data-answer="i" aria-label="Match for “So order 4 buses.”"><option value="">Choose…</option><option value="f">formulation</option><option value="s">solution</option><option value="v">validation</option><option value="i">interpretation</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="8" data-hint="Put in 6 for $n$."
+         data-explain="$0.8 + 1.2 \cdot 6 = 0.8 + 7.2 = 8$.">
+      <div class="prompt"><b class="qn">2.</b> Use the second canteen model <span data-tex="T = 0.8 + 1.2n">T = 0.8 + 1.2n</span>. How many minutes do you wait with 6 people in front of you?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-hint="The errors are 2, −1 and 3. Take their sizes first."
+         data-explain="$\frac{2 + 1 + 3}{3} = 2$.">
+      <div class="prompt"><b class="qn">3.</b> A model predicts 10, 20 and 30. The measured values are 12, 19 and 33. What is the mean absolute error?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Think of the first canteen model."
+         data-explain="Random errors change their sign. Errors with a pattern show that a part of reality is missing in the model.">
+      <div class="prompt"><b class="qn">4.</b> All errors of your model are positive and have about the same size. What does this tell you?</div>
+      <label class="opt"><input type="radio" value="a"> The model is perfect.</label>
+      <label class="opt"><input type="radio" value="b"> The data are wrong.</label>
+      <label class="opt"><input type="radio" value="c"> The model misses something systematic, for example a fixed time.</label>
+      <label class="opt"><input type="radio" value="d"> You need more decimals.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="How did we find the number 0.8?"
+         data-explain="A fair test uses data that the model has never seen. The error on new data is often larger, and it is the honest one.">
+      <div class="prompt"><b class="qn">5.</b> Why do you test a model with new data?</div>
+      <label class="opt"><input type="radio" value="a"> New data are always more exact.</label>
+      <label class="opt"><input type="radio" value="b"> The model was fitted to the old data, so a good fit there does not prove much.</label>
+      <label class="opt"><input type="radio" value="c"> The old data are used up.</label>
+      <label class="opt"><input type="radio" value="d"> It makes the mean absolute error smaller.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="Solve $45 + 15k \le 200$. Then think about “full”."
+         data-explain="$k \le \frac{155}{15} \approx 10.33$, so 10 full kilometers. Rounding is a part of the interpretation.">
+      <div class="prompt"><b class="qn">6.</b> A taxi ride costs 45 pesos plus 15 pesos for each kilometer. You have 200 pesos. How many <b>full</b> kilometers can you go?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Does a sunflower grow like this in winter?"
+         data-explain="This is extrapolation. The model is good for June, and it says nothing about the rest of the year.">
+      <div class="prompt"><b class="qn">7.</b> A sunflower grows 5 cm per day in June. Your model says that it will be 18 meters high after one year. What went wrong?</div>
+      <label class="opt"><input type="radio" value="a"> The multiplication is wrong.</label>
+      <label class="opt"><input type="radio" value="b"> The model was used far outside the range of its data.</label>
+      <label class="opt"><input type="radio" value="c"> The mean absolute error is negative.</label>
+      <label class="opt"><input type="radio" value="d"> The model has too many details.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Go around the cycle with code: write the model as a function, measure its error, improve it, and test it on new data.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Round 1: the first model</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+people   = np.array([2, 5, 8, 10])
+measured = np.array([3.3, 6.7, 10.5, 12.7])     # minutes
+
+def model_1(n):
+    return 1.2 * n
+
+errors = measured - model_1(people)
+print("model: ", model_1(people))
+print("errors:", errors.round(2))
+print("mean absolute error:", round(np.abs(errors).mean(), 3))</textarea></div>
+    <p>All errors are positive. A pattern in the errors is a message from the data.</p>
+    <h4>2. Round 2: add a fixed time</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+people   = np.array([2, 5, 8, 10])
+measured = np.array([3.3, 6.7, 10.5, 12.7])
+
+fixed = (measured - 1.2 * people).mean()
+print("fixed time:", round(fixed, 2))
+
+def model_2(n):
+    return fixed + 1.2 * n
+
+errors = measured - model_2(people)
+print("errors:", errors.round(2))
+print("mean absolute error:", round(np.abs(errors).mean(), 3))
+
+# the fair test: two new days
+new_people, new_measured = np.array([4, 12]), np.array([5.7, 15.1])
+new_errors = new_measured - model_2(new_people)
+print("errors on new days:", new_errors.round(2))</textarea></div>
+    <p>The errors are small on the old days <b>and</b> on the new days. This is what you want to see.</p>
+    <h4>3. Look at the picture</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+people   = np.array([2, 5, 8, 10])
+measured = np.array([3.3, 6.7, 10.5, 12.7])
+n = np.linspace(0, 13, 50)
+
+plt.plot(n, 1.2 * n, "--", color="#C9A227", label="round 1")
+plt.plot(n, 0.8 + 1.2 * n, color="#7A1F2B", label="round 2")
+plt.plot(people, measured, "o", color="#2B2B2B", label="used for the fit")
+plt.plot([4, 12], [5.7, 15.1], "s", color="#B4531C", label="new days")
+plt.xlabel("people in front of you")
+plt.ylabel("minutes")
+plt.legend()
+plt.show()</textarea></div>
+    <p>A picture finds problems faster than a table. All points lie above the dashed line.</p>
+    <h4>4. Let the computer choose both numbers</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+people   = np.array([2, 5, 8, 10])
+measured = np.array([3.3, 6.7, 10.5, 12.7])
+
+best = None
+for a in np.arange(0, 2.01, 0.05):          # fixed time
+    for b in np.arange(0.5, 2.01, 0.05):    # time per person
+        mae = np.abs(measured - (a + b * people)).mean()
+        if best is None or mae &lt; best[0]:
+            best = (mae, a, b)
+
+mae, a, b = best
+print(f"best model: T = {a:.2f} + {b:.2f} n   MAE = {mae:.3f}")</textarea></div>
+    <p>The computer tries more than 1,000 models and keeps the best one. This is training in its simplest form. The fixed time is not exactly ours, but the error is the same. With only four points, several models are equally good.</p>
+    <h4>5. The puppy that never stops growing</h4>
+    <div class="py-cell"><textarea>def weight(t):                 # t = age in months
+    return 3 + 2 * (t - 2)
+
+for t in [2, 4, 6, 12, 60]:
+    note = "" if t &lt;= 6 else "   &lt;- outside the data!"
+    print(f"{t:3d} months: {weight(t):4d} kg{note}")</textarea></div>
+    <p>The function does not know where its data end. <b>You</b> must know it.</p>
+    <h4>Your turn</h4>
+    <p>A print shop gives you these times: 10 pages take 25 s, 20 pages take 41 s, and 40 pages take 69 s. The first model is <span data-tex="1.5">1.5</span> seconds per page. Replace each <code>None</code>: the <code>errors</code> of the first model (measured − model), the <code>fixed</code> time (the mean of these errors), and the mean absolute error <code>mae</code> of the second model <span data-tex="\text{fixed} + 1.5 \cdot \text{pages}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">fixed</mtext><mo>+</mo><mn>1.5</mn><mo>⋅</mo><mtext mathvariant="normal">pages</mtext></mrow></semantics></math></span>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+pages    = np.array([10, 20, 40])
+measured = np.array([25, 41, 69])
+
+errors = None      # measured - first model
+fixed = None       # mean of the errors
+mae = None         # mean absolute error of the second model
+
+print("errors:", errors)
+print("fixed: ", fixed)
+print("mae:   ", mae)</textarea><script type="text/plain" class="check">
+def _check():
+    import numpy as np
+    near = lambda u, v: u is not None and np.shape(u) == np.shape(v) and np.allclose(u, v)
+    if errors is not None and near(errors, np.array([-10, -11, -9])):
+        print("Hint: the signs are the wrong way round. Use measured - 1.5 * pages")
+        return
+    if not near(errors, np.array([10., 11., 9.])):
+        print("Hint: use measured - 1.5 * pages")
+        return
+    if not near(fixed, 10.0):
+        print("Hint: the errors are right. Now use errors.mean()")
+        return
+    if near(mae, 0.0):
+        print("Hint: without absolute values, the errors cancel. Use np.abs(...) before .mean()")
+        return
+    if not near(mae, 2 / 3):
+        print("Hint: use np.abs(measured - (fixed + 1.5 * pages)).mean()")
+        return
+    print("\u2713 Correct. The printer needs about 10 seconds to start. The error falls from 10 seconds to about 0.67 seconds.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 16 overview</a><a class="btn" href="lesson-16-2.html">16.2 Formulation</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

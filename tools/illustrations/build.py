@@ -926,6 +926,46 @@ def scenes():
           """.dr{animation:dr 7s ease-in infinite both}@keyframes dr{0%{opacity:0;transform:translateY(-90px)}7%,92%{opacity:1;transform:none}100%{opacity:0}}
 .die{transform-origin:334px 198px;transform:rotate(9deg);animation:di 6s ease-in-out infinite}@keyframes di{0%,100%{transform:rotate(9deg)}18%{transform:translateY(-52px) rotate(130deg)}34%,60%{transform:rotate(189deg)}78%{transform:translateY(-30px) rotate(280deg)}92%{transform:rotate(369deg)}}""", leaves=False)
 
+    # Week 16: a real city block on a table and its simple map; a marker walks around the cycle between them
+    houses = "".join(f'<path d="M{x} 152V{y}L{x+20} {y-20}L{x+40} {y}V152Z" fill="url(#{g})" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/><rect x="{x+13}" y="{y+12}" width="14" height="16" rx="3" fill="{CREAM}"/>' for x, y, g in ((52, 112, "gOrange"), (98, 88, "gRose"), (144, 116, "gGold")))
+    scene("week-16", f"""<rect x="34" y="42" width="166" height="122" rx="18" fill="{CREAM}"/>{houses}<path d="M44 154H190" stroke="{DEEP}" stroke-width="7" stroke-linecap="round"/>
+<rect x="222" y="138" width="166" height="122" rx="18" fill="{CREAM}"/><path d="M238 238V156M238 238H372" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/><path class="ln" pathLength="1" d="M246 228L364 166" stroke="{MAROON}" stroke-width="8" stroke-linecap="round"/><g fill="{ORANGE}" stroke="{CREAM}" stroke-width="3"><circle cx="266" cy="211" r="9"/><circle cx="302" cy="205" r="9"/><circle cx="336" cy="174" r="9"/></g>
+<path d="M222 76Q300 66 306 116" stroke="{GOLD_L}" stroke-width="10" stroke-linecap="round"/><path d="M288 108L307 134L324 106Z" fill="{GOLD_L}"/><path d="M200 230Q120 238 116 186" stroke="{PEACH}" stroke-width="10" stroke-linecap="round"/><path d="M98 194L115 168L134 194Z" fill="{PEACH}"/>
+<circle class="go" r="11" fill="{ROSE}" stroke="{CREAM}" stroke-width="4"/>""",
+          """.ln{stroke-dasharray:1;animation:ln 8s ease-in-out infinite both}@keyframes ln{0%,30%{stroke-dashoffset:1}50%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.go{transform:translate(222px,76px);animation:go 8s ease-in-out infinite}@keyframes go{0%,8%{transform:translate(222px,76px)}20%{transform:translate(286px,84px)}30%{transform:translate(306px,118px);opacity:1}34%,52%{transform:translate(306px,118px);opacity:0}56%,62%{transform:translate(200px,230px);opacity:1}76%{transform:translate(136px,220px)}86%,94%{transform:translate(116px,184px);opacity:1}100%{transform:translate(222px,76px);opacity:0}}""", leaves=False)
+
+    # 16.1: four stations on a ring, and a hand that visits one after the other
+    stops = "".join(f'<circle cx="{x}" cy="{y}" r="37" fill="{DEEP}"/><circle class="st" style="animation-delay:{i*2}s" cx="{x}" cy="{y}" r="30" fill="{CREAM}"/>' for i, (x, y) in enumerate(((210, 56), (308, 154), (210, 252), (112, 154))))
+    scene("lesson-16-1", f"""<circle cx="210" cy="154" r="98" stroke="{DEEP}" stroke-width="26"/><circle cx="210" cy="154" r="98" stroke="url(#gGold)" stroke-width="14"/>{stops}
+<g stroke="{MAROON}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M198 68L202 56L218 40L226 48L210 64Z"/><path d="M294 144H322M294 164H322"/><path d="M197 252L207 263L225 241"/><path d="M98 146Q98 138 106 138H120Q128 138 128 146V156Q128 164 120 164H112L103 173V164Q98 164 98 156Z"/></g>
+<g class="hand"><path d="M210 154V104" stroke="{ROSE}" stroke-width="10" stroke-linecap="round"/><path d="M196 110L210 90L224 110Z" fill="{ROSE}"/></g><circle cx="210" cy="154" r="15" fill="{ROSE}" stroke="{CREAM}" stroke-width="5"/>""",
+          """.hand{transform-origin:210px 154px;animation:hd 8s ease-in-out infinite}@keyframes hd{0%,16%{transform:none}25%,41%{transform:rotate(90deg)}50%,66%{transform:rotate(180deg)}75%,91%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+.st{animation:st 8s ease-in-out infinite}@keyframes st{0%,16%{fill:#F3D27A}25%,100%{fill:#FFFDF8}}""", leaves=False)
+
+    # 16.2: a baking tray with cookies and brownies, and the oven clock that limits them
+    cookies = "".join(f'<g class="ck" style="animation-delay:{i*.5:.1f}s"><circle cx="{84+54*(i % 3)}" cy="{122+56*(i // 3)}" r="22" fill="url(#gGold)" stroke="{DEEP}" stroke-width="4"/><g fill="{DEEP}"><circle cx="{77+54*(i % 3)}" cy="{116+56*(i // 3)}" r="3.6"/><circle cx="{91+54*(i % 3)}" cy="{119+56*(i // 3)}" r="3.6"/><circle cx="{83+54*(i % 3)}" cy="{131+56*(i // 3)}" r="3.6"/></g></g>' for i in range(3))
+    brownies = "".join(f'<g class="ck" style="animation-delay:{1.5+i*.5:.1f}s"><rect x="{64+54*i}" y="164" width="40" height="40" rx="7" fill="{RUST}" stroke="{DEEP}" stroke-width="4"/><path d="M{72+54*i} 176Q{84+54*i} 168 {96+54*i} 176" stroke="{PEACH}" stroke-width="5" stroke-linecap="round"/></g>' for i in range(3))
+    scene("lesson-16-2", f"""<rect x="34" y="82" width="208" height="144" rx="20" fill="{DEEP}"/><rect x="44" y="92" width="188" height="124" rx="13" fill="{CREAM}"/>{cookies}{brownies}<path d="M20 154H34M242 154H256" stroke="{DEEP}" stroke-width="16" stroke-linecap="round"/>
+<circle cx="326" cy="150" r="62" fill="{DEEP}"/><circle cx="326" cy="150" r="52" fill="{CREAM}"/><path d="M326 150V98A52 52 0 1 1 281 176Z" fill="{PEACH}"/><path d="M326 104V113M372 150H363M326 196V187M280 150H289" stroke="{MAROON}" stroke-width="5" stroke-linecap="round"/><path class="tick" d="M326 150V110" stroke="{MAROON}" stroke-width="8" stroke-linecap="round"/><circle cx="326" cy="150" r="8" fill="{DEEP}"/>""",
+          """.ck{animation:ck 8s ease-out infinite both}@keyframes ck{0%{opacity:0;transform:translateY(-30px)}7%,90%{opacity:1;transform:none}100%{opacity:0}}
+.tick{transform-origin:326px 150px;transform:rotate(240deg);animation:tc 8s linear infinite}@keyframes tc{0%{transform:none}70%,94%{transform:rotate(240deg)}100%{transform:rotate(360deg)}}""", leaves=False)
+
+    # 16.3: a mug of cocoa cools; the bars next to it shrink by the same factor
+    cool = "".join(f'<rect class="b" style="animation-delay:{i*.5:.1f}s" x="{226+27*i}" y="{250-150*.76**i:.0f}" width="20" height="{150*.76**i:.0f}" rx="5" fill="url(#{("gOrange", "gGold")[i % 2]})"/>' for i in range(6))
+    scene("lesson-16-3", f"""<g stroke="{CREAM}" stroke-width="9" stroke-linecap="round"><path class="sm" d="M84 108Q72 90 84 74T84 44"/><path class="sm s2" d="M118 108Q106 90 118 74T118 44"/><path class="sm s3" d="M152 108Q140 90 152 74T152 44"/></g>
+<path d="M176 156H188Q212 156 212 182T188 208H172" stroke="{DEEP}" stroke-width="16"/><path d="M52 126H184V214Q184 254 144 254H92Q52 254 52 214Z" fill="url(#gRose)" stroke="{DEEP}" stroke-width="7" stroke-linejoin="round"/><ellipse cx="118" cy="128" rx="64" ry="14" fill="{RUST}" stroke="{DEEP}" stroke-width="6"/><circle cx="104" cy="126" r="8" fill="{CREAM}"/><circle cx="128" cy="130" r="8" fill="{CREAM}"/><path d="M74 160V206Q74 226 88 232" stroke="{CREAM}" stroke-opacity=".6" stroke-width="8" stroke-linecap="round"/>
+<rect x="214" y="82" width="182" height="180" rx="16" fill="{CREAM}"/>{cool}<path d="M224 252H388" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/>""",
+          """.sm{animation:sm 4s ease-in-out infinite alternate}.s2{animation-delay:-1.3s}.s3{animation-delay:-2.6s}@keyframes sm{from{opacity:.25;transform:translateY(8px)}to{opacity:.9;transform:translateY(-4px)}}
+.b{transform-box:fill-box;transform-origin:bottom;animation:bb 8s ease-out infinite both}@keyframes bb{0%{transform:scaleY(0)}8%,90%{transform:none}100%{transform:scaleY(0)}}""", leaves=False)
+
+    # 16.4: a frog jumps between three lily pads
+    pads = "".join(f'<ellipse cx="{x}" cy="{y+7}" rx="52" ry="22" fill="{DEEP}"/><path d="M{x} {y}L{x+44} {y-9}A50 20 0 1 1 {x+26} {y-17}Z" fill="{c}"/>' for x, y, c in ((92, 218, GOLD), (328, 218, ORANGE), (210, 134, ROSE)))
+    scene("lesson-16-4", f"""<rect x="26" y="70" width="368" height="196" rx="26" fill="{PEACH}"/><path d="M52 160H92M326 132H368M180 244H238M66 104H110M300 98H330" stroke="{CREAM}" stroke-width="6" stroke-linecap="round"/>{pads}
+<g stroke="{MAROON}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"><path d="M104 188Q124 96 190 110"/><path d="M232 110Q300 96 318 188"/><path d="M286 206Q210 150 136 206"/></g>
+<g class="frog"><g transform="translate(92 204)"><ellipse cx="-17" cy="-2" rx="13" ry="8" fill="{DEEP}"/><ellipse cx="17" cy="-2" rx="13" ry="8" fill="{DEEP}"/><path d="M-22 -4Q-22 -34 0 -34T22 -4Q10 4 0 4T-22 -4Z" fill="{MAROON}"/><circle cx="-11" cy="-34" r="8" fill="{MAROON}"/><circle cx="11" cy="-34" r="8" fill="{MAROON}"/><path d="M-11 -9Q0 -1 11 -9" stroke="{GOLD_L}" stroke-width="4" stroke-linecap="round"/></g></g>""",
+          """.frog{animation:fr 9s ease-in-out infinite}@keyframes fr{0%,14%,100%{transform:none}20%{transform:translate(52px,-108px)}26%,42%{transform:translate(118px,-84px)}48%{transform:translate(190px,-108px)}54%,76%{transform:translate(236px,0)}84%{transform:translate(118px,-62px)}92%{transform:none}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -1004,6 +1044,9 @@ ICONS = {
     "trapezoid": "M3 20.500h18M4.500 20.500V13L10 7.500V20.500M10 7.500L15 9.500V20.500M15 9.500L19.500 5V20.500",
     "parabola": "M3 20.500h18M4 20.500V12Q12 -1 20 12V20.500M12 5.500v15",
     "raindrops": "M4 4h16v16H4zM4 4A16 16 0 0 1 20 20M8 9.500v.02M8 15.500v.02M12 13v.02M14 17v.02M16.500 7.500v.02",
+    "sheet": "M6 3.500h9l4 4v13H6zM15 3.500v4h4M9.500 12h6M9.500 16h6",
+    "steps": "M3 20.500h18M4.500 18v.02M8 13.500v.02M11.500 10.500v.02M15 8.700v.02M18.500 7.700v.02M3 6h18",
+    "markov": "M7 8.500a3.500 3.500 0 1 0 .01 0M17 8.500a3.500 3.500 0 1 0 .01 0M8 6Q12 2.500 16 6M16 18Q12 21.500 8 18M14 5.900l2 .1l.2-2M10 18.100l-2-.1l-.2 2",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

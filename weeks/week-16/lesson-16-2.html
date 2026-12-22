@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 16.2: From words to a formulation · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 16.2: From words to a formulation. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-16.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 16 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 16 pages">
+  <ol>
+    <li><a href="index.html">Week 16 overview</a></li>
+    <li><a href="lesson-16-1.html">16.1 The modeling cycle</a></li>
+    <li><a href="lesson-16-2.html" aria-current="page">16.2 Formulation</a></li>
+    <li><a href="lesson-16-3.html">16.3 Difference equations</a></li>
+    <li><a href="lesson-16-4.html">16.4 Markov chains</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 16 · Lesson 16.2</span>
+    <h1>From words to a formulation</h1>
+    <p class="lead">The hardest step comes before the mathematics: decide what matters. Four questions help you to turn a story into a clear problem.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-16-2.svg"><img class="art" src="../../assets/img/lesson-16-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Translate a real-world problem into variables, assumptions, an objective and constraints, and solve small cases.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week16-lesson16-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 16.2 video: From words to a formulation">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Four questions</h3>
+<p>Real problems do not come with an <span data-tex="x">x</span>. Somebody says: “We want to earn money for the school trip.” What now? Ask four questions.</p>
+<div class="block">
+<div class="block-title">The parts of a formulation</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>Question</th><th>Example: a bake sale</th></tr></thead>
+<tbody>
+<tr><td><b>Variables</b></td><td>What can we choose or what do we want to know?</td><td>the number of trays</td></tr>
+<tr><td><b>Assumptions</b></td><td>What do we take as true to keep it simple?</td><td>everything is sold</td></tr>
+<tr><td><b>Objective</b></td><td>What should be as large or as small as possible?</td><td>the profit</td></tr>
+<tr><td><b>Constraints</b></td><td>What limits our choice?</td><td>the oven is free for only 10 hours</td></tr>
+</tbody>
+</table></div>
+<p>The known numbers in the story, such as the price of a tray, are called <b>parameters</b>. You measure them or look them up.</p>
+<p>Not every model has an objective. The canteen model of Lesson 16.1 only predicts something. But when you must <b>decide</b> something, you need an objective and constraints.</p>
+</div>
+</div>
+
+<h3>Assumptions</h3>
+<p>An assumption makes the problem simpler. You cannot avoid assumptions, but you can <b>write them down</b>. Then others can check them, and you know what to change when the model fails.</p>
+<div class="block example">
+<div class="block-title">Worked example: how many pizzas?</div>
+<div class="block-body">
+<p>You order pizza for a party with 30 guests.</p>
+<ul>
+<li><b>Variable:</b> <span data-tex="p">p</span> is the number of pizzas.</li>
+<li><b>Parameters:</b> 30 guests, and a pizza has 8 slices.</li>
+<li><b>Assumption:</b> each guest eats 3 slices.</li>
+</ul>
+<div class="math-display" data-tex-display="p = \frac{30 \cdot 3}{8} = 11.25"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mrow><mn>30</mn><mo>⋅</mo><mn>3</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>11.25</mn></mrow></semantics></math></div>
+<p>You cannot order a quarter of a pizza, so round up: <b>12 pizzas</b>.</p>
+<p>Now change the assumption to 2.5 slices. You get <span data-tex="\frac{75}{8} \approx 9.4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>75</mn><mn>8</mn></mfrac><mo>≈</mo><mn>9.4</mn></mrow></semantics></math></span>, so 10 pizzas. This assumption is important, because it changes the order by 2 pizzas. So it is worth asking a few guests how hungry they are.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Check the units</div>
+<div class="block-body">
+<p>Both sides of an equation, and all the parts that you add, must have the <b>same unit</b>. In the pizza model:</p>
+<div class="math-display" data-tex-display="\text{guests} \cdot \frac{\text{slices}}{\text{guest}} \cdot \frac{\text{pizzas}}{\text{slice}} = \text{pizzas}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">guests</mtext><mo>⋅</mo><mfrac><mtext mathvariant="normal">slices</mtext><mtext mathvariant="normal">guest</mtext></mfrac><mo>⋅</mo><mfrac><mtext mathvariant="normal">pizzas</mtext><mtext mathvariant="normal">slice</mtext></mfrac><mo>=</mo><mtext mathvariant="normal">pizzas</mtext></mrow></semantics></math></div>
+<p>If you add minutes and people, or hours and minutes, the formulation is wrong. This check takes a few seconds and finds many mistakes.</p>
+</div>
+</div>
+
+<h3>One variable: the best ticket price</h3>
+<p>Your club shows a movie. A high price brings more money per ticket, but fewer people come. Which price is the best?</p>
+<div class="block example">
+<div class="block-title">Worked example: formulation</div>
+<div class="block-body">
+<ul>
+<li><b>Variable:</b> <span data-tex="p">p</span> is the ticket price in pesos.</li>
+<li><b>What you know:</b> last time, the price was 100 pesos, and 80 people came. A survey says that 10 pesos more means 5 people fewer.</li>
+<li><b>Assumption:</b> this is true for all prices, so the number of guests is a straight line:</li>
+</ul>
+<div class="math-display" data-tex-display="N(p) = 80 - 0.5(p - 100) = 130 - 0.5p">N(p) = 80 − 0.5(p − 100) = 130 − 0.5p</div>
+<ul>
+<li><b>Objective:</b> make the income <span data-tex="R">R</span> as large as possible:</li>
+</ul>
+<div class="math-display" data-tex-display="R(p) = p \cdot N(p) = 130p - 0.5p^2">R(p) = p · N(p) = 130p − 0.5p²</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: solution</div>
+<div class="block-body">
+<p>You know this kind of problem from Lesson 7.4. Set the derivative to zero:</p>
+<div class="math-display" data-tex-display="R&#x27;(p) = 130 - p = 0 \qquad p = 130">R&#x27;(p) = 130 − p = 0 p = 130</div>
+<p>The second derivative is <span data-tex="-1">−1</span>, so this is a maximum. With <span data-tex="p = 130">p = 130</span>, you get <span data-tex="N = 65">N = 65</span> guests and the income <span data-tex="130 \cdot 65 = 8450">130 · 65 = 8450</span> pesos.</p>
+<p><b>Now a constraint appears:</b> the room has only 60 seats. So you need</p>
+<div class="math-display" data-tex-display="130 - 0.5p \le 60 \qquad p \ge 140">130 − 0.5p ≤ 60 p ≥ 140</div>
+<p>The price 130 is not allowed any more. To the right of 130 the income falls, so take the smallest price that is allowed: <span data-tex="p = 140">p = 140</span>. Then the room is full, and the income is <span data-tex="140 \cdot 60 = 8400">140 · 60 = 8400</span> pesos.</p>
+</div>
+</div>
+<figure class="ix" data-fig="ticket">
+<div class="ix-static"><svg viewBox="0 0 500 284" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The income against the ticket price, a parabola that opens downward with its top at 130 pesos. A gray area on the left marks the prices for which too many people would come."><rect x="1" y="1" width="498" height="282" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-ticket"><rect x="2" y="2" width="496" height="280" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-ticket)"><g><path d="M64.0 232.0L480.0 232.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="236.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M64.0 187.0L480.0 187.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="191.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2,000</text><path d="M64.0 142.0L480.0 142.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="146.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4,000</text><path d="M64.0 97.0L480.0 97.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="101.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6,000</text><path d="M64.0 52.0L480.0 52.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="56.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">8,000</text><text x="64.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="144.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">50</text><text x="224.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">100</text><text x="304.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">150</text><text x="384.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><text x="464.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">250</text><text x="272.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">ticket price in pesos</text></g><g class="ix-live"><rect x="64.0" y="22.0" width="224.0" height="210.0" fill="#6E675F" fill-opacity=".16"></rect><path d="M64.0 232.0L480.0 232.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M64.0 232.0L70.4 220.5L76.8 209.3L83.2 198.5L89.6 188.1L96.0 178.0L102.4 168.3L108.8 158.9L115.2 149.9L121.6 141.3L128.0 133.0L134.4 125.1L140.8 117.5L147.2 110.3L153.6 103.5L160.0 97.0L166.4 90.9L172.8 85.1L179.2 79.7L185.6 74.7L192.0 70.0L198.4 65.7L204.8 61.7L211.2 58.1L217.6 54.9L224.0 52.0L230.4 49.5L236.8 47.3L243.2 45.5L249.6 44.1L256.0 43.0L262.4 42.3L268.8 41.9L275.2 41.9L281.6 42.3L288.0 43.0L294.4 44.1L300.8 45.5L307.2 47.3L313.6 49.5L320.0 52.0L326.4 54.9L332.8 58.1L339.2 61.7L345.6 65.7L352.0 70.0L358.4 74.7L364.8 79.7L371.2 85.1L377.6 90.9L384.0 97.0L390.4 103.5L396.8 110.3L403.2 117.5L409.6 125.1L416.0 133.0L422.4 141.3L428.8 149.9L435.2 158.9L441.6 168.3L448.0 178.0L454.4 188.1L460.8 198.5L467.2 209.3L473.6 220.5L480.0 232.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><text x="176.0" y="39.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">too many guests</text><path d="M288.0 232.0L288.0 43.0" stroke="#8F6F10" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="288.0" y="31.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">best</text><path d="M288.0 232.0L288.0 43.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"></path><circle cx="288.0" cy="43.0" r="7" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The income for each ticket price. In the gray area, more people would come than the room has seats.</figcaption>
+</figure>
+<p>Look at the result. The constraint costs you only 50 pesos. So it is not worth renting a larger room. Such a remark belongs to the interpretation, and it is often more useful than the number itself.</p>
+
+<h3>Two variables: the bake sale</h3>
+<p>Now you must choose two numbers at the same time.</p>
+<div class="block example">
+<div class="block-title">Worked example: formulation</div>
+<div class="block-body">
+<p>Your class bakes cookies and brownies for a sale.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Cookies, per tray</th><th>Brownies, per tray</th><th>Available</th></tr></thead>
+<tbody>
+<tr><td>Oven (hours)</td><td><span data-tex="1">1</span></td><td><span data-tex="2">2</span></td><td><span data-tex="10">10</span></td></tr>
+<tr><td>Flour (cups)</td><td><span data-tex="3">3</span></td><td><span data-tex="2">2</span></td><td><span data-tex="18">18</span></td></tr>
+<tr><td>Profit (pesos)</td><td><span data-tex="120">120</span></td><td><span data-tex="200">200</span></td><td></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>Variables:</b> <span data-tex="x">x</span> trays of cookies and <span data-tex="y">y</span> trays of brownies.</li>
+<li><b>Assumption:</b> you sell everything that you bake.</li>
+<li><b>Objective:</b> make the profit <span data-tex="P = 120x + 200y">P = 120x + 200y</span> as large as possible.</li>
+<li><b>Constraints:</b></li>
+</ul>
+<div class="math-display" data-tex-display="x + 2y \le 10 \qquad 3x + 2y \le 18 \qquad x \ge 0 \qquad y \ge 0">x + 2y ≤ 10 3x + 2y ≤ 18 x ≥ 0 y ≥ 0</div>
+<p>Also, <span data-tex="x">x</span> and <span data-tex="y">y</span> must be whole numbers.</p>
+</div>
+</div>
+<p>Do not forget <span data-tex="x \ge 0">x ≥ 0</span> and <span data-tex="y \ge 0">y ≥ 0</span>. For you it is clear that nobody can bake <span data-tex="-3">−3</span> trays. A computer does not know that.</p>
+<div class="block">
+<div class="block-title">Allowed or not?</div>
+<div class="block-body">
+<p>A choice that satisfies <b>all</b> constraints is called <b>feasible</b>. The best feasible choice is the solution.</p>
+<p><b>Example:</b> <span data-tex="(6, 2)">(6, 2)</span> needs <span data-tex="6 + 4 = 10">6 + 4 = 10</span> hours, and this is fine. But it needs <span data-tex="18 + 4 = 22">18 + 4 = 22</span> cups of flour, and this is too much. So <span data-tex="(6, 2)">(6, 2)</span> is not feasible.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: solution</div>
+<div class="block-body">
+<p>There are only a few whole numbers, so you can try all feasible pairs. These are the best ones:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Trays <span data-tex="(x, y)">(x, y)</span></th><th>Oven</th><th>Flour</th><th>Profit</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(4, 3)">(4, 3)</span></td><td><span data-tex="10">10</span></td><td><span data-tex="18">18</span></td><td><span data-tex="1080">1080</span></td></tr>
+<tr><td><span data-tex="(2, 4)">(2, 4)</span></td><td><span data-tex="10">10</span></td><td><span data-tex="14">14</span></td><td><span data-tex="1040">1040</span></td></tr>
+<tr><td><span data-tex="(0, 5)">(0, 5)</span></td><td><span data-tex="10">10</span></td><td><span data-tex="10">10</span></td><td><span data-tex="1000">1000</span></td></tr>
+<tr><td><span data-tex="(3, 3)">(3, 3)</span></td><td><span data-tex="9">9</span></td><td><span data-tex="15">15</span></td><td><span data-tex="960">960</span></td></tr>
+</tbody>
+</table></div>
+<p><b>Bake 4 trays of cookies and 3 trays of brownies.</b> The profit is 1080 pesos. The best choice uses all of the oven time and all of the flour. You can find this point with a system of equations: <span data-tex="x + 2y = 10">x + 2y = 10</span> and <span data-tex="3x + 2y = 18">3x + 2y = 18</span>.</p>
+</div>
+</div>
+<figure class="ix" data-fig="bakery">
+<div class="ix-static"><svg viewBox="0 0 480 324" style="display:block;margin:auto;max-width:600px" role="img" aria-label="A plane with trays of cookies on the horizontal axis and trays of brownies on the vertical axis. Two lines, one for the oven and one for the flour, cut off a shaded area of allowed choices. A dashed line joins the points with the same profit."><rect x="1" y="1" width="478" height="322" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-bakery"><rect x="2" y="2" width="476" height="320" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-bakery)"><g><path d="M44.6 10V314M94.1 10V314M143.5 10V314M193.0 10V314M242.5 10V314M291.9 10V314M341.4 10V314M390.9 10V314M440.3 10V314M10 277.5H470M10 236.9H470M10 196.4H470M10 155.8H470M10 115.3H470M10 74.7H470M10 34.1H470" stroke="#F1E8DA"></path><path d="M10 277.5H470M44.6 10V314" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="94.1" y="292.5" text-anchor="middle">1</text><text x="143.5" y="292.5" text-anchor="middle">2</text><text x="193.0" y="292.5" text-anchor="middle">3</text><text x="242.5" y="292.5" text-anchor="middle">4</text><text x="291.9" y="292.5" text-anchor="middle">5</text><text x="341.4" y="292.5" text-anchor="middle">6</text><text x="390.9" y="292.5" text-anchor="middle">7</text><text x="440.3" y="292.5" text-anchor="middle">8</text><text x="38.6" y="240.9" text-anchor="end">1</text><text x="38.6" y="200.4" text-anchor="end">2</text><text x="38.6" y="159.8" text-anchor="end">3</text><text x="38.6" y="119.3" text-anchor="end">4</text><text x="38.6" y="78.7" text-anchor="end">5</text><text x="38.6" y="38.1" text-anchor="end">6</text></g><path d="M44.6 277.5L341.4 277.5L242.5 155.8L44.6 74.7Z" fill="#C9A227" fill-opacity="0.2" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10.0 60.5L470.0 249.1" stroke="#7A1F2B" stroke-width="2.6" stroke-linecap="round"></path><path d="M371.1 314.0L123.8 9.8" stroke="#B4531C" stroke-width="2.6" stroke-linecap="round"></path><circle cx="44.6" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="44.6" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="44.6" cy="196.4" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="44.6" cy="155.8" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="44.6" cy="115.3" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="44.6" cy="74.7" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="94.1" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="94.1" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="94.1" cy="196.4" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="94.1" cy="155.8" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="94.1" cy="115.3" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="143.5" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="143.5" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="143.5" cy="196.4" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="143.5" cy="155.8" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="143.5" cy="115.3" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="193.0" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="193.0" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="193.0" cy="196.4" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="193.0" cy="155.8" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="196.4" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="155.8" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="291.9" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="291.9" cy="236.9" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="341.4" cy="277.5" r="3" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="410.6" y="203.4" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">oven</text><text x="165.2" y="31.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">flour</text><text x="415.6" y="313.5" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cookies</text><text x="78.6" y="27.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">brownies</text></g><g class="ix-live"><path d="M10.0 41.4L470.0 267.8" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"></path><circle cx="242.5" cy="155.8" r="8" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Every point is a choice. Drag the gold point, or use the sliders. In the shaded area, both constraints are satisfied.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">One objective is enough</div>
+<div class="block-body">
+<p>“We want the cheapest <b>and</b> the fastest <b>and</b> the prettiest solution.” No model can do that, because these wishes fight each other.</p>
+<p>Choose <b>one</b> objective, and turn the other wishes into constraints: “the cheapest solution that takes at most 3 days”.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The formulation sheet</div>
+<div class="block-body">
+<p>Write these lines before you compute anything. Your team will need this sheet for the modeling project.</p>
+<ul>
+<li><b>Question:</b> one sentence that ends with a question mark.</li>
+<li><b>Variables:</b> a letter, a meaning and a unit for each.</li>
+<li><b>Parameters:</b> the known numbers, and where you got them.</li>
+<li><b>Assumptions:</b> a list with a short reason for each.</li>
+<li><b>Objective:</b> as large or as small as possible, if you must decide something.</li>
+<li><b>Constraints:</b> as equations or inequalities.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">You get what you ask for</div>
+<div class="block-body">
+<p>Training an AI model is a problem with an objective, too. The variables are the weights, and the objective is to make the error small. The computer does <b>exactly</b> what the objective says, and not what you had in mind.</p>
+<p><b>Example:</b> a video app must choose which video to show.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Video</th><th>Minutes watched</th><th>People who liked it</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><span data-tex="10">10</span></td><td>30%</td></tr>
+<tr><td>B</td><td><span data-tex="6">6</span></td><td>90%</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>With the objective <b>“minutes watched”</b>, the app shows video A.</li>
+<li>With the objective <b>“minutes times the share of happy people”</b>, it compares <span data-tex="10 \cdot 0.3 = 3">10 · 0.3 = 3</span> with <span data-tex="6 \cdot 0.9 = 5.4">6 · 0.9 = 5.4</span>, and it shows video B.</li>
+</ul>
+<p>It is the same data and the same computer. Only the formulation is different. So when an AI system does something strange, ask first: what was its objective?</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Which one is the goal, which one is the limit, and which one is a known number?"
+         data-explain="You choose the hours for reading, so this is the variable. The number of pages should be large, so it is the objective. The 5 hours are the limit, and the 30 pages per hour are a known number.">
+      <div class="prompt"><b class="qn">1.</b> “I want to read as many pages as possible this week. I have 5 free hours, and I read 30 pages per hour.” Which part is it?</div>
+      <div class="match">
+        <span>the hours that you read</span>
+        <select data-answer="v" aria-label="Match for the hours that you read"><option value="">Choose…</option><option value="v">variable</option><option value="o">objective</option><option value="c">constraint</option><option value="p">parameter</option></select>
+        <span>the number of pages</span>
+        <select data-answer="o" aria-label="Match for the number of pages"><option value="">Choose…</option><option value="v">variable</option><option value="o">objective</option><option value="c">constraint</option><option value="p">parameter</option></select>
+        <span>at most 5 hours</span>
+        <select data-answer="c" aria-label="Match for at most 5 hours"><option value="">Choose…</option><option value="v">variable</option><option value="o">objective</option><option value="c">constraint</option><option value="p">parameter</option></select>
+        <span>30 pages per hour</span>
+        <select data-answer="p" aria-label="Match for 30 pages per hour"><option value="">Choose…</option><option value="v">variable</option><option value="o">objective</option><option value="c">constraint</option><option value="p">parameter</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-hint="Compute first. Then think about what you can really order."
+         data-explain="$\frac{45 \cdot 2}{8} = 11.25$. With 11 pizzas, two slices are missing, so order 12.">
+      <div class="prompt"><b class="qn">2.</b> 45 guests come to a party, and each one eats 2 slices of pizza. A pizza has 8 slices. How many pizzas do you order?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="100" data-hint="Set $R&#x27;(p) = 0$."
+         data-explain="$R&#x27;(p) = 200 - 2p = 0$ gives $p = 100$. The second derivative is $-2$, so it is a maximum.">
+      <div class="prompt"><b class="qn">3.</b> The income of a concert is <span data-tex="R(p) = 200p - p^2">R(p) = 200p − p²</span>. Which price <span data-tex="p">p</span> gives the largest income?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="120" data-hint="You need $200 - p \le 80$."
+         data-explain="The constraint gives $p \ge 120$. The income falls to the right of 100, so take the smallest price that is allowed: 120.">
+      <div class="prompt"><b class="qn">4.</b> In the same concert, <span data-tex="200 - p">200 − p</span> people come. The hall has 80 seats. Which price is the best now?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Test both inequalities for each pair, and also the signs."
+         data-explain="$2 + 4 = 6$ and $4 + 4 = 8$, so both are satisfied. The pair $(3, 3)$ gives $9 &gt; 8$, $(4, 1)$ gives $9 &gt; 8$, and $(-1, 5)$ has a negative number.">
+      <div class="prompt"><b class="qn">5.</b> Which pair is <b>feasible</b> for <span data-tex="x + y \le 6">x + y ≤ 6</span> and <span data-tex="2x + y \le 8">2x + y ≤ 8</span> with <span data-tex="x, y \ge 0">x, y ≥ 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(3, 3)">(3, 3)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(4, 1)">(4, 1)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(2, 4)">(2, 4)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(-1, 5)">(−1, 5)</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="920" data-hint="$P = 120x + 200y$"
+         data-explain="$120 \cdot 1 + 200 \cdot 4 = 920$. It is feasible (9 hours and 11 cups), but $(4, 3)$ is better.">
+      <div class="prompt"><b class="qn">6.</b> Use the bake sale: a tray of cookies brings 120 pesos and a tray of brownies 200 pesos. What is the profit of 1 tray of cookies and 4 trays of brownies?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="One objective, and the other wish becomes a constraint."
+         data-explain="The price is the objective, and the comfort is now a constraint that you can check.">
+      <div class="prompt"><b class="qn">7.</b> A friend says: “Find the cheapest and most comfortable hotel.” What is a good formulation?</div>
+      <label class="opt"><input type="radio" value="a"> Make the price and the comfort as large as possible.</label>
+      <label class="opt"><input type="radio" value="b"> Find the cheapest hotel with at least 4 stars.</label>
+      <label class="opt"><input type="radio" value="c"> There is no constraint.</label>
+      <label class="opt"><input type="radio" value="d"> Find a hotel with the average price.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Write the formulation as code. The computer can then try every possible choice, and you see how the best one changes.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. How important is an assumption?</h4>
+    <div class="py-cell"><textarea>from math import ceil
+
+guests, slices_per_pizza = 30, 8
+for slices_each in [2, 2.5, 3, 3.5, 4]:
+    exact = guests * slices_each / slices_per_pizza
+    print(f"{slices_each} slices each: {exact:5.2f} -&gt; order {ceil(exact)} pizzas")</textarea></div>
+    <p><code>ceil</code> always rounds up. Between 2 and 4 slices, the order goes from 8 to 15 pizzas. So this assumption needs a check.</p>
+    <h4>2. The best ticket price</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+seats = 60
+p = np.arange(0, 261)                 # prices in pesos
+guests = 130 - 0.5 * p
+income = p * guests
+
+print("without a constraint:", p[income.argmax()], "pesos, income", income.max())
+
+allowed = guests &lt;= seats             # True or False for every price
+best = p[allowed][income[allowed].argmax()]
+print("with", seats, "seats:     ", best, "pesos, income", income[p == best][0])</textarea></div>
+    <p><code>p[allowed]</code> keeps only the prices that satisfy the constraint. Change <code>seats</code> to 70. Now the constraint does not matter any more.</p>
+    <h4>3. The bake sale: try everything</h4>
+    <div class="py-cell"><textarea>best = (0, 0, 0)
+for x in range(0, 11):                # trays of cookies
+    for y in range(0, 11):            # trays of brownies
+        oven_ok  = x + 2 * y &lt;= 10
+        flour_ok = 3 * x + 2 * y &lt;= 18
+        if oven_ok and flour_ok:
+            profit = 120 * x + 200 * y
+            if profit &gt; best[0]:
+                best = (profit, x, y)
+
+print("best profit:", best[0])
+print("cookies:", best[1], " brownies:", best[2])</textarea></div>
+    <p>Every constraint is one line, and so is the objective. Now imagine that you may use the oven for 2 more hours. Change 10 to 12 and run the cell again.</p>
+    <h4>4. What is one more hour worth?</h4>
+    <div class="py-cell"><textarea>def best_profit(oven, flour):
+    profits = [120 * x + 200 * y
+               for x in range(20) for y in range(20)
+               if x + 2 * y &lt;= oven and 3 * x + 2 * y &lt;= flour]
+    return max(profits)
+
+print("now:               ", best_profit(10, 18))
+print("2 hours more:      ", best_profit(12, 18))
+print("2 cups more:       ", best_profit(10, 20))
+print("2 hours and 2 cups:", best_profit(12, 20))</textarea></div>
+    <p>Two more hours in the oven bring 160 pesos. Two more cups of flour bring nothing, because the oven is already full. With both, you gain 200 pesos. So ask for more oven time first.</p>
+    <h4>5. Two objectives, two winners</h4>
+    <div class="py-cell"><textarea>videos = {"A": (10, 0.30), "B": (6, 0.90), "C": (8, 0.60)}
+
+by_minutes = max(videos, key=lambda v: videos[v][0])
+by_happy   = max(videos, key=lambda v: videos[v][0] * videos[v][1])
+
+for name, (minutes, liked) in videos.items():
+    print(name, " minutes:", minutes, "  minutes x liked:", round(minutes * liked, 2))
+print("objective 1 shows video", by_minutes)
+print("objective 2 shows video", by_happy)</textarea></div>
+    <p>The data are the same. The objective decides which video wins.</p>
+    <h4>Your turn</h4>
+    <p>A class makes bracelets and keychains. A bracelet takes 2 hours of work and 1 meter of string, and it brings 50 pesos. A keychain takes 1 hour and 2 meters, and it brings 40 pesos. There are 12 hours and 12 meters. Replace each <code>None</code>: the two constraints and the <code>profit</code> for <code>x</code> bracelets and <code>y</code> keychains. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>best = None
+for x in range(13):            # bracelets
+    for y in range(13):        # keychains
+        time_ok = None         # at most 12 hours
+        string_ok = None       # at most 12 meters
+        profit = None          # objective in pesos
+
+        if time_ok and string_ok:
+            if best is None or profit &gt; best[0]:
+                best = (profit, x, y)
+
+print("best (profit, x, y):", best)</textarea><script type="text/plain" class="check">
+def _check():
+    if best is None:
+        print("Hint: replace all three None. The first one is 2 * x + y <= 12")
+        return
+    if best[0] is None:
+        print("Hint: the constraints are there. Now write the profit: 50 * x + 40 * y")
+        return
+    if tuple(best) == (360, 4, 4):
+        print("\u2713 Correct. Make 4 bracelets and 4 keychains for 360 pesos. All hours and all meters are used.")
+        return
+    p, u, v = best
+    if 2 * u + v > 12:
+        print("Hint: this choice needs", 2 * u + v, "hours. Check time_ok: 2 * x + y <= 12")
+    elif u + 2 * v > 12:
+        print("Hint: this choice needs", u + 2 * v, "meters. Check string_ok: x + 2 * y <= 12")
+    elif p != 50 * u + 40 * v:
+        print("Hint: the profit is 50 * x + 40 * y")
+    else:
+        print("Hint: there is a better choice. Use <= in both constraints, so that 12 is allowed.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-16-1.html">16.1 The modeling cycle</a><a class="btn" href="lesson-16-3.html">16.3 Difference equations</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

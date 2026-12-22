@@ -535,6 +535,7 @@ class Deck:
         arrow_w = Inches(0.7)
         bw = (w - arrow_w * (n - 1)) // n
         bh = Inches(1.9)
+        tsize = 28 if max(len(t) for _, t, _ in steps) <= 12 or n < 4 else 22  # long words must fit into narrow boxes
         for i, (head, title, cap) in enumerate(steps):
             bx = x + i * (bw + arrow_w)
             fill, c1, c2 = fills[i % len(fills)]
@@ -542,7 +543,7 @@ class Deck:
             tf = box.text_frame
             tf.word_wrap = True
             tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-            for j, (t, sz, col, b, it) in enumerate([(head, 16, c1, False, False), (title, 28, c2, True, False),
+            for j, (t, sz, col, b, it) in enumerate([(head, 16, c1, False, False), (title, tsize, c2, True, False),
                                                      (cap, 16, c1, False, True)]):
                 p = tf.paragraphs[0] if j == 0 else tf.add_paragraph()
                 p.alignment = PP_ALIGN.CENTER

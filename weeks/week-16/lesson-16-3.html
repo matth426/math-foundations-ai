@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 16.3: Difference equations · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 16.3: Difference equations. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-16.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 16 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 16 pages">
+  <ol>
+    <li><a href="index.html">Week 16 overview</a></li>
+    <li><a href="lesson-16-1.html">16.1 The modeling cycle</a></li>
+    <li><a href="lesson-16-2.html">16.2 Formulation</a></li>
+    <li><a href="lesson-16-3.html" aria-current="page">16.3 Difference equations</a></li>
+    <li><a href="lesson-16-4.html">16.4 Markov chains</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 16 · Lesson 16.3</span>
+    <h1>Difference equations</h1>
+    <p class="lead">Many things change step by step: every minute, every day, every month. One short rule for a single step tells you the whole future.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-16-3.svg"><img class="art" src="../../assets/img/lesson-16-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Model a changing system with a difference equation, compute its values, and find out where it settles.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week16-lesson16-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 16.3 video: Difference equations">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>One rule for one step</h3>
+<p>How many games will be borrowed from a game library in ten weeks? It is hard to answer this directly. But it is easy to say what happens in <b>one</b> week: some games come back, and some new ones go out.</p>
+<p>This is the idea of a <b>difference equation</b>. You describe one step, and then you repeat it.</p>
+<div class="block">
+<div class="block-title">Difference equation</div>
+<div class="block-body">
+<p>A <b>difference equation</b> is a rule that gives the next value from the present one. You need two things:</p>
+<ul>
+<li>the <b>rule</b>, for example <span data-tex="x_{n+1} = x_n + 200"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>200</mn></mrow></semantics></math></span></li>
+<li>the <b>starting value</b> <span data-tex="x_0">x₀</span></li>
+</ul>
+<p>Here <span data-tex="n">n</span> counts the steps, and <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span> is the value after <span data-tex="n">n</span> steps. Most models come from one simple sentence:</p>
+<div class="math-display" data-tex-display="\text{next value} = \text{present value} + \text{what comes in} - \text{what goes out}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">next value</mtext><mo>=</mo><mtext mathvariant="normal">present value</mtext><mo>+</mo><mtext mathvariant="normal">what comes in</mtext><mo>−</mo><mtext mathvariant="normal">what goes out</mtext></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: two simple rules</div>
+<div class="block-body">
+<p><b>Add the same number.</b> You have 1000 pesos and save 200 pesos every week:</p>
+<div class="math-display" data-tex-display="x_{n+1} = x_n + 200 \qquad x_n = 1000 + 200n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>200</mn><mspace width="2.0em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mn>1000</mn><mo>+</mo><mn>200</mn><mi>n</mi></mrow></semantics></math></div>
+<p>After 5 weeks you have <span data-tex="1000 + 200 \cdot 5 = 2000">1000 + 200 · 5 = 2000</span> pesos.</p>
+<p><b>Multiply by the same number.</b> A video has 500 views, and the number grows by 20% every day:</p>
+<div class="math-display" data-tex-display="x_{n+1} = 1.2 \, x_n \qquad x_n = 500 \cdot 1.2^n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1.2</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mspace width="2.0em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mn>500</mn><mo>⋅</mo><msup><mn>1.2</mn><mi>n</mi></msup></mrow></semantics></math></div>
+<p>After 5 days it has <span data-tex="500 \cdot 1.2^5 \approx 1244">500 · 1.2⁵ ≈ 1244</span> views.</p>
+</div>
+</div>
+<p>The rule on the left goes from step to step. The formula on the right jumps directly to step <span data-tex="n">n</span>. It is called a <b>solution</b> of the difference equation. For the video, you can use it with a logarithm (Lesson 3.2): <span data-tex="500 \cdot 1.2^n = 10{,}000">500 · 1.2ⁿ = 10,000</span> gives <span data-tex="n = \frac{\ln 20}{\ln 1.2} \approx 16.4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mo>ln</mo><mn>20</mn></mrow><mrow><mo>ln</mo><mn>1.2</mn></mrow></mfrac><mo>≈</mo><mn>16.4</mn></mrow></semantics></math></span>. So it takes 17 days to pass 10,000 views.</p>
+
+<h3>Some go, some come</h3>
+<p>The most useful rule does both: it multiplies and it adds.</p>
+<div class="block example">
+<div class="block-title">Worked example: the game library</div>
+<div class="block-body">
+<p>Every week, 30% of the borrowed games come back, and 60 other games are borrowed. In the beginning, 50 games are out. So 70% of the games stay out, and 60 are added:</p>
+<div class="math-display" data-tex-display="x_{n+1} = 0.7 \, x_n + 60 \qquad x_0 = 50"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.7</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>60</mn><mspace width="2.0em"></mspace><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>50</mn></mrow></semantics></math></div>
+<ul>
+<li><span data-tex="x_1 = 0.7 \cdot 50 + 60 = 95">x₁ = 0.7 · 50 + 60 = 95</span></li>
+<li><span data-tex="x_2 = 0.7 \cdot 95 + 60 = 126.5">x₂ = 0.7 · 95 + 60 = 126.5</span></li>
+<li><span data-tex="x_3 = 0.7 \cdot 126.5 + 60 = 148.55">x₃ = 0.7 · 126.5 + 60 = 148.55</span></li>
+</ul>
+<p>The number still grows, but the steps get smaller: 45, 31.5, 22.05. Where does it stop?</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The fixed point</div>
+<div class="block-body">
+<p>A value <span data-tex="x^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mo>∗</mo></msup></semantics></math></span> that does not change any more is called a <b>fixed point</b>. Put it into both sides of the rule <span data-tex="x_{n+1} = a \, x_n + b"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>b</mi></mrow></semantics></math></span> and solve:</p>
+<div class="math-display" data-tex-display="x^{\ast} = a \, x^{\ast} + b \qquad x^{\ast} = \frac{b}{1 - a} \qquad (a \ne 1)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msup><mi>x</mi><mo>∗</mo></msup><mo>+</mo><mi>b</mi><mspace width="2.0em"></mspace><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mi>b</mi><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>≠</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Example:</b> for the game library, <span data-tex="x^{\ast} = \frac{60}{1 - 0.7} = 200"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mn>60</mn><mrow><mn>1</mn><mo>−</mo><mn>0.7</mn></mrow></mfrac><mo>=</mo><mn>200</mn></mrow></semantics></math></span>. When 200 games are out, 60 come back and 60 go out. Everything is in balance.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the solution of the linear rule</div>
+<div class="block-body">
+<p>The difference equation <span data-tex="x_{n+1} = a \, x_n + b"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>b</mi></mrow></semantics></math></span> with <span data-tex="a \ne 1">a ≠ 1</span> has the solution</p>
+<div class="math-display" data-tex-display="x_n = x^{\ast} + a^n (x_0 - x^{\ast})"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><msup><mi>x</mi><mo>∗</mo></msup><mo>+</mo><msup><mi>a</mi><mi>n</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> subtract <span data-tex="x^{\ast} = a \, x^{\ast} + b"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msup><mi>x</mi><mo>∗</mo></msup><mo>+</mo><mi>b</mi></mrow></semantics></math></span> from the rule. The number <span data-tex="b">b</span> disappears:</p>
+<div class="math-display" data-tex-display="x_{n+1} - x^{\ast} = a \, (x_n - x^{\ast})"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msup><mi>x</mi><mo>∗</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>So in each step, the <b>distance</b> to the fixed point is multiplied by <span data-tex="a">a</span>. After <span data-tex="n">n</span> steps it is multiplied by <span data-tex="a^n">aⁿ</span>.</p>
+<p>If <span data-tex="\lvert a \rvert &lt; 1">| a | &lt; 1</span>, then <span data-tex="a^n">aⁿ</span> goes to 0, and <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span> <b>settles at the fixed point from every start</b>.</p>
+</div>
+</div>
+<figure class="ix" data-fig="steps">
+<div class="ix-static"><svg viewBox="0 0 500 292" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The values of a difference equation for the steps 0 to 20, joined by thin lines, and a dashed horizontal line at the fixed point."><rect x="1" y="1" width="498" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-steps"><rect x="2" y="2" width="496" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-steps)"><g><path d="M54.0 256.0L482.0 256.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="260.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−100</text><path d="M54.0 214.0L482.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="32.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M54.0 172.0L482.0 172.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="176.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">100</text><path d="M54.0 130.0L482.0 130.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="134.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M54.0 88.0L482.0 88.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="92.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">300</text><path d="M54.0 46.0L482.0 46.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="50.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">400</text><text x="58.0" y="274.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="160.5" y="274.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><text x="263.0" y="274.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="365.5" y="274.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><text x="468.0" y="274.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><text x="210.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step n</text></g><g class="ix-live"><path d="M54.0 130.0L482.0 130.0" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="440.0" y="121.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fixed point</text><path d="M58.0 193.0L78.5 174.1L99.0 160.9L119.5 151.6L140.0 145.1L160.5 140.6L181.0 137.4L201.5 135.2L222.0 133.6L242.5 132.5L263.0 131.8L283.5 131.2L304.0 130.9L324.5 130.6L345.0 130.4L365.5 130.3L386.0 130.2L406.5 130.1L427.0 130.1L447.5 130.1L468.0 130.1" fill="none" stroke="#7A1F2B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".6"></path><circle cx="58.0" cy="193.0" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="78.5" cy="174.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="99.0" cy="160.9" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="119.5" cy="151.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="140.0" cy="145.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="160.5" cy="140.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="181.0" cy="137.4" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="201.5" cy="135.2" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="222.0" cy="133.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="132.5" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="263.0" cy="131.8" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="283.5" cy="131.2" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="304.0" cy="130.9" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="324.5" cy="130.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="345.0" cy="130.4" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="365.5" cy="130.3" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="386.0" cy="130.2" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="406.5" cy="130.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="427.0" cy="130.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="447.5" cy="130.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="468.0" cy="130.1" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The gold points follow the rule <span data-tex="x_{n+1} = a \, x_n + b"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>b</mi></mrow></semantics></math></span>. The dashed line is the fixed point. Change <span data-tex="a">a</span> and watch how the points move.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">What the number a tells you</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="a">a</span></th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>between <span data-tex="0">0</span> and <span data-tex="1">1</span></td><td>settles at the fixed point, always from the same side</td></tr>
+<tr><td>between <span data-tex="-1">−1</span> and <span data-tex="0">0</span></td><td>settles, but jumps from one side to the other</td></tr>
+<tr><td><span data-tex="a = 1">a = 1</span></td><td>adds <span data-tex="b">b</span> in every step, with no end if <span data-tex="b \ne 0">b ≠ 0</span></td></tr>
+<tr><td>larger than <span data-tex="1">1</span></td><td>runs away from the fixed point, faster and faster</td></tr>
+<tr><td>smaller than <span data-tex="-1">−1</span></td><td>jumps from side to side, and the jumps grow</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: when can I drink my cocoa?</div>
+<div class="block-body">
+<p>A cup of cocoa has 85 °C, and the room has 25 °C. Every minute, the <b>difference</b> to the room becomes 10% smaller:</p>
+<div class="math-display" data-tex-display="T_{n+1} - 25 = 0.9 \, (T_n - 25) \qquad \text{so} \qquad T_{n+1} = 0.9 \, T_n + 2.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>25</mn><mo>=</mo><mn>0.9</mn><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>n</mi></msub><mo>−</mo><mn>25</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mtext mathvariant="normal">so</mtext><mspace width="2.0em"></mspace><msub><mi>T</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.9</mn><mspace width="0.167em"></mspace><msub><mi>T</mi><mi>n</mi></msub><mo>+</mo><mn>2.5</mn></mrow></semantics></math></div>
+<p>The fixed point is <span data-tex="\frac{2.5}{0.1} = 25"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2.5</mn><mn>0.1</mn></mfrac><mo>=</mo><mn>25</mn></mrow></semantics></math></span>, the temperature of the room. This makes sense. The solution is</p>
+<div class="math-display" data-tex-display="T_n = 25 + 60 \cdot 0.9^n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><mn>25</mn><mo>+</mo><mn>60</mn><mo>⋅</mo><msup><mn>0.9</mn><mi>n</mi></msup></mrow></semantics></math></div>
+<p>After 10 minutes the cocoa has <span data-tex="25 + 60 \cdot 0.9^{10} \approx 45.9">25 + 60 · 0.9¹⁰ ≈ 45.9</span> °C. You like it at 55 °C or less, so you need <span data-tex="0.9^n \le 0.5">0.9ⁿ ≤ 0.5</span>, and this gives <span data-tex="n \ge \frac{\ln 0.5}{\ln 0.9} \approx 6.6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mfrac><mrow><mo>ln</mo><mn>0.5</mn></mrow><mrow><mo>ln</mo><mn>0.9</mn></mrow></mfrac><mo>≈</mo><mn>6.6</mn></mrow></semantics></math></span>. <b>Wait 7 minutes.</b></p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: find the number from data</div>
+<div class="block-body">
+<p>Where does the 0.9 come from? From a thermometer! You measure 85, 79, 73.6 and 68.7 °C. Subtract the room temperature: 60, 54, 48.6 and 43.7. Now divide each number by the one before:</p>
+<div class="math-display" data-tex-display="\frac{54}{60} = 0.9 \qquad \frac{48.6}{54} = 0.9 \qquad \frac{43.7}{48.6} \approx 0.899"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>54</mn><mn>60</mn></mfrac><mo>=</mo><mn>0.9</mn><mspace width="2.0em"></mspace><mfrac><mn>48.6</mn><mn>54</mn></mfrac><mo>=</mo><mn>0.9</mn><mspace width="2.0em"></mspace><mfrac><mn>43.7</mn><mn>48.6</mn></mfrac><mo>≈</mo><mn>0.899</mn></mrow></semantics></math></div>
+<p>The quotients are almost equal. So the assumption “the same percentage in every minute” is good for this cup.</p>
+</div>
+</div>
+
+<h3>When there is a limit</h3>
+<p>The video cannot grow by 20% every day forever, because there are not enough people on Earth. Growth needs a brake.</p>
+<div class="block">
+<div class="block-title">Limited growth</div>
+<div class="block-body">
+<p>Let <span data-tex="K">K</span> be the largest possible value and <span data-tex="r">r</span> the growth rate in the beginning. The <b>logistic</b> rule is</p>
+<div class="math-display" data-tex-display="x_{n+1} = x_n + r \, x_n \left( 1 - \frac{x_n}{K} \right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mi>r</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>x</mi><mi>n</mi></msub><mi>K</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>Look at the bracket. If <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span> is small, it is almost 1, and the growth is fast. If <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span> is close to <span data-tex="K">K</span>, it is almost 0, and the growth stops. The fixed points are 0 and <span data-tex="K">K</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a funny video in a school</div>
+<div class="block-body">
+<p>A school has <span data-tex="K = 800">K = 800</span> students. Today 10 of them know a funny video, and the growth rate is <span data-tex="r = 0.6">r = 0.6</span> per day.</p>
+<div class="math-display" data-tex-display="x_1 = 10 + 0.6 \cdot 10 \cdot \left( 1 - \frac{10}{800} \right) = 10 + 6 \cdot 0.9875 \approx 15.9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mo>+</mo><mn>0.6</mn><mo>⋅</mo><mn>10</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>10</mn><mn>800</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn><mo>+</mo><mn>6</mn><mo>⋅</mo><mn>0.9875</mn><mo>≈</mo><mn>15.9</mn></mrow></semantics></math></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Day</th><th><span data-tex="0">0</span></th><th><span data-tex="4">4</span></th><th><span data-tex="8">8</span></th><th><span data-tex="12">12</span></th><th><span data-tex="15">15</span></th></tr></thead>
+<tbody>
+<tr><td>With the limit</td><td><span data-tex="10">10</span></td><td><span data-tex="63">63</span></td><td><span data-tex="318">318</span></td><td><span data-tex="726">726</span></td><td><span data-tex="794">794</span></td></tr>
+<tr><td>Without a limit</td><td><span data-tex="10">10</span></td><td><span data-tex="66">66</span></td><td><span data-tex="429">429</span></td><td><span data-tex="2815">2815</span></td><td><span data-tex="11{,}529">11,529</span></td></tr>
+</tbody>
+</table></div>
+<p>In the first days, the two models are almost the same. Later, only the first one makes sense. So you cannot see from the early data alone where the limit is.</p>
+</div>
+</div>
+<figure class="ix" data-fig="spread">
+<div class="ix-static"><svg viewBox="0 0 500 284" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The number of students who know a video, day by day. One curve grows faster at first and then flattens at 800. The other one, without a limit, leaves the picture."><rect x="1" y="1" width="498" height="282" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-spread"><rect x="2" y="2" width="496" height="280" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-spread)"><g><path d="M54.0 232.0L482.0 232.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="32.0" y="236.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M54.0 192.0L482.0 192.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="196.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M54.0 152.0L482.0 152.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="156.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M54.0 112.0L482.0 112.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">600</text><path d="M54.0 72.0L482.0 72.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="76.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">800</text><path d="M54.0 32.0L482.0 32.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="32.0" y="36.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1000</text><text x="58.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="160.5" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><text x="263.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="365.5" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><text x="468.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><text x="210.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">day</text><path d="M54.0 72.0L482.0 72.0" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="106.0" y="63.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">all 800 students</text></g><g class="ix-live"><path d="M58.0 230.0L78.5 228.8L99.0 226.9L119.5 223.8L140.0 218.9L160.5 211.0L181.0 198.4L201.5 178.3L222.0 146.1L242.5 94.6" fill="none" stroke="#C9A227" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"></path><circle cx="58.0" cy="230.0" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="78.5" cy="228.8" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="99.0" cy="226.9" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="119.5" cy="223.8" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="140.0" cy="218.9" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="160.5" cy="211.0" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="181.0" cy="198.4" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="201.5" cy="178.3" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="222.0" cy="146.1" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="242.5" cy="94.6" r="4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><path d="M58.0 230.0L78.5 228.8L99.0 226.9L119.5 224.0L140.0 219.4L160.5 212.5L181.0 202.2L201.5 187.7L222.0 168.5L242.5 145.5L263.0 121.6L283.5 101.1L304.0 86.8L324.5 78.7L345.0 74.9L365.5 73.2L386.0 72.5L406.5 72.2L427.0 72.1L447.5 72.0L468.0 72.0" fill="none" stroke="#7A1F2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="58.0" cy="230.0" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="78.5" cy="228.8" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="99.0" cy="226.9" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="119.5" cy="224.0" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="140.0" cy="219.4" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="160.5" cy="212.5" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="181.0" cy="202.2" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="201.5" cy="187.7" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="222.0" cy="168.5" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="242.5" cy="145.5" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="263.0" cy="121.6" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="283.5" cy="101.1" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="304.0" cy="86.8" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="324.5" cy="78.7" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="345.0" cy="74.9" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="365.5" cy="73.2" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="386.0" cy="72.5" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="406.5" cy="72.2" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="427.0" cy="72.1" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="447.5" cy="72.0" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="468.0" cy="72.0" r="4.6" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle></g></g></svg></div>
+<figcaption>The number of students who know the video, with the limit and without it. Each point is one day.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">A big step can break the model</div>
+<div class="block-body">
+<p>Set <span data-tex="r = 2.2">r = 2.2</span> in the figure. Now the values jump above 800, and then below, again and again. But more than 800 students do not exist. The mathematics is right, and the model is wrong: with such a fast growth, one step per day is too large. Always ask if a result is <b>possible</b> before you believe it.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">A moving average for a noisy curve</div>
+<div class="block-body">
+<p>When an AI model is trained, the program shows the error after every step. These numbers jump up and down, so it is hard to see if the training works. Many tools draw a smooth curve instead. They use a difference equation:</p>
+<div class="math-display" data-tex-display="m_{n+1} = 0.9 \, m_n + 0.1 \, x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.9</mn><mspace width="0.167em"></mspace><msub><mi>m</mi><mi>n</mi></msub><mo>+</mo><mn>0.1</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub></mrow></semantics></math></div>
+<p>Here <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span> is the newest number, and <span data-tex="m_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>n</mi></msub></semantics></math></span> is the smooth value. The new smooth value keeps 90% of the old one and takes 10% of the news. It is a <b>moving average</b> that needs to remember only one number.</p>
+<p><b>Example:</b> suppose that the error is always 5, and we start with <span data-tex="m_0 = 0">m₀ = 0</span>. Then <span data-tex="a = 0.9">a = 0.9</span> and <span data-tex="b = 0.5">b = 0.5</span>, so the fixed point is <span data-tex="\frac{0.5}{0.1} = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.5</mn><mn>0.1</mn></mfrac><mo>=</mo><mn>5</mn></mrow></semantics></math></span>. That is right! But the solution is <span data-tex="m_n = 5 - 5 \cdot 0.9^n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>n</mi></msub><mo>=</mo><mn>5</mn><mo>−</mo><mn>5</mn><mo>⋅</mo><msup><mn>0.9</mn><mi>n</mi></msup></mrow></semantics></math></span>. After 10 steps it is only about 3.26. So the smooth curve is too low in the beginning. Now that you know the solution, you can repair it: divide by <span data-tex="1 - 0.9^n">1 − 0.9ⁿ</span>, and you get exactly 5 in every step.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="11" data-hint="First compute $x_1 = 2 \cdot 5 - 3$."
+         data-explain="$x_1 = 7$ and $x_2 = 2 \cdot 7 - 3 = 11$.">
+      <div class="prompt"><b class="qn">1.</b> Take the rule <span data-tex="x_{n+1} = 2x_n - 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><mn>3</mn></mrow></semantics></math></span> with <span data-tex="x_0 = 5">x₀ = 5</span>. What is <span data-tex="x_2">x₂</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="How many percent of the fish stay?"
+         data-explain="80% of the fish stay, and 100 are added.">
+      <div class="prompt"><b class="qn">2.</b> A pond has 400 fish. Every year, 20% of the fish leave, and 100 new fish are added. Which rule is right?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="x_{n+1} = 0.2x_n + 100"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.2</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>100</mn></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="x_{n+1} = 0.8x_n + 100"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.8</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>100</mn></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="x_{n+1} = 1.2x_n + 100"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1.2</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>100</mn></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="x_{n+1} = x_n + 80"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>80</mn></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="500" data-hint="$x^{\ast} = \frac{b}{1 - a}$"
+         data-explain="$\frac{100}{1 - 0.8} = 500$. Check it: $0.8 \cdot 500 + 100 = 500$.">
+      <div class="prompt"><b class="qn">3.</b> What is the fixed point of <span data-tex="x_{n+1} = 0.8x_n + 100"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.8</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>100</mn></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Look at the size of $a$ and at its sign."
+         data-explain="For $\lvert a \rvert &lt; 1$ the values settle. A negative $a$ makes them jump from side to side. For $a &gt; 1$ they run away.">
+      <div class="prompt"><b class="qn">4.</b> What does <span data-tex="x_{n+1} = a \, x_n + 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>a</mi><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>10</mn></mrow></semantics></math></span> do for each <span data-tex="a">a</span>?</div>
+      <div class="match">
+        <span><span data-tex="a = 0.5">a = 0.5</span></span>
+        <select data-answer="s" aria-label="Match for a = 0.5"><option value="">Choose…</option><option value="s">settles from one side</option><option value="j">settles with jumps from side to side</option><option value="l">grows by 10 in every step</option><option value="g">runs away, faster and faster</option></select>
+        <span><span data-tex="a = -0.5">a = −0.5</span></span>
+        <select data-answer="j" aria-label="Match for a = −0.5"><option value="">Choose…</option><option value="s">settles from one side</option><option value="j">settles with jumps from side to side</option><option value="l">grows by 10 in every step</option><option value="g">runs away, faster and faster</option></select>
+        <span><span data-tex="a = 1">a = 1</span></span>
+        <select data-answer="l" aria-label="Match for a = 1"><option value="">Choose…</option><option value="s">settles from one side</option><option value="j">settles with jumps from side to side</option><option value="l">grows by 10 in every step</option><option value="g">runs away, faster and faster</option></select>
+        <span><span data-tex="a = 1.5">a = 1.5</span></span>
+        <select data-answer="g" aria-label="Match for a = 1.5"><option value="">Choose…</option><option value="s">settles from one side</option><option value="j">settles with jumps from side to side</option><option value="l">grows by 10 in every step</option><option value="g">runs away, faster and faster</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="28.75" data-tol="0.06" data-hint="The difference is 70 in the beginning. Then divide it by 2 three times."
+         data-explain="$20 + 70 \cdot 0.5^3 = 20 + 8.75 = 28.75$.">
+      <div class="prompt"><b class="qn">5.</b> A soup has 90 °C in a room with 20 °C. Every minute, the difference to the room becomes half as large. How warm is the soup after 3 minutes, in °C?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="28" data-hint="$20 + 0.5 \cdot 20 \cdot (1 - \frac{20}{100})$"
+         data-explain="$20 + 10 \cdot 0.8 = 28$.">
+      <div class="prompt"><b class="qn">6.</b> Use the logistic rule with <span data-tex="K = 100">K = 100</span> and <span data-tex="r = 0.5">r = 0.5</span>. The present value is 20. What is the next one?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="$1.05^{240}$ is about 122,000."
+         data-explain="A model with a constant percentage grows without a limit. In reality, there is always a limit.">
+      <div class="prompt"><b class="qn">7.</b> A club gets 5% more members every month. After 6 months, the model <span data-tex="x_{n+1} = 1.05x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1.05</mn><msub><mi>x</mi><mi>n</mi></msub></mrow></semantics></math></span> fits well. Why should you not use it for the next 20 years?</div>
+      <label class="opt"><input type="radio" value="a"> 1.05 is not a whole number.</label>
+      <label class="opt"><input type="radio" value="b"> The model has no starting value.</label>
+      <label class="opt"><input type="radio" value="c"> The growth will hit a limit, such as the number of people in the town.</label>
+      <label class="opt"><input type="radio" value="d"> A difference equation works only for 6 steps.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A difference equation is made for a loop: one line for the rule, repeated as often as you like.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The game library, week by week</h4>
+    <div class="py-cell"><textarea>x = 50                         # games that are out at the start
+for week in range(1, 13):
+    x = 0.7 * x + 60           # the rule
+    print(f"week {week:2d}: {x:6.1f}")
+
+print("fixed point:", round(60 / (1 - 0.7), 1))</textarea></div>
+    <p>Start with <code>x = 400</code> and run the cell again. The numbers now fall, but they settle at the same 200.</p>
+    <h4>2. Loop and formula</h4>
+    <div class="py-cell"><textarea>a, b, x0 = 0.9, 2.5, 85        # cocoa
+fixed = b / (1 - a)
+
+x = x0
+for n in range(1, 11):
+    x = a * x + b
+formula = fixed + a**10 * (x0 - fixed)
+print("loop:   ", round(x, 4))
+print("formula:", round(formula, 4))
+
+# first minute with at most 55 degrees
+x, n = x0, 0
+while x &gt; 55:
+    x = a * x + b
+    n = n + 1
+print("ready after", n, "minutes with", round(x, 1), "degrees")</textarea></div>
+    <p>Both ways give the same number. The <code>while</code> loop answers the question “when?” without a logarithm.</p>
+    <h4>3. With and without a limit</h4>
+    <div class="py-cell"><textarea>import matplotlib.pyplot as plt
+
+K, r = 800, 0.6
+limited, free = [10], [10]
+for day in range(15):
+    x = limited[-1]
+    limited.append(x + r * x * (1 - x / K))
+    free.append(free[-1] * (1 + r))
+
+plt.plot(limited, "o-", color="#7A1F2B", label="with a limit")
+plt.plot(free, "o--", color="#C9A227", label="without a limit")
+plt.axhline(K, color="#6E675F", linewidth=1)
+plt.ylim(0, 1000)
+plt.xlabel("day")
+plt.ylabel("students who know the video")
+plt.legend()
+plt.show()
+print("day 15 with a limit:", round(limited[15]))</textarea></div>
+    <p><code>limited[-1]</code> is the last value in the list. Change <code>r</code> to 2.2 and look at the jumps.</p>
+    <h4>4. Find a from measured data</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+measured = np.array([85, 79, 73.6, 68.7, 64.4, 60.4])   # cocoa, every minute
+room = 25
+difference = measured - room
+quotients = difference[1:] / difference[:-1]
+print("quotients:", quotients.round(3))
+
+a = quotients.mean()
+print("a =", round(a, 3))
+print("prediction for minute 20:", round(room + a**20 * difference[0], 1))</textarea></div>
+    <p><code>difference[1:]</code> leaves out the first number, and <code>difference[:-1]</code> leaves out the last one. The quotients are almost equal, so the model fits.</p>
+    <h4>5. A smooth curve for a noisy training</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(16)
+step = np.arange(200)
+error = 1 + 4 * 0.98**step + rng.normal(0, 0.5, 200)    # noisy numbers
+
+m, smooth = 0, []
+for n, x in enumerate(error, start=1):
+    m = 0.9 * m + 0.1 * x
+    smooth.append(m / (1 - 0.9**n))        # repair the low start
+
+plt.plot(step, error, color="#F0B086", linewidth=1, label="error")
+plt.plot(step, smooth, color="#7A1F2B", linewidth=2.5, label="moving average")
+plt.xlabel("step of the training")
+plt.legend()
+plt.show()</textarea></div>
+    <p>Write <code>smooth.append(m)</code> in the place of the longer line. Then you see the low start that comes from <span data-tex="m_0 = 0">m₀ = 0</span>.</p>
+    <h4>Your turn</h4>
+    <p>A phone has 20% battery when you plug it in. Every 10 minutes, the <b>missing</b> part becomes 20% smaller, so the rule is <span data-tex="x_{n+1} = 0.8 \, x_n + 20"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.8</mn><mspace width="0.167em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>20</mn></mrow></semantics></math></span> (in percent). Replace each <code>None</code>: the fixed point <code>fixed</code>, the value <code>x6</code> after 6 steps, and the smallest number of steps <code>n80</code> until the battery has at least 80%. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>a, b, x0 = 0.8, 20, 20
+
+fixed = None       # fixed point
+x6 = None          # value after 6 steps
+n80 = None         # first step with at least 80 %
+
+print("fixed point:", fixed)
+print("after 6 steps:", x6)
+print("80 % after", n80, "steps")</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v, t=1e-6: u is not None and abs(u - v) < t
+    if not near(fixed, 100):
+        print("Hint: the fixed point is b / (1 - a). The battery cannot have more than 100 percent.")
+        return
+    if near(x6, 100 - 80 * 0.8**5) or near(x6, 100 - 80 * 0.8**7):
+        print("Hint: count the steps again. x0 is the value after 0 steps.")
+        return
+    if not near(x6, 100 - 80 * 0.8**6, 0.006):
+        print("Hint: use fixed + a**6 * (x0 - fixed), or a loop with 6 steps.")
+        return
+    if n80 != 7:
+        print("Hint: x6 is right, and it is just below 80. So how many steps do you need?")
+        return
+    print("\u2713 Correct. After 7 steps, so 70 minutes, the battery has about 83 percent. The last part is always slow.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-16-2.html">16.2 Formulation</a><a class="btn" href="lesson-16-4.html">16.4 Markov chains</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
