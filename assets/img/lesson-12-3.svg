@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.ln{stroke-dasharray:1;animation:ln 8s linear infinite}@keyframes ln{0%{stroke-dashoffset:1}62%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.end{animation:en 8s ease-out infinite}@keyframes en{0%,60%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<rect x="24" y="266" width="372" height="9" rx="4.5" fill="#2E0910" fill-opacity="0.28"/><rect x="28" y="36" width="364" height="232" rx="22" fill="url(#gFrame)"/><rect x="43" y="51" width="334" height="202" rx="13" fill="#FFFDF8"/>
+<path d="M60 70Q104 128 210 137T360 142V156Q250 155 190 164T60 236Z" fill="#EBCB5B" fill-opacity=".38"/><path d="M60 149H362" stroke="#E0702A" stroke-width="4" stroke-dasharray="10 9"/><path d="M60 66V240H362" stroke="#4A111A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="ln" pathLength="1" d="M66 226L78 84L92 206L106 104L122 184L138 124L156 168L174 134L194 158L216 142L240 153L266 146L294 151L324 148L354 149" stroke="#7A1F2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle class="end" cx="354" cy="149" r="10" fill="#C9A227" stroke="#4A111A" stroke-width="4"/>
+</svg>

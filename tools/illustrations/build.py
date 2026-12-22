@@ -747,6 +747,55 @@ def scenes():
 <g class="sw"><path d="M270 70V240" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/><circle cx="270" cy="240" r="11" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="4"/></g>""",
           ".sw{animation:sw 8s ease-in-out infinite}@keyframes sw{0%,100%{transform:translateX(-190px)}50%,60%{transform:translateX(80px)}80%{transform:none}}", leaves=False)
 
+    # Week 12: a crowd, and a magnifying glass that looks at a small part of it
+    def head(x, y, c):
+        return f'<path d="M{x-15} {y+30}Q{x-15} {y+11} {x} {y+11}T{x+15} {y+30}Z" fill="{c}"/><circle cx="{x}" cy="{y}" r="9" fill="{c}"/>'
+    crowd = "".join(head(62 + 42 * i + 21 * (j % 2), 66 + 48 * j, (GOLD_L, PEACH, CREAM, ORANGE)[(i * 3 + j * 2) % 4]) for j in range(4) for i in range(8 - j % 2))
+    scene("week-12", f"""<g opacity=".85">{crowd}</g><g class="glass"><path d="M238 186L296 244" stroke="{DEEP}" stroke-width="24" stroke-linecap="round"/><path d="M244 192L294 242" stroke="url(#gGold)" stroke-width="13" stroke-linecap="round"/>
+<circle cx="194" cy="142" r="62" fill="{CREAM}" stroke="{DEEP}" stroke-width="17"/><circle cx="194" cy="142" r="62" stroke="{GOLD}" stroke-width="9"/><g transform="translate(194 136) scale(1.400)">{head(-17, -2, ORANGE)}{head(17, -2, GOLD)}{head(0, 6, MAROON)}</g><path d="M150 118Q157 102 172 95" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>""",
+          ".glass{animation:gl 9s ease-in-out infinite}@keyframes gl{0%,12%,100%{transform:none}30%,42%{transform:translate(-62px,-24px)}62%,76%{transform:translate(70px,14px)}}", leaves=False)
+
+    # 12.1: a pot of soup; a spoon stirs and takes a sample
+    bits = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.5:.1f}" fill="{c}"/>' for x, y, r, c in ((130, 146, 11, GOLD_L), (170, 158, 9, ROSE), (206, 141, 10, CREAM), (244, 157, 11, GOLD_L), (276, 145, 9, ROSE), (150, 138, 7, CREAM)))
+    steam = "".join(f'<path class="st" style="animation-delay:{i*.9:.1f}s" d="M{x} 112Q{x-14} 94 {x} 78T{x} 44" stroke="{CREAM}" stroke-width="7" stroke-linecap="round"/>' for i, x in enumerate((130, 172, 214)))
+    scene("lesson-12-1", f"""{steam}<path d="M82 176H52Q42 176 42 186V196Q42 206 52 206H84M326 176H356Q366 176 366 186V196Q366 206 356 206H324" stroke="{DEEP}" stroke-width="13" stroke-linecap="round"/>
+<path d="M80 148V224Q80 268 126 268H282Q328 268 328 224V148Z" fill="url(#gRose)"/><ellipse cx="204" cy="148" rx="124" ry="27" fill="{DEEP}"/><ellipse cx="204" cy="150" rx="110" ry="20" fill="{ORANGE}"/>{bits}
+<g class="spoon"><path d="M262 140L330 34" stroke="{DEEP}" stroke-width="16" stroke-linecap="round"/><path d="M262 140L330 34" stroke="{GOLD_L}" stroke-width="9" stroke-linecap="round"/><ellipse cx="252" cy="146" rx="28" ry="15" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="4"/><ellipse cx="252" cy="144" rx="19" ry="8" fill="{ORANGE}"/><circle cx="246" cy="143" r="4" fill="{CREAM}"/><circle cx="259" cy="145" r="4" fill="{ROSE}"/></g>
+<path d="M112 196V218Q112 240 134 242" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>""",
+          """.spoon{animation:so 8s ease-in-out infinite}@keyframes so{0%,100%{transform:none}10%{transform:translate(-44px,8px)}20%{transform:translate(-92px,0)}30%{transform:translate(-44px,-8px)}40%{transform:none}50%{transform:translate(-44px,8px)}60%{transform:translate(-20px,2px)}74%,88%{transform:translate(4px,-52px)}}
+.st{animation:st 4s ease-in-out infinite}@keyframes st{0%,100%{opacity:.15;transform:translateY(8px)}50%{opacity:.6;transform:translateY(-6px)}}""", leaves=False)
+
+    # 12.2: a target; every hit is one sample, scattered around the center
+    hits = "".join(f'<g class="hit" style="animation-delay:{i*.45:.2f}s"><circle cx="{x}" cy="{y}" r="10" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="4"/></g>' for i, (x, y) in enumerate(((186, 128), (236, 166), (206, 104), (178, 168), (228, 126), (212, 188), (254, 140), (198, 148))))
+    scene("lesson-12-2", f"""<path d="M150 226L122 270M270 226L298 270" stroke="{DEEP}" stroke-width="13" stroke-linecap="round"/><circle cx="210" cy="146" r="112" fill="{DEEP}"/><circle cx="210" cy="146" r="104" fill="{CREAM}"/><circle cx="210" cy="146" r="80" fill="{PEACH}"/><circle cx="210" cy="146" r="55" fill="{CREAM}"/><circle cx="210" cy="146" r="31" fill="url(#gRose)"/>{hits}""",
+          ".hit{transform-box:fill-box;transform-origin:center;animation:hi 7s ease-out infinite}@keyframes hi{0%,4%{opacity:0;transform:scale(3)}10%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}", leaves=False)
+
+    # 12.3: a running average jumps and then settles on the dashed line
+    settle = "M66 226L78 84L92 206L106 104L122 184L138 124L156 168L174 134L194 158L216 142L240 153L266 146L294 151L324 148L354 149"
+    scene("lesson-12-3", f"""<rect x="28" y="36" width="364" height="232" rx="22" fill="url(#gFrame)"/><rect x="43" y="51" width="334" height="202" rx="13" fill="{CREAM}"/>
+<path d="M60 70Q104 128 210 137T360 142V156Q250 155 190 164T60 236Z" fill="{GOLD_L}" fill-opacity=".38"/><path d="M60 149H362" stroke="{ORANGE}" stroke-width="4" stroke-dasharray="10 9"/><path d="M60 66V240H362" stroke="{DEEP}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="ln" pathLength="1" d="{settle}" stroke="{MAROON}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle class="end" cx="354" cy="149" r="10" fill="{GOLD}" stroke="{DEEP}" stroke-width="4"/>""",
+          """.ln{stroke-dasharray:1;animation:ln 8s linear infinite}@keyframes ln{0%{stroke-dashoffset:1}62%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.end{animation:en 8s ease-out infinite}@keyframes en{0%,60%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}""", leaves=False)
+
+    # 12.4: balls fall through rows of pegs and pile up as a bell
+    pegs = "".join(f'<circle cx="{210+(k-r/2)*34:g}" cy="{74+r*22}" r="4.500" fill="{DEEP}"/>' for r in range(5) for k in range(r + 1))
+    pile = "".join(f'<circle cx="{125+34*c}" cy="{240-15*j}" r="7" fill="{(GOLD, ORANGE, ROSE, ROSE, ORANGE, GOLD)[c]}"/>' for c, n in enumerate((1, 3, 5, 5, 3, 1)) for j in range(n))
+    walls = "".join(f'<path d="M{108+34*i} 172V248" stroke="{RUST}" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>' for i in range(7))
+    falls = "".join(f'<circle class="fb b{i}" cx="210" cy="56" r="7" fill="{c}"/>' for i, c in enumerate((MAROON, ORANGE, GOLD)))
+    steps = ((-1, 1, -1, 1, 1), (1, 1, -1, 1, -1), (-1, -1, 1, -1, 1))
+    drop = ""
+    for i, turns in enumerate(steps):
+        x, frames = 0, ["0%{transform:none;opacity:1}"]
+        for r, d in enumerate(turns):
+            x += 17 * d
+            frames.append(f"{12*(r+1)}%{{transform:translate({x}px,{22*(r+1)-2}px)}}")
+        frames.append(f"74%{{transform:translate({x}px,{184-15*[1, 3, 5, 5, 3, 1][sum(t > 0 for t in turns)]}px);opacity:1}}84%,100%{{transform:translate({x}px,{184-15*[1, 3, 5, 5, 3, 1][sum(t > 0 for t in turns)]}px);opacity:0}}")
+        drop += f".b{i}{{animation:b{i} 3.6s ease-in {i*1.2:.1f}s infinite both}}@keyframes b{i}{{{''.join(frames)}}}\n"
+    scene("lesson-12-4", f"""<rect x="76" y="26" width="268" height="244" rx="22" fill="url(#gFrame)"/><rect x="90" y="40" width="240" height="216" rx="13" fill="{CREAM}"/><path d="M186 40L200 56M234 40L220 56" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/>{pegs}{walls}{pile}<path d="M104 249H316" stroke="{DEEP}" stroke-width="5" stroke-linecap="round"/>{falls}
+<path d="M100 238C146 232 164 150 210 150S274 232 320 238" stroke="{MAROON}" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="1 9"/>""",
+          drop, leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -811,6 +860,8 @@ ICONS = {
     "bayes": "M4 8h13M13.500 4.500L17 8l-3.500 3.500M20 16H7M10.500 12.500L7 16l3.500 3.500",
     "tonumber": "M6 8.500a3.500 3.500 0 1 0 .01 0M11.500 12h4M13.500 9.500l2.500 2.500l-2.500 2.500M18 9q.3-2 2-2q1.800 0 1.800 1.900q0 1.600-3.800 7.600h4",
     "tries": "M5 5a2.500 2.500 0 1 0 .01 0M12 5a2.500 2.500 0 1 0 .01 0M19 5a2.500 2.500 0 1 0 .01 0M4 20h16M7 20v-4M12 20v-7M17 20v-3",
+    "sample": "M10 4a6 6 0 1 0 .01 0M14.500 14.500L20 20M8 9v.01M12 8.500v.01M10 12v.01",
+    "settle": "M3 12h18M3 19L5.500 5L8 17L10.500 8.500L13 14L15.500 11L18 12.500L21 12",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

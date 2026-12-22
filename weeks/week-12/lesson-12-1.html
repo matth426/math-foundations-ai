@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12.1: Populations and samples · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 12.1: Populations and samples. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-12.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 12 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 12 pages">
+  <ol>
+    <li><a href="index.html">Week 12 overview</a></li>
+    <li><a href="lesson-12-1.html" aria-current="page">12.1 Populations and samples</a></li>
+    <li><a href="lesson-12-2.html">12.2 Sampling variability</a></li>
+    <li><a href="lesson-12-3.html">12.3 Law of Large Numbers</a></li>
+    <li><a href="lesson-12-4.html">12.4 Central Limit Theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 12 · Lesson 12.1</span>
+    <h1>Populations and samples</h1>
+    <p class="lead">You want to know something about a large group, but you can only look at a small part of it. Learn how to choose that part, and what to compute from it.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-12-1.svg"><img class="art" src="../../assets/img/lesson-12-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Distinguish a population from a sample and a parameter from a statistic, and explain why samples should be random.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week12-lesson12-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 12.1 video: Populations and samples">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Learn about many from a few</h3>
+<p>You cook a large pot of soup. Is there enough salt? You do not eat the whole pot. You stir, take one spoon, and decide.</p>
+<p>Statistics works in the same way. In Week 11 you knew the distribution and asked what the data would look like. Now you turn the question around. You have some data, and you want to learn about the distribution it came from.</p>
+<div class="block">
+<div class="block-title">Population and sample</div>
+<div class="block-body">
+<ul>
+<li>The <b>population</b> is the whole group you want to know about. Its size is <span data-tex="N">N</span>, if you can count it.</li>
+<li>A <b>sample</b> is the part of the population that you really look at. Its size is <span data-tex="n">n</span>.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Question</th><th>Population</th><th>Sample</th></tr></thead>
+<tbody>
+<tr><td>How long do students travel to school?</td><td>all students of the school</td><td>50 students you ask</td></tr>
+<tr><td>Are the chips of a factory good?</td><td>all chips it makes</td><td>200 chips you test</td></tr>
+<tr><td>How often is a model right?</td><td>all photos it will ever see</td><td>1,000 test photos</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<p>Why not look at everybody? It often takes too long or costs too much. Sometimes the test destroys the object, as with the life of a battery. And in the last row, most of the population does not exist yet.</p>
+<div class="block">
+<div class="block-title">Parameter and statistic</div>
+<div class="block-body">
+<p>A <b>parameter</b> is a number that describes the population. It is fixed, but you usually do not know it.</p>
+<p>A <b>statistic</b> is a number that you compute from the sample. You know it, but another sample would give another number.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Parameter (population)</th><th>Statistic (sample)</th></tr></thead>
+<tbody>
+<tr><td>mean</td><td><span data-tex="\mu">μ</span></td><td><span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> (“x bar”)</td></tr>
+<tr><td>proportion</td><td><span data-tex="p">p</span></td><td><span data-tex="\hat{p}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover></semantics></math></span> (“p hat”)</td></tr>
+<tr><td>standard deviation</td><td><span data-tex="\sigma">σ</span></td><td><span data-tex="s">s</span></td></tr>
+</tbody>
+</table></div>
+<p>You use the statistic to <b>estimate</b> the parameter. <b>P</b>opulation goes with <b>p</b>arameter, and <b>s</b>ample with <b>s</b>tatistic.</p>
+</div>
+</div>
+<figure class="ix" data-fig="draw-sample">
+<div class="ix-static"><svg viewBox="0 0 500 292" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A population of 200 students as dots. Light dots live near, and gold dots live far away. The dots of a random sample are dark. Below, a time axis shows the population mean and the sample mean."><rect x="1" y="1" width="498" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-draw-sample"><rect x="2" y="2" width="496" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-draw-sample)"><g><path d="M32.0 236.0L468.0 236.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 236.0L40.0 240.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M145.0 236.0L145.0 240.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="145.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><path d="M250.0 236.0L250.0 240.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M355.0 236.0L355.0 240.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="355.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><path d="M460.0 236.0L460.0 240.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><text x="250.0" y="284.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">mean travel time in minutes</text></g><g class="ix-live"><circle cx="22.0" cy="20.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="46.0" cy="20.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="70.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="94.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="118.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="166.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="190.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="286.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="310.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="334.0" cy="20.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="358.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="20.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="20.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="22.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="70.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="94.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="142.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="190.0" cy="37.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="214.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="286.0" cy="37.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="310.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="334.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="37.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="37.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="478.0" cy="37.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="22.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="46.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="70.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="94.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="286.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="310.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="334.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="54.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="454.0" cy="54.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="478.0" cy="54.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="22.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="70.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="94.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="118.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="166.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="286.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="310.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="334.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="358.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="71.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="406.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="71.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="71.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="22.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="70.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="94.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="88.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="214.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="262.0" cy="88.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="286.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="310.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="334.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="406.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="454.0" cy="88.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="478.0" cy="88.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="22.0" cy="105.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="46.0" cy="105.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="70.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="94.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="238.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="286.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="310.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="334.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="358.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="382.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="105.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="430.0" cy="105.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="454.0" cy="105.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="105.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="22.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="70.0" cy="122.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="94.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="142.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="166.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="190.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="214.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="262.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="286.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="310.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="334.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="382.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="406.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="122.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="454.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="122.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="22.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="139.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="70.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="94.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="118.0" cy="139.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="139.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="286.0" cy="139.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="310.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="334.0" cy="139.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="358.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="139.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="430.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="139.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="22.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="46.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="70.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="94.0" cy="156.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="118.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="142.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="166.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="190.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="214.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="238.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="262.0" cy="156.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="286.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="310.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="334.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="382.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="478.0" cy="156.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="22.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="46.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="70.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="94.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="118.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="142.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="166.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="190.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="214.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="238.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="262.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="286.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="310.0" cy="173.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="334.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="358.0" cy="173.0" r="7.0" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.2"></circle><circle cx="382.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="406.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="430.0" cy="173.0" r="5.0" fill="#F0B086" fill-opacity=".6"></circle><circle cx="454.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><circle cx="478.0" cy="173.0" r="5.0" fill="#C9A227" fill-opacity=".6"></circle><path d="M270.5 214.0L270.5 240.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"></path><text x="270.5" y="207.0" text-anchor="middle" font-size="16" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ</text><path d="M296.7 238l-8 14h16z" fill="#7A1F2B"></path><text x="296.7" y="267.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x̄</text></g></g></svg></div>
+<figcaption>Each dot is one student of a school with 200 students. A random sample of 20 gives an estimate of the mean travel time.</figcaption>
+</figure>
+
+<h3>Compute the statistics</h3>
+<div class="block">
+<div class="block-title">Sample mean, sample variance, sample proportion</div>
+<div class="block-body">
+<p>For the values <span data-tex="x_1, x_2, \dots, x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></semantics></math></span> of a sample,</p>
+<div class="math-display" data-tex-display="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad s^2 = \frac{1}{n - 1}\sum_{i=1}^{n} (x_i - \bar{x})^2 \qquad s = \sqrt{s^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>x</mi><mi>i</mi></msub><mspace width="2.0em"></mspace><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><msqrt><msup><mi>s</mi><mn>2</mn></msup></msqrt></mrow></semantics></math></div>
+<p>If each value is only yes or no, count the successes:</p>
+<div class="math-display" data-tex-display="\hat{p} = \frac{\text{number of successes}}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mtext mathvariant="normal">number of successes</mtext><mi>n</mi></mfrac></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: five delivery times</div>
+<div class="block-body">
+<p>A shop looks at 5 of its deliveries. They took 4, 7, 5, 8 and 6 days.</p>
+<p><b>Mean:</b> <span data-tex="\bar{x} = \frac{4 + 7 + 5 + 8 + 6}{5} = \frac{30}{5} = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>4</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>6</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mfrac><mn>30</mn><mn>5</mn></mfrac><mo>=</mo><mn>6</mn></mrow></semantics></math></span> days.</p>
+<p><b>Spread:</b> subtract 6 from each value, square, and add.</p>
+<div class="math-display" data-tex-display="(-2)^2 + 1^2 + (-1)^2 + 2^2 + 0^2 = 4 + 1 + 1 + 4 + 0 = 10">(−2)² + 1² + (−1)² + 2² + 0² = 4 + 1 + 1 + 4 + 0 = 10</div>
+<div class="math-display" data-tex-display="s^2 = \frac{10}{5 - 1} = 2.5 \qquad s = \sqrt{2.5} \approx 1.58 \text{ days}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>10</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>2.5</mn><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><msqrt><mn>2.5</mn></msqrt><mo>≈</mo><mn>1.58</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> days</mtext></mrow></mrow></semantics></math></div>
+<p><b>Proportion:</b> 2 of the 5 deliveries took more than 6 days, so <span data-tex="\hat{p} = \frac{2}{5} = 0.4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.4</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Why divide by n − 1?</div>
+<div class="block-body">
+<p>The variance should use the distances from <span data-tex="\mu">μ</span>. But you do not know <span data-tex="\mu">μ</span>, so you use <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span>. The number <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> lies in the middle of <b>your</b> values, so it is closer to them than <span data-tex="\mu">μ</span> usually is. The squares come out a little too small.</p>
+<p>Dividing by <span data-tex="n - 1">n − 1</span> instead of <span data-tex="n">n</span> makes up for this exactly: on average over all possible random samples, <span data-tex="s^2">s²</span> is then equal to <span data-tex="\sigma^2">σ²</span>. For large <span data-tex="n">n</span> it makes almost no difference.</p>
+<p>In NumPy, write <code>x.std(ddof=1)</code>. Without <code>ddof=1</code>, NumPy divides by <span data-tex="n">n</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: a proportion is a mean</div>
+<div class="block-body">
+<p>Write 1 for each success and 0 for each failure. Then</p>
+<div class="math-display" data-tex-display="\hat{p} = \bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow></semantics></math></div>
+<p><b>Why:</b> the sum of the ones is the number of successes, and you divide it by <span data-tex="n">n</span>.</p>
+<p>So everything you learn about means this week is also true for proportions. In the population, such a value is a Bernoulli variable (Lesson 11.3) with the mean <span data-tex="p">p</span> and the variance <span data-tex="p(1 - p)">p(1 − p)</span>.</p>
+</div>
+</div>
+
+<h3>Choose the sample at random</h3>
+<p>The spoon of soup only works because you stir first. For people, photos or chips, “stirring” means to choose at random.</p>
+<div class="block">
+<div class="block-title">Random sample</div>
+<div class="block-body">
+<p>In a <b>simple random sample</b>, every group of <span data-tex="n">n</span> members of the population has the same chance to be chosen. Nobody picks them by hand, and nobody picks themselves.</p>
+<p>In formulas, we treat the values as random variables <span data-tex="X_1, X_2, \dots, X_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></semantics></math></span> that are</p>
+<ol>
+<li><b>independent</b>, and</li>
+<li>all have the <b>same distribution</b>, the one of the population.</li>
+</ol>
+<p>If you never choose a member twice, the values are not completely independent. But if the population is at least 20 times as large as the sample, you can ignore this.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: asking in the wrong place</div>
+<div class="block-body">
+<p>At a school, 60% of the students live near and need 10 minutes on average. The other 40% live far away and need 40 minutes on average. The population mean is</p>
+<div class="math-display" data-tex-display="\mu = 0.6 \cdot 10 + 0.4 \cdot 40 = 6 + 16 = 22 \text{ minutes}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.6</mn><mo>⋅</mo><mn>10</mn><mo>+</mo><mn>0.4</mn><mo>⋅</mo><mn>40</mn><mo>=</mo><mn>6</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>22</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow></semantics></math></div>
+<p>You ask 50 students in the dormitory next door. All of them live near, so you get about 10 minutes. Would 500 students from the dormitory be better? No. You would get the same wrong answer, only with more confidence.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Bias</div>
+<div class="block-body">
+<p>A way of sampling is <b>biased</b> if its results are too high or too low <b>on average</b>.</p>
+<ul>
+<li><b>Easy to reach:</b> you ask only the people who are near you.</li>
+<li><b>Volunteers:</b> only people with a strong opinion answer.</li>
+<li><b>Survivors:</b> you look only at what is still there, such as customers who have not left.</li>
+</ul>
+<p>A larger sample does <b>not</b> remove bias. Only a better way of choosing does.</p>
+</div>
+</div>
+<figure class="ix" data-fig="bias">
+<div class="ix-static"><svg viewBox="0 0 500 250" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Two rows of dots on a time axis. Each dot is the mean of one sample. The random samples lie around the population mean of 22 minutes. The samples from the dormitory lie at 10 minutes."><rect x="1" y="1" width="498" height="248" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-bias"><rect x="2" y="2" width="496" height="246" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-bias)"><g><rect x="12.0" y="14.0" width="476.0" height="88.0" fill="#FBF6EC" rx="8"></rect><rect x="12.0" y="112.0" width="476.0" height="88.0" fill="#FBF6EC" rx="8"></rect><path d="M32.0 212.0L468.0 212.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 212.0L40.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M145.0 212.0L145.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="145.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><path d="M250.0 212.0L250.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M355.0 212.0L355.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="355.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><path d="M460.0 212.0L460.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><path d="M271.0 14.0L271.0 212.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="271.0" y="29.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ = 22</text><text x="412.0" y="35.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">random samples</text><text x="412.0" y="133.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">dormitory only</text></g><g class="ix-live"><circle cx="270.2" cy="40.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="145.4" cy="138.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="264.6" cy="85.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="150.2" cy="183.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="261.6" cy="67.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="144.8" cy="165.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="251.9" cy="49.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="144.5" cy="147.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="281.3" cy="94.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="137.2" cy="192.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="269.5" cy="76.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="143.1" cy="174.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="293.1" cy="58.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="141.8" cy="156.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="307.7" cy="40.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="152.3" cy="138.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="268.5" cy="85.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="141.3" cy="183.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="250.5" cy="67.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="145.4" cy="165.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="288.8" cy="49.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="149.9" cy="147.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="291.0" cy="94.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="144.3" cy="192.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="292.9" cy="76.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="148.6" cy="174.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="265.2" cy="58.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="142.2" cy="156.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="291.8" cy="40.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="147.9" cy="138.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="283.5" cy="85.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="152.7" cy="183.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="279.4" cy="67.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="153.3" cy="165.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="284.4" cy="49.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="145.9" cy="147.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="241.7" cy="94.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="140.3" cy="192.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="267.5" cy="76.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="152.9" cy="174.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="282.2" cy="58.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="140.5" cy="156.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="248.6" cy="40.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="136.1" cy="138.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="299.8" cy="85.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="143.8" cy="183.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle><circle cx="274.9" cy="67.0" r="5.0" fill="#7A1F2B" fill-opacity=".75"></circle><circle cx="145.5" cy="165.0" r="5.0" fill="#C9A227" stroke="#8F6F10" fill-opacity=".8"></circle></g></g></svg></div>
+<figcaption>Choosing at random hits the target on average. Asking only students who live near always misses it, even with a large sample.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: who answers the survey?</div>
+<div class="block-body">
+<p>A shop has 1,000 customers: 800 are happy and 200 are not. It sends a survey to all of them. Unhappy people like to complain, so 50% of them answer, but only 10% of the happy ones do.</p>
+<ul>
+<li>Answers from happy customers: <span data-tex="800 \cdot 0.1 = 80">800 · 0.1 = 80</span>.</li>
+<li>Answers from unhappy customers: <span data-tex="200 \cdot 0.5 = 100">200 · 0.5 = 100</span>.</li>
+</ul>
+<p>The survey says <span data-tex="\hat{p} = \frac{80}{180} \approx 0.44"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>80</mn><mn>180</mn></mfrac><mo>≈</mo><mn>0.44</mn></mrow></semantics></math></span>. The truth is <span data-tex="p = 0.8">p = 0.8</span>. The shop asked <b>everybody</b>, and the result is still wrong, because the customers chose themselves.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Two different kinds of error</div>
+<div class="block-body">
+<ul>
+<li><b>Chance:</b> a random sample is never a perfect copy of the population. This error gets smaller when <span data-tex="n">n</span> grows. It is the topic of Lesson 12.2.</li>
+<li><b>Bias:</b> the sample comes from the wrong group. This error stays, no matter how large <span data-tex="n">n</span> is.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Training data is a sample</div>
+<div class="block-body">
+<p>A model learns from a sample and is then used on a population. Everything in this lesson applies to it.</p>
+<ul>
+<li>A photo model that has only seen pictures taken in daylight has learned from a biased sample. At night it can fail, even if it has seen a million photos.</li>
+<li>To find out how good a model is, you use <b>test data</b> that it has never seen. The share of right answers is a statistic <span data-tex="\hat{p}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover></semantics></math></span>. The parameter <span data-tex="p">p</span> is the accuracy on all future data.</li>
+<li>The test data must be a random sample of the data the model will meet later. If a model was tested only on easy photos, its score is too high.</li>
+</ul>
+<p>So when you read “95% accuracy”, ask first: on which sample?</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Which numbers belong to the whole city, and which to the households you looked at?"
+         data-explain="You want to know about all 90,000 households. You looked at 400 of them, and 210 liters comes from those 400. The mean of the whole city is fixed but unknown.">
+      <div class="prompt"><b class="qn">1.</b> A city has 90,000 households. You choose 400 of them at random and find that they use 210 liters of water per day on average. What is what?</div>
+      <div class="match">
+        <span>all 90,000 households</span>
+        <select data-answer="p" aria-label="Match for all 90,000 households"><option value="">Choose…</option><option value="r">parameter</option><option value="p">population</option><option value="s">sample</option><option value="t">statistic</option></select>
+        <span>the 400 chosen households</span>
+        <select data-answer="s" aria-label="Match for the 400 chosen households"><option value="">Choose…</option><option value="r">parameter</option><option value="p">population</option><option value="s">sample</option><option value="t">statistic</option></select>
+        <span>210 liters</span>
+        <select data-answer="t" aria-label="Match for 210 liters"><option value="">Choose…</option><option value="r">parameter</option><option value="p">population</option><option value="s">sample</option><option value="t">statistic</option></select>
+        <span>the mean use of all households in the city</span>
+        <select data-answer="r" aria-label="Match for the mean use of all households in the city"><option value="">Choose…</option><option value="r">parameter</option><option value="p">population</option><option value="s">sample</option><option value="t">statistic</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="Add the values and divide by $n$."
+         data-explain="$\frac{3 + 5 + 10 + 6}{4} = \frac{24}{4} = 6$.">
+      <div class="prompt"><b class="qn">2.</b> A sample has the values 3, 5, 10 and 6. What is <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="13" data-hint="The mean is 5. Divide by $n - 1$."
+         data-explain="$(-3)^2 + (-1)^2 + 4^2 = 26$, and $\frac{26}{3 - 1} = 13$.">
+      <div class="prompt"><b class="qn">3.</b> What is the sample variance <span data-tex="s^2">s²</span> of 2, 4 and 9?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.94" data-hint="Successes divided by the sample size."
+         data-explain="$\frac{235}{250} = 0.94$.">
+      <div class="prompt"><b class="qn">4.</b> You test 250 chips, and 235 of them work. What is <span data-tex="\hat{p}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover></semantics></math></span> for “the chip works”?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Who had a chance to be chosen?"
+         data-explain="Only here does every student have the same chance. The other samples are larger, but each one prefers a special group.">
+      <div class="prompt"><b class="qn">5.</b> You want to know how much time the students of a school spend online. Which sample is best?</div>
+      <label class="opt"><input type="radio" value="a"> 300 students who answer a link on social media</label>
+      <label class="opt"><input type="radio" value="b"> 40 students chosen at random from the list of all students</label>
+      <label class="opt"><input type="radio" value="c"> all 120 members of the computer club</label>
+      <label class="opt"><input type="radio" value="d"> the first 60 students who enter the library</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Think of the dormitory."
+         data-explain="The same group is asked again, only more often. A larger sample reduces the error by chance, but not the bias.">
+      <div class="prompt"><b class="qn">6.</b> A biased survey with 100 answers is repeated in the same way with 10,000 answers. What happens?</div>
+      <label class="opt"><input type="radio" value="a"> The bias gets smaller.</label>
+      <label class="opt"><input type="radio" value="b"> The bias disappears.</label>
+      <label class="opt"><input type="radio" value="c"> The bias stays about the same.</label>
+      <label class="opt"><input type="radio" value="d"> The sample becomes the population.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="29" data-hint="Weight each mean by the share of its group."
+         data-explain="$0.7 \cdot 20 + 0.3 \cdot 50 = 14 + 15 = 29$. A sample of phone users only would give about 20.">
+      <div class="prompt"><b class="qn">7.</b> 70% of the users of an app are on a phone and spend 20 minutes per day on average. The other 30% are on a computer and spend 50 minutes on average. What is the population mean in minutes?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>On a computer you can do something that is impossible in real life: build a whole population, take a sample, and compare the statistic with the true parameter.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A population and a sample</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(12)
+near = rng.normal(10, 3, size=6000)          # minutes, students who live near
+far = rng.normal(40, 6, size=4000)           # minutes, students who live far away
+population = np.concatenate([near, far])
+
+sample = rng.choice(population, size=50, replace=False)
+print("population size N:", len(population))
+print("parameter mu:     ", round(population.mean(), 2))
+print("statistic x bar:  ", round(sample.mean(), 2))</textarea></div>
+    <p>The sample has only 50 of the 10,000 students. Press Run again after you change the number 12 to another one: <span data-tex="\mu">μ</span> stays close to 22, and <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> moves around it.</p>
+    <h4>2. Mean, spread and proportion</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+x = np.array([4, 7, 5, 8, 6])
+n = len(x)
+
+mean = x.sum() / n
+s2 = np.sum((x - mean)**2) / (n - 1)
+print("by hand:", mean, s2, round(np.sqrt(s2), 3))
+print("NumPy:  ", x.mean(), x.var(ddof=1), round(x.std(ddof=1), 3))
+print("share above 6 days:", np.mean(x &gt; 6))</textarea></div>
+    <p><code>x &gt; 6</code> is a list of True and False. Python counts them as 1 and 0, so <code>np.mean</code> gives the proportion.</p>
+    <h4>3. Why n - 1?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(4)
+samples = rng.normal(70, 8, size=(100000, 5))     # 100,000 samples with n = 5
+
+print("true variance:       ", 8**2)
+print("divide by n:         ", round(samples.var(axis=1).mean(), 1))
+print("divide by n - 1:     ", round(samples.var(axis=1, ddof=1).mean(), 1))</textarea></div>
+    <p>Each row is one sample. Dividing by <span data-tex="n">n</span> is too small on average: about <span data-tex="64 \cdot \frac{4}{5} = 51.2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mo>⋅</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>=</mo><mn>51.2</mn></mrow></semantics></math></span>. Dividing by <span data-tex="n - 1">n − 1</span> is right on average.</p>
+    <h4>4. Random or easy to reach?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(7)
+near = rng.normal(10, 3, size=6000)
+far = rng.normal(40, 6, size=4000)
+population = np.concatenate([near, far])
+print("mu:", round(population.mean(), 1))
+
+for n in [20, 200, 2000]:
+    random = rng.choice(population, size=n, replace=False)
+    easy = rng.choice(near, size=n, replace=False)       # only the dormitory
+    print(f"n = {n:4d}   random: {random.mean():5.1f}   dormitory: {easy.mean():5.1f}")</textarea></div>
+    <p>The random samples come closer to <span data-tex="\mu">μ</span> when <span data-tex="n">n</span> grows. The dormitory stays at 10.</p>
+    <h4>5. Who answers the survey?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(2)
+happy = np.array([1] * 800 + [0] * 200)              # 1 = happy
+chance = np.where(happy == 1, 0.1, 0.5)              # chance to answer
+answers = happy[rng.random(1000) &lt; chance]
+
+print("truth:           ", happy.mean())
+print("number of answers:", len(answers))
+print("survey says:     ", round(answers.mean(), 2))
+picked = rng.choice(happy, size=len(answers), replace=False)
+print("random sample:   ", round(picked.mean(), 2))</textarea></div>
+    <p>Both samples have the same size. The difference comes only from <b>how</b> they were chosen.</p>
+    <h4>Your turn</h4>
+    <p>You test 8 batteries and write down how many hours each one lasts. Replace each <code>None</code>: the sample mean <code>xbar</code>, the sample standard deviation <code>s</code>, and the proportion <code>phat</code> of batteries that last more than 10 hours. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+x = np.array([9.5, 11.0, 8.0, 12.5, 10.5, 9.0, 13.0, 10.5])
+
+xbar = None     # sample mean
+s = None        # sample standard deviation
+phat = None     # proportion above 10 hours
+
+print("x bar:", xbar)
+print("s:    ", s)
+print("p hat:", phat)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(xbar, 10.5):
+        print("Hint: use x.mean()")
+        return
+    if near(s, 2.5**0.5):
+        print("Hint: this divides by n. For a sample, use x.std(ddof=1)")
+        return
+    if not near(s, (20/7)**0.5):
+        print("Hint: xbar is right. For s, use x.std(ddof=1)")
+        return
+    if not near(phat, 0.625):
+        print("Hint: both are right so far. The mean of x > 10 is the proportion.")
+        return
+    print("\u2713 Correct. The mean is 10.5 hours, s is about 1.69 hours, and 5 of the 8 batteries last more than 10 hours.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 12 overview</a><a class="btn" href="lesson-12-2.html">12.2 Sampling variability</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

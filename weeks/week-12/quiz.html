@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 12 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 12 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 12 pages">
+  <ol>
+    <li><a href="index.html">Week 12 overview</a></li>
+    <li><a href="lesson-12-1.html">12.1 Populations and samples</a></li>
+    <li><a href="lesson-12-2.html">12.2 Sampling variability</a></li>
+    <li><a href="lesson-12-3.html">12.3 Law of Large Numbers</a></li>
+    <li><a href="lesson-12-4.html">12.4 Central Limit Theorem</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 12 · Practice</span>
+    <h1>Week 12 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The population is the whole group you want to know about. The 250 customers are the sample.">
+      <div class="prompt"><b class="qn">1.</b> A company wants to know how satisfied its 8,000 customers are. It calls 250 of them, chosen at random. What is the population?</div>
+      <label class="opt"><input type="radio" value="a"> the 250 customers who are called</label>
+      <label class="opt"><input type="radio" value="b"> all 8,000 customers</label>
+      <label class="opt"><input type="radio" value="c"> the customers who are satisfied</label>
+      <label class="opt"><input type="radio" value="d"> the mean satisfaction</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-points="1"
+         data-explain="The mean is 4, and $(-3)^2 + 0^2 + 0^2 + 3^2 = 18$. Divide by $n - 1 = 3$: $s^2 = 6$.">
+      <div class="prompt"><b class="qn">2.</b> A sample has the values 1, 4, 4 and 7. What is the sample variance <span data-tex="s^2">s²</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="People with a strong opinion answer more often. A larger sample of volunteers has the same problem.">
+      <div class="prompt"><b class="qn">3.</b> A photo app asks its users for feedback, and 5,000 of them answer by their own choice. What is the main problem?</div>
+      <label class="opt"><input type="radio" value="a"> The sample is too small.</label>
+      <label class="opt"><input type="radio" value="b"> The sample can be biased, because the users chose themselves.</label>
+      <label class="opt"><input type="radio" value="c"> The population is too large.</label>
+      <label class="opt"><input type="radio" value="d"> <span>The statistic <span data-tex="\hat{p}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover></semantics></math></span> cannot be computed.</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="$\frac{18}{\sqrt{81}} = \frac{18}{9} = 2$.">
+      <div class="prompt"><b class="qn">4.</b> A population has <span data-tex="\sigma = 18">σ = 18</span>. What is the standard error of the mean of 81 values?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="450" data-points="1"
+         data-explain="The error must become 3 times smaller, so you need $3^2 = 9$ times as many values: $9 \cdot 50 = 450$.">
+      <div class="prompt"><b class="qn">5.</b> The standard error of a mean is 6 with <span data-tex="n = 50">n = 50</span>. How many values do you need for a standard error of 2?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.04" data-tol="0.0006" data-points="1"
+         data-explain="$\sqrt{\frac{0.2 \cdot 0.8}{100}} = \sqrt{0.0016} = 0.04$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="p = 0.2">p = 0.2</span> and <span data-tex="n = 100">n = 100</span>. What is the standard error of <span data-tex="\hat{p}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The law is about the mean of independent values with the same distribution. It does not change the next result, and it does not remove bias.">
+      <div class="prompt"><b class="qn">7.</b> What does the Law of Large Numbers say?</div>
+      <label class="opt"><input type="radio" value="a"> After many losses, a win becomes more likely.</label>
+      <label class="opt"><input type="radio" value="b"> <span>The mean of many independent values comes close to <span data-tex="\mu">μ</span>.</span></label>
+      <label class="opt"><input type="radio" value="c"> A large sample is always unbiased.</label>
+      <label class="opt"><input type="radio" value="d"> Large samples have a Normal distribution.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.55" data-points="1"
+         data-explain="You expect 90 heads in the 180 new flips. So the share is $\frac{20 + 90}{200} = 0.55$.">
+      <div class="prompt"><b class="qn">8.</b> The first 20 flips of a fair coin show 20 heads. You flip it 180 more times. What share of heads do you expect in all 200 flips?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="A large sample looks like its population. Only the means of many samples would look like a bell.">
+      <div class="prompt"><b class="qn">9.</b> Waiting times are very skewed. A program saves one million of them. What does their histogram look like?</div>
+      <label class="opt"><input type="radio" value="a"> a bell, because of the Central Limit Theorem</label>
+      <label class="opt"><input type="radio" value="b"> a bell, because of the Law of Large Numbers</label>
+      <label class="opt"><input type="radio" value="c"> skewed, like the population</label>
+      <label class="opt"><input type="radio" value="d"> flat</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="$\text{SE} = \frac{15}{6} = 2.5$, and $\frac{105 - 100}{2.5} = 2$.">
+      <div class="prompt"><b class="qn">10.</b> <span data-tex="\mu = 100">μ = 100</span>, <span data-tex="\sigma = 15">σ = 15</span> and <span data-tex="n = 36">n = 36</span>. What is the z-score of the sample mean 105?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.1587" data-tol="0.003" data-points="1"
+         data-explain="The sum has the mean 500 and the standard deviation $2 \cdot \sqrt{100} = 20$. So $z = \frac{520 - 500}{20} = 1$, and $1 - 0.8413 = 0.1587$.">
+      <div class="prompt"><b class="qn">11.</b> Files have a mean size of 5 MB with <span data-tex="\sigma = 2">σ = 2</span> MB. About how likely is it that 100 random files need more than 520 MB together? Use <span data-tex="\Phi(1) = 0.8413">Φ(1) = 0.8413</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="Each score has a standard error of about 0.04. A difference of 0.02 is well within that. A larger test is needed.">
+      <div class="prompt"><b class="qn">12.</b> A model gets 92% on 50 questions, and another one gets 90% on 50 other questions. What can you say?</div>
+      <label class="opt"><input type="radio" value="a"> The first model is better.</label>
+      <label class="opt"><input type="radio" value="b"> The second model is better.</label>
+      <label class="opt"><input type="radio" value="c"> Both models are exactly equally good.</label>
+      <label class="opt"><input type="radio" value="d"> The difference is smaller than the standard errors, so it can easily be chance.</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-12-4.html">12.4 Central Limit Theorem</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

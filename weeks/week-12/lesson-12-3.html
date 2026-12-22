@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12.3: The Law of Large Numbers · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 12.3: The Law of Large Numbers. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-12.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 12 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 12 pages">
+  <ol>
+    <li><a href="index.html">Week 12 overview</a></li>
+    <li><a href="lesson-12-1.html">12.1 Populations and samples</a></li>
+    <li><a href="lesson-12-2.html">12.2 Sampling variability</a></li>
+    <li><a href="lesson-12-3.html" aria-current="page">12.3 Law of Large Numbers</a></li>
+    <li><a href="lesson-12-4.html">12.4 Central Limit Theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 12 · Lesson 12.3</span>
+    <h1>The Law of Large Numbers</h1>
+    <p class="lead">One flip of a coin is unpredictable. The average of a million flips is not. Find out why, and what this law does not promise.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-12-3.svg"><img class="art" src="../../assets/img/lesson-12-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Explain the Law of Large Numbers through simulation, use it to estimate probabilities, and avoid the most common wrong conclusion.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week12-lesson12-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 12.3 video: The Law of Large Numbers">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Watch an average settle down</h3>
+<p>Roll a die again and again. After each roll, compute the average of all rolls so far.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Roll</th><th><span data-tex="1">1</span></th><th><span data-tex="2">2</span></th><th><span data-tex="3">3</span></th><th><span data-tex="4">4</span></th><th><span data-tex="5">5</span></th><th><span data-tex="6">6</span></th></tr></thead>
+<tbody>
+<tr><td>Result</td><td><span data-tex="6">6</span></td><td><span data-tex="2">2</span></td><td><span data-tex="5">5</span></td><td><span data-tex="1">1</span></td><td><span data-tex="4">4</span></td><td><span data-tex="6">6</span></td></tr>
+<tr><td>Average so far</td><td><span data-tex="6">6</span></td><td><span data-tex="4">4</span></td><td><span data-tex="4.33">4.33</span></td><td><span data-tex="3.5">3.5</span></td><td><span data-tex="3.6">3.6</span></td><td><span data-tex="4">4</span></td></tr>
+</tbody>
+</table></div>
+<p>At the beginning, the average jumps. A single roll can still change it a lot. After 1,000 rolls, one more roll changes almost nothing, and the average stays close to 3.5. This is the expected value of a die (Lesson 11.2).</p>
+<figure class="ix" data-fig="running">
+<div class="ix-static"><svg viewBox="0 0 500 270" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A line that shows the average after each of 1,000 tries. It jumps at the start and then stays close to the expected value, which is a dashed line."><rect x="1" y="1" width="498" height="268" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-running"><rect x="2" y="2" width="496" height="266" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-running)"><g><text x="254.0" y="263.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">number of tries</text></g><g class="ix-live"><path d="M46.0 220.0L476.0 220.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M46.0 180.8L476.0 180.8" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="184.8" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M46.0 141.6L476.0 141.6" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="145.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M46.0 102.4L476.0 102.4" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="106.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><path d="M46.0 63.2L476.0 63.2" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="67.2" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><path d="M46.0 24.0L476.0 24.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="28.0" y="28.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6</text><path d="M46.4 24.0L46.9 27.3L47.3 44.7L47.7 55.1L48.1 62.1L48.6 67.3L49.0 71.4L49.4 74.7L49.9 77.4L50.3 79.7L50.7 81.6L51.2 83.3L51.6 84.9L52.0 86.2L52.5 87.4L52.9 88.5L53.3 89.5L53.7 90.4L54.2 91.3L54.6 92.1L55.0 92.8L55.5 93.5L55.9 94.1L56.3 94.7L56.8 95.2L57.2 95.7L57.6 96.2L58.0 96.7L58.5 97.1L58.9 97.6L59.3 98.0L59.8 98.3L60.2 98.7L60.6 99.0L61.0 99.4L61.5 99.7L61.9 100.0L62.3 100.3L62.8 100.6L63.2 100.8L67.5 103.1L71.8 104.7L76.1 106.0L80.4 107.0L84.7 107.9L89.0 108.6L93.3 109.2L97.6 109.8L101.9 110.3L106.2 110.7L110.5 111.1L114.8 111.4L119.1 111.7L123.4 112.0L127.7 112.3L132.0 112.5L136.3 112.8L140.6 113.0L144.9 113.2L149.2 113.4L153.5 113.5L157.8 113.7L162.1 113.9L166.4 114.0L170.7 114.1L175.0 114.3L179.3 114.4L183.6 114.5L187.9 114.6L192.2 114.7L196.5 114.8L200.8 114.9L205.1 115.0L209.4 115.1L213.7 115.2L218.0 115.3L222.3 115.4L226.6 115.5L230.9 115.5L235.2 115.6L239.5 115.7L243.8 115.8L248.1 115.8L252.4 115.9L256.7 116.0L261.0 116.0L265.3 116.1L269.6 116.1L273.9 116.2L278.2 116.2L282.5 116.3L286.8 116.3L291.1 116.4L295.4 116.4L299.7 116.5L304.0 116.5L308.3 116.6L312.6 116.6L316.9 116.7L321.2 116.7L325.5 116.7L329.8 116.8L334.1 116.8L338.4 116.9L342.7 116.9L347.0 116.9L351.3 117.0L355.6 117.0L359.9 117.0L364.2 117.1L368.5 117.1L372.8 117.1L377.1 117.2L381.4 117.2L385.7 117.2L390.0 117.3L394.3 117.3L398.6 117.3L402.9 117.4L407.2 117.4L411.5 117.4L415.8 117.4L420.1 117.5L424.4 117.5L428.7 117.5L433.0 117.5L437.3 117.6L441.6 117.6L445.9 117.6L450.2 117.6L454.5 117.7L458.8 117.7L463.1 117.7L467.4 117.7L471.7 117.7L476.0 117.8L476.0 126.2L471.7 126.3L467.4 126.3L463.1 126.3L458.8 126.3L454.5 126.3L450.2 126.4L445.9 126.4L441.6 126.4L437.3 126.4L433.0 126.5L428.7 126.5L424.4 126.5L420.1 126.5L415.8 126.6L411.5 126.6L407.2 126.6L402.9 126.6L398.6 126.7L394.3 126.7L390.0 126.7L385.7 126.8L381.4 126.8L377.1 126.8L372.8 126.9L368.5 126.9L364.2 126.9L359.9 127.0L355.6 127.0L351.3 127.0L347.0 127.1L342.7 127.1L338.4 127.1L334.1 127.2L329.8 127.2L325.5 127.3L321.2 127.3L316.9 127.3L312.6 127.4L308.3 127.4L304.0 127.5L299.7 127.5L295.4 127.6L291.1 127.6L286.8 127.7L282.5 127.7L278.2 127.8L273.9 127.8L269.6 127.9L265.3 127.9L261.0 128.0L256.7 128.0L252.4 128.1L248.1 128.2L243.8 128.2L239.5 128.3L235.2 128.4L230.9 128.5L226.6 128.5L222.3 128.6L218.0 128.7L213.7 128.8L209.4 128.9L205.1 129.0L200.8 129.1L196.5 129.2L192.2 129.3L187.9 129.4L183.6 129.5L179.3 129.6L175.0 129.7L170.7 129.9L166.4 130.0L162.1 130.1L157.8 130.3L153.5 130.5L149.2 130.6L144.9 130.8L140.6 131.0L136.3 131.2L132.0 131.5L127.7 131.7L123.4 132.0L119.1 132.3L114.8 132.6L110.5 132.9L106.2 133.3L101.9 133.7L97.6 134.2L93.3 134.8L89.0 135.4L84.7 136.1L80.4 137.0L76.1 138.0L71.8 139.3L67.5 140.9L63.2 143.2L62.8 143.4L62.3 143.7L61.9 144.0L61.5 144.3L61.0 144.6L60.6 145.0L60.2 145.3L59.8 145.7L59.3 146.0L58.9 146.4L58.5 146.9L58.0 147.3L57.6 147.8L57.2 148.3L56.8 148.8L56.3 149.3L55.9 149.9L55.5 150.5L55.0 151.2L54.6 151.9L54.2 152.7L53.7 153.6L53.3 154.5L52.9 155.5L52.5 156.6L52.0 157.8L51.6 159.1L51.2 160.7L50.7 162.4L50.3 164.3L49.9 166.6L49.4 169.3L49.0 172.6L48.6 176.7L48.1 181.9L47.7 188.9L47.3 199.3L46.9 216.7L46.4 220.0Z" fill="#C9A227" fill-opacity=".2"></path><path d="M38.0 220.0L484.0 220.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M46.0 220.0L46.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M132.0 220.0L132.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="132.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M218.0 220.0L218.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="218.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M304.0 220.0L304.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="304.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">600</text><path d="M390.0 220.0L390.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="390.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">800</text><path d="M476.0 220.0L476.0 224.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="476.0" y="238.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1000</text><path d="M46.0 122.0L476.0 122.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"></path><path d="M46.4 24.0L46.9 63.2L47.3 89.3L47.7 82.8L48.1 102.4L48.6 95.9L49.0 113.6L49.4 117.1L49.9 119.8L50.3 129.8L50.7 120.2L51.2 118.7L51.6 123.5L52.0 130.4L52.5 136.4L52.9 129.3L53.3 132.4L53.7 135.1L54.2 135.4L54.6 139.6L55.0 139.7L55.5 141.6L55.9 141.6L56.3 143.2L56.8 144.7L57.2 141.6L57.6 141.6L58.0 140.2L58.5 143.0L58.9 139.0L59.3 140.3L59.8 140.4L60.2 142.8L60.6 145.1L61.0 143.8L61.5 142.7L61.9 141.6L62.3 139.5L62.8 139.6L63.2 141.6L63.6 138.7L64.1 140.7L64.5 142.5L64.9 140.7L65.3 142.5L65.8 142.5L66.2 140.8L66.6 139.2L67.1 137.6L67.5 136.1L67.9 137.8L68.4 135.6L68.8 135.7L69.2 136.5L69.7 135.9L70.1 137.4L70.5 138.2L70.9 138.9L71.4 140.3L71.8 138.3L72.2 138.4L72.7 136.5L73.1 137.9L73.5 139.2L74.0 137.4L74.4 138.0L74.8 136.3L75.2 135.3L75.7 136.5L76.1 135.4L76.5 135.5L77.0 136.2L77.4 134.6L77.8 135.8L78.3 135.9L78.7 135.4L79.1 136.0L79.5 134.6L80.0 133.7L80.4 133.3L80.8 132.4L81.3 132.5L81.7 131.2L82.1 130.9L82.5 130.5L83.0 130.2L83.4 129.4L83.8 130.0L84.3 131.0L84.7 131.6L85.1 130.4L85.6 130.9L86.0 131.1L86.4 131.6L86.8 130.5L87.3 130.6L87.7 131.5L88.1 132.4L88.6 132.1L89.0 132.2L89.4 131.9L89.9 132.0L90.3 132.8L90.7 133.3L91.2 133.8L91.6 132.7L92.0 132.1L92.4 132.2L92.9 132.2L93.3 131.6L93.7 131.7L94.2 131.4L94.6 131.9L95.0 132.0L95.4 132.4L95.9 133.2L96.3 132.2L96.7 131.6L97.2 132.4L97.6 132.1L98.0 131.9L98.5 132.0L98.9 131.1L99.3 131.2L99.8 130.6L100.2 129.8L100.6 130.2L101.0 130.3L101.5 131.0L101.9 130.4L102.3 129.6L102.8 129.1L103.2 129.2L103.6 128.4L104.0 127.7L104.5 127.2L104.9 127.6L105.3 128.0L105.8 127.5L106.2 127.9L106.6 128.3L107.1 128.9L107.5 128.4L107.9 127.7L108.3 127.5L108.8 127.1L109.2 126.4L109.6 126.2L110.1 125.6L110.5 125.1L110.9 125.8L111.4 125.9L111.8 126.5L112.2 126.8L112.7 126.9L113.1 127.0L113.5 126.6L113.9 126.7L114.4 127.1L114.8 127.4L115.2 127.5L115.7 126.8L116.1 126.9L116.5 127.0L117.0 127.3L117.4 127.4L117.8 127.8L118.2 127.8L118.7 128.1L119.1 128.7L119.5 128.1L120.0 128.6L120.4 129.1L120.8 129.0L121.3 129.1L121.7 128.9L122.1 129.2L122.5 129.0L123.0 129.6L123.4 129.4L123.8 129.0L124.3 128.7L124.7 128.1L125.1 128.6L125.5 128.0L126.0 128.1L126.4 128.2L126.8 128.5L127.3 128.5L127.7 128.2L128.1 128.5L128.6 128.5L129.0 128.8L129.4 128.9L129.8 128.5L130.3 128.8L130.7 128.3L131.1 128.1L131.6 128.6L132.0 128.3L132.4 128.5L133.3 127.9L134.2 128.0L135.0 128.5L135.9 128.5L136.7 127.9L137.6 127.2L138.4 126.6L139.3 127.0L140.2 127.1L141.0 126.9L141.9 126.8L142.8 126.8L143.6 126.7L144.5 127.0L145.3 127.7L146.2 127.5L147.1 127.6L147.9 127.0L148.8 127.3L149.6 127.3L150.5 126.4L151.3 125.9L152.2 125.9L153.1 125.9L153.9 126.5L154.8 126.3L155.6 126.2L156.5 125.6L157.4 125.7L158.2 125.8L159.1 125.1L159.9 124.9L160.8 124.6L161.7 124.7L162.5 124.7L163.4 124.8L164.3 124.1L165.1 124.5L166.0 123.8L166.8 124.2L167.7 123.7L168.6 124.0L169.4 124.3L170.3 124.2L171.1 124.5L172.0 124.5L172.8 124.6L173.7 124.3L174.6 124.2L175.4 124.1L176.3 123.7L177.2 123.3L178.0 123.2L178.9 123.5L179.7 123.6L180.6 123.3L181.4 123.4L182.3 123.2L183.2 123.2L184.0 123.4L184.9 124.0L185.8 124.2L186.6 124.3L187.5 124.4L188.3 124.3L189.2 124.2L190.1 124.0L190.9 124.4L191.8 123.9L192.6 124.2L193.5 124.2L194.3 124.1L195.2 124.0L196.1 123.9L196.9 123.3L197.8 122.8L198.7 123.2L199.5 123.3L200.4 123.0L201.2 123.4L202.1 123.1L202.9 123.1L203.8 123.1L204.7 123.2L205.5 123.2L206.4 122.9L207.3 123.3L208.1 122.8L209.0 122.9L209.8 122.8L210.7 122.9L211.6 122.4L212.4 122.2L213.3 121.9L214.1 122.3L215.0 121.8L215.8 121.9L216.7 121.7L217.6 121.6L218.4 121.5L219.3 121.3L220.2 121.4L221.0 121.3L221.9 121.8L222.7 121.6L223.6 121.6L224.4 121.4L225.3 121.6L226.2 121.6L227.0 121.6L227.9 121.3L228.8 121.5L229.6 121.7L230.5 121.5L231.3 121.8L232.2 122.0L233.0 122.3L233.9 122.8L234.8 122.5L235.6 122.6L236.5 122.6L237.3 122.6L238.2 122.4L239.1 122.4L239.9 122.2L240.8 122.5L241.7 122.8L242.5 123.1L243.4 123.2L244.2 123.1L245.1 123.1L245.9 123.4L246.8 123.6L247.7 123.5L248.5 123.4L249.4 123.5L250.3 123.3L251.1 123.5L252.0 123.6L252.8 123.5L253.7 123.4L254.5 123.4L255.4 123.1L256.3 123.1L257.1 123.1L258.0 122.8L258.9 122.9L259.7 122.9L260.6 122.7L261.4 122.9L262.3 122.7L263.1 122.7L264.0 122.3L264.9 122.5L265.7 122.6L266.6 122.6L267.4 122.3L268.3 122.1L269.2 122.1L270.0 122.1L270.9 121.7L271.8 121.5L272.6 121.7L273.5 122.0L274.3 121.7L275.2 121.7L276.0 121.7L276.9 122.0L277.8 121.9L278.6 122.3L279.5 122.1L280.4 121.9L281.2 121.8L282.1 121.8L282.9 121.9L283.8 121.7L284.6 121.9L285.5 121.7L286.4 121.8L287.2 121.8L288.1 121.8L288.9 121.7L289.8 121.9L290.7 121.8L291.5 122.0L292.4 122.1L293.3 122.3L294.1 122.2L295.0 122.2L295.8 122.2L296.7 122.4L297.5 122.5L298.4 122.7L299.3 122.9L300.1 122.7L301.0 122.7L301.9 122.5L302.7 122.4L303.6 122.6L304.4 122.7L305.3 122.7L306.1 122.9L307.0 123.3L307.9 123.4L308.7 123.3L309.6 123.0L310.4 122.9L311.3 122.8L312.2 123.0L313.0 122.7L313.9 122.5L314.8 122.7L315.6 122.5L316.5 122.4L317.3 122.5L318.2 122.5L319.1 122.3L319.9 122.4L320.8 122.6L321.6 122.5L322.5 122.6L323.4 122.5L324.2 122.4L325.1 122.4L325.9 122.5L326.8 122.5L327.6 122.5L328.5 122.5L329.4 122.5L330.2 122.8L331.1 122.7L331.9 122.7L332.8 122.6L333.7 122.3L334.5 122.5L335.4 122.6L336.3 122.5L337.1 122.6L338.0 122.4L338.8 122.2L339.7 122.4L340.6 122.5L341.4 122.8L342.3 122.5L343.1 122.5L344.0 122.6L344.9 122.5L345.7 122.7L346.6 122.8L347.4 122.6L348.3 122.8L349.1 122.8L350.0 123.0L350.9 123.3L351.7 123.2L352.6 123.2L353.4 123.3L354.3 123.4L355.2 123.3L356.0 123.2L356.9 123.2L357.8 123.2L358.6 123.2L359.5 123.0L360.3 122.9L361.2 122.8L362.1 122.8L362.9 122.9L363.8 122.8L364.6 122.9L365.5 122.7L366.4 122.7L367.2 122.8L368.1 122.7L368.9 122.9L369.8 123.0L370.6 123.1L371.5 123.1L372.4 123.2L373.2 123.3L374.1 123.1L374.9 123.1L375.8 123.4L376.7 123.5L377.5 123.6L378.4 123.5L379.3 123.4L380.1 123.3L381.0 123.3L381.8 123.2L382.7 123.1L383.6 123.2L384.4 123.0L385.3 122.9L386.1 123.0L387.0 122.8L387.9 122.9L388.7 122.8L389.6 122.8L390.4 122.8L391.3 122.9L392.1 122.9L393.0 122.8L393.9 122.9L394.7 122.7L395.6 122.9L396.4 122.8L397.3 122.8L398.2 122.7L399.0 122.6L399.9 122.7L400.8 122.7L401.6 122.6L402.5 122.7L403.3 122.8L404.2 122.9L405.1 123.1L405.9 123.1L406.8 123.2L407.6 123.1L408.5 123.2L409.4 123.1L410.2 123.2L411.1 123.3L411.9 123.5L412.8 123.2L413.6 123.1L414.5 122.9L415.4 122.9L416.2 123.0L417.1 123.0L417.9 122.9L418.8 122.8L419.7 122.8L420.5 122.9L421.4 122.7L422.3 122.6L423.1 122.7L424.0 122.6L424.8 122.6L425.7 122.7L426.6 122.6L427.4 122.8L428.3 122.6L429.1 122.5L430.0 122.7L430.8 122.7L431.7 122.8L432.6 122.7L433.4 122.8L434.3 123.0L435.1 122.9L436.0 123.0L436.9 123.0L437.7 123.2L438.6 123.1L439.4 123.1L440.3 123.1L441.2 123.0L442.0 123.0L442.9 123.0L443.8 123.2L444.6 123.3L445.5 123.3L446.3 123.3L447.2 123.2L448.1 123.2L448.9 123.3L449.8 123.4L450.6 123.4L451.5 123.5L452.3 123.5L453.2 123.3L454.1 123.3L454.9 123.5L455.8 123.6L456.6 123.5L457.5 123.5L458.4 123.5L459.2 123.7L460.1 123.8L460.9 123.8L461.8 123.8L462.7 123.6L463.5 123.6L464.4 123.4L465.3 123.4L466.1 123.5L467.0 123.4L467.8 123.5L468.7 123.6L469.6 123.7L470.4 123.6L471.3 123.4L472.1 123.4L473.0 123.4L473.8 123.4L474.7 123.2L475.6 123.2" fill="none" stroke="#7A1F2B" stroke-width="2.2" stroke-linejoin="round"></path><circle cx="476.0" cy="123.2" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The average after each try. It jumps at first and then settles near the expected value. The light area shows two standard errors on both sides.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: the Law of Large Numbers</div>
+<div class="block-body">
+<p>Let <span data-tex="X_1, X_2, X_3, \dots">X₁, X₂, X₃, …</span> be independent random variables with the same distribution and the mean <span data-tex="\mu">μ</span>. Let <span data-tex="\bar{X}_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub></semantics></math></span> be the mean of the first <span data-tex="n">n</span> of them. Then for every distance <span data-tex="d &gt; 0">d &gt; 0</span>, however small,</p>
+<div class="math-display" data-tex-display="P\big(\lvert \bar{X}_n - \mu \rvert &gt; d\big) \to 0 \quad \text{as } n \to \infty"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mi>d</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">as </mtext><mspace width="0.333em"></mspace></mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></semantics></math></div>
+<p>In words: if you take enough values, the sample mean is almost certainly as close to <span data-tex="\mu">μ</span> as you like.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Why is it true?</div>
+<div class="block-body">
+<p>From Lesson 12.2 you know that <span data-tex="\text{Var}(\bar{X}_n) = \frac{\sigma^2}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></mrow></semantics></math></span>. The variance is the expected squared distance from <span data-tex="\mu">μ</span>.</p>
+<p>Look only at the cases where the distance is more than <span data-tex="d">d</span>. There, the squared distance is more than <span data-tex="d^2">d²</span>. So these cases alone add at least <span data-tex="d^2 \cdot P(\lvert \bar{X}_n - \mu \rvert &gt; d)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span> to the variance. This cannot be more than the whole variance:</p>
+<div class="math-display" data-tex-display="d^2 \cdot P\big(\lvert \bar{X}_n - \mu \rvert &gt; d\big) \le \frac{\sigma^2}{n} \qquad \text{so} \qquad P\big(\lvert \bar{X}_n - \mu \rvert &gt; d\big) \le \frac{\sigma^2}{n \cdot d^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>⋅</mo><mi>P</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mi>d</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mspace width="2.0em"></mspace><mtext mathvariant="normal">so</mtext><mspace width="2.0em"></mspace><mi>P</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mi>d</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>⋅</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></mrow></semantics></math></div>
+<p>When <span data-tex="n">n</span> grows, the right side goes to 0. A probability cannot be negative, so the left side must go to 0 too.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: how sure can you be?</div>
+<div class="block-body">
+<p>Flip a fair coin <span data-tex="n">n</span> times. How likely is a share of heads that is more than 0.1 away from 0.5? One flip has <span data-tex="\sigma^2 = 0.5 \cdot 0.5 = 0.25">σ² = 0.5 · 0.5 = 0.25</span>, and <span data-tex="d = 0.1">d = 0.1</span>.</p>
+<ul>
+<li><span data-tex="n = 100">n = 100</span>: at most <span data-tex="\frac{0.25}{100 \cdot 0.01} = 0.25"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.25</mn><mrow><mn>100</mn><mo>⋅</mo><mn>0.01</mn></mrow></mfrac><mo>=</mo><mn>0.25</mn></mrow></semantics></math></span>.</li>
+<li><span data-tex="n = 1000">n = 1000</span>: at most <span data-tex="\frac{0.25}{1000 \cdot 0.01} = 0.025"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.25</mn><mrow><mn>1000</mn><mo>⋅</mo><mn>0.01</mn></mrow></mfrac><mo>=</mo><mn>0.025</mn></mrow></semantics></math></span>.</li>
+</ul>
+<p>These are only upper limits. The Binomial formula gives the exact value for <span data-tex="n = 100">n = 100</span>: about 0.035. The limit is rough, but it works for <b>every</b> distribution, and it is enough for the proof.</p>
+</div>
+</div>
+<figure class="ix" data-fig="squeeze">
+<div class="ix-static"><svg viewBox="0 0 500 240" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Bars for the share of heads in n flips, from 0 to 1. The bars within the distance d of one half are dark. For large n almost all bars are inside."><rect x="1" y="1" width="498" height="238" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-squeeze"><rect x="2" y="2" width="496" height="236" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-squeeze)"><g></g><g class="ix-live"><rect x="208.0" y="14.0" width="84.0" height="186.0" fill="#C9A227" fill-opacity=".18"></rect><rect x="176.8" y="199.5" width="3.5" height="0.5" fill="#F0B086"></rect><rect x="181.0" y="199.0" width="3.5" height="1.0" fill="#F0B086"></rect><rect x="185.2" y="198.1" width="3.5" height="1.9" fill="#F0B086"></rect><rect x="189.4" y="196.6" width="3.5" height="3.4" fill="#F0B086"></rect><rect x="193.6" y="194.2" width="3.5" height="5.8" fill="#F0B086"></rect><rect x="197.8" y="190.3" width="3.5" height="9.7" fill="#F0B086"></rect><rect x="202.0" y="184.6" width="3.5" height="15.4" fill="#F0B086"></rect><rect x="206.2" y="176.6" width="3.5" height="23.4" fill="#7A1F2B"></rect><rect x="210.4" y="165.7" width="3.5" height="34.3" fill="#7A1F2B"></rect><rect x="214.6" y="151.8" width="3.5" height="48.2" fill="#7A1F2B"></rect><rect x="218.8" y="135.0" width="3.5" height="65.0" fill="#7A1F2B"></rect><rect x="223.0" y="115.8" width="3.5" height="84.2" fill="#7A1F2B"></rect><rect x="227.2" y="95.2" width="3.5" height="104.8" fill="#7A1F2B"></rect><rect x="231.4" y="74.7" width="3.5" height="125.3" fill="#7A1F2B"></rect><rect x="235.6" y="56.1" width="3.5" height="143.9" fill="#7A1F2B"></rect><rect x="239.8" y="41.1" width="3.5" height="158.9" fill="#7A1F2B"></rect><rect x="244.0" y="31.4" width="3.5" height="168.6" fill="#7A1F2B"></rect><rect x="248.2" y="28.0" width="3.5" height="172.0" fill="#7A1F2B"></rect><rect x="252.4" y="31.4" width="3.5" height="168.6" fill="#7A1F2B"></rect><rect x="256.6" y="41.1" width="3.5" height="158.9" fill="#7A1F2B"></rect><rect x="260.8" y="56.1" width="3.5" height="143.9" fill="#7A1F2B"></rect><rect x="265.0" y="74.7" width="3.5" height="125.3" fill="#7A1F2B"></rect><rect x="269.2" y="95.2" width="3.5" height="104.8" fill="#7A1F2B"></rect><rect x="273.4" y="115.8" width="3.5" height="84.2" fill="#7A1F2B"></rect><rect x="277.6" y="135.0" width="3.5" height="65.0" fill="#7A1F2B"></rect><rect x="281.8" y="151.8" width="3.5" height="48.2" fill="#7A1F2B"></rect><rect x="286.0" y="165.7" width="3.5" height="34.3" fill="#7A1F2B"></rect><rect x="290.2" y="176.6" width="3.5" height="23.4" fill="#7A1F2B"></rect><rect x="294.4" y="184.6" width="3.5" height="15.4" fill="#F0B086"></rect><rect x="298.6" y="190.3" width="3.5" height="9.7" fill="#F0B086"></rect><rect x="302.8" y="194.2" width="3.5" height="5.8" fill="#F0B086"></rect><rect x="307.0" y="196.6" width="3.5" height="3.4" fill="#F0B086"></rect><rect x="311.2" y="198.1" width="3.5" height="1.9" fill="#F0B086"></rect><rect x="315.4" y="199.0" width="3.5" height="1.0" fill="#F0B086"></rect><rect x="319.6" y="199.5" width="3.5" height="0.5" fill="#F0B086"></rect><path d="M208.0 14.0L208.0 200.0" stroke="#8F6F10" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M292.0 14.0L292.0 200.0" stroke="#8F6F10" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M32.0 200.0L468.0 200.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 200.0L40.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M82.0 200.0L82.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="82.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.1</text><path d="M124.0 200.0L124.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="124.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.2</text><path d="M166.0 200.0L166.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="166.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.3</text><path d="M208.0 200.0L208.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="208.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.4</text><path d="M250.0 200.0L250.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.5</text><path d="M292.0 200.0L292.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="292.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.6</text><path d="M334.0 200.0L334.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="334.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.7</text><path d="M376.0 200.0L376.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="376.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.8</text><path d="M418.0 200.0L418.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="418.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.9</text><path d="M460.0 200.0L460.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><text x="250.0" y="233.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">share of heads</text></g></g></svg></div>
+<figcaption>The sampling distribution of the share of heads. The dark part is within the distance <span data-tex="d">d</span> of 0.5. When <span data-tex="n">n</span> grows, almost everything moves into it.</figcaption>
+</figure>
+
+<h3>Proportions become probabilities</h3>
+<p>A proportion is a mean of zeros and ones, and its expected value is <span data-tex="p">p</span>. So the law says: the share of successes comes close to the probability of a success.</p>
+<p>In Lesson 10.2 you read that a probability is the share “in the long run”. Now you know why this works.</p>
+<div class="block">
+<div class="block-title">Estimate a probability by simulation</div>
+<div class="block-body">
+<ol>
+<li>Let the computer repeat the experiment <span data-tex="n">n</span> times.</li>
+<li>Count how often the event happens.</li>
+<li>Divide by <span data-tex="n">n</span>. The result has the standard error <span data-tex="\sqrt{\frac{p(1 - p)}{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mfrac><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac></msqrt></semantics></math></span>.</li>
+</ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: at least one six</div>
+<div class="block-body">
+<p>How likely is at least one six in 4 rolls of a die? A program repeats this 10,000 times and finds a six in 5,163 of them. So the estimate is <span data-tex="\hat{p} = 0.5163"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0.5163</mn></mrow></semantics></math></span>, with</p>
+<div class="math-display" data-tex-display="\text{SE} \approx \sqrt{\frac{0.5163 \cdot 0.4837}{10000}} \approx 0.005"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>≈</mo><msqrt><mfrac><mrow><mn>0.5163</mn><mo>⋅</mo><mn>0.4837</mn></mrow><mn>10000</mn></mfrac></msqrt><mo>≈</mo><mn>0.005</mn></mrow></semantics></math></div>
+<p>You can check it with the opposite event (Lesson 10.2): <span data-tex="1 - \left(\frac{5}{6}\right)^4 = \frac{671}{1296} \approx 0.5177"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>=</mo><mfrac><mn>671</mn><mn>1296</mn></mfrac><mo>≈</mo><mn>0.5177</mn></mrow></semantics></math></span>. The estimate is off by 0.0014, which is less than one standard error.</p>
+<p>Here you do not need the simulation. But for many real questions there is no simple formula, and then a simulation is the easiest way to an answer.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: why the seller wins</div>
+<div class="block-body">
+<p>In Lesson 11.2, a ticket cost 2 pesos and the expected prize was 1.60 pesos. The seller expects to earn 0.40 pesos per ticket, and one ticket has <span data-tex="\sigma \approx 3.04">σ ≈ 3.04</span> pesos.</p>
+<ul>
+<li>One buyer with one ticket: anything can happen. The spread of 3.04 is much larger than 0.40.</li>
+<li>A seller with 100,000 tickets: the mean per ticket has <span data-tex="\text{SE} = \frac{3.04}{\sqrt{100000}} \approx 0.01"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mn>3.04</mn><msqrt><mn>100000</mn></msqrt></mfrac><mo>≈</mo><mn>0.01</mn></mrow></semantics></math></span>. So the seller earns close to 0.40 pesos per ticket, or about 40,000 pesos in total.</li>
+</ul>
+<p>For the buyer it is a game. For the seller it is almost a fixed income.</p>
+</div>
+</div>
+
+<h3>What the law does not say</h3>
+<p>A coin has just shown heads 10 times in a row. Is tails now more likely, so that things even out?</p>
+<div class="block alert">
+<div class="block-title">The coin has no memory</div>
+<div class="block-body">
+<p>No. The flips are independent, so the next one is heads with the probability 0.5, as always. The belief that tails is “due” is called the <b>gambler's fallacy</b>.</p>
+<p>The share still goes to 0.5, but nothing is paid back. The 10 heads are only <b>watered down</b>. After 990 more flips you expect <span data-tex="10 + 495 = 505">10 + 495 = 505</span> heads in 1,000 flips. That is a share of 0.505, although the coin never made up for the early heads.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The share settles, the count does not</div>
+<div class="block-body">
+<p>The number of heads in <span data-tex="n">n</span> flips is Binomial. Its standard deviation is <span data-tex="\sqrt{n \cdot 0.25} = \frac{\sqrt{n}}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>n</mi><mo>⋅</mo><mn>0.25</mn></mrow></msqrt><mo>=</mo><mfrac><msqrt><mi>n</mi></msqrt><mn>2</mn></mfrac></mrow></semantics></math></span>. Compare it with the standard error of the share:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Flips <span data-tex="n">n</span></th><th><span data-tex="100">100</span></th><th>10,000</th><th>1,000,000</th></tr></thead>
+<tbody>
+<tr><td>typical distance of the <b>count</b> from <span data-tex="\frac{n}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>n</mi><mn>2</mn></mfrac></semantics></math></span></td><td><span data-tex="5">5</span></td><td><span data-tex="50">50</span></td><td><span data-tex="500">500</span></td></tr>
+<tr><td>typical distance of the <b>share</b> from <span data-tex="0.5">0.5</span></td><td><span data-tex="0.05">0.05</span></td><td><span data-tex="0.005">0.005</span></td><td><span data-tex="0.0005">0.0005</span></td></tr>
+</tbody>
+</table></div>
+<p>The count moves away from <span data-tex="\frac{n}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>n</mi><mn>2</mn></mfrac></semantics></math></span>, but <span data-tex="n">n</span> grows faster. So the share still comes closer to 0.5.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">What the law needs</div>
+<div class="block-body">
+<ul>
+<li><b>Random draws from the right population.</b> With a biased sample, the mean also settles down, but at the wrong number.</li>
+<li><b>The same distribution every time.</b> If the world changes while you collect data, old values no longer describe it.</li>
+<li><b>Independent values.</b> If you ask the same person 1,000 times, you do not have 1,000 values.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The perfect rating</div>
+<div class="block-body">
+<p>A shop shows the items with the best rating first. Suppose there are 1,000 new items, and every one of them is liked by 80% of all people.</p>
+<ul>
+<li>With 5 ratings per item, the probability that all 5 are good is <span data-tex="0.8^5 \approx 0.328">0.8⁵ ≈ 0.328</span>. So about 328 items have a perfect score, although none of them is better than the others.</li>
+<li>With 100 ratings per item, <span data-tex="\text{SE} = \sqrt{\frac{0.8 \cdot 0.2}{100}} = 0.04"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>0.8</mn><mo>⋅</mo><mn>0.2</mn></mrow><mn>100</mn></mfrac></msqrt><mo>=</mo><mn>0.04</mn></mrow></semantics></math></span>. Most scores are now between 0.72 and 0.88, and a perfect score practically never happens.</li>
+</ul>
+<p>Small samples produce the extremes, at the top <b>and</b> at the bottom. So a good recommender does not trust a perfect score from 5 ratings. The same is true if you test a model with only 5 questions.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="3.5" data-hint="What is the expected value of one roll?"
+         data-explain="The mean of the rolls comes close to $E(X) = 3.5$.">
+      <div class="prompt"><b class="qn">1.</b> You roll a fair die 100,000 times. Which number will the average be close to?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Does the coin remember?"
+         data-explain="The flips are independent. The law is about the average of very many flips, not about the next one.">
+      <div class="prompt"><b class="qn">2.</b> A fair coin shows heads 8 times in a row. What is the probability of tails on the next flip?</div>
+      <label class="opt"><input type="radio" value="a"> more than 0.5, because tails is due</label>
+      <label class="opt"><input type="radio" value="b"> exactly 0.5</label>
+      <label class="opt"><input type="radio" value="c"> less than 0.5, because the coin is on a streak</label>
+      <label class="opt"><input type="radio" value="d"> You cannot know it.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.55" data-hint="How many heads do you expect in the 90 flips?"
+         data-explain="$\frac{10 + 45}{100} = 0.55$. The early heads are watered down, not paid back.">
+      <div class="prompt"><b class="qn">3.</b> The first 10 flips of a fair coin are all heads. You flip it 90 more times. What share of heads do you expect in all 100 flips?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.23" data-hint="Successes divided by runs."
+         data-explain="$\frac{460}{2000} = 0.23$.">
+      <div class="prompt"><b class="qn">4.</b> A simulation with 2,000 runs shows the event 460 times. What is your estimate of its probability?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.04" data-hint="$d^2 = 0.25$"
+         data-explain="$\frac{4}{400 \cdot 0.25} = \frac{4}{100} = 0.04$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="\sigma^2 = 4">σ² = 4</span>, <span data-tex="n = 400">n = 400</span> and <span data-tex="d = 0.5">d = 0.5</span>. What is the upper limit <span data-tex="\frac{\sigma^2}{n \cdot d^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mo>⋅</mo><msup><mi>d</mi><mn>2</mn></msup></mrow></mfrac></semantics></math></span> for <span data-tex="P(\lvert \bar{X}_n - \mu \rvert &gt; d)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>X</mi><mo accent="true">‾</mo></mover><mi>n</mi></msub><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Look at the table with counts and shares."
+         data-explain="The typical distance of the count grows like $\frac{\sqrt{n}}{2}$, but the distance of the share shrinks.">
+      <div class="prompt"><b class="qn">6.</b> You flip a fair coin more and more often. Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> The number of heads comes closer and closer to half the number of flips.</label>
+      <label class="opt"><input type="radio" value="b"> The share of heads comes closer and closer to 0.5.</label>
+      <label class="opt"><input type="radio" value="c"> After many heads, more tails must follow.</label>
+      <label class="opt"><input type="radio" value="d"> After 1,000 flips the share is exactly 0.5.</label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="What does the law need?"
+         data-explain="Random and independent draws are fine. A sample of volunteers can be biased, and copies of one value bring no new information.">
+      <div class="prompt"><b class="qn">7.</b> Will the mean of a very large sample be close to the population mean?</div>
+      <div class="match">
+        <span>10,000 chips chosen at random from all chips</span>
+        <select data-answer="y" aria-label="Match for 10,000 chips chosen at random from all chips"><option value="">Choose…</option><option value="n">not necessarily</option><option value="y">yes</option></select>
+        <span>10,000 volunteers from an online survey</span>
+        <select data-answer="n" aria-label="Match for 10,000 volunteers from an online survey"><option value="">Choose…</option><option value="n">not necessarily</option><option value="y">yes</option></select>
+        <span>1 chip that is measured 10,000 times</span>
+        <select data-answer="n" aria-label="Match for 1 chip that is measured 10,000 times"><option value="">Choose…</option><option value="n">not necessarily</option><option value="y">yes</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>The Law of Large Numbers is easy to see on a computer. <code>cumsum</code> gives the running sum, and dividing by 1, 2, 3, … gives the running average.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The running average</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(6)
+n = np.arange(1, 5001)
+for color in ["#7A1F2B", "#B4531C", "#C9A227"]:
+    rolls = rng.integers(1, 7, size=5000)
+    average = np.cumsum(rolls) / n
+    plt.plot(n, average, color=color)
+    print("after 10:", average[9], "  after 100:", average[99], "  after 5000:", average[4999])
+
+plt.axhline(3.5, color="black", linestyle="--")
+plt.xscale("log")
+plt.xlabel("number of rolls")
+plt.show()</textarea></div>
+    <p>Three people roll their own die. They start very differently and end at nearly the same place. The axis has the steps 1, 10, 100, 1000, so you can see the start.</p>
+    <h4>2. How often are you far away?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(1)
+d = 0.1
+for n in [10, 100, 1000]:
+    share = rng.binomial(n, 0.5, size=100000) / n       # 100,000 experiments
+    far = np.mean(np.abs(share - 0.5) &gt; d + 1e-9)
+    print(f"n = {n:4d}   far away: {far:.4f}   upper limit: {min(1, 0.25 / (n * d**2)):.4f}")</textarea></div>
+    <p>The tiny <code>1e-9</code> protects against rounding errors of the computer. The true probabilities are always below the limit from the proof, and they fall much faster.</p>
+    <h4>3. Estimate a probability</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(8)
+exact = 1 - (5/6)**4
+for n in [100, 10000, 1000000]:
+    rolls = rng.integers(1, 7, size=(n, 4))        # n times 4 rolls
+    p_hat = np.mean((rolls == 6).any(axis=1))      # at least one six in a row
+    se = np.sqrt(p_hat * (1 - p_hat) / n)
+    print(f"n = {n:7d}   estimate {p_hat:.4f}   SE {se:.4f}")
+print("exact:", round(exact, 4))</textarea></div>
+    <p>Each line has 100 times as many runs as the one before, so the standard error is 10 times smaller.</p>
+    <h4>4. Count and share</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(3)
+for n in [100, 10000, 1000000]:
+    heads = rng.binomial(n, 0.5, size=50000)
+    count_off = np.std(heads - n / 2)
+    share_off = np.std(heads / n - 0.5)
+    print(f"n = {n:7d}   count off by {count_off:6.1f}   share off by {share_off:.5f}")</textarea></div>
+    <p>The count drifts away from one half of <span data-tex="n">n</span>, and the share comes closer to 0.5. Both are true at the same time.</p>
+    <h4>5. Ratings with few votes</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(4)
+for votes in [5, 20, 100]:
+    score = rng.binomial(votes, 0.8, size=1000) / votes    # 1,000 equally good items
+    print(f"{votes:3d} votes   best {score.max():.2f}   worst {score.min():.2f}   perfect: {np.sum(score == 1)}")</textarea></div>
+    <p>All 1,000 items are equally good. With 5 votes, the list looks as if there were great items and terrible ones.</p>
+    <h4>Your turn</h4>
+    <p>Two people in a group of 23 share a birthday more often than you think. Estimate the probability with a simulation of 20,000 groups. The helper <code>has_match</code> tells you for each group if there is a shared birthday. Replace each <code>None</code>: the estimate <code>p_hat</code>, its standard error <code>se</code>, and the exact value <code>exact</code>, which is 1 minus the product in <code>no_match</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+rng = np.random.default_rng(2)
+n = 20000
+groups = rng.integers(1, 366, size=(n, 23))          # 23 birthdays per group
+in_order = np.sort(groups, axis=1)
+has_match = (np.diff(in_order, axis=1) == 0).any(axis=1)     # True or False
+
+no_match = np.prod((365 - np.arange(23)) / 365)      # exact: all different
+
+p_hat = None      # share of groups with a match
+se = None         # standard error of p_hat
+exact = None      # exact probability of a match
+
+print("estimate:", p_hat)
+print("SE:      ", se)
+print("exact:   ", exact)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v, t=1e-6: u is not None and abs(u - v) < t
+    if not near(p_hat, has_match.mean()):
+        print("Hint: the mean of True and False values is the share of True: has_match.mean()")
+        return
+    if not near(se, (has_match.mean() * (1 - has_match.mean()) / n)**0.5):
+        print("Hint: p_hat is right. Use np.sqrt(p_hat * (1 - p_hat) / n)")
+        return
+    if not near(exact, 1 - no_match):
+        print("Hint: both are right so far. A match is the opposite of no match: 1 - no_match")
+        return
+    print("\u2713 Correct. The exact probability is about 0.507, and the simulation is very close to it. More than half of all groups of 23 have a shared birthday.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-12-2.html">12.2 Sampling variability</a><a class="btn" href="lesson-12-4.html">12.4 Central Limit Theorem</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

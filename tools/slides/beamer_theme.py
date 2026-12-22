@@ -376,7 +376,7 @@ class Deck:
            ("block", kind, title, [lines], size=20)
            ("code", code_text, output_text or None)
            ("table", [header], [[row]], col_widths_in or None)
-           ("cols", [left elements], [right elements])
+           ("cols", [left elements], [right elements]), or more columns
            ("flow", [(heading, title, caption), ...])  boxes joined by arrows
            ("venn", shade, height_in, {region: text})  two-set Venn diagram; see _venn
            ("plot", height_in, options)  function graphs on axes; see _plot
@@ -410,10 +410,8 @@ class Deck:
             return y + Inches(it[1])
         if kind == "cols":
             gap = Inches(0.4)
-            cw = (w - gap) // 2
-            y1 = self._place(s, it[1], x, y, cw)
-            y2 = self._place(s, it[2], x + cw + gap, y, cw)
-            return max(y1, y2) - Inches(0.18)
+            cw = (w - gap * (len(it) - 2)) // (len(it) - 1)  # two or more columns
+            return max(self._place(s, c, x + i * (cw + gap), y, cw) for i, c in enumerate(it[1:])) - Inches(0.18)
         if kind == "bullets":
             size = it[2] if len(it) > 2 else 22
             return self._bullets(s, it[1], x, y, w, size)
