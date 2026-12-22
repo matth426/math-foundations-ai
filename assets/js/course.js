@@ -360,6 +360,9 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initTabs(); initVideos(); initChecks(); initQuizzes(); initPython(); initChecklist();
+    // On narrow screens, bring the current page's tab into view
+    var tab = document.querySelector('.stepper a[aria-current="page"]');
+    if (tab) { var bar = tab.closest('ol'); bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2; }
   });
   window.addEventListener('load', function () { renderMath(document); });
 })();
