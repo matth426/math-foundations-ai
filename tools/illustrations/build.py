@@ -531,6 +531,70 @@ def scenes():
 {gear(122, 164, 66, 16, ROSE, "g1", 13)}{gear(242, 120, 42, 10, GOLD, "g2", 10)}{gear(328, 176, 42, 10, ORANGE, "g3", 10)}""",
           """.g1{animation:gr 16s linear infinite}.g2{animation:gr 10s linear infinite reverse}.g3{animation:gr 10s linear infinite}@keyframes gr{to{transform:rotate(360deg)}}""", leaves=False)
 
+    # Week 7: a contour map of two hills; a compass-like arrow turns toward the top, with a peak and a gradient sign beside it
+    NABLA = "M-15 -13H15L0 15Z"
+    PEAK = "M-17 13L-5 -9L3 4L8 -3L17 13ZM-5 -9V-18L4 -15L-5 -12"
+    rings = lambda x, y, q: "".join(f'<path d="M{x-a} {y}C{x-a} {y-b*1.25:.0f} {x+a*.7:.0f} {y-b*1.35:.0f} {x+a} {y-b*.1:.0f}C{x+a*1.1:.0f} {y+b*1.1:.0f} {x-a*.8:.0f} {y+b*1.3:.0f} {x-a} {y}Z" fill="{c}" stroke="{RUST}" stroke-opacity=".7" stroke-width="2.5"/>' for a, b, c in q)
+    scene("week-07", f"""<path d="M70 96L160 74L260 96L350 74V232L260 254L160 232L70 254Z" fill="{CREAM}"/><path d="M160 74V232L70 254V96ZM260 96L350 74V232L260 254Z" fill="{PAPER}"/>
+{rings(166, 164, ((74, 50, "#F9DDBF"), (52, 35, "#F3BE8E"), (31, 21, "#E99557"), (12, 8, ROSE)))}{rings(292, 150, ((40, 34, "#F9DDBF"), (22, 19, "#F3BE8E")))}
+<path d="M160 74V232M260 96V254" stroke="{RUST}" stroke-opacity=".25" stroke-width="2"/>
+<path class="walk" pathLength="1" d="M254 226Q232 214 214 196T168 164" stroke="{MAROON}" stroke-width="5" stroke-linecap="round"/>
+<path d="M168 164V126" stroke="{DEEP}" stroke-width="4.5" stroke-linecap="round"/><path class="flag" d="M168 126L194 135L168 144Z" fill="{MAROON}"/>
+<circle cx="254" cy="226" r="9" fill="{GOLD}" stroke="{DEEP}" stroke-width="3"/>""" + chip(84, 74, 30, NABLA, CREAM, MAROON) + chip(346, 78, 27, PEAK, GOLD_L, DEEP, "float b"),
+          """.walk{stroke-dasharray:1;animation:wk 6s ease-in-out infinite}@keyframes wk{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+.flag{transform-origin:168px 135px;animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{from{transform:scaleX(.82) skewY(-4deg)}to{transform:scaleX(1.06) skewY(5deg)}}""")
+
+    # 7.1: a mixing desk with three sliders; one moves while a padlock holds the others, and the needle answers
+    lock = lambda x: f'<path d="M{x-7} 226v-7a7 7 0 0 1 14 0v7" stroke="{DEEP}" stroke-width="4"/><rect x="{x-11}" y="225" width="22" height="17" rx="4" fill="{DEEP}"/>'
+    slot = lambda x: f'<path d="M{x} 128V204" stroke="{RUST}" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/>'
+    knob = lambda x, y, c, k="": f'<g class="{k}"><rect x="{x-19}" y="{y-10}" width="38" height="20" rx="8" fill="{c}"/><path d="M{x-10} {y}H{x+10}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>'
+    dial = "".join(f'<path transform="rotate({a} 304 178)" d="M304 124V134" stroke="{RUST}" stroke-width="4" stroke-linecap="round"/>' for a in range(-75, 76, 25))
+    scene("lesson-7-1", f"""<rect x="40" y="86" width="340" height="180" rx="20" fill="url(#gFrame)"/><rect x="56" y="102" width="164" height="148" rx="12" fill="{CREAM}"/><rect x="234" y="102" width="130" height="148" rx="12" fill="{CREAM}"/>
+{slot(88)}{slot(138)}{slot(188)}{knob(88, 166, ROSE, "mv")}{knob(138, 184, GOLD)}{knob(188, 148, GOLD)}{lock(138)}{lock(188)}
+<path d="M88 238v-14M81 230l7 -7l7 7" stroke="{ROSE}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 178A54 54 0 0 1 358 178" stroke="{PEACH}" stroke-width="9" stroke-linecap="round"/>{dial}
+<path class="nd" d="M304 178V138" stroke="{MAROON}" stroke-width="7" stroke-linecap="round"/><circle cx="304" cy="178" r="10" fill="{DEEP}"/>
+<path d="M262 214H346M278 230H330" stroke="{RUST}" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+<path d="M96 86V60M324 86V60" stroke="{DEEP}" stroke-width="9" stroke-linecap="round"/><circle class="float" cx="96" cy="50" r="12" fill="{GOLD_L}"/><circle class="float b" cx="324" cy="50" r="12" fill="{ORANGE}"/>""",
+          """.mv{animation:mv 5s ease-in-out infinite}@keyframes mv{0%,8%,100%{transform:translateY(30px)}48%,60%{transform:translateY(-30px)}}
+.nd{transform-origin:304px 178px;transform:rotate(12deg);animation:nd 5s ease-in-out infinite}@keyframes nd{0%,8%,100%{transform:rotate(-62deg)}48%,60%{transform:rotate(62deg)}}""", leaves=False)
+
+    # 7.2: a compass on a hillside; its needle settles uphill, at a right angle to the level lines
+    lines = "".join(f'<path d="M{342-92*(y-84)/182+4:.0f} {y}Q{338-(y-84)*.05:.0f} {y+16} {342+62*(y-84)/182-4:.0f} {y-3}" stroke="{CREAM}" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>' for y in (160, 192, 224))
+    marks = "".join(f'<path transform="rotate({a} 186 156)" d="M186 84V{96 if a % 90 else 102}" stroke="{RUST}" stroke-width="{4 if a % 90 else 6}" stroke-linecap="round"/>' for a in range(0, 360, 30))
+    scene("lesson-7-2", f"""<path d="M250 266L342 84L404 266Z" fill="url(#gOrange)"/><path d="M342 84L318 132L334 124L346 138L360 126L359 134Z" fill="{CREAM}"/>{lines}
+<path d="M342 84V48" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><path class="flag" d="M342 48L372 58L342 68Z" fill="{ROSE}"/>
+<circle cx="186" cy="156" r="92" fill="{DEEP}"/><circle cx="186" cy="156" r="86" fill="url(#gFrame)"/><circle cx="186" cy="156" r="76" fill="{CREAM}"/>{marks}
+<g class="ndl"><path d="M186 96L199 156H173Z" fill="{MAROON}"/><path d="M186 216L199 156H173Z" fill="{PEACH}"/></g><circle cx="186" cy="156" r="10" fill="{DEEP}"/>
+<rect x="172" y="46" width="28" height="20" rx="6" fill="{GOLD}"/>""",
+          """.ndl{transform-origin:186px 156px;transform:rotate(62deg);animation:nl 7s ease-in-out infinite}@keyframes nl{0%{transform:rotate(-150deg)}22%{transform:rotate(96deg)}36%{transform:rotate(42deg)}48%{transform:rotate(72deg)}58%,88%{transform:rotate(62deg)}100%{transform:rotate(210deg)}}
+.flag{transform-origin:342px 58px;animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{from{transform:scaleX(.82)}to{transform:scaleX(1.08)}}""", leaves=False)
+
+    # 7.3: a ball rolls over a peak and through a valley; a level bar appears at the top and at the bottom
+    scene("lesson-7-3", f"""<path d="M24 266V214C70 214 92 92 140 92S216 226 270 226S340 130 396 118V266Z" fill="url(#gGold)"/><path d="M24 214C70 214 92 92 140 92S216 226 270 226S340 130 396 118" stroke="{CREAM}" stroke-width="7" stroke-linecap="round"/>
+<path d="M58 266V240M100 266V206M180 266V200M330 266V222M364 266V206" stroke="{RUST}" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+<path class="top" d="M94 92H186" stroke="{ORANGE}" stroke-width="7" stroke-linecap="round"/><path class="bot" d="M224 226H316" stroke="{ORANGE}" stroke-width="7" stroke-linecap="round"/>
+<path d="M140 80V34" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><path d="M140 34H176L167 45L176 56H140Z" fill="{ROSE}"/>
+<g class="ball"><circle r="16" fill="{ROSE}" stroke="{CREAM}" stroke-width="4"/></g>""",
+          """.ball{transform:translate(140px,74px);animation:bl 9s linear infinite}
+@keyframes bl{0%{transform:translate(28px,196px)}6%{transform:translate(58px,180px)}13%{transform:translate(84px,130px)}20%{transform:translate(110px,86px)}27%,38%{transform:translate(140px,74px)}44%{transform:translate(172px,96px)}51%{transform:translate(206px,152px)}58%{transform:translate(238px,196px)}66%,77%{transform:translate(270px,208px)}84%{transform:translate(306px,186px)}92%{transform:translate(344px,134px)}100%{transform:translate(388px,102px)}}
+.top{animation:tp 9s ease-in-out infinite}.bot{animation:bt 9s ease-in-out infinite}
+@keyframes tp{0%,22%,46%,100%{opacity:.15}27%,38%{opacity:1}}@keyframes bt{0%,60%,86%,100%{opacity:.15}66%,77%{opacity:1}}""", leaves=False)
+
+    # 7.4: marbles settle in a bowl, balance on a dome and rock on a saddle
+    stand = lambda x, c: f'<path d="M{x} 226V262M{x-34} 262H{x+34}" stroke="{DEEP}" stroke-width="10" stroke-linecap="round"/><circle cx="{x}" cy="226" r="7" fill="{c}"/>'
+    scene("lesson-7-4", f"""{stand(86, GOLD_L)}{stand(210, GOLD_L)}{stand(334, GOLD_L)}
+<path d="M30 152H142C142 200 116 224 86 224S30 200 30 152Z" fill="url(#gFrame)"/><ellipse cx="86" cy="152" rx="56" ry="17" fill="{RUST}"/><path d="M40 156Q86 214 132 156" fill="{ORANGE}" fill-opacity=".45"/>
+<g class="roll"><circle cx="86" cy="164" r="14" fill="{CREAM}"/><circle cx="81" cy="159" r="4" fill="#fff"/></g>
+<path d="M154 224C154 170 180 146 210 146S266 170 266 224Z" fill="url(#gRose)"/><path d="M172 210C174 180 188 164 206 160" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+<g class="bal"><circle cx="210" cy="131" r="14" fill="{GOLD_L}"/><circle cx="205" cy="126" r="4" fill="#fff"/></g>
+<path d="M278 142Q334 212 390 142L382 212Q334 238 286 212Z" fill="url(#gGold)"/><path d="M278 142Q334 212 390 142" stroke="{CREAM}" stroke-width="6" stroke-linecap="round"/><path d="M334 177Q322 196 318 224M334 177Q346 196 350 224" stroke="{RUST}" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+<g class="sad"><circle cx="334" cy="160" r="14" fill="{ROSE}"/><circle cx="329" cy="155" r="4" fill="#fff"/></g>
+<path d="M76 92l10 10l10 -10M86 100V68M200 78l10 -10l10 10M210 70V102M314 84h40M322 76l-9 8l9 8M346 76l9 8l-9 8" stroke="{GOLD_L}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>""",
+          """.roll{animation:ro 5s ease-out infinite}@keyframes ro{0%{transform:translate(-34px,-10px)}16%{transform:translate(24px,-5px)}32%{transform:translate(-14px,-2px)}46%{transform:translate(7px,0)}58%,92%{transform:none}100%{transform:translate(-34px,-10px)}}
+.bal{animation:ba 2.2s ease-in-out infinite alternate}@keyframes ba{from{transform:translate(-3px,.3px)}to{transform:translate(3px,.3px)}}
+.sad{animation:sd 3s ease-in-out infinite alternate}@keyframes sd{from{transform:translate(-20px,-7px)}50%{transform:none}to{transform:translate(20px,-7px)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -581,6 +645,10 @@ ICONS = {
     "tangent": "M4 5Q9 27 20 7M6 20.500L21 12M12.500 16.800v.02",
     "rules": "M5 3h14v18H5zM8.500 8h3M10 6.500v3M14 8h2M8.500 13.500l2.500 2.500M11 13.500L8.500 16M14 13.500h2M14 16h2",
     "chain": "M10 14a4 4 0 0 1 0-5.700l2.500-2.500a4 4 0 0 1 5.700 5.700L16.500 13M14 10a4 4 0 0 1 0 5.700l-2.500 2.500a4 4 0 0 1-5.700-5.700L7.500 11",
+    "partial": "M7 4v16M12 4v16M17 4v16M4.500 14h5M9.500 9h5M14.500 9h5",
+    "gradient": "M3 19C9 19 15 14 16 4M8 21C14 20.500 20 16 21 9M7 12L4 5M4 5l-.5 4M4 5l3.800 1.500",
+    "peak": "M3 18C7 18 6 6 10 6S13 17 17 17S20 12 21 9M7 3.500h6M14 20h6",
+    "saddle": "M3 6Q12 19 21 6M3 6v9Q12 23 21 15V6M12 10.500a1.800 1.800 0 1 0 0-3.600a1.800 1.800 0 0 0 0 3.600",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

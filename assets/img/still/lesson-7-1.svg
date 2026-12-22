@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.mv{animation:mv 5s ease-in-out infinite}@keyframes mv{0%,8%,100%{transform:translateY(30px)}48%,60%{transform:translateY(-30px)}}
+.nd{transform-origin:304px 178px;transform:rotate(12deg);animation:nd 5s ease-in-out infinite}@keyframes nd{0%,8%,100%{transform:rotate(-62deg)}48%,60%{transform:rotate(62deg)}}*{animation:none!important}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<rect x="24" y="266" width="372" height="9" rx="4.5" fill="#2E0910" fill-opacity="0.28"/><rect x="40" y="86" width="340" height="180" rx="20" fill="url(#gFrame)"/><rect x="56" y="102" width="164" height="148" rx="12" fill="#FFFDF8"/><rect x="234" y="102" width="130" height="148" rx="12" fill="#FFFDF8"/>
+<path d="M88 128V204" stroke="#B4531C" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><path d="M138 128V204" stroke="#B4531C" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><path d="M188 128V204" stroke="#B4531C" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><g class="mv"><rect x="69" y="156" width="38" height="20" rx="8" fill="#B8404B"/><path d="M78 166H98" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><g class=""><rect x="119" y="174" width="38" height="20" rx="8" fill="#C9A227"/><path d="M128 184H148" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><g class=""><rect x="169" y="138" width="38" height="20" rx="8" fill="#C9A227"/><path d="M178 148H198" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><path d="M131 226v-7a7 7 0 0 1 14 0v7" stroke="#4A111A" stroke-width="4"/><rect x="127" y="225" width="22" height="17" rx="4" fill="#4A111A"/><path d="M181 226v-7a7 7 0 0 1 14 0v7" stroke="#4A111A" stroke-width="4"/><rect x="177" y="225" width="22" height="17" rx="4" fill="#4A111A"/>
+<path d="M88 238v-14M81 230l7 -7l7 7" stroke="#B8404B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 178A54 54 0 0 1 358 178" stroke="#F5B37A" stroke-width="9" stroke-linecap="round"/><path transform="rotate(-75 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(-50 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(-25 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(0 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(25 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(50 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path transform="rotate(75 304 178)" d="M304 124V134" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/>
+<path class="nd" d="M304 178V138" stroke="#7A1F2B" stroke-width="7" stroke-linecap="round"/><circle cx="304" cy="178" r="10" fill="#4A111A"/>
+<path d="M262 214H346M278 230H330" stroke="#B4531C" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+<path d="M96 86V60M324 86V60" stroke="#4A111A" stroke-width="9" stroke-linecap="round"/><circle class="float" cx="96" cy="50" r="12" fill="#EBCB5B"/><circle class="float b" cx="324" cy="50" r="12" fill="#E0702A"/>
+</svg>

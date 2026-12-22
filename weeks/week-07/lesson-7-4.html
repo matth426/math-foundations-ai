@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.4: Maxima and minima with two inputs · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 7.4: Maxima and minima with two inputs. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-07.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html" aria-current="page">7.4 Two inputs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Lesson 7.4</span>
+    <h1>Maxima and minima with two inputs</h1>
+    <p class="lead">Find the peaks, valleys and saddle points of a surface, and fit a line to data by making the error as small as possible.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-7-4.svg"><img class="art" src="../../assets/img/lesson-7-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Find and classify the maximum, minimum and saddle points of a function of two variables.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week07-lesson7-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 7.4 video: Maxima and minima with two inputs">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Flat in every direction</h3>
+<p>On the top of a hill, the ground is level whichever way you face. The same is true at the lowest point of a valley. For a function of two variables, that means <b>both</b> partial derivatives are 0.</p>
+<div class="block">
+<div class="block-title">Theorem: the gradient at a maximum or minimum</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> has a local maximum or minimum at a point inside its domain and its partial derivatives exist there, then</p>
+<div class="math-display" data-tex-display="\nabla f = \begin{bmatrix} 0 \\ 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> hold <span data-tex="y">y</span> still. The slice through the point is a function of <span data-tex="x">x</span> alone, and it also has a maximum or minimum there. By Fermat’s theorem (Lesson 7.3), its derivative <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span> is 0. Hold <span data-tex="x">x</span> still, and <span data-tex="f_y = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span> for the same reason.</p>
+</div>
+</div>
+<p>A point where <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> is zero is a <b>critical point</b>. To find it, solve two equations with two unknowns, as you did in Week 5.</p>
+<div class="block example">
+<div class="block-title">Worked example: a bowl</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2 + y^2 - 4x - 2y + 7">f(x, y) = x² + y² − 4x − 2y + 7</span>.</p>
+<div class="math-display" data-tex-display="f_x = 2x - 4 = 0 \qquad f_y = 2y - 2 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>y</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>The only critical point is <span data-tex="(2, 1)">(2, 1)</span>, with the value <span data-tex="f(2, 1) = 4 + 1 - 8 - 2 + 7 = 2">f(2, 1) = 4 + 1 − 8 − 2 + 7 = 2</span>.</p>
+<p><b>Is it a maximum or a minimum?</b> Complete the squares: <span data-tex="f(x, y) = (x - 2)^2 + (y - 1)^2 + 2">f(x, y) = (x − 2)² + (y − 1)² + 2</span>. Squares are never negative, so <span data-tex="f">f</span> is at least 2 everywhere. The point is a minimum.</p>
+</div>
+</div>
+
+<h3>Saddle points</h3>
+<p>With two inputs, something new can happen. Take <span data-tex="f(x, y) = x^2 - y^2">f(x, y) = x² − y²</span>. Its gradient is zero at <span data-tex="(0, 0)">(0, 0)</span>. Along the <span data-tex="x">x</span> direction, <span data-tex="f = x^2">f = x²</span> has a <b>minimum</b> there. Along the <span data-tex="y">y</span> direction, <span data-tex="f = -y^2">f = −y²</span> has a <b>maximum</b>. A point like this is called a <b>saddle point</b>, because the surface looks like a horse’s saddle. It is neither a maximum nor a minimum.</p>
+<figure class="ix" data-fig="three-shapes">
+<div class="ix-static"><svg viewBox="0 0 440 310" style="display:block;margin:auto;max-width:540px" role="img" aria-label="A surface with a flat point in the middle. It can be a bowl, a dome or a saddle. Two slices through the middle are marked."><rect x="1" y="1" width="438" height="308" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-three-shapes"><rect x="2" y="2" width="436" height="306" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-three-shapes)"><g></g><g class="ix-live"><g stroke="#C98A55" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"><path d="M156.6 77.9L173.6 96.2L165.6 89.3L148.7 70.9Z" fill="rgb(238 185 148)"></path><path d="M173.6 96.2L190.5 112.3L182.6 105.4L165.6 89.3Z" fill="rgb(240 192 159)"></path><path d="M190.5 112.3L207.5 126.2L199.6 119.3L182.6 105.4Z" fill="rgb(241 199 167)"></path><path d="M148.7 70.9L165.6 89.3L157.7 84.6L140.8 66.3Z" fill="rgb(235 178 137)"></path><path d="M207.5 126.2L224.5 137.8L216.6 130.8L199.6 119.3Z" fill="rgb(243 204 174)"></path><path d="M165.6 89.3L182.6 105.4L174.7 100.8L157.7 84.6Z" fill="rgb(238 185 148)"></path><path d="M224.5 137.8L241.5 147.1L233.5 140.1L216.6 130.8Z" fill="rgb(244 207 180)"></path><path d="M182.6 105.4L199.6 119.3L191.7 114.6L174.7 100.8Z" fill="rgb(239 191 157)"></path><path d="M140.8 66.3L157.7 84.6L149.8 82.3L132.8 63.9Z" fill="rgb(234 171 129)"></path><path d="M241.5 147.1L258.4 154.1L250.5 147.2L233.5 140.1Z" fill="rgb(244 210 183)"></path><path d="M199.6 119.3L216.6 130.8L208.7 126.2L191.7 114.6Z" fill="rgb(241 196 164)"></path><path d="M157.7 84.6L174.7 100.8L166.8 98.4L149.8 82.3Z" fill="rgb(236 179 139)"></path><path d="M258.4 154.1L275.4 158.9L267.5 152.0L250.5 147.2Z" fill="rgb(245 211 185)"></path><path d="M216.6 130.8L233.5 140.1L225.6 135.5L208.7 126.2Z" fill="rgb(242 200 169)"></path><path d="M174.7 100.8L191.7 114.6L183.8 112.2L166.8 98.4Z" fill="rgb(238 185 148)"></path><path d="M132.8 63.9L149.8 82.3L141.9 82.1L124.9 63.7Z" fill="rgb(232 166 122)"></path><path d="M275.4 158.9L292.4 161.4L284.5 154.5L267.5 152.0Z" fill="rgb(245 211 185)"></path><path d="M233.5 140.1L250.5 147.2L242.6 142.5L225.6 135.5Z" fill="rgb(242 202 173)"></path><path d="M191.7 114.6L208.7 126.2L200.7 123.8L183.8 112.2Z" fill="rgb(239 190 155)"></path><path d="M149.8 82.3L166.8 98.4L158.9 98.2L141.9 82.1Z" fill="rgb(234 174 132)"></path><path d="M292.4 161.4L309.4 161.6L301.4 154.7L284.5 154.5Z" fill="rgb(244 210 183)"></path><path d="M250.5 147.2L267.5 152.0L259.6 147.3L242.6 142.5Z" fill="rgb(243 204 174)"></path><path d="M208.7 126.2L225.6 135.5L217.7 133.1L200.7 123.8Z" fill="rgb(240 194 160)"></path><path d="M166.8 98.4L183.8 112.2L175.8 112.1L158.9 98.2Z" fill="rgb(236 180 141)"></path><path d="M124.9 63.7L141.9 82.1L134.0 84.3L117.0 65.9Z" fill="rgb(231 163 116)"></path><path d="M309.4 161.6L326.3 159.6L318.4 152.7L301.4 154.7Z" fill="rgb(244 207 180)"></path><path d="M267.5 152.0L284.5 154.5L276.5 149.8L259.6 147.3Z" fill="rgb(243 204 174)"></path><path d="M225.6 135.5L242.6 142.5L234.7 140.1L217.7 133.1Z" fill="rgb(241 196 164)"></path><path d="M183.8 112.2L200.7 123.8L192.8 123.7L175.8 112.1Z" fill="rgb(238 185 148)"></path><path d="M141.9 82.1L158.9 98.2L151.0 100.4L134.0 84.3Z" fill="rgb(233 170 127)"></path><path d="M326.3 159.6L343.3 155.3L335.4 148.4L318.4 152.7Z" fill="rgb(243 204 174)"></path><path d="M284.5 154.5L301.4 154.7L293.5 150.0L276.5 149.8Z" fill="rgb(242 202 173)"></path><path d="M242.6 142.5L259.6 147.3L251.7 144.9L234.7 140.1Z" fill="rgb(241 197 166)"></path><path d="M200.7 123.8L217.7 133.1L209.8 133.0L192.8 123.7Z" fill="rgb(239 189 153)"></path><path d="M158.9 98.2L175.8 112.1L167.9 114.2L151.0 100.4Z" fill="rgb(235 176 136)"></path><path d="M117.0 65.9L134.0 84.3L126.1 88.7L109.1 70.3Z" fill="rgb(231 160 113)"></path><path d="M343.3 155.3L360.3 148.8L352.4 141.8L335.4 148.4Z" fill="rgb(241 199 167)"></path><path d="M301.4 154.7L318.4 152.7L310.5 148.0L293.5 150.0Z" fill="rgb(242 200 169)"></path><path d="M259.6 147.3L276.5 149.8L268.6 147.4L251.7 144.9Z" fill="rgb(241 197 166)"></path><path d="M217.7 133.1L234.7 140.1L226.8 140.0L209.8 133.0Z" fill="rgb(239 191 157)"></path><path d="M175.8 112.1L192.8 123.7L184.9 125.8L167.9 114.2Z" fill="rgb(236 181 143)"></path><path d="M134.0 84.3L151.0 100.4L143.0 104.8L126.1 88.7Z" fill="rgb(233 168 123)"></path><path d="M360.3 148.8L377.2 139.9L369.3 133.0L352.4 141.8Z" fill="rgb(240 192 159)"></path><path d="M318.4 152.7L335.4 148.4L327.5 143.7L310.5 148.0Z" fill="rgb(241 196 164)"></path><path d="M276.5 149.8L293.5 150.0L285.6 147.7L268.6 147.4Z" fill="rgb(241 196 164)"></path><path d="M234.7 140.1L251.7 144.9L243.7 144.8L226.8 140.0Z" fill="rgb(240 192 159)"></path><path d="M192.8 123.7L209.8 133.0L201.9 135.1L184.9 125.8Z" fill="rgb(238 185 148)"></path><path d="M151.0 100.4L167.9 114.2L160.0 118.6L143.0 104.8Z" fill="rgb(234 174 132)"></path><path d="M109.1 70.3L126.1 88.7L118.2 95.3L101.2 77.0Z" fill="rgb(230 159 111)"></path><path d="M377.2 139.9L394.2 128.8L386.3 121.9L369.3 133.0Z" fill="rgb(238 185 148)"></path><path d="M335.4 148.4L352.4 141.8L344.4 137.2L327.5 143.7Z" fill="rgb(239 191 157)"></path><path d="M293.5 150.0L310.5 148.0L302.6 145.6L285.6 147.7Z" fill="rgb(240 194 160)"></path><path d="M251.7 144.9L268.6 147.4L260.7 147.3L243.7 144.8Z" fill="rgb(240 192 159)"></path><path d="M209.8 133.0L226.8 140.0L218.9 142.1L201.9 135.1Z" fill="rgb(238 187 152)"></path><path d="M167.9 114.2L184.9 125.8L177.0 130.2L160.0 118.6Z" fill="rgb(236 179 139)"></path><path d="M126.1 88.7L143.0 104.8L135.1 111.5L118.2 95.3Z" fill="rgb(232 166 122)"></path><path d="M352.4 141.8L369.3 133.0L361.4 128.3L344.4 137.2Z" fill="rgb(238 185 148)"></path><path d="M310.5 148.0L327.5 143.7L319.6 141.3L302.6 145.6Z" fill="rgb(239 190 155)"></path><path d="M268.6 147.4L285.6 147.7L277.7 147.5L260.7 147.3Z" fill="rgb(239 191 157)"></path><path d="M226.8 140.0L243.7 144.8L235.8 146.9L218.9 142.1Z" fill="rgb(239 189 153)"></path><path d="M184.9 125.8L201.9 135.1L194.0 139.5L177.0 130.2Z" fill="rgb(237 183 144)"></path><path d="M143.0 104.8L160.0 118.6L152.1 125.3L135.1 111.5Z" fill="rgb(234 173 130)"></path><path d="M101.2 77.0L118.2 95.3L110.2 104.3L93.3 85.9Z" fill="rgb(230 159 111)"></path><path d="M369.3 133.0L386.3 121.9L378.4 117.2L361.4 128.3Z" fill="rgb(235 178 137)"></path><path d="M327.5 143.7L344.4 137.2L336.5 134.8L319.6 141.3Z" fill="rgb(238 185 148)"></path><path d="M285.6 147.7L302.6 145.6L294.7 145.5L277.7 147.5Z" fill="rgb(239 189 153)"></path><path d="M243.7 144.8L260.7 147.3L252.8 149.4L235.8 146.9Z" fill="rgb(239 189 153)"></path><path d="M201.9 135.1L218.9 142.1L210.9 146.6L194.0 139.5Z" fill="rgb(238 185 148)"></path><path d="M160.0 118.6L177.0 130.2L169.1 136.9L152.1 125.3Z" fill="rgb(235 178 137)"></path><path d="M118.2 95.3L135.1 111.5L127.2 120.4L110.2 104.3Z" fill="rgb(232 166 122)"></path><path d="M344.4 137.2L361.4 128.3L353.5 125.9L336.5 134.8Z" fill="rgb(236 179 139)"></path><path d="M302.6 145.6L319.6 141.3L311.6 141.2L294.7 145.5Z" fill="rgb(238 185 148)"></path><path d="M260.7 147.3L277.7 147.5L269.8 149.7L252.8 149.4Z" fill="rgb(238 187 152)"></path><path d="M218.9 142.1L235.8 146.9L227.9 151.3L210.9 146.6Z" fill="rgb(238 186 150)"></path><path d="M177.0 130.2L194.0 139.5L186.1 146.2L169.1 136.9Z" fill="rgb(236 181 143)"></path><path d="M135.1 111.5L152.1 125.3L144.2 134.2L127.2 120.4Z" fill="rgb(234 173 130)"></path><path d="M93.3 85.9L110.2 104.3L102.3 115.5L85.4 97.1Z" fill="rgb(231 160 113)"></path><path d="M361.4 128.3L378.4 117.2L370.5 114.8L353.5 125.9Z" fill="rgb(234 171 129)"></path><path d="M319.6 141.3L336.5 134.8L328.6 134.6L311.6 141.2Z" fill="rgb(236 180 141)"></path><path d="M277.7 147.5L294.7 145.5L286.8 147.6L269.8 149.7Z" fill="rgb(238 185 148)"></path><path d="M235.8 146.9L252.8 149.4L244.9 153.8L227.9 151.3Z" fill="rgb(238 186 150)"></path><path d="M194.0 139.5L210.9 146.6L203.0 153.2L186.1 146.2Z" fill="rgb(237 184 146)"></path><path d="M152.1 125.3L169.1 136.9L161.2 145.8L144.2 134.2Z" fill="rgb(235 178 137)"></path><path d="M110.2 104.3L127.2 120.4L119.3 131.6L102.3 115.5Z" fill="rgb(233 168 123)"></path><path d="M336.5 134.8L353.5 125.9L345.6 125.8L328.6 134.6Z" fill="rgb(234 174 132)"></path><path d="M294.7 145.5L311.6 141.2L303.7 143.3L286.8 147.6Z" fill="rgb(236 181 143)"></path><path d="M252.8 149.4L269.8 149.7L261.9 154.1L244.9 153.8Z" fill="rgb(238 185 148)"></path><path d="M210.9 146.6L227.9 151.3L220.0 158.0L203.0 153.2Z" fill="rgb(238 185 148)"></path><path d="M169.1 136.9L186.1 146.2L178.1 155.1L161.2 145.8Z" fill="rgb(236 181 143)"></path><path d="M127.2 120.4L144.2 134.2L136.3 145.4L119.3 131.6Z" fill="rgb(234 174 132)"></path><path d="M85.4 97.1L102.3 115.5L94.4 129.0L77.4 110.6Z" fill="rgb(231 163 116)"></path><path d="M353.5 125.9L370.5 114.8L362.6 114.7L345.6 125.8Z" fill="rgb(232 166 122)"></path><path d="M311.6 141.2L328.6 134.6L320.7 136.8L303.7 143.3Z" fill="rgb(235 176 136)"></path><path d="M269.8 149.7L286.8 147.6L278.8 152.0L261.9 154.1Z" fill="rgb(237 183 144)"></path><path d="M227.9 151.3L244.9 153.8L237.0 160.5L220.0 158.0Z" fill="rgb(238 185 148)"></path><path d="M186.1 146.2L203.0 153.2L195.1 162.2L178.1 155.1Z" fill="rgb(237 184 146)"></path><path d="M144.2 134.2L161.2 145.8L153.2 157.0L136.3 145.4Z" fill="rgb(236 179 139)"></path><path d="M102.3 115.5L119.3 131.6L111.4 145.1L94.4 129.0Z" fill="rgb(233 170 127)"></path><path d="M328.6 134.6L345.6 125.8L337.7 128.0L320.7 136.8Z" fill="rgb(233 170 127)"></path><path d="M286.8 147.6L303.7 143.3L295.8 147.8L278.8 152.0Z" fill="rgb(236 179 139)"></path><path d="M244.9 153.8L261.9 154.1L253.9 160.7L237.0 160.5Z" fill="rgb(237 184 146)"></path><path d="M203.0 153.2L220.0 158.0L212.1 166.9L195.1 162.2Z" fill="rgb(238 185 148)"></path><path d="M161.2 145.8L178.1 155.1L170.2 166.3L153.2 157.0Z" fill="rgb(237 183 144)"></path><path d="M119.3 131.6L136.3 145.4L128.4 158.9L111.4 145.1Z" fill="rgb(235 176 136)"></path><path d="M77.4 110.6L94.4 129.0L86.5 144.7L69.5 126.3Z" fill="rgb(232 166 122)"></path><path d="M345.6 125.8L362.6 114.7L354.6 116.9L337.7 128.0Z" fill="rgb(231 163 116)"></path><path d="M303.7 143.3L320.7 136.8L312.8 141.2L295.8 147.8Z" fill="rgb(234 174 132)"></path><path d="M261.9 154.1L278.8 152.0L270.9 158.7L253.9 160.7Z" fill="rgb(236 181 143)"></path><path d="M220.0 158.0L237.0 160.5L229.1 169.4L212.1 166.9Z" fill="rgb(238 185 148)"></path><path d="M178.1 155.1L195.1 162.2L187.2 173.4L170.2 166.3Z" fill="rgb(238 185 148)"></path><path d="M136.3 145.4L153.2 157.0L145.3 170.5L128.4 158.9Z" fill="rgb(236 181 143)"></path><path d="M94.4 129.0L111.4 145.1L103.5 160.8L86.5 144.7Z" fill="rgb(234 174 132)"></path><path d="M320.7 136.8L337.7 128.0L329.8 132.4L312.8 141.2Z" fill="rgb(233 168 123)"></path><path d="M278.8 152.0L295.8 147.8L287.9 154.4L270.9 158.7Z" fill="rgb(235 178 137)"></path><path d="M237.0 160.5L253.9 160.7L246.0 169.7L229.1 169.4Z" fill="rgb(237 184 146)"></path><path d="M195.1 162.2L212.1 166.9L204.2 178.2L187.2 173.4Z" fill="rgb(238 186 150)"></path><path d="M153.2 157.0L170.2 166.3L162.3 179.8L145.3 170.5Z" fill="rgb(238 185 148)"></path><path d="M111.4 145.1L128.4 158.9L120.4 174.7L103.5 160.8Z" fill="rgb(236 180 141)"></path><path d="M69.5 126.3L86.5 144.7L78.6 162.7L61.6 144.3Z" fill="rgb(234 171 129)"></path><path d="M337.7 128.0L354.6 116.9L346.7 121.3L329.8 132.4Z" fill="rgb(231 160 113)"></path><path d="M295.8 147.8L312.8 141.2L304.9 147.9L287.9 154.4Z" fill="rgb(234 173 130)"></path><path d="M253.9 160.7L270.9 158.7L263.0 167.7L246.0 169.7Z" fill="rgb(236 181 143)"></path><path d="M212.1 166.9L229.1 169.4L221.1 180.7L204.2 178.2Z" fill="rgb(238 186 150)"></path><path d="M170.2 166.3L187.2 173.4L179.3 186.9L162.3 179.8Z" fill="rgb(238 187 152)"></path><path d="M128.4 158.9L145.3 170.5L137.4 186.2L120.4 174.7Z" fill="rgb(238 185 148)"></path><path d="M86.5 144.7L103.5 160.8L95.6 178.8L78.6 162.7Z" fill="rgb(236 179 139)"></path><path d="M312.8 141.2L329.8 132.4L321.8 139.0L304.9 147.9Z" fill="rgb(232 166 122)"></path><path d="M270.9 158.7L287.9 154.4L280.0 163.4L263.0 167.7Z" fill="rgb(235 178 137)"></path><path d="M229.1 169.4L246.0 169.7L238.1 180.9L221.1 180.7Z" fill="rgb(238 185 148)"></path><path d="M187.2 173.4L204.2 178.2L196.3 191.6L179.3 186.9Z" fill="rgb(239 189 153)"></path><path d="M145.3 170.5L162.3 179.8L154.4 195.6L137.4 186.2Z" fill="rgb(239 189 153)"></path><path d="M103.5 160.8L120.4 174.7L112.5 192.7L95.6 178.8Z" fill="rgb(238 185 148)"></path><path d="M61.6 144.3L78.6 162.7L70.7 183.0L53.7 164.6Z" fill="rgb(235 178 137)"></path><path d="M329.8 132.4L346.7 121.3L338.8 127.9L321.8 139.0Z" fill="rgb(230 159 111)"></path><path d="M287.9 154.4L304.9 147.9L297.0 156.8L280.0 163.4Z" fill="rgb(234 173 130)"></path><path d="M246.0 169.7L263.0 167.7L255.1 178.9L238.1 180.9Z" fill="rgb(237 183 144)"></path><path d="M204.2 178.2L221.1 180.7L213.2 194.1L196.3 191.6Z" fill="rgb(239 189 153)"></path><path d="M162.3 179.8L179.3 186.9L171.4 202.6L154.4 195.6Z" fill="rgb(239 191 157)"></path><path d="M120.4 174.7L137.4 186.2L129.5 204.3L112.5 192.7Z" fill="rgb(239 190 155)"></path><path d="M78.6 162.7L95.6 178.8L87.6 199.1L70.7 183.0Z" fill="rgb(238 185 148)"></path><path d="M304.9 147.9L321.8 139.0L313.9 148.0L297.0 156.8Z" fill="rgb(232 166 122)"></path><path d="M263.0 167.7L280.0 163.4L272.1 174.6L255.1 178.9Z" fill="rgb(236 179 139)"></path><path d="M221.1 180.7L238.1 180.9L230.2 194.4L213.2 194.1Z" fill="rgb(238 187 152)"></path><path d="M179.3 186.9L196.3 191.6L188.3 207.4L171.4 202.6Z" fill="rgb(240 192 159)"></path><path d="M137.4 186.2L154.4 195.6L146.5 213.6L129.5 204.3Z" fill="rgb(240 194 160)"></path><path d="M95.6 178.8L112.5 192.7L104.6 213.0L87.6 199.1Z" fill="rgb(239 191 157)"></path><path d="M53.7 164.6L70.7 183.0L62.8 205.5L45.8 187.2Z" fill="rgb(238 185 148)"></path><path d="M321.8 139.0L338.8 127.9L330.9 136.9L313.9 148.0Z" fill="rgb(230 159 111)"></path><path d="M280.0 163.4L297.0 156.8L289.0 168.0L272.1 174.6Z" fill="rgb(234 174 132)"></path><path d="M238.1 180.9L255.1 178.9L247.2 192.3L230.2 194.4Z" fill="rgb(238 185 148)"></path><path d="M196.3 191.6L213.2 194.1L205.3 209.9L188.3 207.4Z" fill="rgb(240 192 159)"></path><path d="M154.4 195.6L171.4 202.6L163.5 220.6L146.5 213.6Z" fill="rgb(241 196 164)"></path><path d="M112.5 192.7L129.5 204.3L121.6 224.5L104.6 213.0Z" fill="rgb(241 196 164)"></path><path d="M70.7 183.0L87.6 199.1L79.7 221.7L62.8 205.5Z" fill="rgb(240 192 159)"></path><path d="M297.0 156.8L313.9 148.0L306.0 159.2L289.0 168.0Z" fill="rgb(233 168 123)"></path><path d="M255.1 178.9L272.1 174.6L264.2 188.1L247.2 192.3Z" fill="rgb(236 181 143)"></path><path d="M213.2 194.1L230.2 194.4L222.3 210.1L205.3 209.9Z" fill="rgb(239 191 157)"></path><path d="M171.4 202.6L188.3 207.4L180.4 225.4L163.5 220.6Z" fill="rgb(241 197 166)"></path><path d="M129.5 204.3L146.5 213.6L138.6 233.8L121.6 224.5Z" fill="rgb(242 200 169)"></path><path d="M87.6 199.1L104.6 213.0L96.7 235.5L79.7 221.7Z" fill="rgb(241 199 167)"></path><path d="M313.9 148.0L330.9 136.9L323.0 148.1L306.0 159.2Z" fill="rgb(231 160 113)"></path><path d="M272.1 174.6L289.0 168.0L281.1 181.5L264.2 188.1Z" fill="rgb(235 176 136)"></path><path d="M230.2 194.4L247.2 192.3L239.3 208.1L222.3 210.1Z" fill="rgb(239 189 153)"></path><path d="M188.3 207.4L205.3 209.9L197.4 227.9L180.4 225.4Z" fill="rgb(241 197 166)"></path><path d="M146.5 213.6L163.5 220.6L155.5 240.9L138.6 233.8Z" fill="rgb(242 202 173)"></path><path d="M104.6 213.0L121.6 224.5L113.7 247.1L96.7 235.5Z" fill="rgb(243 204 174)"></path><path d="M289.0 168.0L306.0 159.2L298.1 172.7L281.1 181.5Z" fill="rgb(233 170 127)"></path><path d="M247.2 192.3L264.2 188.1L256.2 203.8L239.3 208.1Z" fill="rgb(238 185 148)"></path><path d="M205.3 209.9L222.3 210.1L214.4 228.1L197.4 227.9Z" fill="rgb(241 196 164)"></path><path d="M163.5 220.6L180.4 225.4L172.5 245.7L155.5 240.9Z" fill="rgb(243 204 174)"></path><path d="M121.6 224.5L138.6 233.8L130.6 256.4L113.7 247.1Z" fill="rgb(244 207 180)"></path><path d="M306.0 159.2L323.0 148.1L315.1 161.6L298.1 172.7Z" fill="rgb(231 163 116)"></path><path d="M264.2 188.1L281.1 181.5L273.2 197.2L256.2 203.8Z" fill="rgb(236 180 141)"></path><path d="M222.3 210.1L239.3 208.1L231.3 226.1L214.4 228.1Z" fill="rgb(240 194 160)"></path><path d="M180.4 225.4L197.4 227.9L189.5 248.2L172.5 245.7Z" fill="rgb(243 204 174)"></path><path d="M138.6 233.8L155.5 240.9L147.6 263.4L130.6 256.4Z" fill="rgb(244 210 183)"></path><path d="M281.1 181.5L298.1 172.7L290.2 188.4L273.2 197.2Z" fill="rgb(234 174 132)"></path><path d="M239.3 208.1L256.2 203.8L248.3 221.8L231.3 226.1Z" fill="rgb(239 190 155)"></path><path d="M197.4 227.9L214.4 228.1L206.5 248.4L189.5 248.2Z" fill="rgb(242 202 173)"></path><path d="M155.5 240.9L172.5 245.7L164.6 268.2L147.6 263.4Z" fill="rgb(245 211 185)"></path><path d="M298.1 172.7L315.1 161.6L307.2 177.3L290.2 188.4Z" fill="rgb(232 166 122)"></path><path d="M256.2 203.8L273.2 197.2L265.3 215.2L248.3 221.8Z" fill="rgb(238 185 148)"></path><path d="M214.4 228.1L231.3 226.1L223.4 246.4L206.5 248.4Z" fill="rgb(242 200 169)"></path><path d="M172.5 245.7L189.5 248.2L181.6 270.7L164.6 268.2Z" fill="rgb(245 211 185)"></path><path d="M273.2 197.2L290.2 188.4L282.3 206.4L265.3 215.2Z" fill="rgb(236 179 139)"></path><path d="M231.3 226.1L248.3 221.8L240.4 242.1L223.4 246.4Z" fill="rgb(241 196 164)"></path><path d="M189.5 248.2L206.5 248.4L198.5 270.9L181.6 270.7Z" fill="rgb(244 210 183)"></path><path d="M290.2 188.4L307.2 177.3L299.2 195.3L282.3 206.4Z" fill="rgb(234 171 129)"></path><path d="M248.3 221.8L265.3 215.2L257.4 235.5L240.4 242.1Z" fill="rgb(239 191 157)"></path><path d="M206.5 248.4L223.4 246.4L215.5 268.9L198.5 270.9Z" fill="rgb(244 207 180)"></path><path d="M265.3 215.2L282.3 206.4L274.4 226.7L257.4 235.5Z" fill="rgb(238 185 148)"></path><path d="M223.4 246.4L240.4 242.1L232.5 264.6L215.5 268.9Z" fill="rgb(243 204 174)"></path><path d="M282.3 206.4L299.2 195.3L291.3 215.6L274.4 226.7Z" fill="rgb(235 178 137)"></path><path d="M240.4 242.1L257.4 235.5L249.5 258.1L232.5 264.6Z" fill="rgb(241 199 167)"></path><path d="M257.4 235.5L274.4 226.7L266.4 249.2L249.5 258.1Z" fill="rgb(240 192 159)"></path><path d="M274.4 226.7L291.3 215.6L283.4 238.1L266.4 249.2Z" fill="rgb(238 185 148)"></path></g><path d="M101.2 77.0L107.1 83.7L113.1 90.1L119.0 96.2L124.9 102.1L130.9 107.6L136.8 112.9L142.8 118.0L148.7 122.7L154.7 127.2L160.6 131.4L166.5 135.3L172.5 138.9L178.4 142.3L184.4 145.4L190.3 148.2L196.2 150.7L202.2 152.9L208.1 154.9L214.1 156.6L220.0 158.0L225.9 159.1L231.9 160.0L237.8 160.6L243.8 160.9L249.7 160.9L255.6 160.6L261.6 160.1L267.5 159.3L273.5 158.2L279.4 156.9L285.3 155.2L291.3 153.3L297.2 151.1L303.2 148.6L309.1 145.9L315.1 142.8L321.0 139.5L326.9 135.9L332.9 132.1L338.8 127.9" fill="none" stroke="#7A1F2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M275.4 158.9L272.6 156.2L269.9 153.8L267.1 151.7L264.3 149.8L261.6 148.3L258.8 147.0L256.0 145.9L253.2 145.2L250.5 144.7L247.7 144.6L244.9 144.7L242.2 145.0L239.4 145.7L236.6 146.6L233.9 147.8L231.1 149.3L228.3 151.1L225.5 153.1L222.8 155.4L220.0 158.0L217.2 160.9L214.5 164.0L211.7 167.4L208.9 171.2L206.1 175.1L203.4 179.4L200.6 183.9L197.8 188.7L195.1 193.8L192.3 199.2L189.5 204.9L186.8 210.8L184.0 217.0L181.2 223.5L178.4 230.2L175.7 237.3L172.9 244.6L170.1 252.2L167.4 260.1L164.6 268.2" fill="none" stroke="#2E6B3A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="220.0" cy="158.0" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="350.8" y="124.9" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x</text><text x="152.6" y="265.2" text-anchor="middle" font-size="15" font-weight="600" fill="#2E6B3A" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">y</text></g></g></svg></div>
+<figcaption>Three surfaces with a flat point in the middle: a bowl <span data-tex="x^2 + y^2">x² + y²</span> (minimum), a dome <span data-tex="-x^2 - y^2">−x² − y²</span> (maximum) and a saddle <span data-tex="x^2 - y^2">x² − y²</span> (neither).</figcaption>
+</figure>
+
+<h3>The second derivative test</h3>
+<p>For most functions you cannot simply complete the square. The second partial derivatives from Lesson 7.1 decide. Put them in a matrix and take its determinant (Lesson 5.2):</p>
+<div class="math-display" data-tex-display="D = \det \begin{bmatrix} f_{xx} &amp; f_{xy} \\ f_{xy} &amp; f_{yy} \end{bmatrix} = f_{xx} f_{yy} - (f_{xy})^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mtd><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></semantics></math></div>
+<div class="block">
+<div class="block-title">Theorem: the second derivative test for two variables</div>
+<div class="block-body">
+<p>Suppose <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> is zero at a point and the second partial derivatives are continuous near it. Compute <span data-tex="D">D</span> <b>at that point</b>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="D">D</span></th><th><span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span></th><th>The point is</th></tr></thead>
+<tbody>
+<tr><td>positive</td><td>positive</td><td>a local minimum</td></tr>
+<tr><td>positive</td><td>negative</td><td>a local maximum</td></tr>
+<tr><td>negative</td><td>any</td><td>a saddle point</td></tr>
+<tr><td><span data-tex="0">0</span></td><td>any</td><td>not decided by this test</td></tr>
+</tbody>
+</table></div>
+<p><b>The idea:</b> near the point, <span data-tex="f">f</span> behaves like <span data-tex="\frac{1}{2}\big(ax^2 + 2bxy + cy^2\big)">1/2(ax² + 2bxy + cy²)</span>, with <span data-tex="a = f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></mrow></semantics></math></span>, <span data-tex="b = f_{xy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mrow></semantics></math></span>, <span data-tex="c = f_{yy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></mrow></semantics></math></span> and <span data-tex="x">x</span>, <span data-tex="y">y</span> measured from the point. If <span data-tex="a \ne 0">a ≠ 0</span>, completing the square gives</p>
+<div class="math-display" data-tex-display="ax^2 + 2bxy + cy^2 = a\left(x + \frac{b}{a}y\right)^2 + \frac{ac - b^2}{a}\,y^2">ax² + 2bxy + cy² = a(x + b/ay)² + (ac − b²)/a y²</div>
+<p>Here <span data-tex="ac - b^2 = D">ac − b² = D</span>. If <span data-tex="D &gt; 0">D &gt; 0</span>, both squares have the same sign as <span data-tex="a">a</span>: a bowl or a dome. If <span data-tex="D &lt; 0">D &lt; 0</span>, the signs differ: a saddle.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: with a mixed term</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2 + xy + y^2 - 3x">f(x, y) = x² + xy + y² − 3x</span>.</p>
+<p><b>Critical point:</b> <span data-tex="f_x = 2x + y - 3 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></span> and <span data-tex="f_y = x + 2y = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>. The second equation gives <span data-tex="x = -2y">x = −2y</span>. Put it into the first: <span data-tex="-4y + y = 3">−4y + y = 3</span>, so <span data-tex="y = -1">y = −1</span> and <span data-tex="x = 2">x = 2</span>.</p>
+<p><b>Test:</b> <span data-tex="f_{xx} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span>, <span data-tex="f_{yy} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span> and <span data-tex="f_{xy} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></span>, so</p>
+<div class="math-display" data-tex-display="D = \det \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} = 4 - 1 = 3 &gt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></div>
+<p>Since <span data-tex="f_{xx} &gt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span>, the point <span data-tex="(2, -1)">(2, −1)</span> is a local minimum, with the value <span data-tex="4 - 2 + 1 - 6 = -3">4 − 2 + 1 − 6 = −3</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: two critical points</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^3 - 3x + y^2">f(x, y) = x³ − 3x + y²</span>. Then <span data-tex="f_x = 3x^2 - 3 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></span> gives <span data-tex="x = \pm 1">x = ± 1</span>, and <span data-tex="f_y = 2y = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span> gives <span data-tex="y = 0">y = 0</span>. With <span data-tex="f_{xx} = 6x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>6</mn><mi>x</mi></mrow></semantics></math></span>, <span data-tex="f_{yy} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span> and <span data-tex="f_{xy} = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span>, the determinant is <span data-tex="D = 12x">D = 12x</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Point</th><th><span data-tex="D">D</span></th><th><span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span></th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(1, 0)">(1, 0)</span></td><td><span data-tex="12">12</span></td><td><span data-tex="6">6</span></td><td>local minimum, value <span data-tex="-2">−2</span></td></tr>
+<tr><td><span data-tex="(-1, 0)">(−1, 0)</span></td><td><span data-tex="-12">−12</span></td><td><span data-tex="-6">−6</span></td><td>saddle point</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: equations that are not linear</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^3 + y^3 - 3xy">f(x, y) = x³ + y³ − 3xy</span>.</p>
+<div class="math-display" data-tex-display="f_x = 3x^2 - 3y = 0 \qquad f_y = 3y^2 - 3x = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>The first gives <span data-tex="y = x^2">y = x²</span>. Put it into the second: <span data-tex="x^4 = x">x⁴ = x</span>, so <span data-tex="x = 0">x = 0</span> or <span data-tex="x = 1">x = 1</span>. The critical points are <span data-tex="(0, 0)">(0, 0)</span> and <span data-tex="(1, 1)">(1, 1)</span>. Here <span data-tex="f_{xx} = 6x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>6</mn><mi>x</mi></mrow></semantics></math></span>, <span data-tex="f_{yy} = 6y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>6</mn><mi>y</mi></mrow></semantics></math></span> and <span data-tex="f_{xy} = -3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>3</mn></mrow></semantics></math></span>, so <span data-tex="D = 36xy - 9">D = 36xy − 9</span>.</p>
+<ul>
+<li>At <span data-tex="(0, 0)">(0, 0)</span>: <span data-tex="D = -9 &lt; 0">D = −9 &lt; 0</span>, a saddle point.</li>
+<li>At <span data-tex="(1, 1)">(1, 1)</span>: <span data-tex="D = 27 &gt; 0">D = 27 &gt; 0</span> and <span data-tex="f_{xx} = 6 &gt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>6</mn><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span>, a local minimum with the value <span data-tex="-1">−1</span>.</li>
+</ul>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Look at D first</div>
+<div class="block-body">
+<p>A positive <span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span> alone does not make a minimum. For <span data-tex="f(x, y) = x^2 + 4xy + y^2">f(x, y) = x² + 4xy + y²</span>, both <span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span> and <span data-tex="f_{yy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></semantics></math></span> are 2, but <span data-tex="f_{xy} = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>4</mn></mrow></semantics></math></span> and <span data-tex="D = 4 - 16 = -12">D = 4 − 16 = −12</span>. The point <span data-tex="(0, 0)">(0, 0)</span> is a saddle point: along the line <span data-tex="y = -x">y = −x</span> the function is <span data-tex="-2x^2">−2x²</span>, which goes down.</p>
+</div>
+</div>
+
+<h3>Choosing the best pair of values</h3>
+<div class="block example">
+<div class="block-title">Worked example: two products</div>
+<div class="block-body">
+<p>A bakery makes <span data-tex="x">x</span> trays of bread and <span data-tex="y">y</span> trays of cakes per day. Its daily profit, in pesos, is</p>
+<div class="math-display" data-tex-display="P(x, y) = 50x + 70y - x^2 - y^2 - xy">P(x, y) = 50x + 70y − x² − y² − xy</div>
+<p>Set both partial derivatives to 0:</p>
+<div class="math-display" data-tex-display="50 - 2x - y = 0 \qquad 70 - 2y - x = 0">50 − 2x − y = 0 70 − 2y − x = 0</div>
+<p>The first gives <span data-tex="y = 50 - 2x">y = 50 − 2x</span>. Then <span data-tex="70 - 100 + 4x - x = 0">70 − 100 + 4x − x = 0</span>, so <span data-tex="x = 10">x = 10</span> and <span data-tex="y = 30">y = 30</span>. Here <span data-tex="P_{xx} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span>, <span data-tex="P_{yy} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span> and <span data-tex="P_{xy} = -1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></semantics></math></span>, so <span data-tex="D = 4 - 1 = 3 &gt; 0">D = 4 − 1 = 3 &gt; 0</span> with <span data-tex="P_{xx} &lt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&lt;</mo><mn>0</mn></mrow></semantics></math></span>: a maximum. The best plan is 10 trays of bread and 30 of cakes, for a profit of ₱1,300.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: an open box</div>
+<div class="block-body">
+<p>A box without a lid must hold 32 liters (cubic decimeters). Which size needs the least cardboard? With a base of <span data-tex="x">x</span> by <span data-tex="y">y</span>, the height is <span data-tex="\frac{32}{xy}">32/xy</span>. The base and the four sides have the area</p>
+<div class="math-display" data-tex-display="S(x, y) = xy + \frac{64}{x} + \frac{64}{y}">S(x, y) = xy + 64/x + 64/y</div>
+<div class="math-display" data-tex-display="S_x = y - \frac{64}{x^2} = 0 \qquad S_y = x - \frac{64}{y^2} = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>x</mi></msub><mo>=</mo><mi>y</mi><mo>−</mo><mfrac><mn>64</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><msub><mi>S</mi><mi>y</mi></msub><mo>=</mo><mi>x</mi><mo>−</mo><mfrac><mn>64</mn><msup><mi>y</mi><mn>2</mn></msup></mfrac><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>So <span data-tex="x^2y = 64">x²y = 64</span> and <span data-tex="xy^2 = 64">xy² = 64</span>. Dividing one by the other gives <span data-tex="x = y">x = y</span>, so <span data-tex="x^3 = 64">x³ = 64</span> and <span data-tex="x = y = 4">x = y = 4</span>. The height is <span data-tex="\frac{32}{16} = 2">32/16 = 2</span>. At this point <span data-tex="S_{xx} = \frac{128}{x^3} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mn>128</mn><msup><mi>x</mi><mn>3</mn></msup></mfrac><mo>=</mo><mn>2</mn></mrow></semantics></math></span>, <span data-tex="S_{yy} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span> and <span data-tex="S_{xy} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></span>, so <span data-tex="D = 3 &gt; 0">D = 3 &gt; 0</span>: a minimum. The box is 4 by 4 by 2 decimeters and needs 48 square decimeters of cardboard.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Fitting a line to data</div>
+<div class="block-body">
+<p>A model <span data-tex="p = wx + b">p = wx + b</span> should predict <span data-tex="y">y</span> from <span data-tex="x">x</span>. The data are three points: <span data-tex="(0, 1)">(0, 1)</span>, <span data-tex="(1, 2)">(1, 2)</span> and <span data-tex="(2, 6)">(2, 6)</span>. No line goes through all three, so look for the one with the smallest total squared error:</p>
+<div class="math-display" data-tex-display="E(w, b) = (b - 1)^2 + (w + b - 2)^2 + (2w + b - 6)^2">E(w, b) = (b − 1)² + (w + b − 2)² + (2w + b − 6)²</div>
+<p>Set both partial derivatives to 0 and simplify:</p>
+<div class="math-display" data-tex-display="E_w = 10w + 6b - 28 = 0 \qquad E_b = 6w + 6b - 18 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>w</mi></msub><mo>=</mo><mn>10</mn><mi>w</mi><mo>+</mo><mn>6</mn><mi>b</mi><mo>−</mo><mn>28</mn><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>b</mi></msub><mo>=</mo><mn>6</mn><mi>w</mi><mo>+</mo><mn>6</mn><mi>b</mi><mo>−</mo><mn>18</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>Subtract the second equation from the first: <span data-tex="4w - 10 = 0">4w − 10 = 0</span>, so <span data-tex="w = 2.5">w = 2.5</span>. Then <span data-tex="b = 3 - w = 0.5">b = 3 − w = 0.5</span>. The test confirms a minimum: <span data-tex="D = 10 \cdot 6 - 6^2 = 24 &gt; 0">D = 10 · 6 − 6² = 24 &gt; 0</span> and <span data-tex="E_{ww} = 10 &gt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>w</mi><mi>w</mi></mrow></msub><mo>=</mo><mn>10</mn><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span>.</p>
+<p>The best line is <span data-tex="p = 2.5x + 0.5">p = 2.5x + 0.5</span>, with the total squared error <span data-tex="0.25 + 1 + 0.25 = 1.5">0.25 + 1 + 0.25 = 1.5</span>. This is called the method of <b>least squares</b>. For a line, the minimum comes from two linear equations. With many weights it is the same idea: look for the point where the whole gradient is zero.</p>
+</div>
+</div>
+<figure class="ix" data-fig="fit-line">
+<div class="ix-static"><svg viewBox="0 0 420 368" style="display:block;margin:auto;max-width:482.99999999999994px" role="img" aria-label="Three data points, a line, and a square on each vertical gap between a point and the line."><rect x="1" y="1" width="418" height="366" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-fit-line"><rect x="2" y="2" width="416" height="364" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-fit-line)"><g><path d="M10.0 10V358M84.1 10V358M158.1 10V358M232.2 10V358M306.3 10V358M380.4 10V358M10 358.0H410M10 316.5H410M10 275.0H410M10 233.6H410M10 192.1H410M10 150.6H410M10 109.1H410M10 67.6H410M10 26.1H410" stroke="#F1E8DA"></path><path d="M10 316.5H410M84.1 10V358" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="158.1" y="331.5" text-anchor="middle">1</text><text x="232.2" y="331.5" text-anchor="middle">2</text><text x="306.3" y="331.5" text-anchor="middle">3</text><text x="380.4" y="331.5" text-anchor="middle">4</text><text x="78.1" y="279.0" text-anchor="end">1</text><text x="78.1" y="237.6" text-anchor="end">2</text><text x="78.1" y="196.1" text-anchor="end">3</text><text x="78.1" y="154.6" text-anchor="end">4</text><text x="78.1" y="113.1" text-anchor="end">5</text><text x="78.1" y="71.6" text-anchor="end">6</text><text x="78.1" y="30.1" text-anchor="end">7</text></g></g><g class="ix-live"><path d="M84.1 275.0L104.8 275.0L104.8 295.8L84.1 295.8Z" fill="#B4531C" fill-opacity="0.25" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M158.1 233.6L199.6 233.6L199.6 192.1L158.1 192.1Z" fill="#B4531C" fill-opacity="0.25" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M232.2 67.6L253.0 67.6L253.0 88.4L232.2 88.4Z" fill="#B4531C" fill-opacity="0.25" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10.0 399.5L410.0 -160.5" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><circle cx="84.1" cy="275.0" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="158.1" cy="233.6" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="232.2" cy="67.6" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Three data points and a line <span data-tex="p = wx + b">p = wx + b</span>. Each square is a squared error, and <span data-tex="E">E</span> is the total area. It is smallest, 1.5, at <span data-tex="w = 2.5">w = 2.5</span> and <span data-tex="b = 0.5">b = 0.5</span>, where both partial derivatives are 0.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="3" data-hint="Solve $f_x = 0$."
+         data-explain="$f_x = 2x - 6 = 0$ gives $x = 3$. (And $f_y = 2y + 4 = 0$ gives $y = -2$.)">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x, y) = x^2 + y^2 - 6x + 4y">f(x, y) = x² + y² − 6x + 4y</span>. What is the <span data-tex="x">x</span>-coordinate of the critical point?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="11" data-hint="$D = f_{xx} f_{yy} - (f_{xy})^2$."
+         data-explain="$3 \cdot 5 - 2^2 = 15 - 4 = 11$.">
+      <div class="prompt"><b class="qn">2.</b> At a critical point, <span data-tex="f_{xx} = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>3</mn></mrow></semantics></math></span>, <span data-tex="f_{yy} = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>5</mn></mrow></semantics></math></span> and <span data-tex="f_{xy} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span>. What is <span data-tex="D">D</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Look at $D$ first. Only when $D$ is positive does $f_{xx}$ matter."
+         data-explain="A negative $D$ always means a saddle point. A positive $D$ means a minimum if $f_{xx} &gt; 0$ and a maximum if $f_{xx} &lt; 0$. A $D$ of 0 decides nothing.">
+      <div class="prompt"><b class="qn">3.</b> Match the values at a critical point with the kind of point.</div>
+      <div class="match">
+        <span><span data-tex="D = 8">D = 8</span> and <span data-tex="f_{xx} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span></span>
+        <select data-answer="min" aria-label="Match for D = 8$ and $fxx = 2"><option value="">Choose…</option><option value="sad">saddle point</option><option value="unk">not decided</option><option value="max">local maximum</option><option value="min">local minimum</option></select>
+        <span><span data-tex="D = 8">D = 8</span> and <span data-tex="f_{xx} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span></span>
+        <select data-answer="max" aria-label="Match for D = 8$ and $fxx = −2"><option value="">Choose…</option><option value="sad">saddle point</option><option value="unk">not decided</option><option value="max">local maximum</option><option value="min">local minimum</option></select>
+        <span><span data-tex="D = -8">D = −8</span> and <span data-tex="f_{xx} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span></span>
+        <select data-answer="sad" aria-label="Match for D = −8$ and $fxx = 2"><option value="">Choose…</option><option value="sad">saddle point</option><option value="unk">not decided</option><option value="max">local maximum</option><option value="min">local minimum</option></select>
+        <span><span data-tex="D = 0">D = 0</span> and <span data-tex="f_{xx} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>2</mn></mrow></semantics></math></span></span>
+        <select data-answer="unk" aria-label="Match for D = 0$ and $fxx = 2"><option value="">Choose…</option><option value="sad">saddle point</option><option value="unk">not decided</option><option value="max">local maximum</option><option value="min">local minimum</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="$f_{xx} = 0$, $f_{yy} = 0$ and $f_{xy} = 1$."
+         data-explain="$f_x = y$ and $f_y = x$ are both 0 there, and $D = 0 \cdot 0 - 1^2 = -1 &lt; 0$.">
+      <div class="prompt"><b class="qn">4.</b> What kind of point is <span data-tex="(0, 0)">(0, 0)</span> for <span data-tex="f(x, y) = xy">f(x, y) = xy</span>?</div>
+      <label class="opt"><input type="radio" value="a"> a local minimum</label>
+      <label class="opt"><input type="radio" value="b"> a local maximum</label>
+      <label class="opt"><input type="radio" value="c"> a saddle point</label>
+      <label class="opt"><input type="radio" value="d"> not a critical point</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="44" data-hint="Find the critical point first, then put it into $f$."
+         data-explain="$12 - 2x = 0$ and $8 - 4y = 0$ give $(6, 2)$. Then $f = 72 + 16 - 36 - 8 = 44$. Here $D = (-2)(-4) - 0 = 8 &gt; 0$ and $f_{xx} &lt; 0$, so it is a maximum.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="f(x, y) = 12x + 8y - x^2 - 2y^2">f(x, y) = 12x + 8y − x² − 2y²</span>. What is its largest value?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="How many partial derivatives must be 0?"
+         data-explain="Both must be 0. Here $f$ still rises in the $y$ direction, so the point is neither a maximum nor a minimum.">
+      <div class="prompt"><b class="qn">6.</b> At a point, <span data-tex="f_x = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span> and <span data-tex="f_y = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>3</mn></mrow></semantics></math></span>. What do you know?</div>
+      <label class="opt"><input type="radio" value="a"> It is a maximum.</label>
+      <label class="opt"><input type="radio" value="b"> It is a minimum.</label>
+      <label class="opt"><input type="radio" value="c"> It is a saddle point.</label>
+      <label class="opt"><input type="radio" value="d"> It is not a critical point.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>When the partial derivatives are linear, the critical point is the solution of a linear system, and <code>np.linalg.solve</code> from Week 5 finds it.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Solve for the critical point</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+# f = x^2 + xy + y^2 - 3x
+# f_x = 2x +  y - 3 = 0
+# f_y =  x + 2y     = 0
+A = np.array([[2, 1], [1, 2]])
+r = np.array([3, 0])
+
+x, y = np.linalg.solve(A, r)
+print("critical point:", round(x, 4), round(y, 4))
+print("value:", round(x**2 + x*y + y**2 - 3*x, 4))
+print("D =", round(np.linalg.det(A), 4), "  f_xx =", A[0, 0])</textarea></div>
+    <p>For this function the matrix of the system is also the matrix of second partial derivatives, so its determinant is <span data-tex="D">D</span>. It is positive and <span data-tex="f_{xx} &gt; 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>&gt;</mo><mn>0</mn></mrow></semantics></math></span>: a minimum.</p>
+    <h4>2. A function that classifies</h4>
+    <div class="py-cell"><textarea>def classify(fxx, fyy, fxy):
+    D = fxx * fyy - fxy**2
+    if D &lt; 0:
+        return "saddle point"
+    if D == 0:
+        return "not decided"
+    return "local minimum" if fxx &gt; 0 else "local maximum"
+
+# f = x^3 + y^3 - 3xy:  f_xx = 6x, f_yy = 6y, f_xy = -3
+for x, y in [(0, 0), (1, 1)]:
+    print((x, y), classify(6*x, 6*y, -3))</textarea></div>
+    <p>The function follows the table of the theorem, with <span data-tex="D">D</span> first.</p>
+    <h4>3. Three surfaces from above</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x, y = np.meshgrid(np.linspace(-2, 2, 100), np.linspace(-2, 2, 100))
+shapes = {"bowl": x**2 + y**2, "dome": -x**2 - y**2, "saddle": x**2 - y**2}
+
+fig, axes = plt.subplots(1, 3, figsize=(9, 3))
+for ax, (name, z) in zip(axes, shapes.items()):
+    ax.contourf(x, y, z, levels=12, cmap="YlOrBr")
+    ax.plot(0, 0, "o", color="#7A1F2B")
+    ax.set_title(name)
+    ax.set_aspect("equal")
+plt.show()</textarea></div>
+    <p>Dark means high. The level curves close around a minimum or a maximum. Around a saddle point they open to the sides.</p>
+    <h4>4. The best line</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0, 1, 2])
+y = np.array([1, 2, 6])
+
+# E_w = 0 and E_b = 0, divided by 2
+A = np.array([[(x**2).sum(), x.sum()], [x.sum(), len(x)]])
+r = np.array([(x * y).sum(), y.sum()])
+w, b = np.linalg.solve(A, r)
+print("w =", round(w, 4), " b =", round(b, 4))
+print("total squared error:", round(((w*x + b - y)**2).sum(), 4))
+
+plt.plot(x, y, "o", color="#7A1F2B")
+plt.plot(x, w*x + b, color="#D9692A")
+plt.grid(alpha=0.3)
+plt.show()</textarea></div>
+    <p>The sums build the two equations for any data. Add more points to <code>x</code> and <code>y</code> and run the cell again.</p>
+    <h4>5. Is it really the smallest?</h4>
+    <div class="py-cell"><textarea>def E(w, b):
+    data = [(0, 1), (1, 2), (2, 6)]
+    return sum((w*x + b - y)**2 for x, y in data)
+
+print("best:", E(2.5, 0.5))
+for dw, db in [(0.1, 0), (-0.1, 0), (0, 0.1), (0, -0.1), (0.1, -0.1)]:
+    print(f"w = {2.5 + dw:.1f}, b = {0.5 + db:.1f}: {E(2.5 + dw, 0.5 + db):.2f}")</textarea></div>
+    <p>Every small change makes the error larger, as it should at a minimum.</p>
+    <h4>Your turn</h4>
+    <p>Let <span data-tex="f(x, y) = x^2 + 2y^2 + 2xy - 8x - 12y">f(x, y) = x² + 2y² + 2xy − 8x − 12y</span>. Find <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span> and <span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span> on paper and write <span data-tex="f_x = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span>, <span data-tex="f_y = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></span> as a system with the matrix <code>A</code> and the right side <code>r</code>. Then compute <code>D</code> and set <code>kind</code> to <code>&quot;minimum&quot;</code>, <code>&quot;maximum&quot;</code> or <code>&quot;saddle&quot;</code>. Press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+A = None       # np.array([[..., ...], [..., ...]])
+r = None       # np.array([..., ...])
+D = None       # f_xx * f_yy - f_xy**2
+kind = None    # "minimum", "maximum" or "saddle"
+
+point = None if A is None or r is None else np.linalg.solve(A, r)
+print("critical point:", point)
+print("D =", D, "  kind:", kind)</textarea><script type="text/plain" class="check">
+def _check():
+    if A is None or r is None:
+        print("Hint: f_x = 2x + 2y - 8 and f_y = 2x + 4y - 12. The numbers before x and y go into A, and 8 and 12 into r.")
+        return
+    if not np.allclose(point, [2, 2]):
+        print("Hint: the system is not right yet. Row 1 of A comes from f_x and row 2 from f_y.")
+        return
+    if D is None or abs(D - 4) > 1e-6:
+        print("Hint: the critical point (2, 2) is right. f_xx = 2, f_yy = 4 and f_xy = 2.")
+        return
+    if kind is None or str(kind).strip().lower() != "minimum":
+        print("Hint: D is right. It is positive, so look at the sign of f_xx.")
+        return
+    print("\u2713 Correct. The critical point is (2, 2), D = 4 and f_xx = 2, so it is a minimum. The value there is -20.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-7-3.html">7.3 Maxima and minima</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

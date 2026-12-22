@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.1: Partial derivatives · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 7.1: Partial derivatives. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-07.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html" aria-current="page">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html">7.4 Two inputs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Lesson 7.1</span>
+    <h1>Partial derivatives</h1>
+    <p class="lead">Measure how a result changes when you move one input and hold all the others still.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-7-1.svg"><img class="art" src="../../assets/img/lesson-7-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute partial derivatives of functions of several variables and explain what they mean.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week07-lesson7-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 7.1 video: Partial derivatives">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Functions with several inputs</h3>
+<p>The functions of Week 6 had one input. Many results depend on more than one:</p>
+<ul>
+<li>The area of a rectangle depends on two sides: <span data-tex="A(x, y) = xy">A(x, y) = xy</span>.</li>
+<li>The cost of an order of <span data-tex="x">x</span> notebooks at ₱30 and <span data-tex="y">y</span> pens at ₱12 is <span data-tex="C(x, y) = 30x + 12y">C(x, y) = 30x + 12y</span>.</li>
+<li>The error of a model depends on every one of its weights.</li>
+</ul>
+<p>A <b>function of two variables</b> takes a pair <span data-tex="(x, y)">(x, y)</span> and returns one number <span data-tex="f(x, y)">f(x, y)</span>. For <span data-tex="f(x, y) = 9 - x^2 - y^2">f(x, y) = 9 − x² − y²</span> you get <span data-tex="f(1, 1) = 7">f(1, 1) = 7</span> and <span data-tex="f(0, 0) = 9">f(0, 0) = 9</span>.</p>
+<p>The graph of a function of one variable is a curve. The graph of a function of two variables is a <b>surface</b>: above each point <span data-tex="(x, y)">(x, y)</span> of the floor, the height is <span data-tex="f(x, y)">f(x, y)</span>.</p>
+
+<h3>Freeze one input</h3>
+<p>How fast does <span data-tex="f">f</span> change? That depends on which way you move. Start with the simplest choice: let one input change, and <b>hold the other still</b>. This cuts a slice through the surface. The edge of the slice is an ordinary curve, and you know how to find its slope.</p>
+<figure class="ix" data-fig="surface-slice">
+<div class="ix-static"><svg viewBox="0 0 440 330" style="display:block;margin:auto;max-width:560px" role="img" aria-label="The dome-shaped surface z = 9 minus x squared minus y squared, cut open along a line. The edge of the cut is a curve with a tangent line at one point."><rect x="1" y="1" width="438" height="328" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-surface-slice"><rect x="2" y="2" width="436" height="326" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-surface-slice)"><g></g><g class="ix-live"><path d="M162.7 142.1L415.4 205.6L277.3 321.9L24.6 258.4Z" fill="#F8F2E7" fill-opacity="1" stroke="#E7DED0" stroke-width="1.2" stroke-linejoin="round"></path><g stroke="#C98A55" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"><path d="M162.7 122.1L180.7 105.4L173.3 95.4L155.3 112.1Z" fill="rgb(249 227 207)"></path><path d="M180.7 105.4L198.8 92.0L191.4 82.0L173.3 95.4Z" fill="rgb(245 213 188)"></path><path d="M155.3 112.1L173.3 95.4L165.9 87.3L147.9 104.0Z" fill="rgb(246 216 192)"></path><path d="M198.8 92.0L216.8 81.8L209.4 71.8L191.4 82.0Z" fill="rgb(242 202 172)"></path><path d="M173.3 95.4L191.4 82.0L184.0 73.8L165.9 87.3Z" fill="rgb(242 203 173)"></path><path d="M147.9 104.0L165.9 87.3L158.5 80.9L140.5 97.6Z" fill="rgb(244 207 179)"></path><path d="M216.8 81.8L234.9 75.0L227.5 65.0L209.4 71.8Z" fill="rgb(240 193 159)"></path><path d="M191.4 82.0L209.4 71.8L202.0 63.7L184.0 73.8Z" fill="rgb(239 191 157)"></path><path d="M165.9 87.3L184.0 73.8L176.6 67.5L158.5 80.9Z" fill="rgb(240 193 160)"></path><path d="M234.9 75.0L252.9 71.3L245.5 61.3L227.5 65.0Z" fill="rgb(238 186 150)"></path><path d="M140.5 97.6L158.5 80.9L151.1 76.5L133.1 93.1Z" fill="rgb(241 199 168)"></path><path d="M209.4 71.8L227.5 65.0L220.1 56.8L202.0 63.7Z" fill="rgb(237 182 144)"></path><path d="M184.0 73.8L202.0 63.7L194.6 57.4L176.6 67.5Z" fill="rgb(237 182 144)"></path><path d="M252.9 71.3L271.0 71.0L263.6 61.0L245.5 61.3Z" fill="rgb(237 182 143)"></path><path d="M158.5 80.9L176.6 67.5L169.2 63.0L151.1 76.5Z" fill="rgb(238 185 149)"></path><path d="M227.5 65.0L245.5 61.3L238.1 53.2L220.1 56.8Z" fill="rgb(235 176 135)"></path><path d="M133.1 93.1L151.1 76.5L143.7 73.8L125.7 90.5Z" fill="rgb(240 192 158)"></path><path d="M202.0 63.7L220.1 56.8L212.7 50.5L194.6 57.4Z" fill="rgb(234 173 131)"></path><path d="M271.0 71.0L289.0 73.9L281.6 63.9L263.6 61.0Z" fill="rgb(236 180 140)"></path><path d="M176.6 67.5L194.6 57.4L187.2 52.9L169.2 63.0Z" fill="rgb(234 174 133)"></path><path d="M245.5 61.3L263.6 61.0L256.2 52.8L238.1 53.2Z" fill="rgb(234 171 129)"></path><path d="M151.1 76.5L169.2 63.0L161.8 60.4L143.7 73.8Z" fill="rgb(236 179 139)"></path><path d="M220.1 56.8L238.1 53.2L230.7 46.8L212.7 50.5Z" fill="rgb(232 166 122)"></path><path d="M125.7 90.5L143.7 73.8L136.3 73.0L118.3 89.7Z" fill="rgb(238 187 150)"></path><path d="M289.0 73.9L307.1 80.0L299.7 70.0L281.6 63.9Z" fill="rgb(236 180 140)"></path><path d="M194.6 57.4L212.7 50.5L205.3 46.0L187.2 52.9Z" fill="rgb(232 165 120)"></path><path d="M263.6 61.0L281.6 63.9L274.2 55.7L256.2 52.8Z" fill="rgb(233 169 125)"></path><path d="M169.2 63.0L187.2 52.9L179.8 50.2L161.8 60.4Z" fill="rgb(233 167 123)"></path><path d="M238.1 53.2L256.2 52.8L248.8 46.5L230.7 46.8Z" fill="rgb(231 162 115)"></path><path d="M143.7 73.8L161.8 60.4L154.4 59.6L136.3 73.0Z" fill="rgb(234 173 131)"></path><path d="M307.1 80.0L325.1 89.5L317.7 79.5L299.7 70.0Z" fill="rgb(237 182 143)"></path><path d="M212.7 50.5L230.7 46.8L223.3 42.4L205.3 46.0Z" fill="rgb(230 158 110)"></path><path d="M118.3 89.7L136.3 73.0L128.9 74.0L110.9 90.7Z" fill="rgb(237 182 144)"></path><path d="M281.6 63.9L299.7 70.0L292.3 61.9L274.2 55.7Z" fill="rgb(233 169 125)"></path><path d="M187.2 52.9L205.3 46.0L197.9 43.3L179.8 50.2Z" fill="rgb(230 158 110)"></path><path d="M256.2 52.8L274.2 55.7L266.8 49.4L248.8 46.5Z" fill="rgb(230 160 112)"></path><path d="M161.8 60.4L179.8 50.2L172.4 49.4L154.4 59.6Z" fill="rgb(231 162 115)"></path><path d="M325.1 89.5L343.2 102.2L335.8 92.2L317.7 79.5Z" fill="rgb(238 186 150)"></path><path d="M230.7 46.8L248.8 46.5L241.4 42.0L223.3 42.4Z" fill="rgb(229 154 104)"></path><path d="M136.3 73.0L154.4 59.6L147.0 60.6L128.9 74.0Z" fill="rgb(233 169 125)"></path><path d="M299.7 70.0L317.7 79.5L310.3 71.3L292.3 61.9Z" fill="rgb(234 171 129)"></path><path d="M205.3 46.0L223.3 42.4L215.9 39.7L197.9 43.3Z" fill="rgb(228 152 101)"></path><path d="M110.9 90.7L128.9 74.0L121.5 76.9L103.5 93.6Z" fill="rgb(236 180 140)"></path><path d="M274.2 55.7L292.3 61.9L284.9 55.6L266.8 49.4Z" fill="rgb(230 160 112)"></path><path d="M179.8 50.2L197.9 43.3L190.5 42.5L172.4 49.4Z" fill="rgb(228 153 103)"></path><path d="M343.2 102.2L361.2 118.1L353.9 108.1L335.8 92.2Z" fill="rgb(240 193 159)"></path><path d="M248.8 46.5L266.8 49.4L259.4 44.9L241.4 42.0Z" fill="rgb(228 152 101)"></path><path d="M154.4 59.6L172.4 49.4L165.0 50.4L147.0 60.6Z" fill="rgb(230 158 109)"></path><path d="M317.7 79.5L335.8 92.2L328.4 84.0L310.3 71.3Z" fill="rgb(235 176 135)"></path><path d="M223.3 42.4L241.4 42.0L234.0 39.4L215.9 39.7Z" fill="rgb(227 147 94)"></path><path d="M128.9 74.0L147.0 60.6L139.6 63.5L121.5 76.9Z" fill="rgb(232 166 121)"></path><path d="M292.3 61.9L310.3 71.3L303.0 65.0L284.9 55.6Z" fill="rgb(231 162 115)"></path><path d="M197.9 43.3L215.9 39.7L208.5 38.9L190.5 42.5Z" fill="rgb(227 146 93)"></path><path d="M103.5 93.6L121.5 76.9L114.1 81.6L96.1 98.3Z" fill="rgb(235 178 138)"></path><path d="M361.2 118.1L379.3 137.4L371.9 127.4L353.9 108.1Z" fill="rgb(242 202 172)"></path><path d="M266.8 49.4L284.9 55.6L277.5 51.1L259.4 44.9Z" fill="rgb(228 152 101)"></path><path d="M172.4 49.4L190.5 42.5L183.1 43.6L165.0 50.4Z" fill="rgb(227 149 97)"></path><path d="M335.8 92.2L353.9 108.1L346.5 100.0L328.4 84.0Z" fill="rgb(237 182 144)"></path><path d="M241.4 42.0L259.4 44.9L252.1 42.3L234.0 39.4Z" fill="rgb(226 145 91)"></path><path d="M147.0 60.6L165.0 50.4L157.6 53.3L139.6 63.5Z" fill="rgb(229 155 105)"></path><path d="M310.3 71.3L328.4 84.0L321.0 77.7L303.0 65.0Z" fill="rgb(232 166 122)"></path><path d="M215.9 39.7L234.0 39.4L226.6 38.5L208.5 38.9Z" fill="rgb(225 142 87)"></path><path d="M121.5 76.9L139.6 63.5L132.2 68.2L114.1 81.6Z" fill="rgb(232 164 119)"></path><path d="M379.3 137.4L397.4 159.9L390.0 149.9L371.9 127.4Z" fill="rgb(245 213 188)"></path><path d="M284.9 55.6L303.0 65.0L295.6 60.5L277.5 51.1Z" fill="rgb(229 154 104)"></path><path d="M190.5 42.5L208.5 38.9L201.2 39.9L183.1 43.6Z" fill="rgb(225 142 87)"></path><path d="M96.1 98.3L114.1 81.6L106.8 88.1L88.7 104.8Z" fill="rgb(235 177 137)"></path><path d="M353.9 108.1L371.9 127.4L364.5 119.2L346.5 100.0Z" fill="rgb(239 191 157)"></path><path d="M259.4 44.9L277.5 51.1L270.1 48.4L252.1 42.3Z" fill="rgb(226 145 91)"></path><path d="M165.0 50.4L183.1 43.6L175.7 46.4L157.6 53.3Z" fill="rgb(226 146 93)"></path><path d="M328.4 84.0L346.5 100.0L339.1 93.7L321.0 77.7Z" fill="rgb(234 173 131)"></path><path d="M234.0 39.4L252.1 42.3L244.7 41.4L226.6 38.5Z" fill="rgb(225 140 84)"></path><path d="M139.6 63.5L157.6 53.3L150.3 58.0L132.2 68.2Z" fill="rgb(229 153 103)"></path><path d="M397.4 159.9L415.4 185.6L408.0 175.6L390.0 149.9Z" fill="rgb(249 227 207)"></path><path d="M303.0 65.0L321.0 77.7L313.6 73.2L295.6 60.5Z" fill="rgb(230 158 110)"></path><path d="M208.5 38.9L226.6 38.5L219.2 39.6L201.2 39.9Z" fill="rgb(224 138 81)"></path><path d="M114.1 81.6L132.2 68.2L124.8 74.7L106.8 88.1Z" fill="rgb(232 164 118)"></path><path d="M371.9 127.4L390.0 149.9L382.6 141.7L364.5 119.2Z" fill="rgb(242 203 173)"></path><path d="M277.5 51.1L295.6 60.5L288.2 57.9L270.1 48.4Z" fill="rgb(227 147 94)"></path><path d="M183.1 43.6L201.2 39.9L193.8 42.8L175.7 46.4Z" fill="rgb(225 139 83)"></path><path d="M88.7 104.8L106.8 88.1L99.4 96.5L81.3 113.2Z" fill="rgb(236 178 138)"></path><path d="M346.5 100.0L364.5 119.2L357.1 112.9L339.1 93.7Z" fill="rgb(237 182 144)"></path><path d="M252.1 42.3L270.1 48.4L262.7 47.6L244.7 41.4Z" fill="rgb(225 140 84)"></path><path d="M157.6 53.3L175.7 46.4L168.3 51.1L150.3 58.0Z" fill="rgb(226 144 90)"></path><path d="M321.0 77.7L339.1 93.7L331.7 89.2L313.6 73.2Z" fill="rgb(232 165 120)"></path><path d="M226.6 38.5L244.7 41.4L237.3 42.5L219.2 39.6Z" fill="rgb(224 135 78)"></path><path d="M132.2 68.2L150.3 58.0L142.9 64.5L124.8 74.7Z" fill="rgb(228 153 102)"></path><path d="M390.0 149.9L408.0 175.6L400.6 167.5L382.6 141.7Z" fill="rgb(246 216 192)"></path><path d="M295.6 60.5L313.6 73.2L306.2 70.6L288.2 57.9Z" fill="rgb(228 152 101)"></path><path d="M201.2 39.9L219.2 39.6L211.8 42.4L193.8 42.8Z" fill="rgb(223 135 77)"></path><path d="M106.8 88.1L124.8 74.7L117.4 83.1L99.4 96.5Z" fill="rgb(232 165 119)"></path><path d="M364.5 119.2L382.6 141.7L375.2 135.4L357.1 112.9Z" fill="rgb(240 193 160)"></path><path d="M270.1 48.4L288.2 57.9L280.8 57.0L262.7 47.6Z" fill="rgb(225 142 87)"></path><path d="M175.7 46.4L193.8 42.8L186.4 47.5L168.3 51.1Z" fill="rgb(224 137 81)"></path><path d="M81.3 113.2L99.4 96.5L92.0 106.7L73.9 123.4Z" fill="rgb(236 180 141)"></path><path d="M339.1 93.7L357.1 112.9L349.7 108.4L331.7 89.2Z" fill="rgb(234 174 133)"></path><path d="M244.7 41.4L262.7 47.6L255.3 48.6L237.3 42.5Z" fill="rgb(224 135 78)"></path><path d="M150.3 58.0L168.3 51.1L160.9 57.6L142.9 64.5Z" fill="rgb(226 144 90)"></path><path d="M313.6 73.2L331.7 89.2L324.3 86.5L306.2 70.6Z" fill="rgb(230 158 110)"></path><path d="M219.2 39.6L237.3 42.5L229.9 45.3L211.8 42.4Z" fill="rgb(223 132 73)"></path><path d="M124.8 74.7L142.9 64.5L135.5 72.9L117.4 83.1Z" fill="rgb(229 154 103)"></path><path d="M382.6 141.7L400.6 167.5L393.2 161.1L375.2 135.4Z" fill="rgb(244 207 179)"></path><path d="M288.2 57.9L306.2 70.6L298.8 69.7L280.8 57.0Z" fill="rgb(227 146 93)"></path><path d="M193.8 42.8L211.8 42.4L204.4 47.1L186.4 47.5Z" fill="rgb(223 133 74)"></path><path d="M99.4 96.5L117.4 83.1L110.0 93.3L92.0 106.7Z" fill="rgb(232 167 122)"></path><path d="M357.1 112.9L375.2 135.4L367.8 130.9L349.7 108.4Z" fill="rgb(238 185 149)"></path><path d="M262.7 47.6L280.8 57.0L273.4 58.1L255.3 48.6Z" fill="rgb(224 138 81)"></path><path d="M168.3 51.1L186.4 47.5L179.0 54.0L160.9 57.6Z" fill="rgb(224 137 80)"></path><path d="M73.9 123.4L92.0 106.7L84.6 118.7L66.5 135.4Z" fill="rgb(237 184 146)"></path><path d="M331.7 89.2L349.7 108.4L342.3 105.8L324.3 86.5Z" fill="rgb(233 167 123)"></path><path d="M237.3 42.5L255.3 48.6L247.9 51.5L229.9 45.3Z" fill="rgb(223 132 73)"></path><path d="M142.9 64.5L160.9 57.6L153.5 66.0L135.5 72.9Z" fill="rgb(226 145 91)"></path><path d="M306.2 70.6L324.3 86.5L316.9 85.7L298.8 69.7Z" fill="rgb(228 153 103)"></path><path d="M211.8 42.4L229.9 45.3L222.5 50.0L204.4 47.1Z" fill="rgb(222 131 71)"></path><path d="M117.4 83.1L135.5 72.9L128.1 83.1L110.0 93.3Z" fill="rgb(229 156 106)"></path><path d="M375.2 135.4L393.2 161.1L385.8 156.7L367.8 130.9Z" fill="rgb(241 199 168)"></path><path d="M280.8 57.0L298.8 69.7L291.4 70.8L273.4 58.1Z" fill="rgb(225 142 87)"></path><path d="M186.4 47.5L204.4 47.1L197.0 53.7L179.0 54.0Z" fill="rgb(223 133 74)"></path><path d="M92.0 106.7L110.0 93.3L102.6 105.3L84.6 118.7Z" fill="rgb(233 170 127)"></path><path d="M349.7 108.4L367.8 130.9L360.4 128.3L342.3 105.8Z" fill="rgb(236 179 139)"></path><path d="M255.3 48.6L273.4 58.1L266.0 60.9L247.9 51.5Z" fill="rgb(223 135 77)"></path><path d="M160.9 57.6L179.0 54.0L171.6 62.4L153.5 66.0Z" fill="rgb(224 138 81)"></path><path d="M66.5 135.4L84.6 118.7L77.2 132.6L59.1 149.3Z" fill="rgb(238 188 153)"></path><path d="M324.3 86.5L342.3 105.8L334.9 104.9L316.9 85.7Z" fill="rgb(231 162 115)"></path><path d="M229.9 45.3L247.9 51.5L240.5 56.2L222.5 50.0Z" fill="rgb(222 131 71)"></path><path d="M135.5 72.9L153.5 66.0L146.1 76.2L128.1 83.1Z" fill="rgb(227 147 94)"></path><path d="M298.8 69.7L316.9 85.7L309.5 86.7L291.4 70.8Z" fill="rgb(227 149 97)"></path><path d="M204.4 47.1L222.5 50.0L215.1 56.6L197.0 53.7Z" fill="rgb(222 130 70)"></path><path d="M110.0 93.3L128.1 83.1L120.7 95.2L102.6 105.3Z" fill="rgb(230 159 111)"></path><path d="M367.8 130.9L385.8 156.7L378.4 154.0L360.4 128.3Z" fill="rgb(240 192 158)"></path><path d="M273.4 58.1L291.4 70.8L284.0 73.6L266.0 60.9Z" fill="rgb(225 139 83)"></path><path d="M179.0 54.0L197.0 53.7L189.6 62.0L171.6 62.4Z" fill="rgb(223 133 75)"></path><path d="M84.6 118.7L102.6 105.3L95.2 119.2L77.2 132.6Z" fill="rgb(235 175 134)"></path><path d="M342.3 105.8L360.4 128.3L353.0 127.4L334.9 104.9Z" fill="rgb(234 173 131)"></path><path d="M247.9 51.5L266.0 60.9L258.6 65.6L240.5 56.2Z" fill="rgb(223 133 74)"></path><path d="M153.5 66.0L171.6 62.4L164.2 72.6L146.1 76.2Z" fill="rgb(225 140 84)"></path><path d="M316.9 85.7L334.9 104.9L327.5 106.0L309.5 86.7Z" fill="rgb(230 158 109)"></path><path d="M222.5 50.0L240.5 56.2L233.1 62.7L215.1 56.6Z" fill="rgb(222 130 70)"></path><path d="M128.1 83.1L146.1 76.2L138.7 88.3L120.7 95.2Z" fill="rgb(228 150 98)"></path><path d="M291.4 70.8L309.5 86.7L302.1 89.6L284.0 73.6Z" fill="rgb(226 146 93)"></path><path d="M197.0 53.7L215.1 56.6L207.7 64.9L189.6 62.0Z" fill="rgb(222 131 72)"></path><path d="M102.6 105.3L120.7 95.2L113.3 109.0L95.2 119.2Z" fill="rgb(231 164 118)"></path><path d="M360.4 128.3L378.4 154.0L371.0 153.2L353.0 127.4Z" fill="rgb(238 187 150)"></path><path d="M266.0 60.9L284.0 73.6L276.6 78.3L258.6 65.6Z" fill="rgb(224 137 81)"></path><path d="M171.6 62.4L189.6 62.0L182.2 72.2L164.2 72.6Z" fill="rgb(224 135 78)"></path><path d="M334.9 104.9L353.0 127.4L345.6 128.5L327.5 106.0Z" fill="rgb(233 169 125)"></path><path d="M240.5 56.2L258.6 65.6L251.2 72.2L233.1 62.7Z" fill="rgb(223 133 74)"></path><path d="M146.1 76.2L164.2 72.6L156.8 84.6L138.7 88.3Z" fill="rgb(226 143 89)"></path><path d="M309.5 86.7L327.5 106.0L320.1 108.8L302.1 89.6Z" fill="rgb(229 155 105)"></path><path d="M215.1 56.6L233.1 62.7L225.7 71.1L207.7 64.9Z" fill="rgb(222 131 72)"></path><path d="M120.7 95.2L138.7 88.3L131.3 102.1L113.3 109.0Z" fill="rgb(229 155 105)"></path><path d="M284.0 73.6L302.1 89.6L294.7 94.3L276.6 78.3Z" fill="rgb(226 144 90)"></path><path d="M189.6 62.0L207.7 64.9L200.3 75.1L182.2 72.2Z" fill="rgb(223 133 75)"></path><path d="M353.0 127.4L371.0 153.2L363.6 154.2L345.6 128.5Z" fill="rgb(237 182 144)"></path><path d="M258.6 65.6L276.6 78.3L269.2 84.9L251.2 72.2Z" fill="rgb(224 137 80)"></path><path d="M164.2 72.6L182.2 72.2L174.8 84.3L156.8 84.6Z" fill="rgb(224 139 83)"></path><path d="M327.5 106.0L345.6 128.5L338.2 131.3L320.1 108.8Z" fill="rgb(232 166 121)"></path><path d="M233.1 62.7L251.2 72.2L243.8 80.5L225.7 71.1Z" fill="rgb(223 133 75)"></path><path d="M138.7 88.3L156.8 84.6L149.4 98.5L131.3 102.1Z" fill="rgb(227 148 95)"></path><path d="M302.1 89.6L320.1 108.8L312.7 113.5L294.7 94.3Z" fill="rgb(229 153 103)"></path><path d="M207.7 64.9L225.7 71.1L218.3 81.3L200.3 75.1Z" fill="rgb(223 133 75)"></path><path d="M276.6 78.3L294.7 94.3L287.3 100.8L269.2 84.9Z" fill="rgb(226 144 90)"></path><path d="M182.2 72.2L200.3 75.1L192.9 87.2L174.8 84.3Z" fill="rgb(224 137 79)"></path><path d="M345.6 128.5L363.6 154.2L356.2 157.1L338.2 131.3Z" fill="rgb(236 180 140)"></path><path d="M251.2 72.2L269.2 84.9L261.8 93.2L243.8 80.5Z" fill="rgb(224 138 81)"></path><path d="M156.8 84.6L174.8 84.3L167.4 98.2L149.4 98.5Z" fill="rgb(226 143 89)"></path><path d="M320.1 108.8L338.2 131.3L330.8 136.0L312.7 113.5Z" fill="rgb(232 164 119)"></path><path d="M225.7 71.1L243.8 80.5L236.4 90.7L218.3 81.3Z" fill="rgb(224 135 78)"></path><path d="M294.7 94.3L312.7 113.5L305.3 120.1L287.3 100.8Z" fill="rgb(228 153 102)"></path><path d="M200.3 75.1L218.3 81.3L210.9 93.4L192.9 87.2Z" fill="rgb(224 137 79)"></path><path d="M269.2 84.9L287.3 100.8L279.9 109.2L261.8 93.2Z" fill="rgb(226 145 91)"></path><path d="M174.8 84.3L192.9 87.2L185.5 101.1L167.4 98.2Z" fill="rgb(225 141 86)"></path><path d="M338.2 131.3L356.2 157.1L348.8 161.8L330.8 136.0Z" fill="rgb(235 178 138)"></path><path d="M243.8 80.5L261.8 93.2L254.4 103.4L236.4 90.7Z" fill="rgb(225 140 84)"></path><path d="M312.7 113.5L330.8 136.0L323.4 142.6L305.3 120.1Z" fill="rgb(232 164 118)"></path><path d="M218.3 81.3L236.4 90.7L229.0 102.8L210.9 93.4Z" fill="rgb(224 139 83)"></path><path d="M287.3 100.8L305.3 120.1L297.9 128.4L279.9 109.2Z" fill="rgb(229 154 103)"></path><path d="M192.9 87.2L210.9 93.4L203.5 107.2L185.5 101.1Z" fill="rgb(225 141 86)"></path><path d="M261.8 93.2L279.9 109.2L272.5 119.4L254.4 103.4Z" fill="rgb(227 147 94)"></path><path d="M330.8 136.0L348.8 161.8L341.4 168.3L323.4 142.6Z" fill="rgb(235 177 137)"></path><path d="M236.4 90.7L254.4 103.4L247.0 115.5L229.0 102.8Z" fill="rgb(226 143 89)"></path><path d="M305.3 120.1L323.4 142.6L316.0 150.9L297.9 128.4Z" fill="rgb(232 165 119)"></path><path d="M210.9 93.4L229.0 102.8L221.6 116.7L203.5 107.2Z" fill="rgb(226 143 89)"></path><path d="M279.9 109.2L297.9 128.4L290.5 138.6L272.5 119.4Z" fill="rgb(229 156 106)"></path><path d="M254.4 103.4L272.5 119.4L265.1 131.5L247.0 115.5Z" fill="rgb(228 150 98)"></path><path d="M323.4 142.6L341.4 168.3L334.0 176.7L316.0 150.9Z" fill="rgb(236 178 138)"></path><path d="M229.0 102.8L247.0 115.5L239.6 129.4L221.6 116.7Z" fill="rgb(227 148 95)"></path><path d="M297.9 128.4L316.0 150.9L308.6 161.1L290.5 138.6Z" fill="rgb(232 167 122)"></path><path d="M272.5 119.4L290.5 138.6L283.1 150.7L265.1 131.5Z" fill="rgb(230 159 111)"></path><path d="M247.0 115.5L265.1 131.5L257.7 145.3L239.6 129.4Z" fill="rgb(229 155 105)"></path><path d="M316.0 150.9L334.0 176.7L326.6 186.9L308.6 161.1Z" fill="rgb(236 180 141)"></path><path d="M290.5 138.6L308.6 161.1L301.2 173.2L283.1 150.7Z" fill="rgb(233 170 127)"></path><path d="M265.1 131.5L283.1 150.7L275.7 164.6L257.7 145.3Z" fill="rgb(231 164 118)"></path><path d="M308.6 161.1L326.6 186.9L319.3 198.9L301.2 173.2Z" fill="rgb(237 184 146)"></path><path d="M283.1 150.7L301.2 173.2L293.8 187.1L275.7 164.6Z" fill="rgb(235 175 134)"></path><path d="M301.2 173.2L319.3 198.9L311.9 212.8L293.8 187.1Z" fill="rgb(238 188 153)"></path></g><path d="M59.1 149.3L65.4 143.1L71.7 137.3L78.1 131.9L84.4 126.9L90.7 122.2L97.0 118.0L103.3 114.2L109.7 110.8L116.0 107.8L122.3 105.2L128.6 103.0L134.9 101.2L141.3 99.8L147.6 98.7L153.9 98.1L160.2 97.9L166.5 98.1L172.8 98.7L179.2 99.7L185.5 101.1L191.8 102.9L198.1 105.0L204.4 107.6L210.8 110.6L217.1 114.0L223.4 117.8L229.7 122.0L236.0 126.6L242.3 131.6L248.7 136.9L255.0 142.7L261.3 148.9L267.6 155.5L273.9 162.5L280.3 169.9L286.6 177.7L292.9 185.9L299.2 194.4L305.5 203.4L311.9 212.8L311.9 292.8L59.1 229.3Z" fill="#C9A227" fill-opacity="0.3" stroke="#8F6F10" stroke-width="1.2" stroke-linejoin="round"></path><path d="M59.1 149.3L65.4 143.1L71.7 137.3L78.1 131.9L84.4 126.9L90.7 122.2L97.0 118.0L103.3 114.2L109.7 110.8L116.0 107.8L122.3 105.2L128.6 103.0L134.9 101.2L141.3 99.8L147.6 98.7L153.9 98.1L160.2 97.9L166.5 98.1L172.8 98.7L179.2 99.7L185.5 101.1L191.8 102.9L198.1 105.0L204.4 107.6L210.8 110.6L217.1 114.0L223.4 117.8L229.7 122.0L236.0 126.6L242.3 131.6L248.7 136.9L255.0 142.7L261.3 148.9L267.6 155.5L273.9 162.5L280.3 169.9L286.6 177.7L292.9 185.9L299.2 194.4L305.5 203.4L311.9 212.8" fill="none" stroke="#7A1F2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M248.7 136.9L248.7 276.9" fill="none" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"></path><path d="M188.6 83.9L308.7 190.0" fill="none" stroke="#B4531C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="248.7" cy="136.9" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="311.3" y="292.9" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x →</text><text x="44.6" y="277.4" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></text></g></g></svg></div>
+<figcaption>The surface <span data-tex="f(x, y) = 9 - x^2 - y^2">f(x, y) = 9 − x² − y²</span>. Holding <span data-tex="y">y</span> still cuts out a curve. The slope of that curve is the partial derivative with respect to <span data-tex="x">x</span>.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Partial derivatives</div>
+<div class="block-body">
+<p>The <b>partial derivative</b> of <span data-tex="f">f</span> with respect to <span data-tex="x">x</span> is the derivative you get when <span data-tex="x">x</span> changes and <span data-tex="y">y</span> is held constant:</p>
+<div class="math-display" data-tex-display="\frac{\partial f}{\partial x} = \lim_{h \to 0} \frac{f(x + h, y) - f(x, y)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></semantics></math></div>
+<p>In the same way, with <span data-tex="x">x</span> held constant:</p>
+<div class="math-display" data-tex-display="\frac{\partial f}{\partial y} = \lim_{h \to 0} \frac{f(x, y + h) - f(x, y)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mo>=</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></semantics></math></div>
+<p>The short form is <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span> and <span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span>. The symbol <span data-tex="\partial"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∂</mi></semantics></math></span> is a rounded d that says “there are other variables, and they are held still”.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: from the definition</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span>. Change only <span data-tex="x">x</span>:</p>
+<div class="math-display" data-tex-display="\frac{(x + h)^2y - x^2y}{h} = \frac{2xhy + h^2y}{h} = 2xy + hy \quad\longrightarrow\quad 2xy">((x + h)²y − x²y)/h = (2xhy + h²y)/h = 2xy + hy → 2xy</div>
+<p>So <span data-tex="f_x = 2xy"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi></mrow></semantics></math></span>. This is what you get by treating <span data-tex="y">y</span> as a number and using the power rule on <span data-tex="x^2">x²</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: all the old rules still work</div>
+<div class="block-body">
+<p>To find <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span>, <b>treat every other variable as a constant</b> and differentiate with respect to <span data-tex="x">x</span>. The power, product, quotient and chain rules of Week 6 hold without any change. For <span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span>, treat <span data-tex="x">x</span> as a constant.</p>
+<p><b>Why:</b> once <span data-tex="y">y</span> is held at a fixed value, <span data-tex="f(x, y)">f(x, y)</span> is a function of <span data-tex="x">x</span> alone. The definition above is then exactly the derivative of Lesson 6.2.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: term by term</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^3 + 4xy - y^2">f(x, y) = x³ + 4xy − y²</span>.</p>
+<div class="math-display" data-tex-display="f_x = 3x^2 + 4y \qquad f_y = 4x - 2y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>y</mi><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>y</mi></mrow></semantics></math></div>
+<p>For <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span>, the term <span data-tex="4xy">4xy</span> is <span data-tex="x">x</span> times the constant <span data-tex="4y">4y</span>, and <span data-tex="y^2">y²</span> is a constant with derivative 0. At the point <span data-tex="(1, 2)">(1, 2)</span>:</p>
+<div class="math-display" data-tex-display="f_x(1, 2) = 3 + 8 = 11 \qquad f_y(1, 2) = 4 - 4 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>11</mn><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>From <span data-tex="(1, 2)">(1, 2)</span>, a small step in the <span data-tex="x">x</span> direction raises <span data-tex="f">f</span> quickly. A small step in the <span data-tex="y">y</span> direction hardly changes it.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">A constant term or a constant factor?</div>
+<div class="block-body">
+<p>When you find <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span>, the variable <span data-tex="y">y</span> is a constant. But look at <b>where</b> it stands.</p>
+<ul>
+<li>As a separate <b>term</b>, it disappears: <span data-tex="\frac{\partial}{\partial x}(x + y^2) = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></semantics></math></span>.</li>
+<li>As a <b>factor</b>, it stays: <span data-tex="\frac{\partial}{\partial x}(x\,y^2) = y^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></semantics></math></span>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Using the other rules</h3>
+<div class="block example">
+<div class="block-title">Worked example: powers and products</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2y^3">f(x, y) = x²y³</span>.</p>
+<div class="math-display" data-tex-display="f_x = 2x\,y^3 \qquad f_y = x^2 \cdot 3y^2 = 3x^2y^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><msup><mi>y</mi><mn>3</mn></msup><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>⋅</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><msup><mi>y</mi><mn>2</mn></msup></mrow></semantics></math></div>
+<p>At <span data-tex="(3, 1)">(3, 1)</span> these are <span data-tex="f_x = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>6</mn></mrow></semantics></math></span> and <span data-tex="f_y = 27"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>27</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the chain rule</div>
+<div class="block-body">
+<p>The inside derivative is a partial derivative too.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Function</th><th><span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span></th><th><span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(2x + 3y)^2">(2x + 3y)²</span></td><td><span data-tex="2(2x + 3y) \cdot 2 = 4(2x + 3y)">2(2x + 3y) · 2 = 4(2x + 3y)</span></td><td><span data-tex="2(2x + 3y) \cdot 3 = 6(2x + 3y)">2(2x + 3y) · 3 = 6(2x + 3y)</span></td></tr>
+<tr><td><span data-tex="e^{xy}">eˣy</span></td><td><span data-tex="y\,e^{xy}">y eˣy</span></td><td><span data-tex="x\,e^{xy}">x eˣy</span></td></tr>
+<tr><td><span data-tex="\ln(x^2 + y^2)">ln(x² + y²)</span></td><td><span data-tex="\frac{2x}{x^2 + y^2}">2x/(x² + y²)</span></td><td><span data-tex="\frac{2y}{x^2 + y^2}">2y/(x² + y²)</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the quotient rule</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = \frac{x}{x + y}">f(x, y) = x/(x + y)</span>, the share that <span data-tex="x">x</span> has in the total <span data-tex="x + y">x + y</span>.</p>
+<div class="math-display" data-tex-display="f_x = \frac{1(x + y) - x(1)}{(x + y)^2} = \frac{y}{(x + y)^2} \qquad f_y = \frac{0(x + y) - x(1)}{(x + y)^2} = \frac{-x}{(x + y)^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mi>y</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mn>0</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mi>x</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></semantics></math></div>
+<p>For positive <span data-tex="x">x</span> and <span data-tex="y">y</span>, <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span> is positive and <span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span> is negative. That makes sense: more <span data-tex="x">x</span> raises the share of <span data-tex="x">x</span>, and more <span data-tex="y">y</span> lowers it.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three variables</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y, z) = x^2y + yz^3">f(x, y, z) = x²y + yz³</span>. Hold two variables still each time.</p>
+<div class="math-display" data-tex-display="f_x = 2xy \qquad f_y = x^2 + z^3 \qquad f_z = 3yz^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>3</mn></msup><mspace width="2.0em"></mspace><msub><mi>f</mi><mi>z</mi></msub><mo>=</mo><mn>3</mn><mi>y</mi><msup><mi>z</mi><mn>2</mn></msup></mrow></semantics></math></div>
+<p>A function with a hundred inputs has a hundred partial derivatives, and you find each one in the same way.</p>
+</div>
+</div>
+
+<h3>What the number means</h3>
+<div class="block example">
+<div class="block-title">Worked example: iced coffee</div>
+<div class="block-body">
+<p>A stall sells <span data-tex="n = 50 + 4t - 2p">n = 50 + 4t − 2p</span> cups per day, where <span data-tex="t">t</span> is the temperature in °C and <span data-tex="p">p</span> is the price in pesos.</p>
+<ul>
+<li><span data-tex="\frac{\partial n}{\partial t} = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>n</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></semantics></math></span>: at the same price, each extra degree sells 4 more cups.</li>
+<li><span data-tex="\frac{\partial n}{\partial p} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>n</mi></mrow><mrow><mi>∂</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span>: at the same temperature, each extra peso loses 2 cups.</li>
+</ul>
+<p>The daily income is <span data-tex="I = p \cdot n = 50p + 4tp - 2p^2">I = p · n = 50p + 4tp − 2p²</span>. On a 30° day with a price of ₱40,</p>
+<div class="math-display" data-tex-display="\frac{\partial I}{\partial p} = 50 + 4t - 4p = 50 + 120 - 160 = 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>I</mi></mrow><mrow><mi>∂</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mn>50</mn><mo>+</mo><mn>4</mn><mi>t</mi><mo>−</mo><mn>4</mn><mi>p</mi><mo>=</mo><mn>50</mn><mo>+</mo><mn>120</mn><mo>−</mo><mn>160</mn><mo>=</mo><mn>10</mn></mrow></semantics></math></div>
+<p>If the weather stays the same, raising the price a little adds about ₱10 of income per day for each extra peso.</p>
+</div>
+</div>
+<p>When <b>both</b> inputs change a little, add the two effects.</p>
+<div class="block">
+<div class="block-title">Theorem: small changes add up</div>
+<div class="block-body">
+<p>If the partial derivatives of <span data-tex="f">f</span> are continuous, then for small changes <span data-tex="\Delta x">Δ x</span> and <span data-tex="\Delta y">Δ y</span></p>
+<div class="math-display" data-tex-display="\Delta f \approx f_x\,\Delta x + f_y\,\Delta y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>≈</mo><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><mi>y</mi></mrow></semantics></math></div>
+<p><b>Why:</b> make the change in two steps. First move <span data-tex="x">x</span>, which changes <span data-tex="f">f</span> by about <span data-tex="f_x\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span>. Then move <span data-tex="y">y</span>, which changes it by about <span data-tex="f_y\,\Delta y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mspace width="0.167em"></mspace><mi>Δ</mi><mi>y</mi></mrow></semantics></math></span>. The smaller the steps, the better the estimate.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: an estimate</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span>. At <span data-tex="(3, 2)">(3, 2)</span> the value is 18, with <span data-tex="f_x = 2xy = 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>=</mo><mn>12</mn></mrow></semantics></math></span> and <span data-tex="f_y = x^2 = 9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn></mrow></semantics></math></span>. Estimate <span data-tex="f(3.1, 2.1)">f(3.1, 2.1)</span>:</p>
+<div class="math-display" data-tex-display="f(3.1, 2.1) \approx 18 + 12(0.1) + 9(0.1) = 20.1">f(3.1, 2.1) ≈ 18 + 12(0.1) + 9(0.1) = 20.1</div>
+<p>The exact value is <span data-tex="3.1^2 \cdot 2.1 = 20.181">3.1² · 2.1 = 20.181</span>, so the estimate is close.</p>
+</div>
+</div>
+
+<h3>Differentiating twice</h3>
+<p>A partial derivative is a function too, so you can differentiate it again. The result is a <b>second partial derivative</b>. Write <span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span> for <span data-tex="x">x</span> twice, <span data-tex="f_{yy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></semantics></math></span> for <span data-tex="y">y</span> twice, and <span data-tex="f_{xy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></semantics></math></span> for first <span data-tex="x">x</span>, then <span data-tex="y">y</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: second partial derivatives</div>
+<div class="block-body">
+<p>Take <span data-tex="f(x, y) = x^3 + 4xy - y^2">f(x, y) = x³ + 4xy − y²</span> again, with <span data-tex="f_x = 3x^2 + 4y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>y</mi></mrow></semantics></math></span> and <span data-tex="f_y = 4x - 2y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>2</mn><mi>y</mi></mrow></semantics></math></span>.</p>
+<div class="math-display" data-tex-display="f_{xx} = 6x \qquad f_{xy} = 4 \qquad f_{yx} = 4 \qquad f_{yy} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>6</mn><mi>x</mi><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>4</mn><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>4</mn><mspace width="2.0em"></mspace><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the order does not matter</div>
+<div class="block-body">
+<p>If the second partial derivatives of <span data-tex="f">f</span> are continuous, then</p>
+<div class="math-display" data-tex-display="f_{xy} = f_{yx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>y</mi><mi>x</mi></mrow></msub></mrow></semantics></math></div>
+<p>This is <b>Clairaut’s theorem</b>. It holds for every function in this course, and it gives you a free check: find both and compare. You will use <span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span>, <span data-tex="f_{yy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></semantics></math></span> and <span data-tex="f_{xy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></semantics></math></span> in Lesson 7.4.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">One error, two weights</div>
+<div class="block-body">
+<p>In Week 6 a small model computed <span data-tex="p = 2w">p = 2w</span> for the input 2, and the right answer was 6. Real models usually also add a number <span data-tex="b">b</span>, called the <b>bias</b>: <span data-tex="p = 2w + b">p = 2w + b</span>. Now the error depends on two numbers:</p>
+<div class="math-display" data-tex-display="E(w, b) = (2w + b - 6)^2">E(w, b) = (2w + b − 6)²</div>
+<div class="math-display" data-tex-display="\frac{\partial E}{\partial w} = 2(2w + b - 6) \cdot 2 \qquad \frac{\partial E}{\partial b} = 2(2w + b - 6) \cdot 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>E</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>+</mo><mi>b</mi><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mn>2</mn><mspace width="2.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>E</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>w</mi><mo>+</mo><mi>b</mi><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mn>1</mn></mrow></semantics></math></div>
+<p>At <span data-tex="w = 2">w = 2</span> and <span data-tex="b = 0">b = 0</span> the prediction is 4, so <span data-tex="\frac{\partial E}{\partial w} = -8"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>E</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>8</mn></mrow></semantics></math></span> and <span data-tex="\frac{\partial E}{\partial b} = -4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>E</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>4</mn></mrow></semantics></math></span>. Raising either number a little lowers the error, and <span data-tex="w">w</span> has twice the effect of <span data-tex="b">b</span>. A program computes one such number for every weight of a model.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="Put 2 for $x$ and 1 for $y$."
+         data-explain="$2^2 + 3 \cdot 2 \cdot 1 = 4 + 6 = 10$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x, y) = x^2 + 3xy">f(x, y) = x² + 3xy</span>. What is <span data-tex="f(2, 1)">f(2, 1)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Here $3y$ is a constant factor of $x$."
+         data-explain="$x^2$ gives $2x$, and $x$ times the constant $3y$ gives $3y$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="f(x, y) = x^2 + 3xy">f(x, y) = x² + 3xy</span>. What is <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2x + 3">2x + 3</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2x + 3y">2x + 3y</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2x + 3x">2x + 3x</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3x">3x</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="17" data-hint="Hold $x$ still. The factor $5x^2$ is a constant."
+         data-explain="$f_y = 5x^2 - 3y^2$. At $(2, 1)$ this is $20 - 3 = 17$.">
+      <div class="prompt"><b class="qn">3.</b> <span data-tex="f(x, y) = 5x^2y - y^3">f(x, y) = 5x²y − y³</span>. What is <span data-tex="f_y(2, 1)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="First find $f_x$ and $f_y$. Then differentiate those again."
+         data-explain="$f_x = 2xy$ and $f_y = x^2 + 2y$. Differentiating again gives $f_{xx} = 2y$, $f_{xy} = 2x$ and $f_{yy} = 2$.">
+      <div class="prompt"><b class="qn">4.</b> Let <span data-tex="f(x, y) = x^2y + y^2">f(x, y) = x²y + y²</span>. Match each derivative with its formula.</div>
+      <div class="match">
+        <span><span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span></span>
+        <select data-answer="a" aria-label="Match for fx"><option value="">Choose…</option><option value="d">2x</option><option value="t">2</option><option value="a">2xy</option><option value="c">2y</option><option value="b">x² + 2y</option></select>
+        <span><span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span></span>
+        <select data-answer="b" aria-label="Match for fy"><option value="">Choose…</option><option value="d">2x</option><option value="t">2</option><option value="a">2xy</option><option value="c">2y</option><option value="b">x² + 2y</option></select>
+        <span><span data-tex="f_{xx}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub></semantics></math></span></span>
+        <select data-answer="c" aria-label="Match for fxx"><option value="">Choose…</option><option value="d">2x</option><option value="t">2</option><option value="a">2xy</option><option value="c">2y</option><option value="b">x² + 2y</option></select>
+        <span><span data-tex="f_{xy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></semantics></math></span></span>
+        <select data-answer="d" aria-label="Match for fxy"><option value="">Choose…</option><option value="d">2x</option><option value="t">2</option><option value="a">2xy</option><option value="c">2y</option><option value="b">x² + 2y</option></select>
+        <span><span data-tex="f_{yy}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub></semantics></math></span></span>
+        <select data-answer="t" aria-label="Match for fyy"><option value="">Choose…</option><option value="d">2x</option><option value="t">2</option><option value="a">2xy</option><option value="c">2y</option><option value="b">x² + 2y</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Chain rule. What is the derivative of the inside with respect to $y$?"
+         data-explain="The inside $3y + x$ has the derivative 3 with respect to $y$, so the result is $3e^{3y + x}$.">
+      <div class="prompt"><b class="qn">5.</b> What is <span data-tex="\frac{\partial}{\partial y}\, e^{3y + x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>∂</mi><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mn>3</mn><mi>y</mi><mo>+</mo><mi>x</mi></mrow></msup></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="e^{3y + x}">e³y ⁺ ˣ</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="3e^{3y + x}">3e³y ⁺ ˣ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(3 + x)\,e^{3y + x}">(3 + x) e³y ⁺ ˣ</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3y\,e^{3y + x}">3y e³y ⁺ ˣ</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="19.9" data-tol="0.001" data-hint="$\Delta x = 0.1$ and $\Delta y = 0.2$."
+         data-explain="$20 + 3(0.1) - 2(0.2) = 20 + 0.3 - 0.4 = 19.9$.">
+      <div class="prompt"><b class="qn">6.</b> At <span data-tex="(4, 1)">(4, 1)</span> a function has <span data-tex="f = 20">f = 20</span>, <span data-tex="f_x = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn></mrow></semantics></math></span> and <span data-tex="f_y = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span>. Estimate <span data-tex="f(4.1, 1.2)">f(4.1, 1.2)</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Which variable changes, and which is held still?"
+         data-explain="The derivative is with respect to $p$, so the price changes and the temperature is held still.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="n(t, p)">n(t, p)</span> is the number of cups sold at temperature <span data-tex="t">t</span> and price <span data-tex="p">p</span>, and <span data-tex="\frac{\partial n}{\partial p} = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>n</mi></mrow><mrow><mi>∂</mi><mi>p</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span>. What does this mean?</div>
+      <label class="opt"><input type="radio" value="a"> Each cup costs 2 pesos less.</label>
+      <label class="opt"><input type="radio" value="b"> If the temperature stays the same, one more peso means about 2 fewer cups.</label>
+      <label class="opt"><input type="radio" value="c"> If the price stays the same, one more degree means about 2 fewer cups.</label>
+      <label class="opt"><input type="radio" value="d"> The stall loses 2 pesos per cup.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python can estimate a partial derivative the same way you define it: take a tiny step in one input and leave the other alone. Use this to check the ones you find on paper.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A function with two inputs</h4>
+    <div class="py-cell"><textarea>def f(x, y):
+    return x**3 + 4*x*y - y**2
+
+print(f(1, 2))
+print(f(1.1, 2))    # only x changed
+print(f(1, 2.1))    # only y changed</textarea></div>
+    <p>The step in <span data-tex="x">x</span> changes the result a lot, and the step in <span data-tex="y">y</span> hardly at all.</p>
+    <h4>2. Estimating both partial derivatives</h4>
+    <div class="py-cell"><textarea>def f(x, y):
+    return x**3 + 4*x*y - y**2
+
+def partial_x(f, x, y, h=0.0001):
+    return (f(x + h, y) - f(x - h, y)) / (2 * h)
+
+def partial_y(f, x, y, h=0.0001):
+    return (f(x, y + h) - f(x, y - h)) / (2 * h)
+
+x, y = 1, 2
+print("f_x:", round(partial_x(f, x, y), 4), " formula:", 3*x**2 + 4*y)
+print("f_y:", round(partial_y(f, x, y), 4), " formula:", 4*x - 2*y)</textarea></div>
+    <p>The estimates agree with 11 and 0 from the notes. Change <code>x</code> and <code>y</code> and try another point.</p>
+    <h4>3. One slice of a surface</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, y):
+    return 9 - x**2 - y**2
+
+x = np.linspace(-2, 2, 100)
+for y in [0, 1, 2]:
+    plt.plot(x, f(x, y), label=f"y held at {y}")
+plt.xlabel("x")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>Each curve is a slice with a different fixed <span data-tex="y">y</span>. At the same <span data-tex="x">x</span> the three curves have the same slope, because <span data-tex="f_x = -2x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn><mi>x</mi></mrow></semantics></math></span> does not contain <span data-tex="y">y</span>.</p>
+    <h4>4. Small changes add up</h4>
+    <div class="py-cell"><textarea>def f(x, y):
+    return x**2 * y
+
+fx, fy = 12, 9      # at the point (3, 2)
+for step in [0.5, 0.1, 0.01]:
+    estimate = f(3, 2) + fx * step + fy * step
+    exact = f(3 + step, 2 + step)
+    print(step, " estimate:", round(estimate, 4), " exact:", round(exact, 4))</textarea></div>
+    <p>The smaller the step, the closer the estimate.</p>
+    <h4>5. The error of a model with two weights</h4>
+    <div class="py-cell"><textarea>def E(w, b):
+    return (2*w + b - 6)**2
+
+w, b, h = 2.0, 0.0, 0.0001
+print("error:", E(w, b))
+print("dE/dw:", round((E(w + h, b) - E(w - h, b)) / (2 * h), 4))
+print("dE/db:", round((E(w, b + h) - E(w, b - h)) / (2 * h), 4))
+print("w a little larger:", round(E(w + 0.01, b), 4))
+print("b a little larger:", round(E(w, b + 0.01), 4))</textarea></div>
+    <p>Both changes lower the error, and the change in <span data-tex="w">w</span> lowers it about twice as much.</p>
+    <h4>Your turn</h4>
+    <p>Let <span data-tex="f(x, y) = x^2y^3 + 5x">f(x, y) = x²y³ + 5x</span>. Find both partial derivatives on paper, then replace each <code>None</code>. Press Run and compare with the estimates.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>def f(x, y):
+    return x**2 * y**3 + 5*x
+
+def fx(x, y):
+    return None    # y is held still
+
+def fy(x, y):
+    return None    # x is held still
+
+h = 0.0001
+print("f_x(2, 1):", fx(2, 1), " estimate:", round((f(2 + h, 1) - f(2 - h, 1)) / (2 * h), 4))
+print("f_y(2, 1):", fy(2, 1), " estimate:", round((f(2, 1 + h) - f(2, 1 - h)) / (2 * h), 4))</textarea><script type="text/plain" class="check">
+def _check():
+    pts = [(2, 1), (1, 2), (-1, 3), (0.5, -2)]
+    if fx(2, 1) is None:
+        print("Hint: for f_x, y**3 is a constant factor. Do not forget the term 5x.")
+        return
+    if any(abs(fx(a, b) - (2*a*b**3 + 5)) > 1e-6 for a, b in pts):
+        print("Hint: fx is not right yet. Differentiate x**2 * y**3 and 5*x separately, with y as a constant.")
+        return
+    if fy(2, 1) is None:
+        print("Hint: fx is right. For f_y, x**2 is a constant factor and 5*x is a constant term.")
+        return
+    if any(abs(fy(a, b) - 3*a**2*b**2) > 1e-6 for a, b in pts):
+        print("Hint: fy is not right yet. The term 5*x has no y in it, so its derivative is 0.")
+        return
+    print("\u2713 Correct. f_x = 2xy^3 + 5 and f_y = 3x^2y^2. At (2, 1) they are 9 and 12.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 7 overview</a><a class="btn" href="lesson-7-2.html">7.2 The gradient</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

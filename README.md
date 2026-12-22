@@ -54,6 +54,7 @@ Content is added week by week.
 | 4 | [Linear Algebra: Vectors and Matrices](weeks/week-04/) (Topic 3, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 5 | [Linear Algebra: Systems, Inverses and Eigenvectors](weeks/week-05/) (Topic 3, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 6 | [Calculus: Limits and Derivatives](weeks/week-06/) (Topic 4, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 7 | [Calculus: Gradients, Maxima and Minima](weeks/week-07/) (Topic 4, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 
 ## Repository layout
 
