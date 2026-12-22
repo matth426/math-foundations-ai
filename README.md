@@ -64,6 +64,7 @@ Content is added week by week.
 | 14 | [Numerical Methods: Errors and Root Finding](weeks/week-14/) (Topic 7, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 15 | [Numerical Methods: Derivatives, Integrals and Monte Carlo](weeks/week-15/) (Topic 7, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 16 | [Mathematical Modeling: From a Question to a Model](weeks/week-16/) (Topic 8, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 17 | [Mathematical Modeling: Test It and Present It](weeks/week-17/) (Topic 8, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 
 ## Repository layout
 

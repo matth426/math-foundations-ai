@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 17.3: Many uncertain inputs · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 17.3: Many uncertain inputs. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-17.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html" aria-current="page">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Lesson 17.3</span>
+    <h1>Many uncertain inputs</h1>
+    <p class="lead">In real life, all your numbers are a little wrong at the same time. Test the long run of your model, and let random numbers do the rest.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-17-3.svg"><img class="art" src="../../assets/img/lesson-17-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Test difference equations and Markov chains for sensitivity, and use a Monte Carlo simulation to change all inputs of a model at once.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week17-lesson17-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 17.3 video: Many uncertain inputs">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Models that change step by step</h3>
+<p>In Week 16, you built models that run for many steps. Their most important result is often the long run: where does the system settle? So ask how sensitive the <b>fixed point</b> is.</p>
+<div class="block example">
+<div class="block-title">Worked example: the game library</div>
+<div class="block-body">
+<p>Every week, the share <span data-tex="a = 0.7">a = 0.7</span> of the borrowed games stays out, and <span data-tex="b = 60">b = 60</span> new games go out. The fixed point is (Lesson 16.3)</p>
+<div class="math-display" data-tex-display="x^{\ast} = \frac{b}{1 - a} = \frac{60}{0.3} = 200"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mi>b</mi><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mn>60</mn><mn>0.3</mn></mfrac><mo>=</mo><mn>200</mn></mrow></semantics></math></div>
+<p>Now change one input at a time.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Change</th><th>Fixed point</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>start with 100 games and not 50</td><td><span data-tex="200">200</span></td><td><span data-tex="0">0</span></td></tr>
+<tr><td><span data-tex="b = 66">b = 66</span> (10% more)</td><td><span data-tex="220">220</span></td><td><span data-tex="+10">+10</span>%</td></tr>
+<tr><td><span data-tex="a = 0.77">a = 0.77</span> (10% more)</td><td><span data-tex="\frac{60}{0.23} \approx 261"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>60</mn><mn>0.23</mn></mfrac><mo>≈</mo><mn>261</mn></mrow></semantics></math></span></td><td><span data-tex="+30">+30</span>%</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The <b>start</b> does not matter at all in the long run.</li>
+<li>The number <span data-tex="b">b</span> has the relative sensitivity 1.</li>
+<li>The number <span data-tex="a">a</span> matters most. So measure very carefully how many games come back.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The closer to 1, the more sensitive</div>
+<div class="block-body">
+<p>With the derivative, you find the relative sensitivity of the fixed point to <span data-tex="a">a</span>:</p>
+<div class="math-display" data-tex-display="E_a = \frac{b}{(1 - a)^2} \cdot \frac{a}{x^{\ast}} = \frac{a}{1 - a}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>a</mi></msub><mo>=</mo><mfrac><mi>b</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>⋅</mo><mfrac><mi>a</mi><msup><mi>x</mi><mo>∗</mo></msup></mfrac><mo>=</mo><mfrac><mi>a</mi><mrow><mn>1</mn><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></semantics></math></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="a">a</span></th><th><span data-tex="0.5">0.5</span></th><th><span data-tex="0.7">0.7</span></th><th><span data-tex="0.9">0.9</span></th><th><span data-tex="0.95">0.95</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="E_a"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>a</mi></msub></semantics></math></span></td><td><span data-tex="1">1</span></td><td><span data-tex="2.33">2.33</span></td><td><span data-tex="9">9</span></td><td><span data-tex="19">19</span></td></tr>
+</tbody>
+</table></div>
+<p>For <span data-tex="a = 0.95">a = 0.95</span>, an error of 1% in <span data-tex="a">a</span> changes the answer by about 19%! Systems that change slowly are hard to predict in the long run.</p>
+</div>
+</div>
+<figure class="ix" data-fig="settle">
+<div class="ix-static"><svg viewBox="0 0 500 284" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A curve that shows the fixed point for each value of a between 0 and 0.95. It is almost flat on the left and very steep on the right. A shaded band shows how an uncertain a becomes an uncertain fixed point."><rect x="1" y="1" width="498" height="282" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-settle"><rect x="2" y="2" width="496" height="280" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-settle)"><g><path d="M54.0 232.0L484.0 232.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="48.0" y="236.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M54.0 172.0L484.0 172.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="48.0" y="176.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M54.0 112.0L484.0 112.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="48.0" y="116.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M54.0 52.0L484.0 52.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="48.0" y="56.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">600</text><text x="58.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="146.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.2</text><text x="234.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.4</text><text x="322.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.6</text><text x="410.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.8</text><text x="268.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">share a that stays</text><text x="128.0" y="29.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">fixed point 60 / (1 − a)</text><path d="M58.0 214.0L59.8 213.9L61.5 213.9L63.3 213.8L65.0 213.7L66.8 213.6L68.6 213.6L70.3 213.5L72.1 213.4L73.8 213.3L75.6 213.3L77.4 213.2L79.1 213.1L80.9 213.0L82.6 212.9L84.4 212.9L86.2 212.8L87.9 212.7L89.7 212.6L91.4 212.5L93.2 212.4L95.0 212.3L96.7 212.3L98.5 212.2L100.2 212.1L102.0 212.0L103.8 211.9L105.5 211.8L107.3 211.7L109.0 211.6L110.8 211.5L112.6 211.5L114.3 211.4L116.1 211.3L117.8 211.2L119.6 211.1L121.4 211.0L123.1 210.9L124.9 210.8L126.6 210.7L128.4 210.6L130.2 210.5L131.9 210.4L133.7 210.3L135.4 210.2L137.2 210.0L139.0 209.9L140.7 209.8L142.5 209.7L144.2 209.6L146.0 209.5L147.8 209.4L149.5 209.3L151.3 209.2L153.0 209.0L154.8 208.9L156.6 208.8L158.3 208.7L160.1 208.6L161.8 208.4L163.6 208.3L165.4 208.2L167.1 208.1L168.9 207.9L170.6 207.8L172.4 207.7L174.2 207.5L175.9 207.4L177.7 207.3L179.4 207.1L181.2 207.0L183.0 206.9L184.7 206.7L186.5 206.6L188.2 206.4L190.0 206.3L191.8 206.1L193.5 206.0L195.3 205.8L197.0 205.7L198.8 205.5L200.6 205.4L202.3 205.2L204.1 205.1L205.8 204.9L207.6 204.7L209.4 204.6L211.1 204.4L212.9 204.2L214.6 204.0L216.4 203.9L218.2 203.7L219.9 203.5L221.7 203.3L223.4 203.2L225.2 203.0L227.0 202.8L228.7 202.6L230.5 202.4L232.2 202.2L234.0 202.0L235.8 201.8L237.5 201.6L239.3 201.4L241.0 201.2L242.8 201.0L244.6 200.7L246.3 200.5L248.1 200.3L249.8 200.1L251.6 199.9L253.4 199.6L255.1 199.4L256.9 199.2L258.6 198.9L260.4 198.7L262.2 198.4L263.9 198.2L265.7 197.9L267.4 197.6L269.2 197.4L271.0 197.1L272.7 196.8L274.5 196.6L276.2 196.3L278.0 196.0L279.8 195.7L281.5 195.4L283.3 195.1L285.0 194.8L286.8 194.5L288.6 194.2L290.3 193.9L292.1 193.5L293.8 193.2L295.6 192.9L297.4 192.5L299.1 192.2L300.9 191.8L302.6 191.5L304.4 191.1L306.2 190.7L307.9 190.3L309.7 189.9L311.4 189.5L313.2 189.1L315.0 188.7L316.7 188.3L318.5 187.9L320.2 187.4L322.0 187.0L323.8 186.5L325.5 186.1L327.3 185.6L329.0 185.1L330.8 184.6L332.6 184.1L334.3 183.6L336.1 183.1L337.8 182.5L339.6 182.0L341.4 181.4L343.1 180.9L344.9 180.3L346.6 179.7L348.4 179.1L350.2 178.4L351.9 177.8L353.7 177.1L355.4 176.4L357.2 175.7L359.0 175.0L360.7 174.3L362.5 173.6L364.2 172.8L366.0 172.0L367.8 171.2L369.5 170.4L371.3 169.5L373.0 168.6L374.8 167.7L376.6 166.8L378.3 165.8L380.1 164.8L381.8 163.8L383.6 162.8L385.4 161.7L387.1 160.6L388.9 159.4L390.6 158.2L392.4 157.0L394.2 155.7L395.9 154.4L397.7 153.1L399.4 151.6L401.2 150.2L403.0 148.7L404.7 147.1L406.5 145.5L408.2 143.8L410.0 142.0L411.8 140.2L413.5 138.2L415.3 136.3L417.0 134.2L418.8 132.0L420.6 129.7L422.3 127.3L424.1 124.9L425.8 122.2L427.6 119.5L429.4 116.6L431.1 113.6L432.9 110.4L434.6 107.0L436.4 103.4L438.2 99.6L439.9 95.6L441.7 91.4L443.4 86.8L445.2 82.0L447.0 76.8L448.7 71.3L450.5 65.3L452.2 58.9L454.0 52.0L455.8 44.5L457.5 36.3" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></g><g class="ix-live"><rect x="344.0" y="160.0" width="44.0" height="72.0" fill="#C9A227" fill-opacity=".25"></rect><rect x="54.0" y="160.0" width="290.0" height="20.6" fill="#B4531C" fill-opacity=".28"></rect><rect x="54.0" y="160.0" width="9.0" height="20.6" fill="#B4531C"></rect><circle cx="366.0" cy="172.0" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The fixed point for each value of <span data-tex="a">a</span>. The orange part shows what an uncertain <span data-tex="a">a</span> does to the answer.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: the tipping point</div>
+<div class="block-body">
+<p>A funny picture goes around. Today 100 people share it, and tomorrow the number is multiplied by <span data-tex="a">a</span>.</p>
+<ul>
+<li>With <span data-tex="a = 0.95">a = 0.95</span>, there are <span data-tex="100 \cdot 0.95^{30} \approx 21">100 · 0.95³⁰ ≈ 21</span> people after 30 days. The picture disappears.</li>
+<li>With <span data-tex="a = 1.05">a = 1.05</span>, there are <span data-tex="100 \cdot 1.05^{30} \approx 432">100 · 1.05³⁰ ≈ 432</span>. It goes on and on.</li>
+</ul>
+<p>The two inputs are almost the same, but the answers tell a different <b>story</b>. The value <span data-tex="a = 1">a = 1</span> is a threshold, or a <b>tipping point</b>. If your input is close to a tipping point, then say so in your report. Do not promise one of the two stories.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the weather</div>
+<div class="block-body">
+<p>A Markov chain has a long run, too. For the weather in Lesson 16.4, the steady state is</p>
+<div class="math-display" data-tex-display="s = \frac{0.4}{0.2 + 0.4} = \frac{2}{3} \approx 0.667"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mn>0.4</mn><mrow><mn>0.2</mn><mo>+</mo><mn>0.4</mn></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>≈</mo><mn>0.667</mn></mrow></semantics></math></div>
+<p>If a sunny day stays sunny with 0.85 and not with 0.8, then <span data-tex="s = \frac{0.4}{0.15 + 0.4} \approx 0.727"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mn>0.4</mn><mrow><mn>0.15</mn><mo>+</mo><mn>0.4</mn></mrow></mfrac><mo>≈</mo><mn>0.727</mn></mrow></semantics></math></span>. So 5 points more in the matrix give 6 points more sun in the long run. This model is not very sensitive, and “about two of three days are sunny” stays a good answer.</p>
+<p>Remember to change <b>two</b> numbers in the matrix: the column must still have the sum 1.</p>
+</div>
+</div>
+
+<h3>Change everything at once</h3>
+<p>Back to the lemonade stand. In Lesson 17.1, you moved one input at a time. But on the day of the fair, <b>all four</b> numbers will be different from your plan. What happens then?</p>
+<p>One idea is to compute the two extreme cases:</p>
+<ul>
+<li>everything goes wrong: <span data-tex="70 \cdot (23 - 12) - 650 = 120">70 · (23 − 12) − 650 = 120</span> pesos</li>
+<li>everything goes well: <span data-tex="130 \cdot (27 - 9) - 550 = 1790">130 · (27 − 9) − 550 = 1790</span> pesos</li>
+</ul>
+<p>This is a safe answer, but it is not very useful. The range is huge, and it almost never happens that everything goes wrong on the same day. You want to know what is <b>likely</b>.</p>
+<div class="block">
+<div class="block-title">Monte Carlo sensitivity analysis</div>
+<div class="block-body">
+<p>Use random numbers, as in Lesson 15.4:</p>
+<ol>
+<li>For each input, choose a random value from its range.</li>
+<li>Compute the result of the model.</li>
+<li>Repeat this many times, for example 10,000 times.</li>
+<li>Look at all the results: the mean, the middle 90%, and the share of bad results.</li>
+</ol>
+<p><b>Which random numbers?</b> If you know only a lowest and a highest value, use a <b>uniform</b> distribution. If you have measured the input many times, use a <b>Normal</b> distribution with the mean and the standard deviation of your data (Lesson 11.4).</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: 10,000 days at the fair</div>
+<div class="block-body">
+<p>The computer plays 10,000 fairs. The results are:</p>
+<ul>
+<li>The mean profit is about 850 pesos.</li>
+<li>The middle 90% of the results lie between about 400 and 1350 pesos.</li>
+<li>In about 12% of the runs, the profit is below 500 pesos.</li>
+<li>There is not a single run with a loss.</li>
+</ul>
+<p><b>In words:</b> “We expect about 850 pesos. Between 400 and 1350 pesos is realistic. If our ranges are right, we do not lose money.” This is a much better answer than “900 pesos”.</p>
+<p>Why is the mean 850 and not 900? The range of the cost, from 9 to 12, is not centered at 10. Its middle is 10.5, and with 100 cups this costs 50 pesos.</p>
+</div>
+</div>
+<figure class="ix" data-fig="cloud">
+<div class="ix-static"><svg viewBox="0 0 500 270" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A histogram of 2,000 simulated profits between about 150 and 1700 pesos. It is a wide hill around 850. The middle 90 percent are darker."><rect x="1" y="1" width="498" height="268" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-cloud"><rect x="2" y="2" width="496" height="266" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-cloud)"><g><path d="M40.0 222.0L484.0 222.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="40.0" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="113.5" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">300</text><text x="187.0" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">600</text><text x="260.5" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">900</text><text x="334.0" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1200</text><text x="407.5" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1500</text><text x="481.0" y="240.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1800</text><text x="262.0" y="263.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">profit in pesos</text></g><g class="ix-live"><rect x="77.5" y="220.5" width="10.7" height="1.5" fill="#EADFC0"></rect><rect x="89.8" y="219.7" width="10.7" height="2.3" fill="#EADFC0"></rect><rect x="102.0" y="209.6" width="10.7" height="12.4" fill="#EADFC0"></rect><rect x="114.3" y="201.1" width="10.7" height="20.9" fill="#EADFC0"></rect><rect x="126.5" y="191.0" width="10.7" height="31.0" fill="#EADFC0"></rect><rect x="138.8" y="167.1" width="10.7" height="54.9" fill="#C9A227"></rect><rect x="151.1" y="161.6" width="10.7" height="60.4" fill="#C9A227"></rect><rect x="163.3" y="140.7" width="10.7" height="81.3" fill="#C9A227"></rect><rect x="175.6" y="136.1" width="10.7" height="85.9" fill="#C9A227"></rect><rect x="187.8" y="132.2" width="10.7" height="89.8" fill="#C9A227"></rect><rect x="200.1" y="131.5" width="10.7" height="90.5" fill="#C9A227"></rect><rect x="212.3" y="137.6" width="10.7" height="84.4" fill="#C9A227"></rect><rect x="224.6" y="126.0" width="10.7" height="96.0" fill="#C9A227"></rect><rect x="236.8" y="134.5" width="10.7" height="87.5" fill="#C9A227"></rect><rect x="249.1" y="128.4" width="10.7" height="93.6" fill="#C9A227"></rect><rect x="261.3" y="136.1" width="10.7" height="85.9" fill="#C9A227"></rect><rect x="273.6" y="134.5" width="10.7" height="87.5" fill="#C9A227"></rect><rect x="285.8" y="143.8" width="10.7" height="78.2" fill="#C9A227"></rect><rect x="298.1" y="148.5" width="10.7" height="73.5" fill="#C9A227"></rect><rect x="310.3" y="155.4" width="10.7" height="66.6" fill="#C9A227"></rect><rect x="322.6" y="161.6" width="10.7" height="60.4" fill="#C9A227"></rect><rect x="334.8" y="169.4" width="10.7" height="52.6" fill="#C9A227"></rect><rect x="347.1" y="176.3" width="10.7" height="45.7" fill="#C9A227"></rect><rect x="359.3" y="187.9" width="10.7" height="34.1" fill="#C9A227"></rect><rect x="371.6" y="198.8" width="10.7" height="23.2" fill="#EADFC0"></rect><rect x="383.8" y="206.5" width="10.7" height="15.5" fill="#EADFC0"></rect><rect x="396.1" y="207.3" width="10.7" height="14.7" fill="#EADFC0"></rect><rect x="408.3" y="215.8" width="10.7" height="6.2" fill="#EADFC0"></rect><rect x="420.6" y="217.4" width="10.7" height="4.6" fill="#EADFC0"></rect><rect x="432.8" y="218.1" width="10.7" height="3.9" fill="#EADFC0"></rect><rect x="445.1" y="218.9" width="10.7" height="3.1" fill="#EADFC0"></rect><path d="M140.5 222.0L140.5 34.0" stroke="#7A1F2B" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="140.5" y="29.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">410</text><path d="M368.7 222.0L368.7 34.0" stroke="#7A1F2B" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="368.7" y="29.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1342</text></g></g></svg></div>
+<figcaption>2,000 simulated fairs. The dark bars are the middle 90%. Fix one input and watch how much the picture becomes narrower.</figcaption>
+</figure>
+
+<h3>Which input is guilty?</h3>
+<p>The figure has a button for each input. It answers a useful question: <b>“What if I knew this number exactly?”</b> The results still spread out, but less. The more they shrink, the more important the input was.</p>
+<div class="block example">
+<div class="block-title">Worked example: fix one input</div>
+<div class="block-body">
+<p>The spread is the standard deviation of the profit (Lesson 11.2), in pesos.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Known exactly</th><th>Spread</th></tr></thead>
+<tbody>
+<tr><td>nothing</td><td>about <span data-tex="290">290</span></td></tr>
+<tr><td>the rent</td><td>about <span data-tex="290">290</span></td></tr>
+<tr><td>the cost</td><td>about <span data-tex="277">277</span></td></tr>
+<tr><td>the price</td><td>about <span data-tex="266">266</span></td></tr>
+<tr><td>the number of cups</td><td>about <span data-tex="148">148</span></td></tr>
+</tbody>
+</table></div>
+<p>If you knew the number of cups, the spread would be only half as large. So take orders before the fair! This agrees with the tornado chart.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Inputs that move together</div>
+<div class="block-body">
+<p>The simulation chooses the price and the number of cups <b>independently</b>. But in the real world, a high price and many cups do not go together. If two inputs are connected, put the connection into the model. For example, replace <span data-tex="N">N</span> by a formula with the price, as in the movie ticket problem: <span data-tex="N(p) = 130 - 0.5p">N(p) = 130 − 0.5p</span>.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Was it only luck?</div>
+<div class="block-body">
+<p>The training of an AI model starts with random numbers. If you train the same model again with other random numbers, you get a slightly different result. So the random start is an uncertain input, too!</p>
+<p><b>Example:</b> two models are trained five times each. This is the share of right answers, in percent:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Model</th><th>Run 1</th><th>Run 2</th><th>Run 3</th><th>Run 4</th><th>Run 5</th><th>Mean</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><span data-tex="81">81</span></td><td><span data-tex="84">84</span></td><td><span data-tex="79">79</span></td><td><span data-tex="86">86</span></td><td><span data-tex="80">80</span></td><td><span data-tex="82">82</span></td></tr>
+<tr><td>B</td><td><span data-tex="83">83</span></td><td><span data-tex="82">82</span></td><td><span data-tex="84">84</span></td><td><span data-tex="83">83</span></td><td><span data-tex="83">83</span></td><td><span data-tex="83">83</span></td></tr>
+</tbody>
+</table></div>
+<p>If you show only the <b>best</b> run, then A wins with 86. But on average, B is better, and it is also much more stable: its results lie between 82 and 84. An honest report shows the mean <b>and</b> the spread of several runs, and not only the best number.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="450" data-hint="$x^{\ast} = \frac{b}{1 - a}$"
+         data-explain="$\frac{90}{0.2} = 450$. The input grew by 14%, and the answer grew by 50%.">
+      <div class="prompt"><b class="qn">1.</b> A system follows <span data-tex="x_{n+1} = 0.7x_n + 90"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.7</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>90</mn></mrow></semantics></math></span>, so it settles at 300. Where does it settle if 0.7 is really 0.8?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Does $x_0$ appear in the formula for the fixed point?"
+         data-explain="The fixed point is $\frac{20}{0.4} = 50$ from every start, because $\lvert a \rvert &lt; 1$.">
+      <div class="prompt"><b class="qn">2.</b> You are not sure about the starting value <span data-tex="x_0">x₀</span> of a model with <span data-tex="x_{n+1} = 0.6x_n + 20"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.6</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>20</mn></mrow></semantics></math></span>. How does this change the long run?</div>
+      <label class="opt"><input type="radio" value="a"> It changes the fixed point a lot.</label>
+      <label class="opt"><input type="radio" value="b"> It does not change the fixed point.</label>
+      <label class="opt"><input type="radio" value="c"> The model runs away.</label>
+      <label class="opt"><input type="radio" value="d"> The fixed point becomes negative.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Where is the tipping point?"
+         data-explain="The range from 0.94 to 1.04 contains the tipping point 1. So both stories are possible.">
+      <div class="prompt"><b class="qn">3.</b> For which growth factor should you be the most careful with your answer to “Will it grow or disappear?”</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="a = 0.4 \pm 0.05">a = 0.4 ± 0.05</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="a = 0.99 \pm 0.05">a = 0.99 ± 0.05</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="a = 1.3 \pm 0.05">a = 1.3 ± 0.05</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="a = 2 \pm 0.05">a = 2 ± 0.05</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="100" data-hint="Use the lowest value of both inputs."
+         data-explain="$40 \cdot 5 - 100 = 100$. Even then, there is no loss.">
+      <div class="prompt"><b class="qn">4.</b> The profit is <span data-tex="P = x \cdot m - 100">P = x · m − 100</span>. The number of sales <span data-tex="x">x</span> is between 40 and 60, and the profit per sale <span data-tex="m">m</span> is between 5 and 8 pesos. What is the profit if <b>everything</b> goes wrong?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.88" data-hint="First compute the share of the bad runs."
+         data-explain="$1 - \frac{1200}{10000} = 1 - 0.12 = 0.88$.">
+      <div class="prompt"><b class="qn">5.</b> A Monte Carlo simulation has 10,000 runs. In 1,200 of them, the team misses the bus. Estimate the probability to <b>catch</b> the bus. Use decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Compare it with the rent of the lemonade stand."
+         data-explain="Even if you knew this input exactly, the results would spread out almost as much as before. Spend your time on another input.">
+      <div class="prompt"><b class="qn">6.</b> You fix one input at its best value, and the spread of the results falls from 20 to 19. What do you learn?</div>
+      <label class="opt"><input type="radio" value="a"> This input causes most of the uncertainty.</label>
+      <label class="opt"><input type="radio" value="b"> This input is not very important for the uncertainty.</label>
+      <label class="opt"><input type="radio" value="c"> The model is wrong.</label>
+      <label class="opt"><input type="radio" value="d"> You need fewer runs.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What would you want to know before you use the model?"
+         data-explain="It gives the typical result and the spread. The best run may be only luck.">
+      <div class="prompt"><b class="qn">7.</b> Which report about a trained AI model is the most honest one?</div>
+      <label class="opt"><input type="radio" value="a"> “The best of 20 runs had 91% right answers.”</label>
+      <label class="opt"><input type="radio" value="b"> “The mean of 20 runs is 86%, and the runs lie between 82% and 91%.”</label>
+      <label class="opt"><input type="radio" value="c"> “Our model has 91% right answers.”</label>
+      <label class="opt"><input type="radio" value="d"> “It works very well.”</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A few lines of NumPy replace the four single inputs by 10,000 random ones. The formula of the model does not change.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. How sensitive is the fixed point?</h4>
+    <div class="py-cell"><textarea>def settles_at(a=0.7, b=60):
+    return b / (1 - a)
+
+base = settles_at()
+print("baseline:", round(base))
+print("b 10 % larger:", round(settles_at(b=66)))
+print("a 10 % larger:", round(settles_at(a=0.77)))
+
+for a in [0.5, 0.7, 0.9, 0.95]:
+    print(f"a = {a}: relative sensitivity {a / (1 - a):5.2f}")</textarea></div>
+    <p>The last line would be 99 for <code>a = 0.99</code>. Then you cannot say much about the long run.</p>
+    <h4>2. Almost the same factor, two stories</h4>
+    <div class="py-cell"><textarea>for a in [0.95, 0.99, 1.0, 1.01, 1.05]:
+    x = 100
+    for day in range(30):
+        x = a * x
+    print(f"factor {a:4.2f}: {x:6.1f} people after 30 days")</textarea></div>
+    <p>Change 30 days to 300 days. Now even 0.99 and 1.01 tell completely different stories.</p>
+    <h4>3. 10,000 days at the fair</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(17)
+n = 10_000
+cups  = rng.uniform(70, 130, n)
+price = rng.uniform(23, 27, n)
+cost  = rng.uniform(9, 12, n)
+rent  = rng.uniform(550, 650, n)
+
+profit = cups * (price - cost) - rent       # all runs in one line
+low, high = np.percentile(profit, [5, 95])
+print("mean:", round(profit.mean()))
+print("middle 90 %:", round(low), "to", round(high))
+print("below 500:", round((profit &lt; 500).mean(), 3))
+print("loss:", (profit &lt; 0).mean())
+
+plt.hist(profit, bins=40, color="#C9A227", edgecolor="white")
+plt.axvline(low, color="#7A1F2B")
+plt.axvline(high, color="#7A1F2B")
+plt.xlabel("profit in pesos")
+plt.show()</textarea></div>
+    <p><code>np.percentile(profit, [5, 95])</code> gives the values that cut off 5% on each side. Between them is the middle 90%.</p>
+    <h4>4. Which input is guilty?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+ranges = {"cups": (70, 130), "price": (23, 27),
+          "cost": (9, 12), "rent": (550, 650)}
+
+def spread(known=None):
+    rng = np.random.default_rng(17)
+    x = {}
+    for name, (low, high) in ranges.items():
+        x[name] = rng.uniform(low, high, 10_000)
+        if name == known:
+            x[name] = (low + high) / 2      # we know it exactly
+    p = x["cups"] * (x["price"] - x["cost"]) - x["rent"]
+    return p.std()
+
+print("nothing known:", round(spread()))
+for name in ranges:
+    print(f"{name:6s} known:", round(spread(name)))</textarea></div>
+    <p>Only the number of cups makes a big difference. To use this for your project, change the ranges and the line with the formula.</p>
+    <h4>5. Two models, five runs each</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([81, 84, 79, 86, 80])
+B = np.array([83, 82, 84, 83, 83])
+for name, runs in [("A", A), ("B", B)]:
+    print(name, " best:", runs.max(), "  mean:", runs.mean(),
+          "  spread:", round(runs.std(ddof=1), 2))</textarea></div>
+    <p>Model A has the best single run, and model B has the better mean and a much smaller spread.</p>
+    <h4>Your turn</h4>
+    <p>Back to the canteen, with 7 people in front of you: <span data-tex="T = \text{fixed} + 7 \cdot \text{each}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mtext mathvariant="normal">fixed</mtext><mo>+</mo><mn>7</mn><mo>⋅</mo><mtext mathvariant="normal">each</mtext></mrow></semantics></math></span>. Now both numbers are uncertain: <code>fixed</code> is uniform between 0.6 and 1.0, and <code>each</code> is Normal with the mean 1.2 and the standard deviation 0.1. Replace each <code>None</code>: the 10,000 waiting times <code>T</code>, their <code>mean</code>, and the probability <code>p_late</code> that you wait more than 10 minutes. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+rng = np.random.default_rng(17)
+fixed = rng.uniform(0.6, 1.0, 10_000)
+each = rng.normal(1.2, 0.1, 10_000)
+
+T = None           # all waiting times
+mean = None        # mean waiting time
+p_late = None      # share of the runs with more than 10 minutes
+
+print("mean:  ", mean)
+print("p_late:", p_late)</textarea><script type="text/plain" class="check">
+def _check():
+    import numpy as np
+    if T is None or np.shape(T) != (10000,) or not np.allclose(T, fixed + 7 * each):
+        print("Hint: use T = fixed + 7 * each. NumPy computes all 10,000 values at once.")
+        return
+    if mean is None or abs(mean - T.mean()) > 0.006:
+        print("Hint: T is right. Now use T.mean()")
+        return
+    if p_late is not None and abs(p_late - (T <= 10).mean()) < 0.004:
+        print("Hint: this is the probability to be on time. You need T > 10.")
+        return
+    if p_late is None or abs(p_late - (T > 10).mean()) > 0.006:
+        print("Hint: use (T > 10).mean()")
+        return
+    print("\u2713 Correct. The mean is only 9.2 minutes, but you are late in about 13 percent of all cases. The mean alone does not tell you this.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-17-2.html">17.2 Sensitivity and derivatives</a><a class="btn" href="lesson-17-4.html">17.4 Report and presentation</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

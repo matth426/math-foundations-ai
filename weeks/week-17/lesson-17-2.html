@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 17.2: Derivatives measure sensitivity · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 17.2: Derivatives measure sensitivity. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-17.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html" aria-current="page">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Lesson 17.2</span>
+    <h1>Derivatives measure sensitivity</h1>
+    <p class="lead">A derivative says how fast a result changes. With one small step more, it tells you what 1% of error in an input does to your answer.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-17-2.svg"><img class="art" src="../../assets/img/lesson-17-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Measure the sensitivity of a model with partial derivatives and with relative sensitivity, and explain what the numbers mean.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week17-lesson17-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 17.2 video: Derivatives measure sensitivity">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>You already know the tool</h3>
+<p>“How much does the output change when I change the input a little?” This is exactly the question that a derivative answers. For a model with several inputs, use the partial derivatives of Lesson 7.1: move one input and keep the others fixed.</p>
+<div class="block">
+<div class="block-title">Sensitivity as a derivative</div>
+<div class="block-body">
+<p>If an input <span data-tex="x">x</span> changes by a small amount <span data-tex="\Delta x">Δ x</span>, then the output <span data-tex="f">f</span> changes by about</p>
+<div class="math-display" data-tex-display="\Delta f \approx \frac{\partial f}{\partial x} \cdot \Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>≈</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>⋅</mo><mi>Δ</mi><mi>x</mi></mrow></semantics></math></div>
+<p>The partial derivative is the <b>sensitivity</b> of <span data-tex="f">f</span> to <span data-tex="x">x</span>. Its unit is “unit of <span data-tex="f">f</span> per unit of <span data-tex="x">x</span>”.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the lemonade stand</div>
+<div class="block-body">
+<p>Take <span data-tex="P = N(p - c) - R">P = N(p − c) − R</span> with <span data-tex="N = 100">N = 100</span>, <span data-tex="p = 25">p = 25</span>, <span data-tex="c = 10">c = 10</span> and <span data-tex="R = 600">R = 600</span>. The baseline is <span data-tex="P = 900">P = 900</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Input</th><th>Partial derivative</th><th>Value</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Cups</td><td><span data-tex="p - c">p − c</span></td><td><span data-tex="15">15</span></td><td>one more cup brings 15 pesos</td></tr>
+<tr><td>Price</td><td><span data-tex="N">N</span></td><td><span data-tex="100">100</span></td><td>one peso more brings 100 pesos</td></tr>
+<tr><td>Cost</td><td><span data-tex="-N">−N</span></td><td><span data-tex="-100">−100</span></td><td>one peso more costs 100 pesos</td></tr>
+<tr><td>Rent</td><td><span data-tex="-1">−1</span></td><td><span data-tex="-1">−1</span></td><td>one peso more costs 1 peso</td></tr>
+</tbody>
+</table></div>
+<p><b>Use it:</b> you sell 4 cups more. The profit changes by about <span data-tex="15 \cdot 4 = 60">15 · 4 = 60</span> pesos.</p>
+</div>
+</div>
+<p>Now, which input is the most important one? You cannot say it from this table. The numbers 15 and 100 have <b>different units</b>: pesos per cup and pesos per peso. One cup is a small change, and one peso in the price is not.</p>
+
+<h3>Compare percentages</h3>
+<p>The way out is to ask about percentages. “If the input grows by 1%, by how many percent does the output change?” Percentages have no unit, so you can compare them.</p>
+<div class="block">
+<div class="block-title">Relative sensitivity</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="E = \frac{\partial f}{\partial x} \cdot \frac{x}{f}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>⋅</mo><mfrac><mi>x</mi><mi>f</mi></mfrac></mrow></semantics></math></div>
+<p><b>Read it like this:</b> if <span data-tex="x">x</span> grows by 1%, then <span data-tex="f">f</span> changes by about <span data-tex="E">E</span> percent.</p>
+<ul>
+<li><span data-tex="\lvert E \rvert &gt; 1">| E | &gt; 1</span>: the model makes a small error <b>larger</b>.</li>
+<li><span data-tex="\lvert E \rvert &lt; 1">| E | &lt; 1</span>: the model makes a small error <b>smaller</b>.</li>
+<li><span data-tex="E &lt; 0">E &lt; 0</span>: when <span data-tex="x">x</span> goes up, <span data-tex="f">f</span> goes down.</li>
+</ul>
+<p><b>Where does it come from?</b> Divide <span data-tex="\Delta f \approx \frac{\partial f}{\partial x} \Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>≈</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span> by <span data-tex="f">f</span>, and write <span data-tex="\Delta x = x \cdot \frac{\Delta x}{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>x</mi><mo>⋅</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mi>x</mi></mfrac></mrow></semantics></math></span>:</p>
+<div class="math-display" data-tex-display="\frac{\Delta f}{f} \approx \left( \frac{\partial f}{\partial x} \cdot \frac{x}{f} \right) \cdot \frac{\Delta x}{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Δ</mi><mi>f</mi></mrow><mi>f</mi></mfrac><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>⋅</mo><mfrac><mi>x</mi><mi>f</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mi>x</mi></mfrac></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a fair comparison</div>
+<div class="block-body">
+<p>For the lemonade stand:</p>
+<div class="math-display" data-tex-display="E_N = 15 \cdot \frac{100}{900} \approx 1.67 \qquad E_p = 100 \cdot \frac{25}{900} \approx 2.78"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>N</mi></msub><mo>=</mo><mn>15</mn><mo>⋅</mo><mfrac><mn>100</mn><mn>900</mn></mfrac><mo>≈</mo><mn>1.67</mn><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mn>100</mn><mo>⋅</mo><mfrac><mn>25</mn><mn>900</mn></mfrac><mo>≈</mo><mn>2.78</mn></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="E_c = -100 \cdot \frac{10}{900} \approx -1.11 \qquad E_R = -1 \cdot \frac{600}{900} \approx -0.67"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>c</mi></msub><mo>=</mo><mo>−</mo><mn>100</mn><mo>⋅</mo><mfrac><mn>10</mn><mn>900</mn></mfrac><mo>≈</mo><mo>−</mo><mn>1.11</mn><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>R</mi></msub><mo>=</mo><mo>−</mo><mn>1</mn><mo>⋅</mo><mfrac><mn>600</mn><mn>900</mn></mfrac><mo>≈</mo><mo>−</mo><mn>0.67</mn></mrow></semantics></math></div>
+<p>So the price has the strongest effect. If you raise it by 1%, the profit grows by about 2.78%. This is the same order as in the tornado chart with 10% for all inputs. But this time you needed only derivatives.</p>
+</div>
+</div>
+<figure class="ix" data-fig="spider">
+<div class="ix-static"><svg viewBox="0 0 500 292" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Four straight lines through one common point, the baseline. Each line shows the profit when one input changes by some percent. The line of the price is the steepest one."><rect x="1" y="1" width="498" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-spider"><rect x="2" y="2" width="496" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-spider)"><g><path d="M54.0 214.0L450.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="46.0" y="218.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M54.0 169.2L450.0 169.2" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="173.2" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M54.0 124.4L450.0 124.4" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="128.4" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">800</text><path d="M54.0 79.6L450.0 79.6" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="83.6" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">1200</text><path d="M54.0 34.8L450.0 34.8" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="38.8" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">1600</text><text x="64.0" y="252.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−20%</text><text x="158.0" y="252.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−10%</text><text x="252.0" y="252.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0%</text><text x="346.0" y="252.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+10%</text><text x="440.0" y="252.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+20%</text><path d="M252.0 26.0L252.0 236.0" stroke="#E7DED0" stroke-width="1.5" stroke-linecap="round"></path><text x="252.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">change of the input</text></g><g class="ix-live"><path d="M64.0 146.8L440.0 79.6" stroke="#7A1F2B" stroke-width="2" stroke-linecap="round" opacity=".45"></path><text x="446.0" y="83.6" text-anchor="start" font-size="13" font-weight="600" fill="#7A1F2B">cups</text><path d="M64.0 169.2L440.0 57.2" stroke="#B4531C" stroke-width="4" stroke-linecap="round"></path><text x="446.0" y="61.2" text-anchor="start" font-size="13" font-weight="600" fill="#B4531C">price</text><path d="M64.0 90.8L440.0 135.6" stroke="#8F6F10" stroke-width="2" stroke-linecap="round" opacity=".45"></path><text x="446.0" y="146.6" text-anchor="start" font-size="13" font-weight="600" fill="#8F6F10">cost</text><path d="M64.0 99.8L440.0 126.6" stroke="#6E675F" stroke-width="2" stroke-linecap="round" opacity=".45"></path><text x="446.0" y="126.6" text-anchor="start" font-size="13" font-weight="600" fill="#6E675F">rent</text><path d="M346.0 214.0L346.0 85.2" stroke="#B4531C" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"></path><circle cx="346.0" cy="85.2" r="7" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The profit when one input changes by some percent and the others stay at the baseline. A steep line means a sensitive input.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">What does the model leave out?</div>
+<div class="block-body">
+<p>The model says: raise the price by 10% and earn 28% more. Should you do it? Be careful! The model keeps the number of cups at 100. But in the real world, fewer people buy an expensive lemonade. The mathematics is right, and the <b>assumption</b> “all other inputs stay the same” is the weak point.</p>
+</div>
+</div>
+
+<h3>A shortcut for powers</h3>
+<div class="block">
+<div class="block-title">Theorem: the relative sensitivity of a power</div>
+<div class="block-body">
+<p>If <span data-tex="f(x) = k \, x^n">f(x) = k xⁿ</span>, then the relative sensitivity to <span data-tex="x">x</span> is <span data-tex="E = n">E = n</span> for every <span data-tex="x">x</span>.</p>
+<p><b>Why:</b> the derivative is <span data-tex="k \, n \, x^{n-1}">k n xⁿ⁻¹</span>, so</p>
+<div class="math-display" data-tex-display="E = k \, n \, x^{n-1} \cdot \frac{x}{k \, x^n} = n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>k</mi><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>⋅</mo><mfrac><mi>x</mi><mrow><mi>k</mi><mspace width="0.167em"></mspace><msup><mi>x</mi><mi>n</mi></msup></mrow></mfrac><mo>=</mo><mi>n</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a slightly larger pizza</div>
+<div class="block-body">
+<p>The area of a pizza is <span data-tex="A = \pi r^2">A = π r²</span>. The exponent is 2, so <span data-tex="E = 2">E = 2</span>. If the radius is 5% larger, then you get about <span data-tex="2 \cdot 5 = 10">2 · 5 = 10</span> percent more pizza.</p>
+<p><b>Check it:</b> <span data-tex="1.05^2 = 1.1025">1.05² = 1.1025</span>, so it is exactly 10.25% more. The derivative gives a very good estimate, because 5% is a small change.</p>
+</div>
+</div>
+
+<h3>Two surprises</h3>
+<div class="block example">
+<div class="block-title">Worked example: the top is flat</div>
+<div class="block-body">
+<p>In Lesson 16.2, the income from the movie tickets was <span data-tex="R(p) = 130p - 0.5p^2">R(p) = 130p − 0.5p²</span>, and the best price was <span data-tex="p = 130">p = 130</span>. How exact must this price be?</p>
+<p>At a maximum, the derivative is <b>zero</b> (Lesson 7.3). So the sensitivity is zero, too! Let us see what this means. A price of 125 pesos is easier to pay, and it gives</p>
+<div class="math-display" data-tex-display="R(125) = 16{,}250 - 7812.5 = 8437.5">R(125) = 16,250 − 7812.5 = 8437.5</div>
+<p>The best income is 8450. You lose only 12.5 pesos, and this is 0.15%. <b>Close to the best choice, small errors do not matter.</b> So take the price with the easy change.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: far in the future</div>
+<div class="block-body">
+<p>A video has 500 views and grows by the factor <span data-tex="g = 1.2">g = 1.2</span> every day. After <span data-tex="n">n</span> days, it has <span data-tex="V = 500 \, g^n">V = 500 gⁿ</span> views. This is a power of <span data-tex="g">g</span>, so the relative sensitivity to <span data-tex="g">g</span> is <span data-tex="E = n">E = n</span>.</p>
+<ul>
+<li>After <b>1 day</b>, an error of 1% in <span data-tex="g">g</span> gives an error of 1% in <span data-tex="V">V</span>.</li>
+<li>After <b>10 days</b>, the same small error gives about 10%.</li>
+<li>After <b>30 days</b>, it gives about 30%, and in fact even more.</li>
+</ul>
+<p>A prediction for tomorrow is safe. A prediction for next month needs a very exact <span data-tex="g">g</span>, and you do not have that. This is one more reason why extrapolation is dangerous (Lesson 16.1).</p>
+</div>
+</div>
+<figure class="ix" data-fig="growth">
+<div class="ix-static"><svg viewBox="0 0 500 284" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Two curves for the number of views of a video, day by day. They start together. The curve with the slightly larger growth factor moves away more and more."><rect x="1" y="1" width="498" height="282" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-growth"><rect x="2" y="2" width="496" height="280" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-growth)"><g><text x="58.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="160.5" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><text x="263.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="365.5" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><text x="468.0" y="250.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M54.0 232.0L482.0 232.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="268.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">day</text><text x="86.0" y="29.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">views</text></g><g class="ix-live"><path d="M54.0 177.5L482.0 177.5" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="50.0" y="181.5" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">10k</text><path d="M54.0 123.0L482.0 123.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="50.0" y="127.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">20k</text><path d="M54.0 68.5L482.0 68.5" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="50.0" y="72.5" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">30k</text><path d="M58.0 229.3L78.5 228.7L99.0 228.1L119.5 227.3L140.0 226.3L160.5 225.2L181.0 223.9L201.5 222.2L222.0 220.3L242.5 217.9L263.0 215.1L283.5 211.8L304.0 207.7L324.5 202.8L345.0 197.0L365.5 190.0L386.0 181.6L406.5 171.5L427.0 159.5L447.5 144.9L468.0 127.5L468.0 43.3L447.5 79.3L427.0 108.5L406.5 132.1L386.0 151.2L365.5 166.6L345.0 179.1L324.5 189.2L304.0 197.4L283.5 204.0L263.0 209.3L242.5 213.7L222.0 217.2L201.5 220.0L181.0 222.3L160.5 224.1L140.0 225.6L119.5 226.9L99.0 227.8L78.5 228.6L58.0 229.3Z" fill="#F0B086" fill-opacity=".45"></path><path d="M58.0 229.3L78.5 228.6L99.0 227.8L119.5 226.9L140.0 225.6L160.5 224.1L181.0 222.3L201.5 220.0L222.0 217.2L242.5 213.7L263.0 209.3L283.5 204.0L304.0 197.4L324.5 189.2L345.0 179.1L365.5 166.6L386.0 151.2L406.5 132.1L427.0 108.5L447.5 79.3L468.0 43.3" fill="none" stroke="#B4531C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path><path d="M58.0 229.3L78.5 228.7L99.0 228.1L119.5 227.3L140.0 226.3L160.5 225.2L181.0 223.9L201.5 222.2L222.0 220.3L242.5 217.9L263.0 215.1L283.5 211.8L304.0 207.7L324.5 202.8L345.0 197.0L365.5 190.0L386.0 181.6L406.5 171.5L427.0 159.5L447.5 144.9L468.0 127.5" fill="none" stroke="#7A1F2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="58.0" cy="229.3" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="78.5" cy="228.6" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="99.0" cy="227.8" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="119.5" cy="226.9" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="140.0" cy="225.6" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="160.5" cy="224.1" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="181.0" cy="222.3" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="201.5" cy="220.0" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="222.0" cy="217.2" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="213.7" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="263.0" cy="209.3" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="283.5" cy="204.0" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="304.0" cy="197.4" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="324.5" cy="189.2" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="345.0" cy="179.1" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="365.5" cy="166.6" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="386.0" cy="151.2" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="406.5" cy="132.1" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="427.0" cy="108.5" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="447.5" cy="79.3" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="468.0" cy="43.3" r="3.6" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="58.0" cy="229.3" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="78.5" cy="228.7" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="99.0" cy="228.1" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="119.5" cy="227.3" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="140.0" cy="226.3" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="160.5" cy="225.2" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="181.0" cy="223.9" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="201.5" cy="222.2" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="222.0" cy="220.3" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="242.5" cy="217.9" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="263.0" cy="215.1" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="283.5" cy="211.8" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="304.0" cy="207.7" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="324.5" cy="202.8" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="345.0" cy="197.0" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="365.5" cy="190.0" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="386.0" cy="181.6" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="406.5" cy="171.5" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="427.0" cy="159.5" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="447.5" cy="144.9" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="468.0" cy="127.5" r="3.6" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The views with the factor 1.2 and with a factor that is a little different. The two curves start together and move apart.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">Only for small changes</div>
+<div class="block-body">
+<p>A derivative describes the model <b>near the baseline</b>. For a large change, compute the new result directly.</p>
+<p><b>Example:</b> change the factor from 1.2 to 1.3. This is 8.3% more. For 10 days, the shortcut says <span data-tex="10 \cdot 8.3 = 83">10 · 8.3 = 83</span> percent more views. But the exact result is</p>
+<div class="math-display" data-tex-display="\left( \frac{1.3}{1.2} \right)^{10} \approx 2.23"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1.3</mn><mn>1.2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>10</mn></msup><mo>≈</mo><mn>2.23</mn></mrow></semantics></math></div>
+<p>So there are 123% more views. The shortcut is far too low.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">No formula? Use two runs</div>
+<div class="block-body">
+<p>Your model may be a program with loops, and nobody wants to find its derivative by hand. Use the central difference of Lesson 15.1 with a step of 1%:</p>
+<div class="math-display" data-tex-display="E \approx \frac{f(1.01x) - f(0.99x)}{0.02 \, f(x)}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≈</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.01</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.99</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>0.02</mn><mspace width="0.167em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></div>
+<p>You run the model twice for each input. This works for every model that a computer can run.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">A tiny change that fools a model</div>
+<div class="block-body">
+<p>The gradient of Lesson 7.2 is a list of sensitivities. It shows where a model can be fooled.</p>
+<p><b>Example:</b> a very small model looks at three pixels of a photo and computes the score</p>
+<div class="math-display" data-tex-display="s = 2x_1 - x_2 + 0.5x_3">s = 2x₁ − x₂ + 0.5x₃</div>
+<p>A positive score means “cat”. For the photo <span data-tex="(0.2, 0.3, 0.1)">(0.2, 0.3, 0.1)</span>, the score is <span data-tex="0.4 - 0.3 + 0.05 = 0.15">0.4 − 0.3 + 0.05 = 0.15</span>, so it says “cat”.</p>
+<p>The gradient is <span data-tex="(2, -1, 0.5)">(2, −1, 0.5)</span>. Now change every pixel by only 0.05, each in the direction that makes the score smaller. The score falls by <span data-tex="0.05 \cdot (2 + 1 + 0.5) = 0.175">0.05 · (2 + 1 + 0.5) = 0.175</span>, and the new score is <span data-tex="-0.025">−0.025</span>. The model now says “not a cat”!</p>
+<p>You can hardly see a change of 0.05. A real photo has many thousands of pixels, and then even much smaller changes can add up. So people test AI models with small changes before they trust them. This is a sensitivity analysis.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="1.2" data-hint="$\frac{\partial f}{\partial x} = 2xy$. Multiply its value by 0.1."
+         data-explain="$2 \cdot 3 \cdot 2 \cdot 0.1 = 1.2$. The exact change is $9.61 \cdot 2 - 18 = 1.22$.">
+      <div class="prompt"><b class="qn">1.</b> Take <span data-tex="f(x, y) = x^2 y">f(x, y) = x² y</span> at the point <span data-tex="x = 3">x = 3</span>, <span data-tex="y = 2">y = 2</span>. By about how much does <span data-tex="f">f</span> change when <span data-tex="x">x</span> grows by 0.1? Use the partial derivative.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-hint="$E = \frac{\partial f}{\partial x} \cdot \frac{x}{f}$"
+         data-explain="$5 \cdot \frac{20}{200} = 0.5$. So 1% more input gives about 0.5% more output.">
+      <div class="prompt"><b class="qn">2.</b> A model gives <span data-tex="f = 200">f = 200</span> for the input <span data-tex="x = 20">x = 20</span>, and its derivative there is 5. What is the relative sensitivity <span data-tex="E">E</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-tol="0.13" data-hint="This is a power of $r$. What is the exponent?"
+         data-explain="$E = 3$, so about $3 \cdot 2 = 6$ percent. The exact value is 6.12 percent.">
+      <div class="prompt"><b class="qn">3.</b> The volume of a ball is <span data-tex="V = \frac{4}{3} \pi r^3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>3</mn></msup></mrow></semantics></math></span>. The radius is measured 2% too large. By about how many percent is the volume too large?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="The sign shows the direction, and the size is in percent."
+         data-explain="A negative sign means that the output goes down when the input goes up. And relative sensitivity always speaks about percent.">
+      <div class="prompt"><b class="qn">4.</b> The relative sensitivity of the delivery time to the number of drivers is <span data-tex="E = -0.7">E = −0.7</span>. What does it mean?</div>
+      <label class="opt"><input type="radio" value="a"> 1% more drivers make the delivery time about 0.7% shorter.</label>
+      <label class="opt"><input type="radio" value="b"> 1% more drivers make the delivery time about 0.7% longer.</label>
+      <label class="opt"><input type="radio" value="c"> The time falls by 0.7 minutes for each driver.</label>
+      <label class="opt"><input type="radio" value="d"> The model is wrong, because it is negative.</label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="$\lvert E \rvert$ is the size of the error in the output, in percent."
+         data-explain="The output error is about $E$ percent. At 0 nothing happens, below 1 the error shrinks, at 1 it stays the same, and above 1 it grows.">
+      <div class="prompt"><b class="qn">5.</b> What does each value of <span data-tex="E">E</span> say about an error of 1% in the input?</div>
+      <div class="match">
+        <span><span data-tex="E = 0">E = 0</span></span>
+        <select data-answer="z" aria-label="Match for E = 0"><option value="">Choose…</option><option value="z">the output hardly changes</option><option value="s">the error becomes smaller</option><option value="e">the error stays at 1%</option><option value="l">the error becomes larger</option></select>
+        <span><span data-tex="E = 0.3">E = 0.3</span></span>
+        <select data-answer="s" aria-label="Match for E = 0.3"><option value="">Choose…</option><option value="z">the output hardly changes</option><option value="s">the error becomes smaller</option><option value="e">the error stays at 1%</option><option value="l">the error becomes larger</option></select>
+        <span><span data-tex="E = 1">E = 1</span></span>
+        <select data-answer="e" aria-label="Match for E = 1"><option value="">Choose…</option><option value="z">the output hardly changes</option><option value="s">the error becomes smaller</option><option value="e">the error stays at 1%</option><option value="l">the error becomes larger</option></select>
+        <span><span data-tex="E = 4">E = 4</span></span>
+        <select data-answer="l" aria-label="Match for E = 4"><option value="">Choose…</option><option value="z">the output hardly changes</option><option value="s">the error becomes smaller</option><option value="e">the error stays at 1%</option><option value="l">the error becomes larger</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What is the derivative at a maximum?"
+         data-explain="The derivative is 0 at the maximum. You can still compute the income at 50 to be sure.">
+      <div class="prompt"><b class="qn">6.</b> You found the best price with a derivative. A friend wants to round it from 48.7 to 50 pesos. What do you say?</div>
+      <label class="opt"><input type="radio" value="a"> No, the income falls a lot after every small change.</label>
+      <label class="opt"><input type="radio" value="b"> Yes. Close to a maximum the curve is flat, so the income hardly changes.</label>
+      <label class="opt"><input type="radio" value="c"> Yes, because the price is not in the model.</label>
+      <label class="opt"><input type="radio" value="d"> No, because 50 is larger than 48.7.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-tol="0.7" data-hint="$M$ is a power of $g$."
+         data-explain="The exponent is 12, so $E = 12$ and the error is about 12 percent. The exact value is $1.01^{12} - 1 \approx 12.7$ percent.">
+      <div class="prompt"><b class="qn">7.</b> The number of members is <span data-tex="M = 40 \cdot g^{12}">M = 40 · g¹²</span> after 12 months. Your growth factor <span data-tex="g">g</span> is 1% too large. By about how many percent is your prediction too large? (Use the shortcut.)</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>One small function measures the relative sensitivity of any model. You only need to run the model twice.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Partial derivatives from two runs</h4>
+    <div class="py-cell"><textarea>def profit(cups=100, price=25, cost=10, rent=600):
+    return cups * (price - cost) - rent
+
+base = {"cups": 100, "price": 25, "cost": 10, "rent": 600}
+h = 0.01
+for name, value in base.items():
+    up, down = profit(**{name: value + h}), profit(**{name: value - h})
+    print(f"{name:6s} derivative {(up - down) / (2 * h):8.2f}")</textarea></div>
+    <p>These are the numbers 15, 100, −100 and −1 from the notes, without any algebra.</p>
+    <h4>2. Relative sensitivity for every model</h4>
+    <div class="py-cell"><textarea>def relative(model, base):
+    result = {}
+    for name, value in base.items():
+        up   = model(**{**base, name: 1.01 * value})
+        down = model(**{**base, name: 0.99 * value})
+        result[name] = (up - down) / (0.02 * model(**base))
+    return result
+
+def profit(cups, price, cost, rent):
+    return cups * (price - cost) - rent
+
+def pizza_area(radius):
+    return 3.14159 * radius**2
+
+print(relative(profit, {"cups": 100, "price": 25, "cost": 10, "rent": 600}))
+print(relative(pizza_area, {"radius": 15}))</textarea></div>
+    <p><code>{**base, name: ...}</code> makes a copy of the baseline and changes one value. The pizza gives 2, as the theorem says.</p>
+    <h4>3. The flat top</h4>
+    <div class="py-cell"><textarea>def income(p):
+    return 130 * p - 0.5 * p**2
+
+best = income(130)
+for p in [100, 115, 120, 125, 130, 135, 140, 160]:
+    loss = 100 * (best - income(p)) / best
+    print(f"price {p}: income {income(p):7.1f}   loss {loss:5.2f} %")</textarea></div>
+    <p>A price that is 5 pesos away costs 0.15%. A price that is 30 pesos away costs 5.33%. So six times the distance costs 36 times as much.</p>
+    <h4>4. A small error grows with time</h4>
+    <div class="py-cell"><textarea>g_true, g_wrong = 1.2, 1.212          # 1 % too large
+for day in [1, 5, 10, 20, 30]:
+    a, b = 500 * g_true**day, 500 * g_wrong**day
+    print(f"day {day:2d}: {a:10.0f} and {b:10.0f}   error {100 * (b / a - 1):5.1f} %")</textarea></div>
+    <p>The shortcut says 1, 5, 10, 20 and 30 percent. After 30 days, the real error is already 34.8%.</p>
+    <h4>5. Fool the tiny cat model</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+w = np.array([2, -1, 0.5])            # the gradient of the score
+photo = np.array([0.2, 0.3, 0.1])
+
+def answer(x):
+    s = w @ x
+    return f"score {s:6.3f} -&gt; " + ("cat" if s &gt; 0 else "not a cat")
+
+print("original:", answer(photo))
+changed = photo - 0.05 * np.sign(w)   # a small step against the gradient
+print("changed: ", answer(changed))
+print("old photo:", photo, " new photo:", changed.round(2))
+
+rng = np.random.default_rng(17)       # small random changes for comparison
+same = sum(w @ (photo + 0.05 * rng.choice([-1, 1], 3)) &gt; 0 for _ in range(1000))
+print("still a cat after a random change:", same, "of 1000")</textarea></div>
+    <p>A random change of the same size fools the model only sometimes. The gradient finds the worst direction at once.</p>
+    <h4>Your turn</h4>
+    <p>An ice cream cone holds <span data-tex="V = \frac{1}{3} \pi r^2 h"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mi>h</mi></mrow></semantics></math></span>. Yours has the radius <span data-tex="r = 3">r = 3</span> cm and the height <span data-tex="h = 10">h = 10</span> cm. Replace each <code>None</code>: the volume <code>V</code>, and the relative sensitivities <code>E_r</code> and <code>E_h</code> (use the function <code>volume</code> with 1% steps, or think about the exponents). Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def volume(r, h):
+    return np.pi * r**2 * h / 3
+
+V = None           # volume of the baseline
+E_r = None         # relative sensitivity to the radius
+E_h = None         # relative sensitivity to the height
+
+print("volume:", V)
+print("E for the radius:", E_r)
+print("E for the height:", E_h)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v, t=0.01: u is not None and abs(u - v) < t
+    if not near(V, 94.2478):
+        print("Hint: the baseline is volume(3, 10)")
+        return
+    if near(E_r, 1) and near(E_h, 2):
+        print("Hint: you mixed them up. Which input has the square?")
+        return
+    if near(E_r, 62.83, 0.1):
+        print("Hint: this is the derivative. For E, multiply it by r / V.")
+        return
+    if not near(E_r, 2):
+        print("Hint: use (volume(3.03, 10) - volume(2.97, 10)) / (0.02 * V)")
+        return
+    if not near(E_h, 1):
+        print("Hint: use (volume(3, 10.1) - volume(3, 9.9)) / (0.02 * V)")
+        return
+    print("\u2713 Correct. A cone that is 10 percent wider holds about 20 percent more. One that is 10 percent taller holds only 10 percent more. Choose the wide one!")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-17-1.html">17.1 One change at a time</a><a class="btn" href="lesson-17-3.html">17.3 Many uncertain inputs</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -966,6 +966,45 @@ def scenes():
 <g class="frog"><g transform="translate(92 204)"><ellipse cx="-17" cy="-2" rx="13" ry="8" fill="{DEEP}"/><ellipse cx="17" cy="-2" rx="13" ry="8" fill="{DEEP}"/><path d="M-22 -4Q-22 -34 0 -34T22 -4Q10 4 0 4T-22 -4Z" fill="{MAROON}"/><circle cx="-11" cy="-34" r="8" fill="{MAROON}"/><circle cx="11" cy="-34" r="8" fill="{MAROON}"/><path d="M-11 -9Q0 -1 11 -9" stroke="{GOLD_L}" stroke-width="4" stroke-linecap="round"/></g></g>""",
           """.frog{animation:fr 9s ease-in-out infinite}@keyframes fr{0%,14%,100%{transform:none}20%{transform:translate(52px,-108px)}26%,42%{transform:translate(118px,-84px)}48%{transform:translate(190px,-108px)}54%,76%{transform:translate(236px,0)}84%{transform:translate(118px,-62px)}92%{transform:none}}""", leaves=False)
 
+    # Week 17: a model as a machine; three knobs turn, and the needle of the gauge follows
+    knobs = "".join(f'<circle cx="{x}" cy="214" r="27" fill="{DEEP}"/><circle cx="{x}" cy="214" r="20" fill="url(#{g})"/><path class="k k{i}" style="transform-origin:{x}px 214px" d="M{x} 212V198" stroke="{CREAM}" stroke-width="7" stroke-linecap="round"/>' for i, (x, g) in enumerate(((128, "gGold"), (210, "gOrange"), (292, "gRose"))))
+    scene("week-17", f"""<rect x="62" y="34" width="296" height="222" rx="30" fill="{DEEP}"/><rect x="74" y="46" width="272" height="198" rx="21" fill="{PEACH}"/><path d="M96 256V272M324 256V272" stroke="{DEEP}" stroke-width="18" stroke-linecap="round"/>
+<path d="M112 164A98 98 0 0 1 308 164Z" fill="{CREAM}" stroke="{DEEP}" stroke-width="8" stroke-linejoin="round"/><path d="M130 156A80 80 0 0 1 170 95" stroke="{GOLD}" stroke-width="13"/><path d="M178 90A80 80 0 0 1 242 90" stroke="{ORANGE}" stroke-width="13"/><path d="M250 95A80 80 0 0 1 290 156" stroke="{ROSE}" stroke-width="13"/>
+<path class="nd" d="M210 160V94" stroke="{MAROON}" stroke-width="9" stroke-linecap="round"/><circle cx="210" cy="160" r="13" fill="{MAROON}"/>{knobs}""",
+          """.nd{transform-origin:210px 160px;transform:rotate(38deg);animation:nd 9s ease-in-out infinite}@keyframes nd{0%,100%{transform:rotate(-30deg)}10%,24%{transform:rotate(-20deg)}36%,54%{transform:rotate(56deg)}68%,86%{transform:rotate(38deg)}}
+.k0{transform:rotate(50deg);animation:k0 9s ease-in-out infinite}@keyframes k0{0%,100%{transform:rotate(-40deg)}10%,90%{transform:rotate(50deg)}}
+.k1{transform:rotate(60deg);animation:k1 9s ease-in-out infinite}@keyframes k1{0%,24%,100%{transform:rotate(-50deg)}36%,90%{transform:rotate(60deg)}}
+.k2{transform:rotate(30deg);animation:k2 9s ease-in-out infinite}@keyframes k2{0%,54%,100%{transform:rotate(-60deg)}68%,90%{transform:rotate(30deg)}}""", leaves=False)
+
+    # 17.1: a jug and a glass of lemonade next to a tornado chart whose bars grow one after the other
+    bars = "".join(f'<g class="tb" style="animation-delay:{i*.5:.1f}s"><rect x="{304-a}" y="{72+44*i}" width="{a}" height="28" rx="5" fill="url(#gOrange)"/><rect x="304" y="{72+44*i}" width="{b}" height="28" rx="5" fill="url(#gRose)"/></g>' for i, (a, b) in enumerate(((78, 78), (50, 50), (40, 24), (18, 18))))
+    scene("lesson-17-1", f"""<rect x="208" y="44" width="192" height="214" rx="18" fill="{CREAM}"/>{bars}<path d="M304 58V244" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/>
+<path d="M44 116L58 244Q60 256 72 256H146Q158 256 160 244L174 116Z" fill="{CREAM}" stroke="{DEEP}" stroke-width="7" stroke-linejoin="round"/><path class="lq" d="M50 156H168L159 240Q158 249 148 249H70Q60 249 59 240Z" fill="url(#gGold)"/>
+<g class="float"><circle cx="86" cy="182" r="15" fill="{GOLD_L}" stroke="{CREAM}" stroke-width="5"/><circle cx="128" cy="206" r="12" fill="{GOLD_L}" stroke="{CREAM}" stroke-width="5"/></g>
+<path d="M124 150L146 62L170 52" stroke="{ROSE}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="112" r="29" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="6"/><path d="M52 92V132M32 112H72M38 98L66 126M66 98L38 126" stroke="{CREAM}" stroke-width="4" stroke-linecap="round"/>""",
+          """.tb{transform-origin:304px 0;animation:tb 8s ease-out infinite both}@keyframes tb{0%{transform:scaleX(0)}10%,92%{transform:none}100%{transform:scaleX(0)}}""", leaves=False)
+
+    # 17.2: a tangent board rocks on a hill: steep at the side, flat at the top
+    scene("lesson-17-2", f"""<rect x="28" y="44" width="364" height="216" rx="24" fill="{CREAM}"/><path d="M52 236C120 236 140 118 210 118S300 236 368 236Z" fill="url(#gOrange)" stroke="{DEEP}" stroke-width="7" stroke-linejoin="round"/><path d="M46 240H374" stroke="{DEEP}" stroke-width="7" stroke-linecap="round"/>
+<path d="M210 98V66" stroke="{GOLD}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>
+<g class="tg"><path d="M-62 0H62" stroke="{MAROON}" stroke-width="11" stroke-linecap="round"/><circle r="14" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/></g>""",
+          """.tg{transform:translate(210px,112px);animation:tg 9s ease-in-out infinite}@keyframes tg{0%,8%,100%{transform:translate(122px,190px) rotate(-54deg)}20%{transform:translate(158px,138px) rotate(-43deg)}36%,58%{transform:translate(210px,112px) rotate(0)}74%{transform:translate(262px,138px) rotate(43deg)}84%,90%{transform:translate(298px,190px) rotate(54deg)}}""", leaves=False)
+
+    # 17.3: five glasses, each one filled a little differently every time
+    glasses = "".join(f'<path d="M{x} 104L{x+7} 226Q{x+8} 234 {x+16} 234H{x+42}Q{x+50} 234 {x+51} 226L{x+58} 104Z" fill="{CREAM}"/><clipPath id="g{i}"><path d="M{x} 104L{x+7} 226Q{x+8} 234 {x+16} 234H{x+42}Q{x+50} 234 {x+51} 226L{x+58} 104Z"/></clipPath><g clip-path="url(#g{i})"><rect class="fl" style="animation-delay:{-1.7*i:.1f}s;animation-duration:{5+i*.7:.1f}s" x="{x}" y="{y}" width="58" height="140" fill="url(#{g})"/></g><path d="M{x} 104L{x+7} 226Q{x+8} 234 {x+16} 234H{x+42}Q{x+50} 234 {x+51} 226L{x+58} 104" stroke="{DEEP}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' for i, (x, y, g) in enumerate(((35, 170, "gGold"), (108, 142, "gOrange"), (181, 156, "gRose"), (254, 128, "gGold"), (327, 178, "gOrange"))))
+    scene("lesson-17-3", f"""{glasses}<rect x="18" y="238" width="384" height="22" rx="11" fill="{DEEP}"/><path d="M26 158H394" stroke="{DEEP}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+<g class="float"><rect x="124" y="36" width="46" height="46" rx="11" fill="{CREAM}" stroke="{DEEP}" stroke-width="5" transform="rotate(-12 147 59)"/><g fill="{MAROON}"><circle cx="136" cy="51" r="5"/><circle cx="147" cy="59" r="5"/><circle cx="158" cy="67" r="5"/></g></g>
+<g class="float b"><rect x="246" y="32" width="46" height="46" rx="11" fill="{CREAM}" stroke="{DEEP}" stroke-width="5" transform="rotate(14 269 55)"/><g fill="{MAROON}"><circle cx="260" cy="44" r="5"/><circle cx="278" cy="66" r="5"/><circle cx="279" cy="47" r="5"/><circle cx="259" cy="63" r="5"/></g></g>""",
+          """.fl{animation:fl 6s ease-in-out infinite}@keyframes fl{0%,100%{transform:none}25%{transform:translateY(-22px)}60%{transform:translateY(24px)}80%{transform:translateY(-8px)}}""", leaves=False)
+
+    # 17.4: a screen with a graph, a speaker with a pointer and the heads of the audience
+    crowd = "".join(f'<g class="float {c}"><circle cx="{x}" cy="{y}" r="19" fill="{SKIN if i % 2 else SKIN_D}"/><path d="M{x-19} {y}A19 19 0 0 1 {x+19} {y}Q{x} {y-10} {x-19} {y}Z" fill="{DEEP}"/><path d="M{x-34} 276Q{x-34} {y+24} {x} {y+24}T{x+34} 276Z" fill="url(#{g})"/></g>' for i, (x, y, g, c) in enumerate(((66, 222, "gGold", ""), (146, 228, "gRose", "b"), (226, 222, "gOrange", "c"))))
+    scene("lesson-17-4", f"""<rect x="34" y="34" width="244" height="156" rx="14" fill="{DEEP}"/><rect x="44" y="44" width="224" height="136" rx="8" fill="{CREAM}"/><path d="M66 62V160H250" stroke="{DEEP}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path class="gl" pathLength="1" d="M72 152L240 72" stroke="{MAROON}" stroke-width="7" stroke-linecap="round"/><g fill="{ORANGE}"><circle cx="100" cy="142" r="7"/><circle cx="142" cy="114" r="7"/><circle cx="184" cy="102" r="7"/><circle cx="222" cy="78" r="7"/></g>
+<path d="M336 240V170" stroke="{MAROON}" stroke-width="58" stroke-linecap="round"/><path d="M336 152V132" stroke="{SKIN_D}" stroke-width="20" stroke-linecap="round"/><circle cx="336" cy="108" r="27" fill="{SKIN}"/><path d="M308 110Q304 74 338 76Q370 78 364 114Q356 92 336 94Q318 94 308 110Z" fill="{DEEP}"/>
+<g class="arm"><path d="M320 172L280 158" stroke="{ROSE}" stroke-width="19" stroke-linecap="round"/><circle cx="276" cy="156" r="10" fill="{SKIN}"/><path d="M274 154L236 126" stroke="{GOLD_L}" stroke-width="6" stroke-linecap="round"/></g>{crowd}""",
+          """.gl{stroke-dasharray:1;animation:gl 8s ease-in-out infinite both}@keyframes gl{0%,6%{stroke-dashoffset:1}40%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.arm{transform-origin:320px 172px;animation:am 4s ease-in-out infinite alternate}@keyframes am{from{transform:rotate(-7deg)}to{transform:rotate(12deg)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -1047,6 +1086,7 @@ ICONS = {
     "sheet": "M6 3.500h9l4 4v13H6zM15 3.500v4h4M9.500 12h6M9.500 16h6",
     "steps": "M3 20.500h18M4.500 18v.02M8 13.500v.02M11.500 10.500v.02M15 8.700v.02M18.500 7.700v.02M3 6h18",
     "markov": "M7 8.500a3.500 3.500 0 1 0 .01 0M17 8.500a3.500 3.500 0 1 0 .01 0M8 6Q12 2.500 16 6M16 18Q12 21.500 8 18M14 5.900l2 .1l.2-2M10 18.100l-2-.1l-.2 2",
+    "tornado": "M3 5h18M5.500 9.500h13M8 14h7M10.500 18.500h3M12 2.500v19",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
