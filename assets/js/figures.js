@@ -65,8 +65,10 @@
       .replace(/(^|[^\u0001])[{}]/g, '$1').replace(/\u0001/g, '').replace(/\^\u00B0/g, '\u00B0').replace(/-/g, '\u2212').replace(/\s+/g, ' ').trim();
   }
   const cache = new Map();
+  // Formulas joined by \qquad become separate pieces, so a phone breaks the line between them and not inside one
+  const pieces = html => html.replace(/\$([^$]*\\qquad[^$]*)\$/g, (m, tex) => tex.split('\\qquad').map(q => '<span class="ix-part">$' + q.trim() + '$</span>').join(' '));
   function math(html) {
-    return html.replace(/\$([^$]+)\$/g, (m, tex) => {
+    return pieces(html).replace(/\$([^$]+)\$/g, (m, tex) => {
       if (!window.katex) return esc(plain(tex));
       if (!cache.has(tex)) {
         if (cache.size > 400) cache.clear();

@@ -261,7 +261,7 @@ kbd { font-family: var(--mono); font-size: .82em; border: 1px solid var(--line-s
 figure.ix .ix-svg { margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: visible; font-family: var(--body); }
 .ix-static[hidden], .ix-range[hidden] { display: none; }
 .ix-read { text-align: center; padding: .8rem .2rem .2rem; font-size: 1rem; line-height: 1.9; font-variant-numeric: tabular-nums; }
-.ix-read .katex-display { margin: 0; }
+.ix-part { display: inline-block; margin: 0 .8em; }
 .ix-read b.yes { color: var(--ok); } .ix-read b.no { color: var(--bad); }
 .ix-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ix-ctl { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; align-items: center; justify-content: center; margin-top: .7rem; padding-top: .9rem; border-top: 1px solid var(--line); font-size: .92rem; }
