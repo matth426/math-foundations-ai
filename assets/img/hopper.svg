@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.ball{offset-path:path('M20 214Q100 14 180 214Q240 74 300 214Q345 124 390 214Q420 164 450 214');offset-distance:30%;animation:hop 7s linear infinite}
+@keyframes hop{0%{offset-distance:0%}80%,100%{offset-distance:100%}}
+.flag{animation:flag 1.6s ease-in-out infinite alternate;transform-origin:452px 150px}
+@keyframes flag{from{transform:skewY(-5deg)}to{transform:skewY(5deg)}}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<path d="M20 200Q100 0 180 200Q240 60 300 200Q345 110 390 200Q420 150 450 200" stroke="#E0702A" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="#FFFDF8" stroke="#7A1F2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="180" cy="228" r="3"/><circle cx="300" cy="228" r="3"/><circle cx="390" cy="228" r="3"/></g>
+<path d="M452 228V136" stroke="#7A1F2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="flag" d="M452 138L418 150L452 162Z" fill="#C9A227" stroke="#7A1F2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="ball" cx="0" cy="0" r="13" fill="#E0702A" stroke="#7A1F2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 228.7H480" stroke="#7A1F2B" stroke-width="2.6"/>
+</svg>

@@ -1,0 +1,353 @@
+"""Draw the site's illustrations and icons as self-contained, animated SVG files.
+
+Run from the repo root:  python tools/illustrations/build.py
+Output: assets/img/*.svg and assets/img/icons/*.svg
+
+Every scene uses the course palette. Motion is plain CSS inside each file, so it
+plays when the file is used in an <img>. Browsers don't pass the reduced-motion
+setting into an <img>, so each scene also gets a motionless copy in
+assets/img/still/, which the pages pick with <picture>.
+"""
+import os
+
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "img")
+
+DEEP, MAROON, ROSE = "#4A111A", "#7A1F2B", "#B8404B"
+RUST, ORANGE, PEACH = "#B4531C", "#E0702A", "#F5B37A"
+GOLD, GOLD_L, CREAM, PAPER, INK = "#C9A227", "#EBCB5B", "#FFFDF8", "#F6E9D6", "#2B2B2B"
+SKIN, SKIN_D = "#C98A5E", "#A96C43"
+
+CSS = """
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+"""
+CALM = "*{animation:none!important}"
+
+
+def svg(name, w, h, body, css="", defs=""):
+    grads = f"""<linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{GOLD_L}"/><stop offset="1" stop-color="{ORANGE}"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="{MAROON}"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{PEACH}"/><stop offset="1" stop-color="{ORANGE}"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{GOLD_L}"/><stop offset="1" stop-color="{GOLD}"/></linearGradient>"""
+    for folder, extra in ((".", ""), ("still", CALM)):
+        text = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" fill="none">\n'
+                f"<style>{CSS}{css}{extra}</style>\n<defs>{grads}{defs}</defs>\n{body}\n</svg>\n")
+        with open(os.path.join(OUT, folder, name + ".svg"), "w", encoding="utf-8") as f:
+            f.write(text)
+
+
+# ---------- shared pieces ----------
+def leaf(x, y, h, w, rot, fill, cls="sway", vein="#fff"):
+    veins = "".join(f"M0 {-h*t:.0f}L{-w*.5:.0f} {-h*(t+.16):.0f}M0 {-h*t:.0f}L{w*.5:.0f} {-h*(t+.16):.0f}" for t in (.28, .46, .62))
+    return (f'<g transform="translate({x} {y}) rotate({rot})"><g class="{cls}">'
+            f'<path d="M0 0C{-w} {-h*.25:.0f} {-w*.95:.0f} {-h*.75:.0f} 0 {-h}C{w*.95:.0f} {-h*.75:.0f} {w} {-h*.25:.0f} 0 0Z" fill="url(#{fill})"/>'
+            f'<path d="M0 0V{-h*.86:.0f}{veins}" stroke="{vein}" stroke-opacity=".32" stroke-width="2.5" stroke-linecap="round"/></g></g>')
+
+
+def bush(x, y, s, fill="url(#gGold)"):
+    return (f'<path transform="translate({x} {y}) scale({s})" fill="{fill}" '
+            'd="M0 0C-4 -26 18 -40 36 -32C42 -62 84 -70 100 -44C124 -58 152 -40 148 -14C160 -14 164 -6 162 0Z"/>')
+
+
+def ground(x, y, w, o=.28):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="9" rx="4.5" fill="#2E0910" fill-opacity="{o}"/>'
+
+
+def books(x, y, s=1):
+    return f"""<g transform="translate({x} {y}) scale({s})">
+<path d="M34 -52H250V0H34Z" fill="{PAPER}"/><path d="M34 -30H250V-20H34Z" fill="#E3CFB2"/>
+<path d="M22 -60H250V-50H36Q44 -30 36 -10H250V0H22Q34 -30 22 -60Z" fill="{ROSE}"/>
+<path d="M66 -50h14v22l-7 -6l-7 6Z" fill="{MAROON}"/>
+<path d="M26 -112H226V-68H26Q8 -68 8 -90T26 -112Z" fill="{CREAM}"/><path d="M26 -92H226V-82H14Q16 -92 26 -92Z" fill="#E9D9C0"/>
+<path d="M226 -122H24Q-8 -120 -8 -91T24 -60H226V-70H28Q8 -70 8 -91T28 -112H226Z" fill="url(#gFrame)"/>
+<path d="M170 -112h16v26l-8 -7l-8 7Z" fill="{ORANGE}"/></g>"""
+
+
+SIGMA = "M13 -13V-17H-13L3 0L-13 17H13V13"
+PI = "M-16 -10Q-14 -14 -8 -14H16M-6 -14Q-6 6 -11 14M7 -14V8Q7 15 14 13"
+INTEGRAL = "M10 -16Q2 -22 0 -8V8Q-2 22 -10 16"
+
+
+def chip(x, y, r, glyph, bg, fg, cls="float"):
+    return (f'<g transform="translate({x} {y})"><g class="{cls}"><circle r="{r}" fill="{bg}"/>'
+            f'<path transform="scale({r/36:.2f})" d="{glyph}" stroke="{fg}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>')
+
+
+def person(x, y, s=1):
+    """Presenter facing left, one arm raised toward the screen, a laptop in the other."""
+    return f"""<g transform="translate({x} {y}) scale({s})">
+<path d="M-24 -140L-38 -8H-17L4 -96L16 -8H38L31 -140Z" fill="#35101A"/>
+<path d="M4 -96L8 -128" stroke="#5A2430" stroke-width="2"/>
+<path d="M-38 -9H-16V0H-52Q-51 -7 -38 -9ZM16 -9H38V0H2Q3 -7 16 -9Z" fill="#1D070C"/>
+<g transform="translate(-42 -186)"><g class="tap"><path d="M0 0Q-34 -12 -54 -34" stroke="{GOLD}" stroke-width="17" stroke-linecap="round"/>
+<path d="M-56 -37L-66 -48" stroke="{SKIN}" stroke-width="12" stroke-linecap="round"/><path d="M-66 -48L-80 -58" stroke="{SKIN}" stroke-width="6" stroke-linecap="round"/></g></g>
+<path d="M-6 -200Q-24 -186 -42 -186" stroke="{GOLD}" stroke-width="20" stroke-linecap="round"/>
+<path d="M-26 -130C-32 -168 -30 -206 -4 -214C22 -221 42 -206 42 -178C42 -158 35 -142 33 -130Z" fill="url(#gGold)"/>
+<path d="M-26 -130H33V-138H-27Z" fill="#A98516"/>
+<path d="M-4 -232H12V-210Q4 -203 -4 -210Z" fill="{SKIN_D}"/>
+<g class="nod"><path d="M-14 -254Q-15 -228 0 -226Q17 -226 17 -248V-262H-13Z" fill="{SKIN}"/><path d="M-12 -248L-21 -239Q-18 -236 -11 -236Z" fill="{SKIN}"/>
+<circle cx="-7" cy="-247" r="1.7" fill="#1D070C"/><path d="M-9 -234Q-5 -231 -1 -234" stroke="#7A3F25" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M-17 -256Q-24 -272 -8 -274Q2 -284 14 -276Q29 -275 26 -259Q29 -247 19 -241Q15 -244 14 -252Q4 -252 2 -259Q-8 -253 -17 -256Z" fill="#35101A"/></g>
+<path d="M-54 -172L-14 -166L-6 -138L-48 -142Z" fill="{PEACH}" stroke="{RUST}" stroke-width="2" stroke-linejoin="round"/><path d="M-48 -142L-6 -138L6 -141L-2 -168L-14 -166Z" fill="#D9C6A8"/><circle cx="-31" cy="-155" r="4" fill="{ROSE}"/>
+<path d="M28 -194Q50 -162 32 -148Q20 -140 0 -142" stroke="#DDB53A" stroke-width="18" stroke-linecap="round"/><circle cx="-6" cy="-141" r="7.5" fill="{SKIN}"/></g>"""
+
+
+# ---------- landing hero ----------
+def hero():
+    rows = ""
+    lines = lambda y: "".join(f'<rect x="436" y="{y+i*15}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/>' for i, w in enumerate((118, 104, 72)))
+    for y in (268, 330, 392):
+        rows += f'<rect x="348" y="{y}" width="74" height="50" rx="5" fill="#F6E3CF"/>' + lines(y + 4)
+    pics = f"""<g stroke-width="2.6"><circle cx="376" cy="293" r="14" fill="{ROSE}" fill-opacity=".25" stroke="{MAROON}"/><circle cx="393" cy="293" r="14" fill="{ORANGE}" fill-opacity=".3" stroke="{RUST}"/></g>
+<path d="M357 372V338M355 370H414" stroke="{RUST}" stroke-width="2"/><path class="curve" pathLength="1" d="M359 366C372 366 374 341 384 341S398 366 412 366" stroke="{MAROON}" stroke-width="3" stroke-linecap="round"/>
+<path d="M368 401h-6v32h6M402 401h6v32h-6" stroke="{MAROON}" stroke-width="2.6"/><g fill="{ORANGE}"><circle cx="376" cy="409" r="3.4"/><circle cx="394" cy="409" r="3.4"/><circle cx="376" cy="425" r="3.4"/><circle cx="394" cy="425" r="3.4"/></g>"""
+    body = "\n".join([
+        ground(30, 476, 726),
+        leaf(236, 420, 330, 74, -16, "gRose"),
+        leaf(196, 430, 220, 56, -44, "gOrange", "sway b"),
+        leaf(630, 470, 250, 56, 20, "gRose", "sway c"),
+        leaf(656, 474, 150, 38, 40, "gOrange", "sway b"),
+        bush(140, 420, 1.35), bush(600, 476, .62, RUST),
+        books(46, 476, 1.16),
+        f'<rect x="318" y="44" width="276" height="434" rx="24" fill="url(#gFrame)"/>',
+        f'<path d="M346 58H374Q376 72 390 72H522Q536 72 538 58H566Q580 58 580 72V448Q580 464 566 464H346Q332 464 332 448V72Q332 58 346 58Z" fill="{CREAM}"/>',
+        '<circle cx="456" cy="58" r="3.5" fill="#fff"/><rect x="418" y="452" width="76" height="6" rx="3" fill="#EBD6BE"/>',
+        '<rect x="348" y="88" width="216" height="164" rx="8" fill="#F3DCC6"/>',
+        # The lesson on screen: two vectors, then the play button
+        f'<path d="M372 232V108M364 224H548" stroke="{RUST}" stroke-opacity=".35" stroke-width="2"/>',
+        f'<path d="M372 224L520 196M508 191L521 196L511 205" stroke="{MAROON}" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<path d="M372 224L404 120M394 129L405 118L410 133" stroke="{ORANGE}" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<g transform="translate(458 166)"><circle class="ring" r="38" fill="#fff"/><circle r="38" fill="#fff"/>'
+        f'<path d="M-10 -17Q-10 -20 -7 -18L18 -2Q20 0 18 2L-7 18Q-10 20 -10 17Z" fill="{ORANGE}"/></g>',
+        rows, pics,
+        '<path d="M318 390V454Q318 478 342 478H250Z" fill="#2E0910" fill-opacity=".16"/>',
+        person(626, 478, 1.24),
+        chip(92, 226, 30, SIGMA, CREAM, MAROON), chip(274, 60, 24, PI, GOLD_L, DEEP, "float b"), chip(712, 132, 27, INTEGRAL, CREAM, RUST, "float c"),
+    ])
+    css = f"""
+.ring{{animation:ring 3.2s ease-out infinite;opacity:0}}
+@keyframes ring{{0%,30%{{transform:scale(1);opacity:.75}}85%,100%{{transform:scale(1.75);opacity:0}}}}
+.tap{{animation:tap 3.2s ease-in-out infinite}}
+@keyframes tap{{0%,55%,100%{{transform:rotate(-7deg)}}22%,32%{{transform:rotate(3deg)}}}}
+.nod{{animation:nod 6.4s ease-in-out infinite;transform-origin:4px -226px}}
+@keyframes nod{{0%,60%,100%{{transform:rotate(0)}}75%{{transform:rotate(5deg)}}}}
+.curve{{stroke-dasharray:1;animation:draw 6s ease-in-out infinite}}
+@keyframes draw{{0%{{stroke-dashoffset:1}}35%,90%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:-1}}}}
+"""
+    svg("hero-learning", 780, 500, body, css)
+
+
+# ---------- owl mascot: sits on the top edge of a panel ----------
+def owl():
+    eye = lambda x: (f'<g transform="translate({x} 104)"><circle r="33" fill="{CREAM}"/><g class="look"><circle r="14" fill="{INK}"/><circle cx="5" cy="-5" r="4.5" fill="#fff"/></g>'
+                     f'<rect class="lid" x="-34" y="-34" width="68" height="68" rx="33" fill="{RUST}"/><circle r="33" stroke="{DEEP}" stroke-width="7"/></g>')
+    body = f"""<path d="M42 176C26 120 30 78 22 42C50 58 84 58 120 58S190 58 218 42C210 78 214 120 198 176Z" fill="{ORANGE}"/>
+<path d="M66 176C64 150 84 138 120 138S176 150 174 176Z" fill="{PEACH}"/>
+<path d="M98 154l6 6l6 -6M130 154l6 6l6 -6M114 164l6 6l6 -6M84 166l6 6l6 -6M144 166l6 6l6 -6" stroke="{RUST}" stroke-width="3.5" stroke-linecap="round"/>
+{eye(80)}{eye(160)}<path d="M113 100Q120 94 127 100" stroke="{DEEP}" stroke-width="7"/>
+<path d="M108 118H132L120 140Z" fill="{GOLD_L}" stroke="{GOLD_L}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 40V62Q120 78 162 62V40Z" fill="{GOLD}"/><path d="M120 8L204 36L120 62L36 36Z" fill="{GOLD_L}"/>
+<g transform="translate(120 34)"><path d="M0 0L66 12" stroke="{CREAM}" stroke-width="3.5"/><g transform="translate(66 12)"><g class="tassel"><path d="M0 0V26" stroke="{CREAM}" stroke-width="3.5"/><path d="M-5 24H5L7 42H-7Z" fill="{CREAM}"/></g></g><circle r="5" fill="{CREAM}"/></g>
+<path d="M30 176Q26 158 44 158T60 176ZM180 176Q178 158 196 158T210 176Z" fill="{RUST}"/>"""
+    css = """
+.lid{transform:scaleY(0);transform-origin:0 -34px;animation:blink 5s infinite}
+@keyframes blink{0%,91%,97%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+.look{animation:look 10s ease-in-out infinite}
+@keyframes look{0%,20%,100%{transform:translate(0,3px)}28%,48%{transform:translate(-9px,6px)}58%,80%{transform:translate(9px,6px)}}
+.tassel{animation:sway 2.4s ease-in-out infinite alternate}
+"""
+    svg("owl", 240, 176, body, css)
+
+
+# ---------- explorer: line art that stands on the panel's ground line ----------
+def explorer():
+    s = f'stroke="{MAROON}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'
+    def lf(x, y, h, w, r, cls, col=MAROON, fill=CREAM):
+        return (f'<g transform="translate({x} {y}) rotate({r})"><g class="{cls}"><path d="M0 0C{-w} {-h*.3:.0f} {-w} {-h*.8:.0f} 0 {-h}C{w} {-h*.8:.0f} {w} {-h*.3:.0f} 0 0Z" fill="{fill}" stroke="{col}" stroke-width="2.6"/>'
+                f'<path d="M0 0V{-h*.7:.0f}" stroke="{col}" stroke-width="2"/></g></g>')
+    def pot(x, w):
+        return f'<path d="M{x-w} 140H{x+w}V158H{x+w-7}L{x+w-16} 228H{x-w+16}L{x-w+7} 158H{x-w}Z" fill="{CREAM}" {s}/><path d="M{x-w+7} 158H{x+w-7}" {s}/>'
+    left = "".join(lf(78, 146, h, w, r, c, col) for h, w, r, c, col in
+                   ((104, 17, -48, "sway", ORANGE), (104, 17, 46, "sway b", ORANGE), (124, 18, -24, "sway c", MAROON), (124, 18, 22, "sway", MAROON), (136, 19, -1, "sway b", MAROON)))
+    right = "".join(lf(338, 146, h, w, r, c, col, f) for h, w, r, c, col, f in
+                    ((96, 24, -52, "sway b", ORANGE, CREAM), (96, 24, 52, "sway", ORANGE, CREAM), (116, 27, -26, "sway c", ORANGE, "#FBE3CE"), (116, 27, 26, "sway b", ORANGE, "#FBE3CE"), (124, 27, 0, "sway", MAROON, CREAM)))
+    man = f"""<path d="M136 228C138 190 152 166 184 162H232C262 168 274 196 276 228Z" fill="{MAROON}"/>
+<path d="M190 142V168Q208 184 226 166V136Z" fill="{CREAM}" {s}/>
+<g class="scan"><path d="M178 92Q176 150 208 152Q238 150 238 104V84H180Z" fill="{CREAM}" {s}/>
+<path d="M216 136Q224 139 230 133" {s}/><path d="M178 116Q166 112 168 122T180 130" fill="{CREAM}" {s}/>
+<path d="M170 110Q154 102 164 88Q154 70 174 64Q180 46 202 52Q220 40 234 54Q254 54 250 74Q258 86 242 92Q226 96 214 86Q206 98 192 92Q184 98 184 112Q176 116 170 110Z" fill="{DEEP}"/>
+<g><rect x="204" y="97" width="38" height="22" rx="6" fill="{ORANGE}" {s}/><path d="M240 94L278 88V130L240 124Z" fill="{ORANGE}" {s}/><path d="M278 86Q286 109 278 132" fill="{GOLD_L}" {s}/><path d="M212 108H232" stroke="{CREAM}" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<path d="M262 226Q286 196 262 140" stroke="{MAROON}" stroke-width="30" stroke-linecap="round"/><path d="M262 226Q286 196 262 140" stroke="{CREAM}" stroke-width="25" stroke-linecap="round"/>
+<path d="M248 140Q244 122 254 118L270 122Q280 128 275 144" fill="{CREAM}" {s}/><path d="M255 119V131M263 121V132" {s}/>
+<path d="M150 228Q128 214 112 222Q98 224 102 214Q116 202 134 204Q150 204 164 214" fill="{CREAM}" {s}/><path d="M112 222Q120 218 126 220" {s}/>"""
+    body = pot(338, 44) and right + pot(338, 44) + left + pot(78, 46) + man + f'<path d="M0 228.7H420" stroke="{MAROON}" stroke-width="2.6"/>'
+    css = """
+.scan{animation:scan 9s ease-in-out infinite;transform-origin:208px 160px}
+@keyframes scan{0%,15%,100%{transform:rotate(-2deg)}40%,60%{transform:rotate(-7deg)}78%,88%{transform:rotate(3deg)}}
+"""
+    svg("explorer", 420, 230, body, css)
+    # A ball that hops along ever-smaller parabolas: what the explorer is watching
+    path = "M20 200Q100 0 180 200Q240 60 300 200Q345 110 390 200Q420 150 450 200"
+    svg("hopper", 480, 230, f"""<path d="{path}" stroke="{ORANGE}" stroke-width="2.4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="{CREAM}" {s}><circle cx="180" cy="228" r="3"/><circle cx="300" cy="228" r="3"/><circle cx="390" cy="228" r="3"/></g>
+<path d="M452 228V136" {s}/><path class="flag" d="M452 138L418 150L452 162Z" fill="{GOLD}" {s}/>
+<circle class="ball" cx="0" cy="0" r="13" fill="{ORANGE}" {s}/><path d="M0 228.7H480" stroke="{MAROON}" stroke-width="2.6"/>""",
+        f""".ball{{offset-path:path('M20 214Q100 14 180 214Q240 74 300 214Q345 124 390 214Q420 164 450 214');offset-distance:30%;animation:hop 7s linear infinite}}
+@keyframes hop{{0%{{offset-distance:0%}}80%,100%{{offset-distance:100%}}}}
+.flag{{animation:flag 1.6s ease-in-out infinite alternate;transform-origin:452px 150px}}
+@keyframes flag{{from{{transform:skewY(-5deg)}}to{{transform:skewY(5deg)}}}}""")
+
+
+# ---------- page scenes (420 x 300), shown on the maroon header ----------
+def scene(name, main, css="", leaves=True):
+    back = (leaf(92, 264, 176, 38, -12, "gRose") + leaf(92, 268, 104, 28, -46, "gOrange", "sway b")
+            + leaf(344, 264, 150, 36, 16, "gOrange", "sway c") + bush(296, 268, .62)) if leaves else ""
+    svg(name, 420, 300, ground(24, 266, 372) + back + main, css)
+
+
+def scenes():
+    # Week 1: a stack of books and the course symbols
+    scene("week-01", books(92, 268, .98) + chip(150, 92, 32, SIGMA, CREAM, MAROON) + chip(232, 58, 26, PI, GOLD_L, DEEP, "float b") + chip(296, 112, 28, INTEGRAL, CREAM, RUST, "float c"))
+
+    # 1.1: a course calendar filling with ticks
+    ticks = ""
+    for i in range(18):
+        x, y = 136 + (i % 6) * 30, 134 + (i // 6) * 36
+        hot = i in (8, 17)
+        ticks += f'<rect x="{x-11}" y="{y-13}" width="22" height="26" rx="5" fill="{GOLD_L if hot else "#F6E3CF"}"/>'
+        if i < 8:
+            ticks += f'<path class="tk" style="animation-delay:{i*.35:.2f}s" d="M{x-6} {y}l4 5l8 -10" stroke="{MAROON}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    scene("lesson-1-1", f'<rect x="106" y="62" width="210" height="206" rx="16" fill="{CREAM}"/><path d="M106 104V78Q106 62 122 62H300Q316 62 316 78V104Z" fill="url(#gFrame)"/>'
+          f'<path d="M152 50V76M270 50V76" stroke="{DEEP}" stroke-width="9" stroke-linecap="round"/>{ticks}<rect x="126" y="240" width="110" height="8" rx="4" fill="#EBD6BE"/>',
+          ".tk{animation:tk 9s infinite}@keyframes tk{0%{opacity:0;}4%,92%{opacity:1}100%{opacity:0}}")
+
+    # 1.2: a friendly robot whose chest shows a curve
+    scene("lesson-1-2", f"""<g class="float"><path d="M210 52V30" stroke="{GOLD_L}" stroke-width="6"/><circle class="lamp" cx="210" cy="24" r="10" fill="{GOLD_L}"/>
+<rect x="142" y="50" width="136" height="88" rx="28" fill="{CREAM}"/><rect x="158" y="68" width="104" height="52" rx="22" fill="{DEEP}"/>
+<g class="eyes" fill="{GOLD_L}"><rect x="178" y="82" width="14" height="22" rx="7"/><rect x="228" y="82" width="14" height="22" rx="7"/></g>
+<rect x="130" y="80" width="12" height="30" rx="6" fill="{ORANGE}"/><rect x="278" y="80" width="12" height="30" rx="6" fill="{ORANGE}"/></g>
+<rect x="192" y="138" width="36" height="16" fill="{PEACH}"/><path d="M146 170Q146 150 166 150H254Q274 150 274 170V238Q274 254 258 254H162Q146 254 146 238Z" fill="url(#gFrame)"/>
+<rect x="164" y="168" width="92" height="62" rx="8" fill="{CREAM}"/><path d="M174 220V178M172 218H246" stroke="{RUST}" stroke-opacity=".5" stroke-width="2.5"/>
+<path class="curve" pathLength="1" d="M178 214C196 214 200 182 211 182S228 214 244 214" stroke="{MAROON}" stroke-width="4" stroke-linecap="round"/>
+<path d="M146 178Q112 184 116 220" stroke="{PEACH}" stroke-width="14" stroke-linecap="round"/><g transform="translate(274 178)"><g class="wave"><path d="M0 0Q38 -4 40 -44" stroke="{PEACH}" stroke-width="14" stroke-linecap="round"/><circle cx="40" cy="-50" r="12" fill="{CREAM}"/></g></g>
+<path d="M172 254h24v14h-32q0 -10 8 -14ZM224 254h24q8 4 8 14h-32Z" fill="{DEEP}"/>""",
+          """.eyes{transform-origin:210px 93px;animation:bl 4.5s infinite}@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.wave{animation:wv 1.4s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.lamp{animation:lp 1.8s ease-in-out infinite alternate}@keyframes lp{from{fill-opacity:.45}to{fill-opacity:1}}
+.curve{stroke-dasharray:1;animation:cv 5s ease-in-out infinite}@keyframes cv{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}""")
+
+    # 1.3: a laptop where code types itself
+    rows = [(70, ORANGE, 40, "#9CDCFE"), (34, GOLD_L, 86, CREAM), (96, "#9CDCFE", 26, GOLD_L), (50, ORANGE, 60, CREAM), (28, GOLD_L, 44, "#9CDCFE")]
+    code = ""
+    for i, (a, c1, b, c2) in enumerate(rows):
+        y = 104 + i * 22
+        code += f'<g class="ln" style="animation-delay:{i*.7:.1f}s"><rect x="136" y="{y}" width="{a}" height="8" rx="4" fill="{c1}"/><rect x="{144+a}" y="{y}" width="{b}" height="8" rx="4" fill="{c2}"/></g>'
+    scene("lesson-1-3", f'<rect x="102" y="58" width="216" height="172" rx="14" fill="url(#gFrame)"/><rect x="112" y="68" width="196" height="152" rx="7" fill="#1E1E1E"/>'
+          f'<g><circle cx="126" cy="81" r="4" fill="{ROSE}"/><circle cx="140" cy="81" r="4" fill="{GOLD}"/><circle cx="154" cy="81" r="4" fill="{PEACH}"/></g>{code}<rect class="cur" x="242" y="190" width="5" height="14" fill="#fff"/>'
+          f'<path d="M66 230H354L342 262Q340 268 332 268H88Q80 268 78 262Z" fill="{CREAM}"/><path d="M176 230H244L240 240H180Z" fill="#E3CFB2"/>' + chip(342, 66, 26, SIGMA, CREAM, MAROON, "float b"),
+          """.ln{animation:ln 9s steps(18) infinite backwards;transform-origin:136px 0}@keyframes ln{0%{transform:scaleX(0)}8%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.cur{animation:cu 1s steps(2) infinite}@keyframes cu{from{opacity:1}to{opacity:0}}""")
+
+    tri = lambda x, y, c: f'<path d="M{x} {y-12}L{x+13} {y+10}H{x-13}Z" fill="{c}"/>'
+    sq = lambda x, y, c: f'<rect x="{x-10}" y="{y-10}" width="20" height="20" rx="4" fill="{c}"/>'
+    dot = lambda x, y, c: f'<circle cx="{x}" cy="{y}" r="11" fill="{c}"/>'
+    f = lambda g, k="": f'<g class="float {k}">{g}</g>'
+
+    # Week 2: a set beside a truth table
+    cells = "".join(f'<rect x="{262+c*32}" y="{112+r*32}" width="26" height="26" rx="6" fill="{(GOLD_L if v else "#F6E3CF")}"/>' + (f'<path d="M{269+c*32} {125+r*32}l4 5l8 -10" stroke="{MAROON}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' if v else f'<path d="M{270+c*32} {125+r*32}h10" stroke="{RUST}" stroke-width="3.2" stroke-linecap="round"/>')
+                    for r, row in enumerate(((1, 1, 1), (1, 0, 0), (0, 1, 0), (0, 0, 0))) for c, v in enumerate(row))
+    scene("week-02", f'<circle cx="156" cy="162" r="100" fill="{CREAM}"/><circle cx="156" cy="162" r="100" stroke="{GOLD_L}" stroke-width="9"/>'
+          + f(dot(122, 122, ORANGE)) + f(sq(182, 112, MAROON), "b") + f(tri(114, 190, GOLD), "c") + f(dot(172, 176, ROSE), "b") + f(sq(204, 190, PEACH)) + f(tri(160, 224, RUST), "c")
+          + f'<rect x="246" y="82" width="124" height="186" rx="14" fill="{CREAM}"/><path d="M246 104V96Q246 82 260 82H356Q370 82 370 96V104Z" fill="url(#gFrame)"/>{cells}')
+
+    # 2.1: a set with a subset ringed inside it
+    scene("lesson-2-1", f'<circle cx="210" cy="152" r="114" fill="{CREAM}" stroke="{GOLD_L}" stroke-width="9"/><circle class="ringed" cx="184" cy="166" r="62" fill="#FBE3CE" stroke="{MAROON}" stroke-width="5" stroke-dasharray="11 9"/>'
+          + f(dot(164, 142, ORANGE)) + f(sq(206, 150, MAROON), "b") + f(tri(180, 194, GOLD), "c") + f(dot(262, 92, ROSE), "c") + f(sq(278, 150, PEACH)) + f(tri(262, 206, RUST), "b") + f(dot(196, 76, GOLD_L), "b"),
+          ".ringed{transform-origin:184px 166px;animation:sp 40s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}")
+
+    # 2.2: two sets slide together and the overlap lights up
+    scene("lesson-2-2", f"""<rect x="66" y="44" width="288" height="222" rx="18" fill="{CREAM}"/>
+<g class="l"><circle cx="170" cy="155" r="72" fill="{ROSE}" fill-opacity=".34"/></g><g class="r"><circle cx="250" cy="155" r="72" fill="{ORANGE}" fill-opacity=".38"/></g>
+<path class="lens" d="M210 95.100A72 72 0 0 1 210 214.900A72 72 0 0 1 210 95.100Z" fill="{GOLD}"/>
+<g class="l"><circle cx="170" cy="155" r="72" stroke="{MAROON}" stroke-width="5"/></g><g class="r"><circle cx="250" cy="155" r="72" stroke="{RUST}" stroke-width="5"/></g>
+<g class="l">{dot(132, 138, MAROON)}{sq(146, 184, MAROON)}</g><g class="r">{tri(284, 136, RUST)}{dot(280, 182, RUST)}</g><g class="lens">{sq(210, 155, CREAM)}</g>""",
+          """.l{animation:sl 7s ease-in-out infinite}.r{animation:sr 7s ease-in-out infinite}.lens{animation:le 7s ease-in-out infinite}
+@keyframes sl{0%,100%{transform:translateX(-24px)}35%,75%{transform:none}}@keyframes sr{0%,100%{transform:translateX(24px)}35%,75%{transform:none}}
+@keyframes le{0%,34%,78%,100%{opacity:0}42%,72%{opacity:1}}""")
+
+    # 2.3: two switches and a lamp that is on only when both are on (p AND q)
+    def switch(y, cls):
+        return f'<rect x="96" y="{y}" width="84" height="44" rx="22" fill="#E3CFB2"/><rect class="{cls}bg" x="96" y="{y}" width="84" height="44" rx="22" fill="{ORANGE}"/><circle class="{cls}" cx="158" cy="{y+22}" r="16" fill="#fff"/>'
+    scene("lesson-2-3", f"""<rect x="70" y="72" width="136" height="196" rx="18" fill="{CREAM}"/>{switch(104, "p")}{switch(184, "q")}
+<path d="M180 126H232V170M180 206H232V170H262" stroke="{PEACH}" stroke-width="6" stroke-linejoin="round"/>
+<circle class="glow" cx="302" cy="130" r="82" fill="{GOLD_L}" fill-opacity=".3"/>
+<path d="M302 74C268 74 248 98 250 126C252 152 276 160 278 186H326C328 160 352 152 354 126C356 98 336 74 302 74Z" fill="{PAPER}"/>
+<path class="glow" d="M302 74C268 74 248 98 250 126C252 152 276 160 278 186H326C328 160 352 152 354 126C356 98 336 74 302 74Z" fill="{GOLD_L}"/>
+<path d="M288 184V144L296 132L302 144L308 132L316 144V184" stroke="{RUST}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M278 192H326V204H278ZM282 208H322V220H282Z" fill="{RUST}"/><path d="M270 224H334L344 268H260Z" fill="{DEEP}"/>""",
+          """.p,.pbg,.q,.qbg,.glow{animation-duration:8s;animation-iteration-count:infinite}
+.p{animation-name:p}.pbg{animation-name:pb}.q{animation-name:q}.qbg{animation-name:qb}.glow{animation-name:gl}
+@keyframes p{0%,46%{transform:none}50%,96%{transform:translateX(-40px)}100%{transform:none}}@keyframes pb{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}
+@keyframes q{0%,21%{transform:none}25%,46%{transform:translateX(-40px)}50%,71%{transform:none}75%,96%{transform:translateX(-40px)}100%{transform:none}}
+@keyframes qb{0%,21%{opacity:1}25%,46%{opacity:0}50%,71%{opacity:1}75%,96%{opacity:0}100%{opacity:1}}
+@keyframes gl{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}""")
+
+    # Practice quiz: a clipboard ticking off, and an alarm clock
+    items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
+                    f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
+    scene("quiz", f"""<rect x="96" y="58" width="180" height="210" rx="16" fill="url(#gFrame)"/><rect x="108" y="76" width="156" height="182" rx="8" fill="{CREAM}"/>
+<rect x="150" y="46" width="72" height="30" rx="9" fill="{DEEP}"/>{items}
+<g transform="translate(312 212)"><g class="bell"><path d="M-34 -36Q-52 -30 -48 -12M34 -36Q52 -30 48 -12" stroke="{GOLD_L}" stroke-width="13" stroke-linecap="round"/></g><path d="M-26 38L-36 54M26 38L36 54" stroke="{DEEP}" stroke-width="9" stroke-linecap="round"/>
+<circle r="46" fill="{ORANGE}"/><circle r="35" fill="{CREAM}"/><path d="M0 -28v6M0 22v6M-28 0h6M22 0h6" stroke="{RUST}" stroke-width="3.5"/><path d="M0 0L-12 -8" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path class="hand" d="M0 0V-22" stroke="{MAROON}" stroke-width="4" stroke-linecap="round"/><circle r="4.5" fill="{INK}"/></g>""",
+          """.tk{stroke-dasharray:1;animation:tk 8s ease-out infinite backwards}@keyframes tk{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}6%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.hand{animation:hd 12s linear infinite}@keyframes hd{to{transform:rotate(360deg)}}
+.bell{animation:be 6s infinite}@keyframes be{0%,88%,100%{transform:none}90%,94%,98%{transform:rotate(5deg)}92%,96%{transform:rotate(-5deg)}}""")
+
+
+def cloud():
+    for name, fill in (("cloud", "#FFFFFF"),):
+        with open(os.path.join(OUT, name + ".svg"), "w", encoding="utf-8") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 22" width="150" height="22"><path fill="{fill}" fill-opacity=".22" d="M0 22C4 8 14 2 30 3C42 4 48 9 54 13C64 1 84 -4 102 4C110 7 114 12 117 16C126 13 142 14 150 22Z"/></svg>\n')
+
+
+# ---------- line icons (24 grid) ----------
+ICONS = {
+    "books": "M4 4h4v16H4zM8 4h4v16H8zM13.300 5.200l3.900-1l4 15.400l-3.900 1zM4 8h8M4 16h8M14.300 9l3.900-1",
+    "video": "M3 5h18v14H3zM10 9v6l5-3z",
+    "check": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M8 12.300l3 3l5.500-6",
+    "code": "M3 4h18v16H3zM3 8h18M9.500 11.500L7 14l2.500 2.500M14.500 11.500L17 14l-2.500 2.500",
+    "quiz": "M6 5H5v16h14V5h-1M9 3h6v4H9zM8.500 12l1.300 1.300L12 11M14 12.200h2.500M8.500 17l1.300 1.300L12 16M14 17.200h2.500",
+    "ai": "M12 6V3M6 6h12v10H6zM9.500 10v2M14.500 10v2M3 10v3M21 10v3M9 20l3-4l3 4",
+    "slides": "M3 4h18M4.500 4v11h15V4M12 15v3M8.500 21l3.500-3l3.500 3M8 11.500l2.700-3l2.300 2l3-3.500",
+    "clock": "M12 5a8 8 0 1 0 0 16a8 8 0 0 0 0-16M12 9v4l2.700 1.700M4 6.500L7 3.700M20 6.500l-3-2.800",
+    "open": "M12 6.500C9.500 4.700 6.500 4.300 3 4.500v14c3.500-.2 6.500.2 9 2c2.500-1.800 5.500-2.200 9-2v-14c-3.500-.2-6.500.2-9 2zM12 6.500v14",
+    "compass": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M15.700 8.300l-2.200 5.200l-5.200 2.200l2.200-5.200z",
+    "sets": "M9 6a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 6a6 6 0 1 0 0 12a6 6 0 0 0 0-12",
+    "vector": "M4 3v17h17M4 20L17 8M12.500 7.500L17.500 7.500L17.500 12.500",
+    "calculus": "M4 3v17h17M5 18C9 18 10 7 13 7s3.500 5 6.500 8M7.500 7h11",
+    "dice": "M4 4h16v16H4zM7.8 8.5a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0M14.8 8.5a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0M11.3 12a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0M7.8 15.5a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0M14.8 15.5a.7 .7 0 1 0 1.4 0a.7 .7 0 1 0-1.4 0",
+    "bell": "M3 19h18M3.500 18C8 18 9 5 12 5s4 13 8.500 13M12 9v10",
+    "numeric": "M3 12h18M7 9v6M17 9v6M12 5v2M12 17v2M12 10.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 0 0 0-3",
+    "cycle": "M19.500 9A8 8 0 0 0 5.500 7.500M4.500 15a8 8 0 0 0 14 1.500M5 3.500v4.300h4.300M19 20.500v-4.300h-4.300",
+    "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
+}
+
+
+def icons():
+    for name, d in ICONS.items():
+        with open(os.path.join(OUT, "icons", name + ".svg"), "w", encoding="utf-8") as f:
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="{MAROON}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>\n')
+
+
+if __name__ == "__main__":
+    for folder in ("icons", "still"):
+        os.makedirs(os.path.join(OUT, folder), exist_ok=True)
+    hero(); owl(); explorer(); scenes(); cloud(); icons()
+    print("Wrote", len(ICONS), "icons and", len([f for f in os.listdir(OUT) if f.endswith(".svg")]), "illustrations to assets/img")

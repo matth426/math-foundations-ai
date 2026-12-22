@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 176" width="240" height="176" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+
+.lid{transform:scaleY(0);transform-origin:0 -34px;animation:blink 5s infinite}
+@keyframes blink{0%,91%,97%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+.look{animation:look 10s ease-in-out infinite}
+@keyframes look{0%,20%,100%{transform:translate(0,3px)}28%,48%{transform:translate(-9px,6px)}58%,80%{transform:translate(9px,6px)}}
+.tassel{animation:sway 2.4s ease-in-out infinite alternate}
+*{animation:none!important}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<path d="M42 176C26 120 30 78 22 42C50 58 84 58 120 58S190 58 218 42C210 78 214 120 198 176Z" fill="#E0702A"/>
+<path d="M66 176C64 150 84 138 120 138S176 150 174 176Z" fill="#F5B37A"/>
+<path d="M98 154l6 6l6 -6M130 154l6 6l6 -6M114 164l6 6l6 -6M84 166l6 6l6 -6M144 166l6 6l6 -6" stroke="#B4531C" stroke-width="3.5" stroke-linecap="round"/>
+<g transform="translate(80 104)"><circle r="33" fill="#FFFDF8"/><g class="look"><circle r="14" fill="#2B2B2B"/><circle cx="5" cy="-5" r="4.5" fill="#fff"/></g><rect class="lid" x="-34" y="-34" width="68" height="68" rx="33" fill="#B4531C"/><circle r="33" stroke="#4A111A" stroke-width="7"/></g><g transform="translate(160 104)"><circle r="33" fill="#FFFDF8"/><g class="look"><circle r="14" fill="#2B2B2B"/><circle cx="5" cy="-5" r="4.5" fill="#fff"/></g><rect class="lid" x="-34" y="-34" width="68" height="68" rx="33" fill="#B4531C"/><circle r="33" stroke="#4A111A" stroke-width="7"/></g><path d="M113 100Q120 94 127 100" stroke="#4A111A" stroke-width="7"/>
+<path d="M108 118H132L120 140Z" fill="#EBCB5B" stroke="#EBCB5B" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 40V62Q120 78 162 62V40Z" fill="#C9A227"/><path d="M120 8L204 36L120 62L36 36Z" fill="#EBCB5B"/>
+<g transform="translate(120 34)"><path d="M0 0L66 12" stroke="#FFFDF8" stroke-width="3.5"/><g transform="translate(66 12)"><g class="tassel"><path d="M0 0V26" stroke="#FFFDF8" stroke-width="3.5"/><path d="M-5 24H5L7 42H-7Z" fill="#FFFDF8"/></g></g><circle r="5" fill="#FFFDF8"/></g>
+<path d="M30 176Q26 158 44 158T60 176ZM180 176Q178 158 196 158T210 176Z" fill="#B4531C"/>
+</svg>

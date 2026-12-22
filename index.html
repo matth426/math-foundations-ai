@@ -39,6 +39,8 @@
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     --wrap: 1180px;
     --shadow: 0 1px 0 rgba(43,43,43,.04), 0 10px 30px -20px rgba(122,31,43,.45);
+    --sky: linear-gradient(180deg, #5C1620 0%, #7A1F2B 42%, #B4531C 100%);
+    --lift: 0 14px 34px -14px rgba(92,22,32,.28);
     --tri: linear-gradient(90deg, var(--accent) 0 38%, var(--orange-ink) 38% 85%, var(--gold) 85% 100%);
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -49,102 +51,157 @@
   a { color: var(--accent); text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--orange-ink); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; color: var(--accent); font-optical-sizing: auto; }
+  h1, h2 { font-family: var(--display); font-weight: 500; margin: 0; color: var(--accent); font-optical-sizing: auto; }
   h3 { font: 600 1.0625rem/1.35 var(--body); margin: 0 0 .35rem; color: var(--accent-deep); }
   p { margin: 0 0 1em; }
+  picture { display: contents; }
+  picture > source { display: none; }
   .wrap { width: min(100% - 3rem, var(--wrap)); margin-inline: auto; }
   .mono { font-family: var(--mono); }
   .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 100; }
   .skip:focus { left: 1rem; top: 1rem; color: #fff; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .btn { display: inline-flex; align-items: center; gap: .55rem; font: 500 .95rem/1 var(--body); padding: .85rem 1.25rem; border-radius: 2px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; transition: background .15s; }
+  .btn { display: inline-flex; align-items: center; gap: .55rem; font: 500 .95rem/1 var(--body); padding: .85rem 1.25rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; white-space: nowrap; transition: background .15s, transform .15s; }
+  .btn:active { transform: translateY(1px); }
+  .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+  .btn.gold:hover { background: #DDB946; border-color: #DDB946; color: var(--ink); }
+  .btn.line { background: transparent; border-color: rgba(255,255,255,.7); color: #fff; }
+  .btn.line:hover { background: #fff; border-color: #fff; color: var(--accent); }
   .btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
   .btn.quiet { background: transparent; color: var(--accent); border-color: var(--accent); }
   .btn.quiet:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
   .textlink { font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
   .textlink:hover { border-color: var(--orange-ink); }
 
-  /* Masthead */
-  .mast { background: var(--accent); border-bottom: 4px solid var(--gold); }
-  .mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 64px; }
-  .wordmark { display: inline-flex; align-items: baseline; gap: .55rem; text-decoration: none; font: 400 1.3rem/1 var(--display); letter-spacing: -.01em; color: #fff; }
+  /* Hero: one gradient sky behind the menu, the headline and the illustration */
+  .sky { position: relative; background: var(--sky); color: #fff; overflow: hidden; }
+  .sky :focus-visible { outline-color: #fff; }
+  .shape { position: absolute; background: #fff; opacity: .045; pointer-events: none; }
+  .shape.one { width: 620px; height: 760px; left: -190px; top: -330px; border-radius: 42% 58% 60% 40% / 45% 40% 60% 55%; }
+  .shape.two { width: 760px; height: 620px; right: 12%; bottom: -330px; border-radius: 58% 42% 45% 55% / 55% 48% 52% 45%; }
+  .cloud { position: absolute; width: 150px; pointer-events: none; animation: drift 26s ease-in-out infinite alternate; }
+  .cloud.a { left: 39%; top: 15%; } .cloud.b { left: 47%; top: 50%; width: 112px; animation-duration: 34s; animation-delay: -12s; }
+  .cloud.c { right: 2%; top: 14%; width: 124px; animation-duration: 30s; animation-delay: -20s; }
+  @media (max-width: 900px) { .cloud.a, .cloud.b { display: none; } .cloud.c { top: 88px; } }
+  @keyframes drift { from { transform: translateX(-34px); } to { transform: translateX(58px); } }
+  @media (prefers-reduced-motion: reduce) { .cloud { animation: none; } }
+  .mast { position: relative; z-index: 2; }
+  .mast .wrap { display: flex; align-items: center; gap: 1.8rem; min-height: 84px; }
+  .wordmark { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font: 500 1.35rem/1.1 var(--display); letter-spacing: -.01em; color: #fff; margin-right: auto; }
   .wordmark:hover { color: var(--gold-soft); }
-  .wordmark .sig { color: var(--gold); }
+  .wordmark svg { width: 30px; height: 26px; flex: none; }
   .mast nav ul { list-style: none; display: flex; gap: 1.8rem; margin: 0; padding: 0; }
-  .mast nav a { font-size: .875rem; color: var(--gold-soft); text-decoration: none; }
-  .mast nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--gold); }
-  @media (max-width: 820px) { .mast nav li:not(.keep) { display: none; } }
+  .mast nav a { font-size: .95rem; font-weight: 500; color: #fff; text-decoration: none; }
+  .mast nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .mast .cta { display: flex; gap: .8rem; }
+  @media (max-width: 1020px) { .mast nav { display: none; } }
+  @media (max-width: 560px) { .mast .btn.line { display: none; } .mast .btn { padding: .75rem .95rem; } .wordmark { font-size: 1.15rem; } }
 
-  /* Hero: copy left, a working figure right */
-  .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: end; }
-  .hero h1 { font-size: clamp(2.9rem, 6.6vw, 5.6rem); line-height: .95; letter-spacing: -.045em; margin-bottom: 2rem; }
-  .hero h1 i { font-style: italic; color: var(--orange-ink); letter-spacing: -.03em; }
-  .hero .lead { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 40ch; margin-bottom: 2rem; }
-  .hero .actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
-  .spec { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 2.8rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); list-style: none; font: 400 .78rem/1.4 var(--mono); color: var(--muted); }
-  .spec li::before { content: "— "; color: var(--gold); }
-  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .hero { position: relative; z-index: 1; padding: clamp(1.5rem, 4vw, 3.2rem) 0 clamp(7rem, 10vw, 8.5rem); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+  .hero h1 { color: #fff; font-size: clamp(2.7rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.03em; margin-bottom: 1.4rem; text-wrap: balance; }
+  .hero .lead { font-size: 1.125rem; line-height: 1.6; color: #FFF3E4; max-width: 44ch; margin-bottom: 1.9rem; }
+  .hero .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .hero .art { display: block; width: 100%; max-width: none; height: auto; }
+  @media (min-width: 1340px) { .hero .art { width: 114%; } }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .hero .art { width: 100%; max-width: 620px; margin-inline: auto; } }
 
-  .plate { margin: 0; background: #fff; border: 1px solid var(--line-strong); border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
-  .plate-head { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .9rem; border-bottom: 1px solid var(--line); font: 400 .75rem/1.3 var(--mono); color: var(--muted); }
-  .plate-head b { color: var(--accent); font-weight: 600; }
+  /* Three facts, overlapping the bottom of the hero */
+  .facts { position: relative; z-index: 2; margin-top: -4.6rem; }
+  .facts ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .facts li { background: #fff; border-radius: 16px; box-shadow: var(--lift); padding: 1.5rem 1.4rem; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 1.1rem; align-items: center; }
+  .facts img { width: 52px; height: 52px; }
+  .facts h2 { font: 600 1.0625rem/1.3 var(--body); color: var(--accent); margin: 0 0 .25rem; }
+  .facts p { margin: 0; font-size: .925rem; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 900px) { .facts ul { grid-template-columns: minmax(0, 1fr); gap: .9rem; } }
+
+  .plate { margin: 1.8rem 0 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--lift); max-width: 440px; }
+  .plate-head { padding: .75rem 1rem; font: 600 .95rem/1.3 var(--body); color: #fff; background: var(--accent); }
   .plate canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: grab; }
   .plate canvas:active { cursor: grabbing; }
   .plate figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem .9rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   .plate figcaption .out { color: var(--ink); font-size: .95rem; }
 
-  /* Section scaffolding: a numbered left rail, content to the right */
-  section.part { padding: clamp(3.5rem, 7vw, 6rem) 0; border-bottom: 1px solid var(--line); }
+  /* Section scaffolding: heading on the left, content to the right */
+  section.part { padding: clamp(3rem, 6vw, 5rem) 0; }
+  #why { padding-top: clamp(4rem, 8vw, 6.5rem); }
   .part .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 4rem); }
-  .rail { align-self: start; position: sticky; top: 2rem; }
-  .rail .idx { display: block; font: 500 .78rem/1 var(--mono); color: var(--orange-ink); margin-bottom: 1.1rem; }
+  .rail { align-self: start; }
   .rail h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 1.1rem; }
   .rail p { color: var(--ink-2); max-width: 34ch; }
-  @media (max-width: 860px) { .part .wrap { grid-template-columns: minmax(0, 1fr); } .rail { position: static; } }
+  .tile { display: block; width: 100%; max-width: 380px; height: auto; margin-top: 1.8rem; padding: 1.4rem 1rem 1rem; border-radius: 16px; background: var(--sky); box-shadow: var(--lift); }
+  @media (min-width: 861px) { #roadmap .rail { position: sticky; top: 2rem; } }
+  @media (max-width: 860px) { .tile { display: none; } .part .wrap { grid-template-columns: minmax(0, 1fr); } }
 
-  /* Why: equations set like marginal notes, one per ruled row */
-  .ledger { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--accent); }
-  .ledger > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem 2.5rem; padding: 1.8rem 0; border-bottom: 1px solid var(--line); margin: 0; }
+  /* Why: one card per equation */
+  .ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+  .ledger > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.2rem 2.2rem; padding: 1.7rem 1.6rem; background: #fff; border-radius: 16px; box-shadow: var(--lift); margin: 0; align-items: center; }
   .ledger .eq { font-size: 1.3rem; overflow-x: auto; overflow-y: hidden; padding-top: .2rem; }
-  .ledger .when { display: block; font: 400 .75rem/1.3 var(--mono); color: var(--orange-ink); margin-top: .6rem; }
+  .ledger .when { display: block; font: 500 .85rem/1.3 var(--body); color: var(--orange-ink); margin-top: .6rem; }
   .ledger p { margin: 0; color: var(--ink-2); font-size: .975rem; }
   @media (max-width: 640px) { .ledger > li { grid-template-columns: minmax(0, 1fr); } }
 
-  /* Roadmap: a schedule, read top to bottom */
-  .schedule { border-top: 2px solid var(--accent); }
-  .row { border-bottom: 1px solid var(--line); }
-  .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: .2rem 1.5rem; align-items: baseline; padding: 1.15rem 0; }
+  /* Roadmap: one card per topic, opened to show its outcomes */
+  .schedule { display: grid; gap: .8rem; }
+  .row { background: #fff; border-radius: 14px; box-shadow: 0 8px 24px -16px rgba(92,22,32,.35); }
+  .row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: .1rem 1.1rem; align-items: center; padding: 1.05rem 1.3rem; border-radius: 14px; }
   .row summary::-webkit-details-marker { display: none; }
-  .row .wk { font: 500 .8rem/1.6 var(--mono); color: var(--orange-ink); grid-row: 1 / span 2; }
-  .row .t { font: 400 1.45rem/1.2 var(--display); letter-spacing: -.012em; color: var(--accent); }
-  .row .s { grid-column: 2; font-size: .9rem; color: var(--muted); }
-  .row .state { grid-column: 3; grid-row: 1; font: 400 .75rem/1.6 var(--mono); color: var(--muted); white-space: nowrap; }
-  .row .state::after { content: " +"; }
-  .row[open] .state::after { content: " −"; }
-  .row summary:hover .t { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 5px; }
-  .row .body { padding: 0 0 1.4rem 7rem; }
+  .dot { grid-row: 1 / span 3; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-tint); display: grid; place-items: center; transition: background .2s; }
+  .dot img { width: 26px; height: 26px; }
+  .row summary:hover .dot, .row[open] .dot { background: var(--gold-soft); }
+  .row .wk { grid-column: 2; font: 500 .85rem/1.4 var(--body); color: var(--orange-ink); }
+  .row .t { grid-column: 2; font: 500 1.4rem/1.2 var(--display); letter-spacing: -.012em; color: var(--accent); }
+  .row .s { grid-column: 2; font-size: .925rem; color: var(--muted); }
+  .row .state { grid-column: 3; grid-row: 1 / span 3; display: inline-flex; align-items: center; gap: .6rem; font: 500 .85rem/1 var(--body); color: var(--muted); white-space: nowrap; }
+  .row .state::after { content: ""; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .row[open] .state::after { transform: translateY(2px) rotate(225deg); }
+  .row .body { padding: 0 1.3rem 1.3rem calc(1.3rem + 48px + 1.1rem); }
   .row ol { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--ink-2); font-size: .95rem; max-width: 62ch; }
   .row ol li { margin: .3rem 0; }
-  .row.live .state { color: var(--orange-ink); font-weight: 500; }
-  .row.exam { background: var(--gold-soft); }
-  .row.exam { margin-inline: -.9rem; padding-inline: .9rem; }
-  .row.exam .t { font-style: italic; }
+  .row.live .state { color: #fff; background: var(--orange-ink); border-radius: 6px; padding: .5rem .7rem; }
+  .row.live .state::after { border-color: #fff; }
+  .row.exam { background: var(--gold-soft); box-shadow: none; }
+  .row.exam .dot { background: #fff; }
   @media (max-width: 640px) {
-    .row summary { grid-template-columns: minmax(0, 1fr) auto; }
-    .row .wk { grid-row: auto; grid-column: 1; }
-    .row .t, .row .s { grid-column: 1; }
-    .row .state { grid-column: 2; }
-    .row .body { padding-left: 0; }
+    .row summary { grid-template-columns: 40px minmax(0, 1fr); padding: 1rem; }
+    .dot { width: 40px; height: 40px; }
+    .row .state { grid-column: 2; grid-row: auto; justify-self: start; margin-top: .5rem; }
+    .row .body { padding: 0 1rem 1rem; }
   }
 
-  /* How a lesson works: prose beside a working sample */
-  .flow { list-style: none; counter-reset: f; margin: 0 0 2.5rem; padding: 0; border-top: 2px solid var(--accent); }
-  .flow li { counter-increment: f; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 1.2rem 0; border-bottom: 1px solid var(--line); margin: 0; }
-  .flow li::before { content: "0" counter(f); font: 500 .78rem/1.9 var(--mono); color: var(--orange-ink); }
-  .flow p { margin: 0; color: var(--ink-2); font-size: .975rem; }
-  .sample { background: #fff; border: 1px solid var(--line-strong); border-left: 4px solid var(--gold); box-shadow: var(--shadow); font-size: .95rem; }
+  /* How a lesson works: a cream panel on maroon, with the owl looking over its edge */
+  .stage { background: var(--accent); padding: 10.2rem clamp(.75rem, 2.5vw, 2rem) clamp(.75rem, 2.5vw, 2rem); margin: clamp(2rem, 5vw, 4rem) 0; overflow: hidden; }
+  .panel { position: relative; max-width: 1320px; margin-inline: auto; background: var(--paper); border-radius: 18px; padding: 5.2rem 0 4rem; }
+  /* The owl waits behind the panel edge: a clipped window whose floor is the edge itself */
+  .perch { position: absolute; left: 50%; bottom: 100%; width: 210px; height: 154px; margin-left: -105px; overflow: hidden; pointer-events: none; }
+  .perch img { display: block; width: 210px; height: 154px; transition: transform .9s cubic-bezier(.3,1.35,.5,1); }
+  .js .perch:not(.up) img { transform: translateY(100%); }
+  @media (prefers-reduced-motion: reduce) { .perch img { transition: none; } }
+  .intro { text-align: center; }
+  .intro h2 { text-wrap: balance; font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; margin-bottom: 1rem; }
+  .intro p { text-wrap: balance; font-size: 1.125rem; color: var(--ink-2); max-width: 54ch; margin: 0 auto 1.6rem; }
+  .intro .actions { display: flex; justify-content: center; gap: .9rem; flex-wrap: wrap; }
+  .btn.soft { background: var(--accent-tint); border-color: var(--accent-tint); color: var(--accent); }
+  .btn.soft:hover { background: #EFD0CD; border-color: #EFD0CD; color: var(--accent-deep); }
+  .horizon { display: flex; justify-content: space-between; align-items: flex-end; margin: 1.5rem 0 3.6rem; padding-left: max(1.5rem, calc((100% - var(--wrap)) / 2)); padding-right: max(1.5rem, calc((100% - var(--wrap)) / 2)); background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 2.6px no-repeat; }
+  .horizon img { display: block; height: auto; }
+  .horizon .who { width: min(420px, 100%); }
+  .horizon .ball { width: min(480px, 46%); }
+  @media (max-width: 860px) { .horizon .ball { display: none; } .horizon .who { width: 330px; } }
+  .panel h3.set { font: 500 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--display); letter-spacing: -.02em; color: var(--accent); margin: 0 0 1.4rem; }
+  .kit { list-style: none; margin: 0 0 3.6rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+  .kit li { background: #fff; border-radius: 10px; padding: 1.7rem 1.5rem 1.6rem; text-align: center; box-shadow: 0 8px 24px -18px rgba(92,22,32,.35); }
+  .kit .dot { margin: 0 auto 1rem; width: 60px; height: 60px; }
+  .kit .dot img { width: 32px; height: 32px; }
+  .kit h4 { font: 600 1.0625rem/1.35 var(--body); margin: 0 0 .35rem; color: var(--accent-deep); }
+  .kit p { margin: 0 auto; max-width: 32ch; font-size: .95rem; line-height: 1.55; color: var(--ink-2); }
+  @media (max-width: 900px) { .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .kit { grid-template-columns: minmax(0, 1fr); gap: .8rem; } }
+  .try { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .try > div > p { color: var(--ink-2); max-width: 36ch; margin: 0; }
+  @media (max-width: 860px) { .try { grid-template-columns: minmax(0, 1fr); } }
+  .sample { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--lift); font-size: .95rem; }
   .sample .bar { display: flex; gap: 1.4rem; padding: 0 1rem; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); overflow-x: auto; }
   .sample .bar span { padding: .65rem 0 .55rem; white-space: nowrap; border-bottom: 2px solid transparent; }
   .sample .bar .on { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
@@ -163,25 +220,21 @@
   .code pre { margin: 0; padding: .8rem 1rem; font: 400 .84rem/1.6 var(--mono); color: #D4D4D4; overflow-x: auto; }
   .code pre .c { color: #6A9955; } .code .v { color: #9CDCFE; } .code .n { color: #B5CEA8; } .code .f { color: #DCDCAA; }
   .code pre.out { border-top: 1px solid #3C3C3C; background: #181818; color: #CCCCCC; }
-  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin: 2.5rem 0 0; border-top: 1px solid var(--line); }
-  .parts div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .parts dt { font-weight: 600; font-size: .95rem; }
-  .parts dd { margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
-  @media (max-width: 640px) { .parts { grid-template-columns: minmax(0, 1fr); } }
 
   /* Outcomes */
-  .clos { margin: 0; border-top: 2px solid var(--accent); }
-  .clos div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-  .clos dt { font: 600 .8rem/1.9 var(--mono); color: var(--orange-ink); }
-  .clos dd { margin: 0; font: 400 1.25rem/1.4 var(--display); letter-spacing: -.005em; }
+  .clos { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  @media (max-width: 640px) { .clos { grid-template-columns: minmax(0, 1fr); } }
+  .clos div { background: #fff; border-radius: 14px; box-shadow: var(--lift); padding: 1.4rem 1.5rem; }
+  .clos dt { font: 600 .95rem/1.3 var(--body); color: var(--orange-ink); margin-bottom: .5rem; }
+  .clos dd { margin: 0; font: 400 1.2rem/1.4 var(--display); letter-spacing: -.005em; }
 
   /* Assessment */
-  .grade { border: 1px solid var(--accent); border-bottom: 4px solid var(--gold); display: grid; grid-template-columns: 1fr 1fr; margin: .4rem 0 1rem; }
-  .grade div { padding: 1rem 1.1rem; }
-  .grade div + div { border-left: 1px solid var(--accent); }
-  .grade b { display: block; font: 400 2.6rem/1 var(--display); letter-spacing: -.03em; margin-bottom: .5rem; color: var(--accent); }
-  .grade span { display: block; font-size: .875rem; color: var(--ink-2); }
-  .grade small { display: block; margin-top: .4rem; font: 400 .75rem/1.4 var(--mono); color: var(--muted); }
+  .grade { background: var(--sky); color: #fff; border-radius: 14px; box-shadow: var(--lift); display: grid; grid-template-columns: 1fr 1fr; margin: .4rem 0 1rem; }
+  .grade div { padding: 1.4rem 1.5rem; }
+  .grade div + div { border-left: 1px solid rgba(255,255,255,.3); }
+  .grade b { display: block; font: 400 2.6rem/1 var(--display); letter-spacing: -.03em; margin-bottom: .5rem; color: #fff; }
+  .grade span { display: block; font-size: 1rem; }
+  .grade small { display: block; margin-top: .3rem; font-size: .85rem; line-height: 1.45; color: #FFF3E4; }
   .formula { font-size: 1.15rem; margin: 1.6rem 0; overflow-x: auto; }
   .aside { border-left: 3px solid var(--gold); padding: .2rem 0 .2rem 1rem; color: var(--ink-2); font-size: .95rem; max-width: 60ch; }
   .tools { display: grid; grid-template-columns: 9rem minmax(0, 1fr); margin: 2.6rem 0 0; border-top: 1px solid var(--line); font-size: .95rem; }
@@ -195,68 +248,79 @@
   .refs li::before { content: "[" counter(r) "]"; font: 400 .78rem/1.9 var(--mono); color: var(--muted); }
 
   /* Closing note and footer */
-  .closing { padding: clamp(4rem, 9vw, 7rem) 0; }
-  .closing .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: end; }
-  .closing h2 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: .95; letter-spacing: -.04em; }
-  .closing p { color: var(--ink-2); max-width: 44ch; }
-  .closing .actions { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.4rem; }
+  .closing { margin-top: 3rem; }
+  .closing .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: center; padding: clamp(3rem, 6vw, 4.5rem) 0; }
+  .closing h2 { color: #fff; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 1.2rem; }
+  .closing p { color: #FFF3E4; max-width: 46ch; }
+  .closing .actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1.6rem; }
+  .closing .art { display: block; width: 100%; max-width: 430px; height: auto; justify-self: center; }
   @media (max-width: 860px) { .closing .wrap { grid-template-columns: minmax(0, 1fr); } }
   footer { position: relative; background: var(--paper-2); padding: 1.8rem 0 2.6rem; font-size: .82rem; color: var(--muted); }
-  footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--tri); }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
   footer nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
   footer a { color: var(--ink-2); }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js");</script>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="sky">
+<span class="shape one"></span><span class="shape two"></span>
+<img class="cloud a" src="assets/img/cloud.svg" alt=""><img class="cloud b" src="assets/img/cloud.svg" alt=""><img class="cloud c" src="assets/img/cloud.svg" alt="">
 <header class="mast">
   <div class="wrap">
-    <a class="wordmark" href="#top"><span class="sig" aria-hidden="true">&Sigma;</span>Math Foundations for AI</a>
+    <a class="wordmark" href="#top"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Math Foundations for AI</a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#why">Why the math</a></li>
-        <li class="keep"><a href="#roadmap">Weeks</a></li>
-        <li><a href="#lesson">How a lesson works</a></li>
+        <li><a href="#roadmap">Weeks</a></li>
+        <li><a href="#lesson">Lessons</a></li>
         <li><a href="#assessment">Assessment</a></li>
-        <li><a href="https://github.com/matth426/math-foundations-ai">Source</a></li>
       </ul>
     </nav>
+    <div class="cta">
+      <a class="btn gold" href="weeks/week-01/index.html">Start Week 1</a>
+      <a class="btn line" href="https://github.com/matth426/math-foundations-ai">Source</a>
+    </div>
   </div>
 </header>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>The mathematics that makes AI work.</h1>
+      <p class="lead">Eighteen weeks of sets, vectors, derivatives, probability and models. You work each idea by hand, check yourself, then run it in Python on the same page.</p>
+      <div class="actions">
+        <a class="btn gold" href="weeks/week-01/index.html">Start Week 1</a>
+        <a class="btn line" href="#roadmap">See all the weeks</a>
+      </div>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/hero-learning.svg"><img class="art" src="assets/img/hero-learning.svg" width="780" height="500" alt="Illustration: a presenter taps play on a giant tablet showing a lesson on vectors, beside a stack of books and tall leaves."></picture>
+  </div>
+</section>
+</div>
 
 <main id="main">
-  <section class="hero" id="top">
+  <section class="facts" aria-label="The course at a glance">
     <div class="wrap">
-      <div>
-        <h1>The mathematics that makes <i>AI</i> work.</h1>
-        <p class="lead">Eighteen weeks of sets, vectors, derivatives, probability and models. You work each idea by hand, check yourself, then run it in Python on the same page.</p>
-        <div class="actions">
-          <a class="btn" href="weeks/week-01/index.html">Start Week 1 <span aria-hidden="true">&rarr;</span></a>
-          <a class="textlink" href="#roadmap">See all eighteen weeks</a>
-        </div>
-        <ul class="spec">
-          <li>18 sessions, 3 hours each</li>
-          <li>Python runs in the browser</li>
-          <li>Slides and notebooks included</li>
-          <li>CC BY 4.0</li>
-        </ul>
-      </div>
-      <figure class="plate" aria-label="Interactive figure: two vectors with their dot product, lengths and the angle between them">
-        <div class="plate-head"><span><b>Fig. 1</b>&nbsp; The dot product</span><span>Weeks 4–5</span></div>
-        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in maroon and b in orange, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
-        <figcaption><span>Drag either tip, or use the arrow keys.</span><span class="out" id="vecOut">a·b = —</span></figcaption>
-      </figure>
+      <ul>
+        <li><img src="assets/img/icons/books.svg" alt=""><div><h2>18 weekly sessions</h2><p>Two hours of lecture and one hour of guided lab each week.</p></div></li>
+        <li><img src="assets/img/icons/code.svg" alt=""><div><h2>Python in the page</h2><p>Run and edit the code in your browser. Nothing to install.</p></div></li>
+        <li><img src="assets/img/icons/open.svg" alt=""><div><h2>Free to use and adapt</h2><p>Lessons, slides and notebooks, all under CC BY 4.0.</p></div></li>
+      </ul>
     </div>
   </section>
 
   <section class="part" id="why">
     <div class="wrap">
       <div class="rail">
-        <span class="idx">01 / Why the math</span>
         <h2>AI runs on ideas you can learn.</h2>
         <p>You don't need to be a mathematician to build with AI. You do need to read its language. Here are three places it shows up, and the weeks where you'll meet each one.</p>
+      <figure class="plate" aria-label="Interactive figure: two vectors with their dot product, lengths and the angle between them">
+        <div class="plate-head">Try it: the dot product</div>
+        <canvas id="vectors" width="520" height="520" tabindex="0" role="img" aria-label="Two vectors, a in maroon and b in orange, drawn from the origin on a grid. Drag either arrow tip, or use the arrow keys for a and Shift plus arrow keys for b. The dot product, lengths and angle update."></canvas>
+        <figcaption><span>Drag either tip, or use the arrow keys.</span><span class="out" id="vecOut">a·b = —</span></figcaption>
+      </figure>
       </div>
       <ol class="ledger">
         <li>
@@ -278,24 +342,24 @@
   <section class="part" id="roadmap">
     <div class="wrap">
       <div class="rail">
-        <span class="idx">02 / The weeks</span>
         <h2>Eight topics, in order.</h2>
-        <p>Each topic builds on the one before it. Open a row to see what you should be able to do by the end of it.</p>
+        <p>Each topic builds on the one before it. Open one to see what you should be able to do by the end of it. Every week starts with an overview, a time guide and a checklist.</p>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/lesson-1-1.svg"><img class="tile" src="assets/img/lesson-1-1.svg" width="420" height="300" alt="Illustration: a course calendar of eighteen weeks being ticked off."></picture>
       </div>
       <div class="schedule">
         <details class="row live">
-          <summary><span class="wk">Week 1</span><span class="t">Course orientation</span><span class="s">How the course runs, why math matters in AI, and your first Python calculations.</span><span class="state">Open</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/compass.svg" alt=""></span><span class="wk">Week 1</span><span class="t">Course orientation</span><span class="s">How the course runs, why math matters in AI, and your first Python calculations.</span><span class="state">Open</span></summary>
           <div class="body">
             <ol>
               <li>State the class policies and guidelines for the weekend schedule, grading and attendance.</li>
               <li>Explain, in simple terms, the role of mathematics in AI.</li>
               <li>Run simple calculations in a Jupyter notebook.</li>
             </ol>
-            <a class="textlink" href="weeks/week-01/index.html">Go to Week 1 &rarr;</a>
+            <a class="btn" href="weeks/week-01/index.html">Go to Week 1</a>
           </div>
         </details>
         <details class="row live">
-          <summary><span class="wk">Weeks 2–3</span><span class="t">Discrete and algebraic foundations</span><span class="s">Sets, logic, equations, exponents, logarithms, summation and functions.</span><span class="state">Week 2 open</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/sets.svg" alt=""></span><span class="wk">Weeks 2–3</span><span class="t">Discrete and algebraic foundations</span><span class="s">Sets, logic, equations, exponents, logarithms, summation and functions.</span><span class="state">Week 2 open</span></summary>
           <div class="body">
             <ol>
               <li>Describe sets, subsets and the basic set operations and represent them with Venn diagrams.</li>
@@ -303,11 +367,11 @@
               <li>Solve linear and quadratic equations and inequalities and work with exponents, logarithms and summation notation.</li>
               <li>Interpret functions, domain and range, and graphs of linear, quadratic, exponential and logarithmic functions.</li>
             </ol>
-            <a class="textlink" href="weeks/week-02/index.html">Go to Week 2 &rarr;</a>
+            <a class="btn" href="weeks/week-02/index.html">Go to Week 2</a>
           </div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 4–5</span><span class="t">Linear algebra</span><span class="s">Data as vectors and matrices, dot products, systems of equations, eigenvectors.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/vector.svg" alt=""></span><span class="wk">Weeks 4–5</span><span class="t">Linear algebra</span><span class="s">Data as vectors and matrices, dot products, systems of equations, eigenvectors.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Represent data as vectors and matrices and perform basic operations.</li>
             <li>Compute dot products and vector lengths (norms) and interpret them geometrically.</li>
@@ -317,7 +381,7 @@
           </ol></div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 6–8</span><span class="t">Calculus</span><span class="s">Limits, derivatives, gradients, maxima and minima, and the idea of an integral.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/calculus.svg" alt=""></span><span class="wk">Weeks 6–8</span><span class="t">Calculus</span><span class="s">Limits, derivatives, gradients, maxima and minima, and the idea of an integral.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Explain limits and the derivative as a rate of change.</li>
             <li>Differentiate common functions using the power, product, quotient and chain rules.</li>
@@ -327,11 +391,11 @@
           </ol></div>
         </details>
         <details class="row exam">
-          <summary><span class="wk">Week 9</span><span class="t">Midterm assessment</span><span class="s">Topics 1 to 4, taken during the scheduled session.</span><span class="state">Scope</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/flag.svg" alt=""></span><span class="wk">Week 9</span><span class="t">Midterm assessment</span><span class="s">Topics 1 to 4, taken during the scheduled session.</span><span class="state">Scope</span></summary>
           <div class="body"><ol><li>Course orientation, discrete and algebraic foundations, linear algebra and calculus.</li></ol></div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 10–11</span><span class="t">Probability</span><span class="s">Counting, conditional probability, Bayes' theorem, random variables and distributions.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/dice.svg" alt=""></span><span class="wk">Weeks 10–11</span><span class="t">Probability</span><span class="s">Counting, conditional probability, Bayes' theorem, random variables and distributions.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Apply counting principles and the probability rules to compute probabilities of events.</li>
             <li>Use conditional probability, independence and Bayes' theorem to update beliefs.</li>
@@ -341,7 +405,7 @@
           </ol></div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 12–13</span><span class="t">Statistical inference</span><span class="s">Sampling, the Central Limit Theorem, confidence intervals, hypothesis tests.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/bell.svg" alt=""></span><span class="wk">Weeks 12–13</span><span class="t">Statistical inference</span><span class="s">Sampling, the Central Limit Theorem, confidence intervals, hypothesis tests.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Distinguish populations from samples and explain sampling variability.</li>
             <li>Explain the Law of Large Numbers and the Central Limit Theorem through simulation.</li>
@@ -350,7 +414,7 @@
           </ol></div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 14–15</span><span class="t">Numerical methods</span><span class="s">Floating point, root finding, numerical derivatives and integrals, Monte Carlo.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/numeric.svg" alt=""></span><span class="wk">Weeks 14–15</span><span class="t">Numerical methods</span><span class="s">Floating point, root finding, numerical derivatives and integrals, Monte Carlo.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Identify sources of computational error (round-off and truncation) and explain floating-point behavior.</li>
             <li>Solve equations numerically using the bisection and Newton–Raphson methods.</li>
@@ -359,7 +423,7 @@
           </ol></div>
         </details>
         <details class="row">
-          <summary><span class="wk">Weeks 16–17</span><span class="t">Mathematical modeling</span><span class="s">The modeling cycle, Markov chains, difference equations, and a team project.</span><span class="state">Outcomes</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/cycle.svg" alt=""></span><span class="wk">Weeks 16–17</span><span class="t">Mathematical modeling</span><span class="s">The modeling cycle, Markov chains, difference equations, and a team project.</span><span class="state">Outcomes</span></summary>
           <div class="body"><ol>
             <li>Describe the mathematical modeling cycle: formulation, solution, validation and interpretation.</li>
             <li>Translate a real-world problem into a mathematical formulation (variables, assumptions, objectives, constraints).</li>
@@ -369,7 +433,7 @@
           </ol></div>
         </details>
         <details class="row exam">
-          <summary><span class="wk">Week 18</span><span class="t">Final assessment</span><span class="s">Topics 5 to 8, plus the modeling project presentation.</span><span class="state">Scope</span></summary>
+          <summary><span class="dot"><img src="assets/img/icons/flag.svg" alt=""></span><span class="wk">Week 18</span><span class="t">Final assessment</span><span class="s">Topics 5 to 8, plus the modeling project presentation.</span><span class="state">Scope</span></summary>
           <div class="body"><ol>
             <li>Probability, statistical inference, numerical methods and mathematical modeling.</li>
             <li>Team modeling project presentation.</li>
@@ -379,20 +443,33 @@
     </div>
   </section>
 
-  <section class="part" id="lesson">
-    <div class="wrap">
-      <div class="rail">
-        <span class="idx">03 / How a lesson works</span>
+  <section class="stage" id="lesson">
+    <div class="panel">
+      <div class="perch" id="owl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/owl.svg"><img src="assets/img/owl.svg" width="240" height="176" alt=""></picture></div>
+      <div class="wrap intro">
         <h2>Learn it, check it, code it.</h2>
-        <p>Every lesson follows the same three steps, so you always know what comes next. A weekend session is two hours of lecture and one hour of guided lab.</p>
+        <p>Every lesson follows the same three steps, so you always know what comes next: watch the discussion, answer a question, then run the idea in Python.</p>
+        <div class="actions">
+          <a class="btn" href="weeks/week-02/lesson-2-2.html">Open a sample lesson</a>
+          <a class="btn soft" href="#tryq">Try a question</a>
+        </div>
       </div>
-      <div>
-        <ol class="flow">
-          <li><div><h3>Watch the discussion</h3><p>A short recorded lesson with slides opens every discussion. Written notes with the worked example and pictures sit right under it for review.</p></div></li>
-          <li><div><h3>Check yourself</h3><p>A question right after the discussion. Type an answer and you find out at once whether you've got it, with the reason why.</p></div></li>
-          <li><div><h3>Run it in Python</h3><p>A guided tutorial with NumPy and SciPy that runs inside the page. Nothing to install. Notebooks are there if you'd rather use Jupyter.</p></div></li>
-        </ol>
-
+      <div class="horizon">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/explorer.svg"><img class="who" src="assets/img/explorer.svg" width="420" height="230" alt="Illustration: a curious learner between two potted plants looks ahead through binoculars."></picture>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/hopper.svg"><img class="ball" src="assets/img/hopper.svg" width="480" height="230" alt="Illustration: a ball bounces toward a flag along smaller and smaller parabolas."></picture>
+      </div>
+      <div class="wrap">
+        <h3 class="set">What you get each week</h3>
+        <ul class="kit">
+          <li><span class="dot"><img src="assets/img/icons/video.svg" alt=""></span><h4>Lesson video</h4><p>Every discussion opens with a short recorded lesson. Written notes with the worked example sit right under it.</p></li>
+          <li><span class="dot"><img src="assets/img/icons/check.svg" alt=""></span><h4>Instant checks</h4><p>Answer a question right after the discussion and find out at once whether you've got it, and why.</p></li>
+          <li><span class="dot"><img src="assets/img/icons/code.svg" alt=""></span><h4>Python tutorial</h4><p>A guided tutorial with NumPy and SciPy that runs inside the page, with exercises that check your work.</p></li>
+          <li><span class="dot"><img src="assets/img/icons/quiz.svg" alt=""></span><h4>Practice quiz</h4><p>Eight to twelve self-scoring items a week. Retake it as often as you like.</p></li>
+          <li><span class="dot"><img src="assets/img/icons/ai.svg" alt=""></span><h4>AI connection</h4><p>One real place the week's math shows up in an AI system.</p></li>
+          <li><span class="dot"><img src="assets/img/icons/slides.svg" alt=""></span><h4>Slides and notebook</h4><p>PowerPoint slides for each lesson and a Jupyter notebook for the lab.</p></li>
+        </ul>
+        <div class="try">
+          <div><h3 class="set">Try one now</h3><p>This question comes from Lesson 2.2 on set operations. Work it out by hand, then see how Python counts the same thing.</p></div>
         <div class="sample" aria-label="A sample from Lesson 2.2">
           <div class="bar" aria-hidden="true"><span>Week 2 overview</span><span>2.1 Sets and subsets</span><span class="on">2.2 Set operations and Venn diagrams</span><span>2.3 Logic</span></div>
           <div class="in">
@@ -405,20 +482,14 @@
             <p class="fb" id="tryqfb" role="status" hidden></p>
           </div>
           <div class="code">
-            <div class="cbar"><span>In [4]</span><span>Python · runs in the page</span></div>
+            <div class="cbar"><span>Python</span></div>
             <pre><code><span class="v">A</span> = {<span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>, <span class="n">8</span>, <span class="n">10</span>}
 <span class="v">B</span> = {<span class="n">3</span>, <span class="n">6</span>, <span class="n">9</span>}
 <span class="f">print</span>(<span class="f">len</span>(<span class="v">A</span> | <span class="v">B</span>))   <span class="c"># count the union directly</span></code></pre>
             <pre class="out"><code>7</code></pre>
           </div>
         </div>
-
-        <dl class="parts">
-          <div><dt>Week overview</dt><dd>Outcomes, a time guide and a checklist for the week.</dd></div>
-          <div><dt>Practice quiz</dt><dd>Eight to twelve self-scoring items. Retake as often as you like.</dd></div>
-          <div><dt>AI connection</dt><dd>One real place the week's math shows up in an AI system.</dd></div>
-          <div><dt>Slides and notebook</dt><dd>PowerPoint slides for each lesson and a Jupyter notebook for the lab.</dd></div>
-        </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -426,7 +497,6 @@
   <section class="part" id="outcomes">
     <div class="wrap">
       <div class="rail">
-        <span class="idx">04 / Outcomes</span>
         <h2>What you'll be able to do.</h2>
       </div>
       <dl class="clos">
@@ -441,7 +511,6 @@
   <section class="part" id="assessment">
     <div class="wrap">
       <div class="rail">
-        <span class="idx">05 / Assessment</span>
         <h2>A suggested grading scheme.</h2>
         <p>Adopting the course? Use this as a starting point and change it to fit your own policies.</p>
       </div>
@@ -464,7 +533,6 @@
   <section class="part" id="references">
     <div class="wrap">
       <div class="rail">
-        <span class="idx">06 / References</span>
         <h2>Read further.</h2>
         <p>The course draws on these texts. <em>Mathematics for Machine Learning</em> is free to read online.</p>
       </div>
@@ -478,16 +546,18 @@
     </div>
   </section>
 
-  <section class="closing">
+  <section class="closing sky">
+    <span class="shape one"></span><img class="cloud a" src="assets/img/cloud.svg" alt=""><img class="cloud c" src="assets/img/cloud.svg" alt="">
     <div class="wrap">
-      <h2>Take it. Teach it. Change&nbsp;it.</h2>
       <div>
+        <h2>Take it. Teach it. Change&nbsp;it.</h2>
         <p>Every slide, lesson and line of code is published under CC BY 4.0. Use it in your own class and give credit.</p>
         <div class="actions">
-          <a class="btn quiet" href="https://github.com/matth426/math-foundations-ai">Browse the materials</a>
-          <a class="textlink" href="https://creativecommons.org/licenses/by/4.0/">About the license</a>
+          <a class="btn gold" href="https://github.com/matth426/math-foundations-ai">Browse the materials</a>
+          <a class="btn line" href="https://creativecommons.org/licenses/by/4.0/">About the license</a>
         </div>
       </div>
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/week-01.svg"><img class="art" src="assets/img/week-01.svg" width="420" height="300" alt=""></picture>
     </div>
   </section>
 </main>
@@ -656,6 +726,16 @@ window.addEventListener('DOMContentLoaded', function () {
     katex.render(el.getAttribute('data-tex'), el, { displayMode: false, throwOnError: false });
   });
 });
+</script>
+<script>
+// The owl rises from behind the panel when it scrolls into view.
+(function () {
+  var owl = document.getElementById('owl');
+  if (!('IntersectionObserver' in window)) { owl.classList.add('up'); return; }
+  new IntersectionObserver(function (es, o) {
+    if (es[0].isIntersecting) { owl.classList.add('up'); o.disconnect(); }
+  }, { threshold: .6 }).observe(owl);
+})();
 </script>
 </body>
 </html>
