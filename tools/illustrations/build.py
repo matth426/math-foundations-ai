@@ -595,6 +595,55 @@ def scenes():
 .bal{animation:ba 2.2s ease-in-out infinite alternate}@keyframes ba{from{transform:translate(-3px,.3px)}to{transform:translate(3px,.3px)}}
 .sad{animation:sd 3s ease-in-out infinite alternate}@keyframes sd{from{transform:translate(-20px,-7px)}50%{transform:none}to{transform:translate(20px,-7px)}}""", leaves=False)
 
+    # Week 8: a framed graph; a scanner sweeps from left to right and fills the area under the curve, with an integral and a sum sign
+    wave = "M78 176C112 104 146 104 180 146S252 196 286 134S330 100 342 104"
+    scene("week-08", f"""<rect x="56" y="62" width="308" height="204" rx="20" fill="url(#gFrame)"/><rect x="72" y="78" width="276" height="172" rx="12" fill="{CREAM}"/>
+<path d="M78 226H342M110 226v8M160 226v8M210 226v8M260 226v8M310 226v8" stroke="{RUST}" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+<clipPath id="under"><path d="{wave}V224H78Z"/></clipPath><g clip-path="url(#under)"><rect class="fill" x="78" y="90" width="264" height="136" fill="{PEACH}"/><path d="M111 90V226M144 90V226M177 90V226M210 90V226M243 90V226M276 90V226M309 90V226" stroke="{CREAM}" stroke-opacity=".7" stroke-width="3"/></g>
+<path d="{wave}" stroke="{MAROON}" stroke-width="6.5" stroke-linecap="round"/><g class="scan"><path d="M342 90V226" stroke="{ROSE}" stroke-width="4" stroke-linecap="round"/><circle cx="342" cy="226" r="8" fill="{ROSE}"/></g>""" + chip(84, 62, 32, INTEGRAL, CREAM, MAROON) + chip(344, 58, 27, SIGMA, GOLD_L, DEEP, "float b"),
+          """.fill{transform-origin:78px 0;animation:fi 7s ease-in-out infinite}@keyframes fi{0%{transform:scaleX(0)}60%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.scan{animation:sc 7s ease-in-out infinite}@keyframes sc{0%{transform:translateX(-264px)}60%,92%{transform:none}100%{transform:translateX(-264px)}}""")
+
+    # 8.1: wooden columns rise one after another to fill the space under a bridge
+    tops = [196, 158, 130, 112, 106, 112, 130, 158, 196]
+    cols = "".join(f'<g class="col" style="animation-delay:{i*.18:.2f}s"><rect x="{58+i*34}" y="{y+8}" width="30" height="{258-y}" rx="4" fill="url(#{"gGold" if i % 2 else "gOrange"})"/><path d="M{66+i*34} {y+22}V250" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>' for i, y in enumerate(tops))
+    scene("lesson-8-1", f"""{cols}<path d="M44 212C84 128 146 98 209 98S334 128 374 212" stroke="{CREAM}" stroke-width="11" stroke-linecap="round"/><path d="M44 212C84 128 146 98 209 98S334 128 374 212" stroke="{ROSE}" stroke-width="4" stroke-linecap="round"/>
+<path d="M209 98V54" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><path class="flag" d="M209 54L243 65L209 76Z" fill="{ROSE}"/>""",
+          """.col{transform-origin:0 266px;animation:co 6s ease-in-out infinite backwards}@keyframes co{0%{transform:scaleY(.12)}22%,80%{transform:none}100%{transform:scaleY(.12)}}
+.flag{transform-origin:209px 65px;animation:fl 2.4s ease-in-out infinite alternate}@keyframes fl{from{transform:scaleX(.82)}to{transform:scaleX(1.08)}}""", leaves=False)
+
+    # 8.2: a hill above the water line counts as plus, the basin below it as minus
+    scene("lesson-8-2", f"""<rect x="40" y="70" width="340" height="196" rx="20" fill="{CREAM}"/><clipPath id="card"><rect x="40" y="70" width="340" height="196" rx="20"/></clipPath><clipPath id="pool"><path d="M214 172C250 172 252 244 292 244S338 172 380 172Z"/></clipPath>
+<g clip-path="url(#card)"><path d="M40 172H380V266H40Z" fill="{RUST}"/><path d="M48 172C84 172 92 96 132 96S180 172 214 172Z" fill="url(#gGold)"/>
+<path d="M214 172C250 172 252 244 292 244S338 172 380 172Z" fill="{PEACH}"/><g clip-path="url(#pool)"><path class="wv" d="M180 178Q195 170 210 178T240 178T270 178T300 178T330 178T360 178T390 178T420 178" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/></g></g>
+<path d="M40 172H380" stroke="{DEEP}" stroke-width="5"/><path d="M48 172C84 172 92 96 132 96S180 172 214 172S252 244 292 244S338 172 380 172" stroke="{MAROON}" stroke-width="6" stroke-linecap="round"/>
+<g class="pl"><circle cx="132" cy="140" r="19" fill="{CREAM}"/><path d="M122 140H142M132 130V150" stroke="{MAROON}" stroke-width="5.5" stroke-linecap="round"/></g>
+<g class="mi"><circle cx="292" cy="208" r="19" fill="{CREAM}"/><path d="M282 208H302" stroke="{MAROON}" stroke-width="5.5" stroke-linecap="round"/></g>""" + chip(330, 96, 32, INTEGRAL, GOLD_L, DEEP, "float b"),
+          """.pl{transform-origin:132px 140px;animation:pu 4s ease-in-out infinite}.mi{transform-origin:292px 208px;animation:pu 4s ease-in-out -2s infinite}@keyframes pu{0%,45%,100%{transform:none}22%{transform:scale(1.24)}}
+.wv{animation:wv 3.2s ease-in-out infinite alternate}@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-26px)}}""", leaves=False)
+
+    # 8.3: a tap fills a tank; the level climbs while a dial shows the rate
+    scale = "".join(f'<path d="M236 {236-i*26}h{20 if i % 2 else 13}" stroke="{RUST}" stroke-width="4" stroke-linecap="round"/>' for i in range(5))
+    scene("lesson-8-3", f"""<path d="M60 74H150Q184 74 184 104V112H152V106H60Z" fill="url(#gGold)"/><rect x="50" y="64" width="18" height="52" rx="6" fill="{DEEP}"/><path d="M112 74V54M92 50H132" stroke="{ROSE}" stroke-width="10" stroke-linecap="round"/>
+<path class="jet" d="M168 114V236" stroke="{PEACH}" stroke-width="13" stroke-linecap="round" stroke-dasharray="16 12"/>
+<clipPath id="tank"><path d="M94 134H258V250Q258 262 246 262H106Q94 262 94 250Z"/></clipPath><path d="M94 134H258V250Q258 262 246 262H106Q94 262 94 250Z" fill="{CREAM}" fill-opacity=".9"/>
+<path d="M168 134V236" stroke="{PEACH}" stroke-width="11"/><g clip-path="url(#tank)"><g class="lvl"><rect x="80" y="172" width="192" height="180" fill="{ORANGE}"/><path d="M80 173Q104 163 128 173T176 173T224 173T272 173V184H80Z" fill="{RUST}" fill-opacity=".55"/></g></g>{scale}
+<path d="M90 130V250Q90 266 106 266H246Q262 266 262 250V130" stroke="{DEEP}" stroke-width="8" stroke-linecap="round"/>
+<circle cx="330" cy="150" r="50" fill="{DEEP}"/><circle cx="330" cy="150" r="42" fill="{CREAM}"/><path d="M302 162A30 30 0 1 1 358 162" stroke="{PEACH}" stroke-width="8" stroke-linecap="round"/><path class="nd" d="M330 152V124" stroke="{MAROON}" stroke-width="6" stroke-linecap="round"/><circle cx="330" cy="152" r="7" fill="{DEEP}"/>
+<path d="M330 200V262M304 262H356" stroke="{DEEP}" stroke-width="9" stroke-linecap="round"/>""",
+          """.jet{animation:jt .7s linear infinite}@keyframes jt{to{stroke-dashoffset:-28}}
+.lvl{animation:lv 8s ease-in-out infinite}@keyframes lv{0%{transform:translateY(72px)}70%,88%{transform:translateY(-14px)}100%{transform:translateY(72px)}}
+.nd{transform-origin:330px 152px;transform:rotate(30deg);animation:nd 8s ease-in-out infinite}@keyframes nd{0%,100%{transform:rotate(-70deg)}30%{transform:rotate(62deg)}70%,88%{transform:rotate(-40deg)}}""", leaves=False)
+
+    # 8.4: connected glass tubes; their uneven levels settle at the average
+    levels = [58, -34, 26, -62, 12]
+    tubes = "".join(f'<clipPath id="tb{i}"><rect x="{66+i*62}" y="78" width="40" height="164" rx="8"/></clipPath><rect x="{66+i*62}" y="78" width="40" height="164" rx="8" fill="{CREAM}"/>'
+                    f'<g clip-path="url(#tb{i})"><rect class="t{i}" x="{66+i*62}" y="160" width="40" height="200" fill="url(#{"gRose" if i % 2 else "gOrange"})"/></g><path d="M{76+i*62} 92V222" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>' for i in range(5))
+    scene("lesson-8-4", f"""<rect x="46" y="234" width="328" height="32" rx="12" fill="url(#gGold)"/>{tubes}<path d="M56 78H116M118 78H178M180 78H240M242 78H302M304 78H364" stroke="{DEEP}" stroke-width="8" stroke-linecap="round"/>
+<path class="av" d="M44 160H376" stroke="{GOLD_L}" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/><path d="M394 160L380 151V169Z" fill="{GOLD_L}"/>""",
+          "".join(f".t{i}{{animation:t{i} 7s ease-in-out infinite}}@keyframes t{i}{{0%,14%,100%{{transform:translateY({v}px)}}38%{{transform:translateY({-v*.25:.0f}px)}}50%,84%{{transform:none}}}}" for i, v in enumerate(levels))
+          + ".av{animation:av 7s ease-in-out infinite}@keyframes av{0%,30%,100%{opacity:.25}52%,84%{opacity:1}}", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -649,6 +698,10 @@ ICONS = {
     "gradient": "M3 19C9 19 15 14 16 4M8 21C14 20.500 20 16 21 9M7 12L4 5M4 5l-.5 4M4 5l3.800 1.500",
     "peak": "M3 18C7 18 6 6 10 6S13 17 17 17S20 12 21 9M7 3.500h6M14 20h6",
     "saddle": "M3 6Q12 19 21 6M3 6v9Q12 23 21 15V6M12 10.500a1.800 1.800 0 1 0 0-3.600a1.800 1.800 0 0 0 0 3.600",
+    "bars": "M3 20.500h18M4.500 20.500v-5h4v5M8.500 20.500v-9h4v9M12.500 20.500V7.500h4v13M16.500 20.500V4.500h3.500v16",
+    "integral": "M15.500 4.500C13 2.500 11.500 4 11.500 8v8c0 4-1.500 5.500-4 3.500M16 9.500h4M18 7.500v4M3.500 14.500h4",
+    "accumulate": "M4 10v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-8M4 15.500q2-1.500 4 0t4 0t4 0t4 0M12 3v8M9 8.500l3 3l3-3",
+    "between": "M3 18C8 18 9 11 21 12M3 13C7 5 13 4 21 5M7 16.500V8M12 13V5M17 11.800V4.800",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

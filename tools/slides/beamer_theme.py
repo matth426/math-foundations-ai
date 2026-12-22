@@ -429,7 +429,7 @@ class Deck:
             size = it[3] if len(it) > 3 else 28
             grid = "matrix" in it[1] or "aligned" in it[1]
             tall = 1.3 * (it[1].count(r"\\") // max(1, it[1].count(r"\begin")) - 1) if grid else 0  # rows after 2
-            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or grid or "sum" in it[1] else 1.3)
+            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or grid or "sum" in it[1] or "\\int" in it[1] else 1.3)
             self.equations.append(add_equation(s, it[1], it[2], x, y, w, int(h), size=size))
             return y + int(h)
         if kind == "block":
@@ -471,7 +471,7 @@ class Deck:
         head_h = Inches(0.5)
         body_lines = sum(est_lines(l, w - Inches(0.5), size) for l in lines if isinstance(l, str))
         eq_h = lambda l: int(Pt(28) * (3.6 if "matrix" in l[1] and l[1].count(r"\\") > l[1].count(r"\begin") else  # 3 rows
-                                       2.4 if "sum_" in l[1] or "matrix" in l[1] or "frac" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
+                                       2.4 if "sum_" in l[1] or "matrix" in l[1] or "frac" in l[1] or "\\int" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
         eq_extra = sum(eq_h(l) for l in lines if not isinstance(l, str))
         body_h = int(body_lines * Pt(size) * 1.35 + body_lines * Inches(0.05) + eq_extra) + Inches(0.25)
         _rect(s, x, y, w, head_h + body_h, bfill, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)

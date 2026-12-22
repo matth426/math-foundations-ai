@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.4: Using integrals · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 8.4: Using integrals. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-08.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 8 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 8 pages">
+  <ol>
+    <li><a href="index.html">Week 8 overview</a></li>
+    <li><a href="lesson-8-1.html">8.1 Area under a curve</a></li>
+    <li><a href="lesson-8-2.html">8.2 The definite integral</a></li>
+    <li><a href="lesson-8-3.html">8.3 The fundamental theorem</a></li>
+    <li><a href="lesson-8-4.html" aria-current="page">8.4 Using integrals</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 8 · Lesson 8.4</span>
+    <h1>Using integrals</h1>
+    <p class="lead">Turn a rate into a total change, measure the area between two curves, and find the average of infinitely many values.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-8-4.svg"><img class="art" src="../../assets/img/lesson-8-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Use definite integrals to find a net change, the area between two curves, and the average value of a function.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week08-lesson8-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 8.4 video: Using integrals">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>From a rate to a total change</h3>
+<p>The fundamental theorem says <span data-tex="\int_a^b f(x)\,dx = F(b) - F(a)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>. Read it once more with <span data-tex="f = F&#x27;">f = F&#x27;</span>. On the left is a rate of change, and on the right is the change itself.</p>
+<div class="block">
+<div class="block-title">Theorem: net change</div>
+<div class="block-body">
+<p>If <span data-tex="F&#x27;">F&#x27;</span> is continuous, the integral of a rate of change is the <b>net change</b>:</p>
+<div class="math-display" data-tex-display="\int_a^b F&#x27;(x)\,dx = F(b) - F(a)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>So the final value is the starting value plus the integral of the rate: <span data-tex="F(b) = F(a) + \int_a^b F&#x27;(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>F</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a water tank</div>
+<div class="block-body">
+<p>A tank holds 10 liters. Water flows at the rate <span data-tex="r(t) = 12 - 2t">r(t) = 12 − 2t</span> liters per minute for 8 minutes. After 6 minutes the rate is negative: water flows out. How much is in the tank at the end?</p>
+<div class="math-display" data-tex-display="\int_0^8 (12 - 2t)\,dt = \left[ 12t - t^2 \right]_0^8 = 96 - 64 = 32"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>8</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>12</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mn>12</mn><mi>t</mi><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>8</mn></msubsup><mo>=</mo><mn>96</mn><mo>−</mo><mn>64</mn><mo>=</mo><mn>32</mn></mrow></semantics></math></div>
+<p>The tank ends with <span data-tex="10 + 32 = 42">10 + 32 = 42</span> liters. (In the first 6 minutes 36 liters flow in, and then 4 flow out again.)</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: where you end up and how far you went</div>
+<div class="block-body">
+<p>A robot moves along a line with the velocity <span data-tex="v(t) = t^2 - 4t + 3">v(t) = t² − 4t + 3</span> meters per second for 3 seconds. An antiderivative is <span data-tex="s(t) = \frac{t^3}{3} - 2t^2 + 3t">s(t) = t³/3 − 2t² + 3t</span>.</p>
+<p><b>Change of position:</b> <span data-tex="s(3) - s(0) = 9 - 18 + 9 = 0">s(3) − s(0) = 9 − 18 + 9 = 0</span>. The robot is back where it started.</p>
+<p><b>Distance traveled:</b> the velocity <span data-tex="v(t) = (t - 1)(t - 3)">v(t) = (t − 1)(t − 3)</span> is positive before <span data-tex="t = 1">t = 1</span> and negative from 1 to 3. The robot moves forward by <span data-tex="s(1) - s(0) = \frac{4}{3}">s(1) − s(0) = 4/3</span> and then back by the same amount. The distance is <span data-tex="\frac{4}{3} + \frac{4}{3} = \frac{8}{3} \approx 2.67">4/3 + 4/3 = 8/3 ≈ 2.67</span> meters.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Net change or total?</div>
+<div class="block-body">
+<p>The integral of a rate gives the <b>net</b> change: what goes out is subtracted from what comes in. For the total movement, integrate the absolute value of the rate, so split where the rate changes its sign.</p>
+</div>
+</div>
+
+<h3>The area between two curves</h3>
+<p>Slice the region between two graphs into thin vertical strips. Each strip reaches from the lower curve to the upper one, so its height is the <b>difference</b> of the two functions.</p>
+<div class="block">
+<div class="block-title">Theorem: the area between two curves</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> and <span data-tex="g">g</span> are continuous and <span data-tex="f(x) \ge g(x)">f(x) ≥ g(x)</span> from <span data-tex="a">a</span> to <span data-tex="b">b</span>, the area between their graphs is</p>
+<div class="math-display" data-tex-display="A = \int_a^b \big(f(x) - g(x)\big)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p><b>Why:</b> a strip has the area <span data-tex="\big(f(x_i) - g(x_i)\big)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span>. Add the strips and take the limit. This also works below the axis, because only the difference counts.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a line and a parabola</div>
+<div class="block-body">
+<p>Find the area between <span data-tex="f(x) = x + 2">f(x) = x + 2</span> and <span data-tex="g(x) = x^2">g(x) = x²</span>.</p>
+<p><b>Where do they meet?</b> <span data-tex="x^2 = x + 2">x² = x + 2</span> means <span data-tex="(x - 2)(x + 1) = 0">(x − 2)(x + 1) = 0</span>, so <span data-tex="x = -1">x = −1</span> and <span data-tex="x = 2">x = 2</span>.</p>
+<p><b>Which one is on top?</b> At <span data-tex="x = 0">x = 0</span> the line has the value 2 and the parabola 0. The line is on top.</p>
+<div class="math-display" data-tex-display="A = \int_{-1}^{2} (x + 2 - x^2)\,dx = \left[ \frac{x^2}{2} + 2x - \frac{x^3}{3} \right]_{-1}^{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="= \left( 2 + 4 - \frac{8}{3} \right) - \left( \frac{1}{2} - 2 + \frac{1}{3} \right) = \frac{10}{3} + \frac{7}{6} = 4.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>−</mo><mfrac><mn>8</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>10</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>7</mn><mn>6</mn></mfrac><mo>=</mo><mn>4.5</mn></mrow></semantics></math></div>
+</div>
+</div>
+<figure class="ix" data-fig="between">
+<div class="ix-static"><svg viewBox="0 0 430 326" style="display:block;margin:auto;max-width:494.49999999999994px" role="img" aria-label="The line y = x + 2 above the parabola y = x squared. They meet at (-1, 1) and (2, 4). A vertical strip reaches from the parabola to the line."><rect x="1" y="1" width="428" height="324" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-between"><rect x="2" y="2" width="426" height="322" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-between)"><g><path d="M25.2 10V316M101.1 10V316M177.0 10V316M253.0 10V316M328.9 10V316M404.8 10V316M10 273.6H420M10 226.6H420M10 179.5H420M10 132.4H420M10 85.3H420M10 38.3H420" stroke="#F1E8DA"></path><path d="M10 273.6H420M177.0 10V316" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="25.2" y="288.6" text-anchor="middle">−2</text><text x="101.1" y="288.6" text-anchor="middle">−1</text><text x="253.0" y="288.6" text-anchor="middle">1</text><text x="328.9" y="288.6" text-anchor="middle">2</text><text x="404.8" y="288.6" text-anchor="middle">3</text><text x="171.0" y="230.6" text-anchor="end">1</text><text x="171.0" y="183.5" text-anchor="end">2</text><text x="171.0" y="136.4" text-anchor="end">3</text><text x="171.0" y="89.3" text-anchor="end">4</text><text x="171.0" y="42.3" text-anchor="end">5</text></g></g><g class="ix-live"><path d="M101.1 226.6L104.9 224.2L108.7 221.9L112.5 219.5L116.3 217.1L120.1 214.8L123.9 212.4L127.7 210.1L131.5 207.7L135.3 205.4L139.1 203.0L142.9 200.7L146.7 198.3L150.5 196.0L154.3 193.6L158.1 191.3L161.9 188.9L165.6 186.5L169.4 184.2L173.2 181.8L177.0 179.5L180.8 177.1L184.6 174.8L188.4 172.4L192.2 170.1L196.0 167.7L199.8 165.4L203.6 163.0L207.4 160.7L211.2 158.3L215.0 155.9L218.8 153.6L222.6 151.2L226.4 148.9L230.2 146.5L234.0 144.2L237.8 141.8L241.6 139.5L245.4 137.1L249.2 134.8L253.0 132.4L256.8 130.1L260.6 127.7L264.4 125.3L268.1 123.0L271.9 120.6L275.7 118.3L279.5 115.9L283.3 113.6L287.1 111.2L290.9 108.9L294.7 106.5L298.5 104.2L302.3 101.8L306.1 99.5L309.9 97.1L313.7 94.8L317.5 92.4L321.3 90.0L325.1 87.7L328.9 85.3L328.9 85.3L325.1 94.6L321.3 103.7L317.5 112.5L313.7 121.1L309.9 129.5L306.1 137.6L302.3 145.5L298.5 153.1L294.7 160.5L290.9 167.7L287.1 174.7L283.3 181.4L279.5 187.8L275.7 194.1L271.9 200.1L268.1 205.8L264.4 211.4L260.6 216.7L256.8 221.7L253.0 226.6L249.2 231.1L245.4 235.5L241.6 239.6L237.8 243.5L234.0 247.2L230.2 250.6L226.4 253.7L222.6 256.7L218.8 259.4L215.0 261.9L211.2 264.1L207.4 266.1L203.6 267.9L199.8 269.4L196.0 270.7L192.2 271.8L188.4 272.6L184.6 273.2L180.8 273.5L177.0 273.6L173.2 273.5L169.4 273.2L165.6 272.6L161.9 271.8L158.1 270.7L154.3 269.4L150.5 267.9L146.7 266.1L142.9 264.1L139.1 261.9L135.3 259.4L131.5 256.7L127.7 253.7L123.9 250.6L120.1 247.2L116.3 243.5L112.5 239.6L108.7 235.5L104.9 231.1L101.1 226.6Z" fill="#C9A227" fill-opacity="0.12" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round" opacity="0.800"></path><path d="M101.1 226.6L104.9 224.2L108.7 221.9L112.5 219.5L116.3 217.1L120.1 214.8L123.9 212.4L127.7 210.1L131.5 207.7L135.3 205.4L139.1 203.0L142.9 200.7L146.7 198.3L150.5 196.0L154.3 193.6L158.1 191.3L161.9 188.9L165.6 186.5L169.4 184.2L173.2 181.8L177.0 179.5L180.8 177.1L184.6 174.8L188.4 172.4L192.2 170.1L196.0 167.7L199.8 165.4L203.6 163.0L207.4 160.7L211.2 158.3L215.0 155.9L218.8 153.6L222.6 151.2L226.4 148.9L230.2 146.5L234.0 144.2L237.8 141.8L241.6 139.5L245.4 137.1L249.2 134.8L253.0 132.4L256.8 130.1L260.6 127.7L264.4 125.3L268.1 123.0L271.9 120.6L275.7 118.3L279.5 115.9L283.3 113.6L287.1 111.2L290.9 108.9L294.7 106.5L298.5 104.2L302.3 101.8L306.1 99.5L309.9 97.1L313.7 94.8L317.5 92.4L321.3 90.0L325.1 87.7L328.9 85.3L328.9 85.3L325.1 94.6L321.3 103.7L317.5 112.5L313.7 121.1L309.9 129.5L306.1 137.6L302.3 145.5L298.5 153.1L294.7 160.5L290.9 167.7L287.1 174.7L283.3 181.4L279.5 187.8L275.7 194.1L271.9 200.1L268.1 205.8L264.4 211.4L260.6 216.7L256.8 221.7L253.0 226.6L249.2 231.1L245.4 235.5L241.6 239.6L237.8 243.5L234.0 247.2L230.2 250.6L226.4 253.7L222.6 256.7L218.8 259.4L215.0 261.9L211.2 264.1L207.4 266.1L203.6 267.9L199.8 269.4L196.0 270.7L192.2 271.8L188.4 272.6L184.6 273.2L180.8 273.5L177.0 273.6L173.2 273.5L169.4 273.2L165.6 272.6L161.9 271.8L158.1 270.7L154.3 269.4L150.5 267.9L146.7 266.1L142.9 264.1L139.1 261.9L135.3 259.4L131.5 256.7L127.7 253.7L123.9 250.6L120.1 247.2L116.3 243.5L112.5 239.6L108.7 235.5L104.9 231.1L101.1 226.6Z" fill="#C9A227" fill-opacity="0.4" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M10.0 45.8L12.5 52.5L14.9 59.1L17.4 65.5L19.9 71.9L22.3 78.2L24.8 84.4L27.3 90.5L29.7 96.5L32.2 102.4L34.7 108.1L37.1 113.8L39.6 119.4L42.1 124.9L44.5 130.3L47.0 135.6L49.5 140.8L51.9 145.9L54.4 150.9L56.9 155.7L59.4 160.5L61.8 165.2L64.3 169.8L66.8 174.3L69.2 178.7L71.7 183.0L74.2 187.2L76.6 191.3L79.1 195.3L81.6 199.2L84.0 203.0L86.5 206.7L89.0 210.3L91.4 213.8L93.9 217.2L96.4 220.5L98.8 223.7L101.3 226.8L103.8 229.8L106.2 232.7L108.7 235.5L111.2 238.2L113.6 240.8L116.1 243.3L118.6 245.7L121.0 248.0L123.5 250.2L126.0 252.3L128.4 254.4L130.9 256.3L133.4 258.1L135.8 259.8L138.3 261.4L140.8 262.9L143.3 264.3L145.7 265.6L148.2 266.8L150.7 267.9L153.1 269.0L155.6 269.9L158.1 270.7L160.5 271.4L163.0 272.0L165.5 272.5L167.9 273.0L170.4 273.3L172.9 273.5L175.3 273.6L177.8 273.6L180.3 273.5L182.7 273.4L185.2 273.1L187.7 272.7L190.1 272.2L192.6 271.7L195.1 271.0L197.5 270.2L200.0 269.3L202.5 268.4L204.9 267.3L207.4 266.1L209.9 264.8L212.3 263.5L214.8 262.0L217.3 260.4L219.7 258.7L222.2 257.0L224.7 255.1L227.1 253.1L229.6 251.1L232.1 248.9L234.6 246.6L237.0 244.3L239.5 241.8L242.0 239.2L244.4 236.6L246.9 233.8L249.4 230.9L251.8 228.0L254.3 224.9L256.8 221.7L259.2 218.5L261.7 215.1L264.2 211.6L266.6 208.1L269.1 204.4L271.6 200.7L274.0 196.8L276.5 192.8L279.0 188.8L281.4 184.6L283.9 180.4L286.4 176.0L288.8 171.6L291.3 167.0L293.8 162.4L296.2 157.6L298.7 152.7L301.2 147.8L303.6 142.7L306.1 137.6L308.6 132.3L311.0 127.0L313.5 121.5L316.0 116.0L318.4 110.3L320.9 104.6L323.4 98.7L325.9 92.8L328.3 86.7L330.8 80.6L333.3 74.4L335.7 68.0L338.2 61.6L340.7 55.0L343.1 48.4L345.6 41.6L348.1 34.8L350.5 27.8L353.0 20.8L355.5 13.7" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.0 283.0L420.0 28.8" stroke="#B4531C" stroke-width="3" stroke-linecap="round"></path><path d="M324.3 85.3L324.3 85.3L333.4 85.3L333.4 85.3Z" fill="#2B2B2B" fill-opacity="0.55" stroke="#2B2B2B" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="101.1" cy="226.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="328.9" cy="85.3" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="89.1" y="132.7" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x²</text><text x="385.8" y="96.3" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x + 2</text></g></g></svg></div>
+<figcaption>The region between <span data-tex="y = x + 2">y = x + 2</span> and <span data-tex="y = x^2">y = x²</span>. The height of each strip is the upper value minus the lower value. The whole area is 4.5.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: the curves trade places</div>
+<div class="block-body">
+<p>Find the area between <span data-tex="y = x">y = x</span> and <span data-tex="y = x^2">y = x²</span> from 0 to 2. They cross at <span data-tex="x = 1">x = 1</span>. Before that the line is on top, and after it the parabola.</p>
+<div class="math-display" data-tex-display="\int_0^1 (x - x^2)\,dx + \int_1^2 (x^2 - x)\,dx = \frac{1}{6} + \frac{5}{6} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>=</mo><mn>1</mn></mrow></semantics></math></div>
+<p>Without the split, the integral of <span data-tex="x^2 - x">x² − x</span> from 0 to 2 is <span data-tex="\frac{8}{3} - 2 = \frac{2}{3}">8/3 − 2 = 2/3</span>. That is not the area, because a part was subtracted.</p>
+</div>
+</div>
+
+<h3>The average of a function</h3>
+<p>The average of five numbers is their sum divided by 5. A temperature that changes all day has infinitely many values. Then the sum becomes an integral, and the number of values becomes the length of the interval.</p>
+<div class="block">
+<div class="block-title">The average value</div>
+<div class="block-body">
+<p>The <b>average value</b> of a continuous function <span data-tex="f">f</span> from <span data-tex="a">a</span> to <span data-tex="b">b</span> is</p>
+<div class="math-display" data-tex-display="\bar{f} = \frac{1}{b - a} \int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>f</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p>It is the height of the rectangle on the same interval with the same area as the region under the graph (for a positive <span data-tex="f">f</span>).</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: average temperature</div>
+<div class="block-body">
+<p>In the first 6 hours after sunrise, the temperature is <span data-tex="T(t) = 24 + 3t - 0.5t^2">T(t) = 24 + 3t − 0.5t²</span> degrees. The average is</p>
+<div class="math-display" data-tex-display="\bar{T} = \frac{1}{6} \int_0^6 (24 + 3t - 0.5t^2)\,dt = \frac{1}{6}\left[ 24t + 1.5t^2 - \frac{t^3}{6} \right]_0^6 = \frac{144 + 54 - 36}{6} = 27"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>T</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>24</mn><mo>+</mo><mn>3</mn><mi>t</mi><mo>−</mo><mn>0.5</mn><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mn>24</mn><mi>t</mi><mo>+</mo><mn>1.5</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mfrac><msup><mi>t</mi><mn>3</mn></msup><mn>6</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>6</mn></msubsup><mo>=</mo><mfrac><mrow><mn>144</mn><mo>+</mo><mn>54</mn><mo>−</mo><mn>36</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mn>27</mn></mrow></semantics></math></div>
+<p>The average is 27 degrees. The average of the first and the last value would be only 24, because both ends are cool and the middle is warm.</p>
+</div>
+</div>
+<figure class="ix" data-fig="average">
+<div class="ix-static"><svg viewBox="0 0 420 334" style="display:block;margin:auto;max-width:482.99999999999994px" role="img" aria-label="The parabola y = x squared from 0 to 3 and a level line at height h. The part of the region above the line and the gap below the line are shaded."><rect x="1" y="1" width="418" height="332" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-average"><rect x="2" y="2" width="416" height="330" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-average)"><g><path d="M57.6 10V324M152.9 10V324M248.1 10V324M343.3 10V324M10 321.1H410M10 292.6H410M10 264.0H410M10 235.4H410M10 206.9H410M10 178.3H410M10 149.7H410M10 121.1H410M10 92.6H410M10 64.0H410M10 35.4H410" stroke="#F1E8DA"></path><path d="M10 292.6H410M57.6 10V324" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="152.9" y="307.6" text-anchor="middle">1</text><text x="248.1" y="307.6" text-anchor="middle">2</text><text x="343.3" y="307.6" text-anchor="middle">3</text><text x="51.6" y="210.9" text-anchor="end">3</text><text x="51.6" y="125.1" text-anchor="end">6</text><text x="51.6" y="39.4" text-anchor="end">9</text></g></g><g class="ix-live"><path d="M57.6 292.6L57.6 206.9L343.3 206.9L343.3 292.6Z" fill="#C9A227" fill-opacity="0.14" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M57.6 206.9L60.4 206.9L63.1 206.9L65.9 206.9L68.6 206.9L71.4 206.9L74.1 206.9L76.9 206.9L79.6 206.9L82.4 206.9L85.1 206.9L87.9 206.9L90.6 206.9L93.4 206.9L96.1 206.9L98.9 206.9L101.6 206.9L104.4 206.9L107.1 206.9L109.9 206.9L112.6 206.9L115.4 206.9L118.1 206.9L120.9 206.9L123.6 206.9L126.4 206.9L129.1 206.9L131.8 206.9L134.6 206.9L137.3 206.9L140.1 206.9L142.8 206.9L145.6 206.9L148.3 206.9L151.1 206.9L153.8 206.9L156.6 206.9L159.3 206.9L162.1 206.9L164.8 206.9L167.6 206.9L170.3 206.9L173.1 206.9L175.8 206.9L178.6 206.9L181.3 206.9L184.1 206.9L186.8 206.9L189.6 206.9L192.3 206.9L195.1 206.9L197.8 206.9L200.6 206.9L203.3 206.9L206.1 206.9L208.8 206.9L211.6 206.9L214.3 206.9L217.1 206.9L219.8 206.9L222.6 206.9L222.6 206.9L219.8 209.7L217.1 212.5L214.3 215.2L211.6 217.9L208.8 220.5L206.1 223.1L203.3 225.7L200.6 228.2L197.8 230.6L195.1 233.0L192.3 235.4L189.6 237.7L186.8 240.0L184.1 242.2L181.3 244.4L178.6 246.5L175.8 248.5L173.1 250.6L170.3 252.5L167.6 254.5L164.8 256.4L162.1 258.2L159.3 260.0L156.6 261.7L153.8 263.4L151.1 265.0L148.3 266.6L145.6 268.2L142.8 269.7L140.1 271.1L137.3 272.5L134.6 273.9L131.8 275.2L129.1 276.5L126.4 277.7L123.6 278.9L120.9 280.0L118.1 281.0L115.4 282.1L112.6 283.0L109.9 284.0L107.1 284.9L104.4 285.7L101.6 286.5L98.9 287.2L96.1 287.9L93.4 288.5L90.6 289.1L87.9 289.7L85.1 290.2L82.4 290.6L79.6 291.0L76.9 291.4L74.1 291.7L71.4 292.0L68.6 292.2L65.9 292.4L63.1 292.5L60.4 292.5L57.6 292.6Z" fill="#2E6B3A" fill-opacity="0.28" stroke="#2E6B3A" stroke-width="1.6" stroke-linejoin="round"></path><path d="M222.6 206.9L224.6 204.8L226.6 202.6L228.6 200.5L230.6 198.3L232.6 196.1L234.7 193.8L236.7 191.6L238.7 189.3L240.7 187.0L242.7 184.7L244.7 182.3L246.7 179.9L248.7 177.5L250.8 175.1L252.8 172.6L254.8 170.1L256.8 167.6L258.8 165.1L260.8 162.5L262.8 159.9L264.8 157.3L266.9 154.7L268.9 152.0L270.9 149.3L272.9 146.6L274.9 143.9L276.9 141.1L278.9 138.3L280.9 135.5L283.0 132.6L285.0 129.8L287.0 126.9L289.0 123.9L291.0 121.0L293.0 118.0L295.0 115.0L297.0 112.0L299.1 109.0L301.1 105.9L303.1 102.8L305.1 99.7L307.1 96.5L309.1 93.3L311.1 90.1L313.1 86.9L315.2 83.6L317.2 80.4L319.2 77.1L321.2 73.7L323.2 70.4L325.2 67.0L327.2 63.6L329.2 60.2L331.3 56.7L333.3 53.2L335.3 49.7L337.3 46.2L339.3 42.6L341.3 39.0L343.3 35.4L343.3 206.9L341.3 206.9L339.3 206.9L337.3 206.9L335.3 206.9L333.3 206.9L331.3 206.9L329.2 206.9L327.2 206.9L325.2 206.9L323.2 206.9L321.2 206.9L319.2 206.9L317.2 206.9L315.2 206.9L313.1 206.9L311.1 206.9L309.1 206.9L307.1 206.9L305.1 206.9L303.1 206.9L301.1 206.9L299.1 206.9L297.0 206.9L295.0 206.9L293.0 206.9L291.0 206.9L289.0 206.9L287.0 206.9L285.0 206.9L283.0 206.9L280.9 206.9L278.9 206.9L276.9 206.9L274.9 206.9L272.9 206.9L270.9 206.9L268.9 206.9L266.9 206.9L264.8 206.9L262.8 206.9L260.8 206.9L258.8 206.9L256.8 206.9L254.8 206.9L252.8 206.9L250.8 206.9L248.7 206.9L246.7 206.9L244.7 206.9L242.7 206.9L240.7 206.9L238.7 206.9L236.7 206.9L234.7 206.9L232.6 206.9L230.6 206.9L228.6 206.9L226.6 206.9L224.6 206.9L222.6 206.9Z" fill="#B4531C" fill-opacity="0.32" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M57.6 292.6L59.7 292.6L61.7 292.5L63.7 292.5L65.8 292.4L67.8 292.2L69.9 292.1L71.9 291.9L73.9 291.7L76.0 291.5L78.0 291.3L80.1 291.0L82.1 290.7L84.1 290.4L86.2 290.0L88.2 289.6L90.3 289.2L92.3 288.8L94.4 288.3L96.4 287.8L98.4 287.3L100.5 286.8L102.5 286.2L104.6 285.6L106.6 285.0L108.6 284.4L110.7 283.7L112.7 283.0L114.8 282.3L116.8 281.5L118.8 280.8L120.9 280.0L122.9 279.1L125.0 278.3L127.0 277.4L129.0 276.5L131.1 275.6L133.1 274.6L135.2 273.6L137.2 272.6L139.3 271.6L141.3 270.5L143.3 269.4L145.4 268.3L147.4 267.2L149.5 266.0L151.5 264.8L153.5 263.6L155.6 262.3L157.6 261.1L159.7 259.8L161.7 258.4L163.7 257.1L165.8 255.7L167.8 254.3L169.9 252.9L171.9 251.4L173.9 249.9L176.0 248.4L178.0 246.9L180.1 245.3L182.1 243.8L184.1 242.1L186.2 240.5L188.2 238.8L190.3 237.1L192.3 235.4L194.4 233.7L196.4 231.9L198.4 230.1L200.5 228.3L202.5 226.4L204.6 224.6L206.6 222.7L208.6 220.7L210.7 218.8L212.7 216.8L214.8 214.8L216.8 212.8L218.8 210.7L220.9 208.6L222.9 206.5L225.0 204.4L227.0 202.2L229.0 200.0L231.1 197.8L233.1 195.5L235.2 193.3L237.2 191.0L239.3 188.7L241.3 186.3L243.3 183.9L245.4 181.5L247.4 179.1L249.5 176.6L251.5 174.2L253.5 171.7L255.6 169.1L257.6 166.6L259.7 164.0L261.7 161.4L263.7 158.7L265.8 156.1L267.8 153.4L269.9 150.7L271.9 147.9L273.9 145.2L276.0 142.4L278.0 139.5L280.1 136.7L282.1 133.8L284.1 130.9L286.2 128.0L288.2 125.0L290.3 122.1L292.3 119.1L294.4 116.0L296.4 113.0L298.4 109.9L300.5 106.8L302.5 103.7L304.6 100.5L306.6 97.3L308.6 94.1L310.7 90.8L312.7 87.6L314.8 84.3L316.8 81.0L318.8 77.6L320.9 74.2L322.9 70.9L325.0 67.4L327.0 64.0L329.0 60.5L331.1 57.0L333.1 53.5L335.2 49.9L337.2 46.3L339.3 42.7L341.3 39.1L343.3 35.4" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M57.6 206.9L343.3 206.9" stroke="#2B2B2B" stroke-width="2.6" stroke-linecap="round"></path><path d="M222.6 292.6L222.6 206.9" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><circle cx="222.6" cy="206.9" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The average value of <span data-tex="f(x) = x^2">f(x) = x²</span> from 0 to 3. At the height 3, the part of the curve above the line is exactly as large as the gap below it.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: the mean value theorem for integrals</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous from <span data-tex="a">a</span> to <span data-tex="b">b</span>, there is a point <span data-tex="c">c</span> in the interval where <span data-tex="f">f</span> <b>reaches its average</b>:</p>
+<div class="math-display" data-tex-display="f(c) = \frac{1}{b - a} \int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p><b>Why:</b> by the last theorem of Lesson 8.2, the average is between the smallest and the largest value of <span data-tex="f">f</span>. A continuous function goes from one to the other without a jump, so it takes every value between them.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: where is the average reached?</div>
+<div class="block-body">
+<p>For <span data-tex="f(x) = x^2">f(x) = x²</span> from 0 to 3 the average value is <span data-tex="\frac{1}{3} \cdot 9 = 3">1/3 · 9 = 3</span>. The function reaches it where <span data-tex="c^2 = 3">c² = 3</span>, so at <span data-tex="c = \sqrt{3} \approx 1.73">c = √3 ≈ 1.73</span>. That is not the middle of the interval.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the average error of a model</div>
+<div class="block-body">
+<p>The right answer for an input <span data-tex="x">x</span> is <span data-tex="x^2">x²</span>, and a model answers <span data-tex="2x">2x</span>. All inputs from 0 to 2 are equally likely. What is its average squared error?</p>
+<div class="math-display" data-tex-display="(2x - x^2)^2 = 4x^2 - 4x^3 + x^4">(2x − x²)² = 4x² − 4x³ + x⁴</div>
+<div class="math-display" data-tex-display="\frac{1}{2} \int_0^2 (4x^2 - 4x^3 + x^4)\,dx = \frac{1}{2}\left[ \frac{4x^3}{3} - x^4 + \frac{x^5}{5} \right]_0^2 = \frac{1}{2} \cdot \frac{16}{15} = \frac{8}{15} \approx 0.53"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><msup><mi>x</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup></mrow><mn>3</mn></mfrac><mo>−</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mfrac><msup><mi>x</mi><mn>5</mn></msup><mn>5</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>16</mn><mn>15</mn></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>15</mn></mfrac><mo>≈</mo><mn>0.53</mn></mrow></semantics></math></div>
+<p>The model is exact at 0 and 2, and its error is largest in the middle.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Shares are areas</div>
+<div class="block-body">
+<p>How long do people wait for an answer from a chatbot? Suppose the waiting times follow the curve <span data-tex="f(x) = e^{-x}">f(x) = e⁻ˣ</span>, with <span data-tex="x \ge 0">x ≥ 0</span> in seconds. The curve is high where many answers arrive. The <b>area</b> under it between two times is the share of answers that arrive between them:</p>
+<div class="math-display" data-tex-display="\int_0^1 e^{-x}\,dx = \left[ -e^{-x} \right]_0^1 = 1 - e^{-1} \approx 0.632"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>1</mn></msubsup><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.632</mn></mrow></semantics></math></div>
+<p>So about 63% of the answers arrive within 1 second. Between 1 and 2 seconds it is <span data-tex="e^{-1} - e^{-2} \approx 0.233">e⁻¹ − e⁻² ≈ 0.233</span>, or 23%. From 0 to <span data-tex="b">b</span> the share is <span data-tex="1 - e^{-b}">1 − e⁻b</span>. It gets as close to 1 as you like when <span data-tex="b">b</span> grows, because all the shares together make 100%.</p>
+<p>This idea is the bridge to the next topic. In Weeks 10 and 11, the probability of a continuous random variable is the area under a curve.</p>
+</div>
+</div>
+<figure class="ix" data-fig="share">
+<div class="ix-static"><svg viewBox="0 0 440 274" style="display:block;margin:auto;max-width:505.99999999999994px" role="img" aria-label="The falling curve y = e to the minus x for x from 0 to 5. The area under it from a to b is shaded."><rect x="1" y="1" width="438" height="272" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-share"><rect x="2" y="2" width="436" height="270" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-share)"><g><path d="M39.0 10V264M111.4 10V264M183.8 10V264M256.2 10V264M328.6 10V264M401.0 10V264M10 226.3H430M10 38.1H430" stroke="#F1E8DA"></path><path d="M10 226.3H430M39.0 10V264" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="111.4" y="241.3" text-anchor="middle">1</text><text x="183.8" y="241.3" text-anchor="middle">2</text><text x="256.2" y="241.3" text-anchor="middle">3</text><text x="328.6" y="241.3" text-anchor="middle">4</text><text x="401.0" y="241.3" text-anchor="middle">5</text><text x="33.0" y="42.1" text-anchor="end">1</text></g></g><g class="ix-live"><path d="M39.0 38.1L41.4 44.2L43.8 50.2L46.2 56.0L48.6 61.6L51.0 67.0L53.4 72.2L55.9 77.3L58.3 82.1L60.7 86.9L63.1 91.4L65.5 95.9L67.9 100.1L70.3 104.3L72.8 108.3L75.2 112.1L77.6 115.9L80.0 119.5L82.4 123.0L84.8 126.4L87.2 129.7L89.7 132.8L92.1 135.9L94.5 138.9L96.9 141.7L99.3 144.5L101.7 147.2L104.1 149.8L106.6 152.3L109.0 154.7L111.4 157.1L113.8 159.4L116.2 161.5L118.6 163.7L121.0 165.7L123.4 167.7L125.9 169.6L128.3 171.5L130.7 173.3L133.1 175.0L135.5 176.7L137.9 178.3L140.3 179.9L142.8 181.4L145.2 182.9L147.6 184.3L150.0 185.7L152.4 187.0L154.8 188.3L157.2 189.6L159.7 190.8L162.1 191.9L164.5 193.1L166.9 194.2L169.3 195.2L171.7 196.2L174.1 197.2L176.6 198.2L179.0 199.1L181.4 200.0L183.8 200.9L183.8 226.3L181.4 226.3L179.0 226.3L176.6 226.3L174.1 226.3L171.7 226.3L169.3 226.3L166.9 226.3L164.5 226.3L162.1 226.3L159.7 226.3L157.2 226.3L154.8 226.3L152.4 226.3L150.0 226.3L147.6 226.3L145.2 226.3L142.8 226.3L140.3 226.3L137.9 226.3L135.5 226.3L133.1 226.3L130.7 226.3L128.3 226.3L125.9 226.3L123.4 226.3L121.0 226.3L118.6 226.3L116.2 226.3L113.8 226.3L111.4 226.3L109.0 226.3L106.6 226.3L104.1 226.3L101.7 226.3L99.3 226.3L96.9 226.3L94.5 226.3L92.1 226.3L89.7 226.3L87.2 226.3L84.8 226.3L82.4 226.3L80.0 226.3L77.6 226.3L75.2 226.3L72.8 226.3L70.3 226.3L67.9 226.3L65.5 226.3L63.1 226.3L60.7 226.3L58.3 226.3L55.9 226.3L53.4 226.3L51.0 226.3L48.6 226.3L46.2 226.3L43.8 226.3L41.4 226.3L39.0 226.3Z" fill="#C9A227" fill-opacity="0.42" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M39.0 38.1L41.7 45.1L44.4 51.8L47.2 58.3L49.9 64.5L52.7 70.5L55.4 76.3L58.2 81.9L60.9 87.3L63.6 92.4L66.4 97.4L69.1 102.2L71.9 106.8L74.6 111.2L77.3 115.5L80.1 119.6L82.8 123.6L85.6 127.4L88.3 131.1L91.1 134.6L93.8 138.0L96.5 141.3L99.3 144.5L102.0 147.5L104.8 150.5L107.5 153.3L110.2 156.0L113.0 158.6L115.7 161.1L118.5 163.5L121.2 165.9L123.9 168.1L126.7 170.3L129.4 172.4L132.2 174.4L134.9 176.3L137.7 178.2L140.4 179.9L143.1 181.7L145.9 183.3L148.6 184.9L151.4 186.5L154.1 188.0L156.8 189.4L159.6 190.8L162.3 192.1L165.1 193.3L167.8 194.6L170.6 195.8L173.3 196.9L176.0 198.0L178.8 199.0L181.5 200.1L184.3 201.0L187.0 202.0L189.7 202.9L192.5 203.7L195.2 204.6L198.0 205.4L200.7 206.2L203.4 206.9L206.2 207.6L208.9 208.3L211.7 209.0L214.4 209.7L217.2 210.3L219.9 210.9L222.6 211.4L225.4 212.0L228.1 212.5L230.9 213.0L233.6 213.5L236.3 214.0L239.1 214.5L241.8 214.9L244.6 215.3L247.3 215.7L250.1 216.1L252.8 216.5L255.5 216.9L258.3 217.2L261.0 217.6L263.8 217.9L266.5 218.2L269.2 218.5L272.0 218.8L274.7 219.1L277.5 219.4L280.2 219.6L282.9 219.9L285.7 220.1L288.4 220.3L291.2 220.6L293.9 220.8L296.7 221.0L299.4 221.2L302.1 221.4L304.9 221.6L307.6 221.7L310.4 221.9L313.1 222.1L315.8 222.2L318.6 222.4L321.3 222.5L324.1 222.7L326.8 222.8L329.6 222.9L332.3 223.1L335.0 223.2L337.8 223.3L340.5 223.4L343.3 223.5L346.0 223.6L348.7 223.7L351.5 223.8L354.2 223.9L357.0 224.0L359.7 224.1L362.4 224.2L365.2 224.3L367.9 224.3L370.7 224.4L373.4 224.5L376.2 224.6L378.9 224.6L381.6 224.7L384.4 224.7L387.1 224.8L389.9 224.9L392.6 224.9L395.3 225.0L398.1 225.0L400.8 225.1L403.6 225.1L406.3 225.2L409.1 225.2L411.8 225.3L414.5 225.3L417.3 225.3L420.0 225.4L422.8 225.4" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M39.0 226.3L39.0 38.1" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M183.8 226.3L183.8 200.9" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><text x="91.1" y="192.9" text-anchor="middle" font-size="17" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">86%</text><text x="372.1" y="198.5" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">seconds</text></g></g></svg></div>
+<figcaption>The share of answers that arrive within <span data-tex="b">b</span> seconds is the area under <span data-tex="f(x) = e^{-x}">f(x) = e⁻ˣ</span> from 0 to <span data-tex="b">b</span>. Within 2 seconds it is about 86%.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="17" data-hint="Add the integral of the rate to the starting height."
+         data-explain="$\left[ 2t + 0.25t^2 \right]_0^4 = 8 + 4 = 12$, and $5 + 12 = 17$.">
+      <div class="prompt"><b class="qn">1.</b> A plant is 5 cm tall and grows at the rate <span data-tex="2 + 0.5t">2 + 0.5t</span> cm per week. How tall is it after 4 weeks, in cm?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="The integral gives the net change."
+         data-explain="The net change of the position is 0. The car may have driven forward and back.">
+      <div class="prompt"><b class="qn">2.</b> A car has the velocity <span data-tex="v(t)">v(t)</span>, and <span data-tex="\int_0^{10} v(t)\,dt = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>10</mn></msubsup><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>. What do you know?</div>
+      <label class="opt"><input type="radio" value="a"> The car did not move.</label>
+      <label class="opt"><input type="radio" value="b"> The car is back at its starting point.</label>
+      <label class="opt"><input type="radio" value="c"> The car drove at a constant speed.</label>
+      <label class="opt"><input type="radio" value="d"> The distance traveled is 0.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="9" data-hint="Upper curve minus lower curve."
+         data-explain="$\int_0^3 (6 - 2x)\,dx = 18 - 9 = 9$.">
+      <div class="prompt"><b class="qn">3.</b> What is the area between <span data-tex="y = 6">y = 6</span> and <span data-tex="y = 2x">y = 2x</span> from <span data-tex="x = 0">x = 0</span> to <span data-tex="x = 3">x = 3</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Where do the graphs meet, and which one is on top?"
+         data-explain="$x^2 = 4x$ at $x = 0$ and $x = 4$. Between them the line is on top, for example $4 &gt; 1$ at $x = 1$.">
+      <div class="prompt"><b class="qn">4.</b> Which integral gives the area between <span data-tex="y = 4x">y = 4x</span> and <span data-tex="y = x^2">y = x²</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\int_0^4 (x^2 - 4x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\int_0^4 (4x - x^2)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\int_0^2 (4x - x^2)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>x</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\int_0^4 (4x + x^2)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-hint="Divide the integral by the length of the interval."
+         data-explain="$\frac{1}{4}\left[ x^3 \right]_0^4 = \frac{64}{4} = 16$.">
+      <div class="prompt"><b class="qn">5.</b> What is the average value of <span data-tex="f(x) = 3x^2">f(x) = 3x²</span> from 0 to 4?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Net change, total, or average?"
+         data-explain="The integral of the rate is the net change. The absolute value counts the flow in both directions. Dividing by the length gives an average.">
+      <div class="prompt"><b class="qn">6.</b> Match each question with the integral that answers it. The rate <span data-tex="r(t)">r(t)</span> is positive at first and negative later.</div>
+      <div class="match">
+        <span>How much more water is in the tank after 8 minutes?</span>
+        <select data-answer="n" aria-label="Match for How much more water is in the tank after 8 minutes?"><option value="">Choose…</option><option value="a">(1/8) ∫ r(t) dt</option><option value="n">∫ r(t) dt</option><option value="t">∫ |r(t)| dt</option></select>
+        <span>How much water flowed through the pipe in either direction?</span>
+        <select data-answer="t" aria-label="Match for How much water flowed through the pipe in either direction?"><option value="">Choose…</option><option value="a">(1/8) ∫ r(t) dt</option><option value="n">∫ r(t) dt</option><option value="t">∫ |r(t)| dt</option></select>
+        <span>What was the average rate?</span>
+        <select data-answer="a" aria-label="Match for What was the average rate?"><option value="">Choose…</option><option value="a">(1/8) ∫ r(t) dt</option><option value="n">∫ r(t) dt</option><option value="t">∫ |r(t)| dt</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.14" data-tol="0.006" data-hint="All shares together make 1. The share within 2 seconds is $1 - e^{-2}$."
+         data-explain="$1 - (1 - e^{-2}) = e^{-2} \approx 0.14$, so about 14%.">
+      <div class="prompt"><b class="qn">7.</b> Waiting times follow <span data-tex="f(x) = e^{-x}">f(x) = e⁻ˣ</span>. What share of the answers takes <b>longer</b> than 2 seconds? Give two decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>The same short <code>integral</code> function handles all the applications of this lesson. Only the function you put into it changes.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Net change and total</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+def r(t):                 # liters per minute
+    return 12 - 2*t
+
+print("net change:      ", round(integral(r, 0, 8), 3))
+print("in the tank:     ", round(10 + integral(r, 0, 8), 3))
+print("through the pipe:", round(integral(lambda t: abs(r(t)), 0, 8), 3))</textarea></div>
+    <p>36 liters flow in and 4 flow out. The net change is 32, and the total is 40.</p>
+    <h4>2. The area between two curves</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x + 2
+g = lambda x: x**2
+
+print("they meet at", np.sort(np.roots([1, -1, -2])))    # x^2 - x - 2 = 0
+
+n = 10000
+dx = 3 / n
+mid = -1 + dx * (np.arange(n) + 0.5)
+print("area:", round(((f(mid) - g(mid)) * dx).sum(), 4))
+
+x = np.linspace(-1.5, 2.5, 200)
+plt.plot(x, f(x), color="#D9692A")
+plt.plot(x, g(x), color="#7A1F2B")
+plt.fill_between(x, g(x), f(x), where=f(x) &gt;= g(x), color="#C9A227", alpha=0.35)
+plt.grid(alpha=0.3)
+plt.show()</textarea></div>
+    <p><code>roots</code> finds where the curves meet, and those are the limits of the integral.</p>
+    <h4>3. An average of many values</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def T(t):
+    return 24 + 3*t - 0.5*t**2
+
+for n in [2, 6, 60, 6000]:
+    mid = 6 * (np.arange(n) + 0.5) / n     # n times, evenly spread over 6 hours
+    print(n, "readings, average:", round(T(mid).mean(), 4))</textarea></div>
+    <p>With more and more readings, the ordinary average goes to 27, the average value from the integral.</p>
+    <h4>4. The average squared error</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+n = 10000
+x = 2 * (np.arange(n) + 0.5) / n      # inputs from 0 to 2
+right = x**2
+
+for name, answer in [("2x", 2*x), ("2x - 0.5", 2*x - 0.5), ("always 1", 0*x + 1)]:
+    print(f"{name:10s} average squared error: {((answer - right)**2).mean():.4f}")</textarea></div>
+    <p>The first line is <span data-tex="\frac{8}{15}">8/15</span> from the notes. Lowering the line a little makes the model better, because <span data-tex="2x">2x</span> is never below the right answer.</p>
+    <h4>5. Shares as areas</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(1)
+times = rng.exponential(size=100000)      # simulated waiting times
+
+for a, b in [(0, 1), (1, 2), (2, 5)]:
+    area = np.exp(-a) - np.exp(-b)
+    counted = ((times &gt;= a) &amp; (times &lt; b)).mean()
+    print(f"{a} to {b} s:  area {area:.3f}   counted {counted:.3f}")</textarea></div>
+    <p>Python makes up 100,000 waiting times that follow the curve. The counted shares agree with the areas.</p>
+    <h4>Your turn</h4>
+    <p>Let <span data-tex="f(x) = 6x - x^2">f(x) = 6x − x²</span> and <span data-tex="g(x) = 2x">g(x) = 2x</span>. Find on paper where the graphs meet, and compute the area between them and the average value of <span data-tex="f">f</span> between the same two points. Replace each <code>None</code>, then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+a = None          # left meeting point
+b = None          # right meeting point
+area = None       # area between the graphs
+average = None    # average value of f from a to b
+
+print("from", a, "to", b)
+print("area:", area)
+print("average of f:", average)</textarea><script type="text/plain" class="check">
+def _check():
+    if a is None or b is None:
+        print("Hint: set 6x - x^2 = 2x. That gives x(4 - x) = 0.")
+        return
+    if abs(a) > 1e-6 or abs(b - 4) > 1e-6:
+        print("Hint: the meeting points are the two solutions of x(4 - x) = 0, the smaller one first.")
+        return
+    if area is None or abs(area - 32/3) > 0.01:
+        print("Hint: a and b are right. Integrate upper minus lower: 4x - x^2 from 0 to 4.")
+        return
+    if average is None or abs(average - 20/3) > 0.01:
+        print("Hint: the area is right. For the average, integrate only f, and divide by the length 4.")
+        return
+    print("\u2713 Correct. The area is 32/3, about 10.67, and the average value of f is 20/3, about 6.67.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-8-3.html">8.3 The fundamental theorem</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

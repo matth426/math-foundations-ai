@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.3: Antiderivatives and the fundamental theorem · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 8.3: Antiderivatives and the fundamental theorem. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-08.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 8 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 8 pages">
+  <ol>
+    <li><a href="index.html">Week 8 overview</a></li>
+    <li><a href="lesson-8-1.html">8.1 Area under a curve</a></li>
+    <li><a href="lesson-8-2.html">8.2 The definite integral</a></li>
+    <li><a href="lesson-8-3.html" aria-current="page">8.3 The fundamental theorem</a></li>
+    <li><a href="lesson-8-4.html">8.4 Using integrals</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 8 · Lesson 8.3</span>
+    <h1>Antiderivatives and the fundamental theorem</h1>
+    <p class="lead">Find exact areas in two lines: go backward from the derivative, then subtract two values.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-8-3.svg"><img class="art" src="../../assets/img/lesson-8-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Find antiderivatives of common functions and use the fundamental theorem of calculus to compute definite integrals.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week08-lesson8-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 8.3 video: Antiderivatives and the fundamental theorem">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Going backward</h3>
+<p>In Week 6 you started with a function and found its derivative. Now turn the question around: <b>which function has the derivative</b> <span data-tex="2x">2x</span>? One answer is <span data-tex="x^2">x²</span>.</p>
+<div class="block">
+<div class="block-title">Antiderivative</div>
+<div class="block-body">
+<p>A function <span data-tex="F">F</span> is an <b>antiderivative</b> of <span data-tex="f">f</span> on an interval if <span data-tex="F&#x27;(x) = f(x)">F&#x27;(x) = f(x)</span> for every <span data-tex="x">x</span> in it.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: guess, then check</div>
+<div class="block-body">
+<ul>
+<li>An antiderivative of <span data-tex="3x^2">3x²</span> is <span data-tex="x^3">x³</span>, because <span data-tex="(x^3)&#x27; = 3x^2">(x³)&#x27; = 3x²</span>.</li>
+<li>An antiderivative of <span data-tex="x^2">x²</span> is <span data-tex="\frac{x^3}{3}">x³/3</span>, because <span data-tex="\left(\frac{x^3}{3}\right)&#x27; = \frac{3x^2}{3} = x^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><mn>3</mn></mfrac><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></semantics></math></span>.</li>
+<li>An antiderivative of <span data-tex="e^x">eˣ</span> is <span data-tex="e^x">eˣ</span>.</li>
+</ul>
+<p>You can always check your answer: differentiate it, and you must get the function you started with.</p>
+</div>
+</div>
+<p>The functions <span data-tex="x^2">x²</span>, <span data-tex="x^2 + 5">x² + 5</span> and <span data-tex="x^2 - 1">x² − 1</span> all have the derivative <span data-tex="2x">2x</span>, because the derivative of a constant is 0. So a function has many antiderivatives. How different can they be?</p>
+<div class="block">
+<div class="block-title">Theorem: only a constant apart</div>
+<div class="block-body">
+<p>If <span data-tex="F">F</span> and <span data-tex="G">G</span> are antiderivatives of the same function on an interval, then <span data-tex="G(x) = F(x) + C">G(x) = F(x) + C</span> for some number <span data-tex="C">C</span>.</p>
+<p><b>Why:</b> the difference <span data-tex="G - F">G − F</span> has the derivative <span data-tex="f - f = 0">f − f = 0</span> everywhere. A function whose slope is always 0 never goes up or down, so it is constant.</p>
+</div>
+</div>
+<p>Write all antiderivatives of <span data-tex="f">f</span> together as the <b>indefinite integral</b>, without limits:</p>
+<div class="math-display" data-tex-display="\int f(x)\,dx = F(x) + C"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>C</mi></mrow></semantics></math></div>
+<div class="block">
+<div class="block-title">Theorem: basic antiderivatives</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Function</th><th>Antiderivatives</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="x^n">xⁿ</span>, with <span data-tex="n \ne -1">n ≠ −1</span></td><td><span data-tex="\frac{x^{n+1}}{n + 1} + C">(xⁿ⁺¹)/(n + 1) + C</span></td><td>power rule</td></tr>
+<tr><td><span data-tex="\frac{1}{x}">1/x</span></td><td><span data-tex="\ln \lvert x \rvert + C">ln | x | + C</span></td><td>derivative of <span data-tex="\ln">ln</span></td></tr>
+<tr><td><span data-tex="e^x">eˣ</span></td><td><span data-tex="e^x + C">eˣ + C</span></td><td>derivative of <span data-tex="e^x">eˣ</span></td></tr>
+<tr><td><span data-tex="e^{kx}">eᵏˣ</span>, with <span data-tex="k \ne 0">k ≠ 0</span></td><td><span data-tex="\frac{1}{k}\,e^{kx} + C">1/k eᵏˣ + C</span></td><td>chain rule</td></tr>
+<tr><td>a constant <span data-tex="k">k</span></td><td><span data-tex="kx + C">kx + C</span></td><td>derivative of a line</td></tr>
+</tbody>
+</table></div>
+<p>Sums and constant factors work as in Lesson 8.2: go term by term, and keep the factors.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: term by term</div>
+<div class="block-body">
+<p>Raise each power by 1 and divide by the new power:</p>
+<div class="math-display" data-tex-display="\int (6x^2 - 4x + 5)\,dx = 6 \cdot \frac{x^3}{3} - 4 \cdot \frac{x^2}{2} + 5x + C = 2x^3 - 2x^2 + 5x + C"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>6</mn><mo>⋅</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo>−</mo><mn>4</mn><mo>⋅</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>x</mi><mo>+</mo><mi>C</mi></mrow></semantics></math></div>
+<p><b>Check:</b> the derivative is <span data-tex="6x^2 - 4x + 5">6x² − 4x + 5</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: roots and fractions are powers</div>
+<div class="block-body">
+<p>Write <span data-tex="\sqrt{x} = x^{1/2}">√x = x¹ᐟ²</span> and <span data-tex="\frac{1}{x^2} = x^{-2}">1/x² = x⁻²</span>. For <span data-tex="x &gt; 0">x &gt; 0</span>,</p>
+<div class="math-display" data-tex-display="\int \left(\sqrt{x} + \frac{1}{x^2}\right)dx = \frac{x^{3/2}}{3/2} + \frac{x^{-1}}{-1} + C = \frac{2}{3}\,x^{3/2} - \frac{1}{x} + C"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>x</mi></msqrt><mo>+</mo><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><msup><mi>x</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mspace width="0.167em"></mspace><msup><mi>x</mi><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>−</mo><mfrac><mn>1</mn><mi>x</mi></mfrac><mo>+</mo><mi>C</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">There is no product rule for integrals</div>
+<div class="block-body">
+<p>You may not integrate the factors of a product one by one. For <span data-tex="x \cdot x">x · x</span> that would give <span data-tex="\frac{x^2}{2} \cdot \frac{x^2}{2} = \frac{x^4}{4}">x²/2 · x²/2 = x⁴/4</span>. But <span data-tex="x \cdot x = x^2">x · x = x²</span>, with the antiderivative <span data-tex="\frac{x^3}{3}">x³/3</span>. <b>Multiply out first</b>, then integrate. For example, <span data-tex="x(x + 2) = x^2 + 2x">x(x + 2) = x² + 2x</span> gives <span data-tex="\frac{x^3}{3} + x^2 + C">x³/3 + x² + C</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: find the constant</div>
+<div class="block-body">
+<p>Find the function with <span data-tex="F&#x27;(x) = 3x^2">F&#x27;(x) = 3x²</span> and <span data-tex="F(1) = 5">F(1) = 5</span>. All antiderivatives are <span data-tex="x^3 + C">x³ + C</span>. Put in <span data-tex="x = 1">x = 1</span>: <span data-tex="1 + C = 5">1 + C = 5</span>, so <span data-tex="C = 4">C = 4</span> and <span data-tex="F(x) = x^3 + 4">F(x) = x³ + 4</span>. One known value picks one function out of the family.</p>
+</div>
+</div>
+
+<h3>An area that grows</h3>
+<p>What do antiderivatives have to do with areas? Fix the left end <span data-tex="a">a</span> and let the right end <span data-tex="x">x</span> move. The area so far is a function of <span data-tex="x">x</span>:</p>
+<div class="math-display" data-tex-display="A(x) = \int_a^x f(t)\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></div>
+<p>(Inside the integral, use another letter such as <span data-tex="t">t</span>, because <span data-tex="x">x</span> is now the right end.)</p>
+<div class="block example">
+<div class="block-title">Worked example: the area function of a line</div>
+<div class="block-body">
+<p>Let <span data-tex="f(t) = 2t">f(t) = 2t</span> and <span data-tex="a = 0">a = 0</span>. The region from 0 to <span data-tex="x">x</span> is a triangle with base <span data-tex="x">x</span> and height <span data-tex="2x">2x</span>:</p>
+<div class="math-display" data-tex-display="A(x) = \frac{1}{2} \cdot x \cdot 2x = x^2">A(x) = 1/2 · x · 2x = x²</div>
+<p>Now differentiate it: <span data-tex="A&#x27;(x) = 2x">A&#x27;(x) = 2x</span>. That is the function <span data-tex="f">f</span> itself.</p>
+</div>
+</div>
+<figure class="ix" data-fig="accumulate">
+<div class="ix-static"><svg viewBox="0 0 500 256" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Two graphs side by side. Left: the curve 4t minus t squared with the area from 0 to x shaded. Right: the value of that area as a function of x, with a tangent line at x."><rect x="1" y="1" width="498" height="254" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-accumulate"><rect x="2" y="2" width="496" height="252" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-accumulate)"><g><g font-size="12" fill="#6E675F"><path d="M36 30V232M288 30V232" stroke="#F1E8DA"></path><path d="M79 30V232M331 30V232" stroke="#F1E8DA"></path><text x="79" y="173" text-anchor="middle">1</text><text x="331" y="223" text-anchor="middle">1</text><path d="M122 30V232M374 30V232" stroke="#F1E8DA"></path><text x="122" y="173" text-anchor="middle">2</text><text x="374" y="223" text-anchor="middle">2</text><path d="M165 30V232M417 30V232" stroke="#F1E8DA"></path><text x="165" y="173" text-anchor="middle">3</text><text x="417" y="223" text-anchor="middle">3</text><path d="M208 30V232M460 30V232" stroke="#F1E8DA"></path><text x="208" y="173" text-anchor="middle">4</text><text x="460" y="223" text-anchor="middle">4</text><path d="M36 128H232" stroke="#F1E8DA"></path><text x="30" y="132" text-anchor="end">1</text><path d="M36 98H232" stroke="#F1E8DA"></path><text x="30" y="102" text-anchor="end">2</text><path d="M36 68H232" stroke="#F1E8DA"></path><text x="30" y="72" text-anchor="end">3</text><path d="M36 38H232" stroke="#F1E8DA"></path><text x="30" y="42" text-anchor="end">4</text><path d="M288 177H484" stroke="#F1E8DA"></path><text x="282" y="181" text-anchor="end">2</text><path d="M288 146H484" stroke="#F1E8DA"></path><text x="282" y="150" text-anchor="end">4</text><path d="M288 115H484" stroke="#F1E8DA"></path><text x="282" y="119" text-anchor="end">6</text><path d="M288 84H484" stroke="#F1E8DA"></path><text x="282" y="88" text-anchor="end">8</text><path d="M288 53H484" stroke="#F1E8DA"></path><text x="282" y="57" text-anchor="end">10</text></g><path d="M36.0 158.0L232.0 158.0" fill="none" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36.0 30.0L36.0 232.0" fill="none" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M288.0 208.0L484.0 208.0" fill="none" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M288.0 30.0L288.0 232.0" fill="none" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><text x="134.0" y="18.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">height f(t)</text><text x="386.0" y="18.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">area so far A(x)</text></g><g class="ix-live"><path d="M36.0 158.0L38.1 152.1L40.3 146.3L42.5 140.7L44.6 135.2L46.8 129.9L48.9 124.7L51.0 119.7L53.2 114.8L55.3 110.1L57.5 105.5L59.6 101.1L61.8 96.8L64.0 92.7L66.1 88.7L68.3 84.9L70.4 81.2L72.5 77.7L74.7 74.3L76.8 71.1L79.0 68.0L81.1 65.1L83.3 62.3L85.5 59.7L87.6 57.2L89.8 54.9L91.9 52.7L94.1 50.7L96.2 48.8L98.3 47.1L100.5 45.5L102.7 44.1L104.8 42.8L107.0 41.7L109.1 40.7L111.3 39.9L113.4 39.2L115.5 38.7L117.7 38.3L119.9 38.1L122.0 38.0L124.1 38.1L126.3 38.3L128.4 38.7L130.6 39.2L132.8 39.9L134.9 40.7L137.1 41.7L139.2 42.8L141.4 44.1L143.5 45.5L145.6 47.1L147.8 48.8L149.9 50.7L152.1 52.7L154.3 54.9L156.4 57.2L158.5 59.7L160.7 62.3L162.8 65.1L165.0 68.0L165.0 158.0L36.0 158.0Z" fill="#C9A227" fill-opacity="0.42"></path><path d="M36.0 158.0L39.2 149.2L42.5 140.7L45.7 132.5L48.9 124.7L52.1 117.2L55.4 110.1L58.6 103.3L61.8 96.8L65.0 90.7L68.3 84.9L71.5 79.4L74.7 74.3L77.9 69.5L81.2 65.1L84.4 61.0L87.6 57.2L90.8 53.8L94.0 50.7L97.3 47.9L100.5 45.5L103.7 43.4L107.0 41.7L110.2 40.3L113.4 39.2L116.6 38.5L119.9 38.1L123.1 38.0L126.3 38.3L129.5 38.9L132.8 39.9L136.0 41.2L139.2 42.8L142.4 44.8L145.6 47.1L148.9 49.7L152.1 52.7L155.3 56.0L158.5 59.7L161.8 63.7L165.0 68.0L168.2 72.7L171.4 77.7L174.7 83.0L177.9 88.7L181.1 94.7L184.3 101.1L187.6 107.8L190.8 114.8L194.0 122.2L197.3 129.9L200.5 137.9L203.7 146.3L206.9 155.0L210.2 164.1L213.4 173.5L216.6 183.2L219.8 193.3L223.0 203.7L226.3 214.4L229.5 225.5" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M165.0 158.0L165.0 68.0" fill="none" stroke="#B4531C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="165.0" cy="68.0" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><path d="M288.0 208.0L291.2 207.8L294.4 207.3L297.7 206.5L300.9 205.3L304.1 203.9L307.4 202.2L310.6 200.2L313.8 198.0L317.0 195.5L320.3 192.7L323.5 189.8L326.7 186.7L329.9 183.3L333.1 179.8L336.4 176.1L339.6 172.3L342.8 168.3L346.1 164.2L349.3 160.0L352.5 155.7L355.7 151.3L358.9 146.8L362.2 142.3L365.4 137.7L368.6 133.1L371.9 128.4L375.1 123.8L378.3 119.1L381.5 114.5L384.8 109.9L388.0 105.4L391.2 100.9L394.4 96.4L397.6 92.1L400.9 87.8L404.1 83.7L407.3 79.7L410.5 75.8L413.8 72.1L417.0 68.5L420.2 65.1L423.4 61.9L426.7 58.9L429.9 56.1L433.1 53.5L436.4 51.2L439.6 49.1L442.8 47.3L446.0 45.8L449.3 44.5L452.5 43.6L455.7 43.0L458.9 42.7L462.1 42.7L465.4 43.2L468.6 43.9L471.8 45.1L475.0 46.7L478.3 48.7L481.5 51.1" fill="none" stroke="#E7DED0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M288.0 208.0L290.1 207.9L292.3 207.7L294.4 207.3L296.6 206.8L298.8 206.1L300.9 205.3L303.1 204.4L305.2 203.4L307.4 202.2L309.5 200.9L311.6 199.5L313.8 198.0L315.9 196.3L318.1 194.6L320.3 192.7L322.4 190.8L324.6 188.8L326.7 186.7L328.9 184.5L331.0 182.2L333.1 179.8L335.3 177.4L337.4 174.9L339.6 172.3L341.8 169.7L343.9 167.0L346.1 164.2L348.2 161.4L350.4 158.6L352.5 155.7L354.6 152.8L356.8 149.8L358.9 146.8L361.1 143.8L363.3 140.8L365.4 137.7L367.6 134.6L369.7 131.5L371.9 128.4L374.0 125.3L376.1 122.2L378.3 119.1L380.4 116.1L382.6 113.0L384.8 109.9L386.9 106.9L389.1 103.9L391.2 100.9L393.4 97.9L395.5 95.0L397.6 92.1L399.8 89.2L401.9 86.5L404.1 83.7L406.3 81.0L408.4 78.4L410.5 75.8L412.7 73.3L414.9 70.9L417.0 68.5" fill="none" stroke="#8F6F10" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M389.8 97.9L444.2 39.1" fill="none" stroke="#B4531C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="417.0" cy="68.5" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Left: the area under <span data-tex="f(t) = 4t - t^2">f(t) = 4t − t²</span> from 0 to <span data-tex="x">x</span>. Right: the graph of that area, <span data-tex="A(x)">A(x)</span>. Its slope at <span data-tex="x">x</span> is always the height <span data-tex="f(x)">f(x)</span> on the left.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">The fundamental theorem of calculus, part 1</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous and <span data-tex="A(x) = \int_a^x f(t)\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span>, then</p>
+<div class="math-display" data-tex-display="A&#x27;(x) = f(x)">A&#x27;(x) = f(x)</div>
+<p><b>The area grows at the rate given by the height.</b></p>
+<p><b>Why:</b> move the right end from <span data-tex="x">x</span> to <span data-tex="x + h">x + h</span>. The new strip has the width <span data-tex="h">h</span> and a height of about <span data-tex="f(x)">f(x)</span>, so <span data-tex="A(x + h) - A(x) \approx f(x) \cdot h">A(x + h) − A(x) ≈ f(x) · h</span>. Divide by <span data-tex="h">h</span> and let <span data-tex="h">h</span> go to 0. Because <span data-tex="f">f</span> is continuous, the estimate becomes exact.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: differentiate an integral</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\frac{d}{dx} \int_0^x e^{-t^2}\,dt = e^{-x^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></semantics></math></div>
+<p>You do not have to find the integral first. That is lucky, because the antiderivative of <span data-tex="e^{-t^2}">e⁻t^²</span> cannot be written with the usual functions. This curve, scaled, is the bell curve you will meet in Week 11.</p>
+</div>
+</div>
+
+<h3>The shortcut</h3>
+<div class="block">
+<div class="block-title">The fundamental theorem of calculus, part 2</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous from <span data-tex="a">a</span> to <span data-tex="b">b</span> and <span data-tex="F">F</span> is <b>any</b> antiderivative of <span data-tex="f">f</span>, then</p>
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx = F(b) - F(a)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>Write <span data-tex="\left[ F(x) \right]_a^b"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>a</mi><mi>b</mi></msubsup></semantics></math></span> for <span data-tex="F(b) - F(a)">F(b) − F(a)</span>.</p>
+<p><b>Why:</b> by part 1, the area function <span data-tex="A">A</span> is an antiderivative of <span data-tex="f">f</span>, so <span data-tex="A(x) = F(x) + C">A(x) = F(x) + C</span>. Since <span data-tex="A(a) = 0">A(a) = 0</span>, we get <span data-tex="C = -F(a)">C = −F(a)</span>. So <span data-tex="A(b) = F(b) - F(a)">A(b) = F(b) − F(a)</span>, and <span data-tex="A(b)">A(b)</span> is the integral.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the parabola in one line</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\int_0^3 x^2\,dx = \left[ \frac{x^3}{3} \right]_0^3 = \frac{27}{3} - \frac{0}{3} = 9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>3</mn></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn><mn>3</mn></msubsup><mo>=</mo><mfrac><mn>27</mn><mn>3</mn></mfrac><mo>−</mo><mfrac><mn>0</mn><mn>3</mn></mfrac><mo>=</mo><mn>9</mn></mrow></semantics></math></div>
+<p>In Lesson 8.1 the same number took a sum of squares and a limit. The constant <span data-tex="C">C</span> is not needed here: it would be added and subtracted again.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: four definite integrals</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Integral</th><th>Antiderivative</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\int_1^4 (3x^2 - 2x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td><span data-tex="x^3 - x^2">x³ − x²</span></td><td><span data-tex="(64 - 16) - (1 - 1) = 48">(64 − 16) − (1 − 1) = 48</span></td></tr>
+<tr><td><span data-tex="\int_1^e \frac{1}{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mi>e</mi></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td><span data-tex="\ln x">ln x</span></td><td><span data-tex="\ln e - \ln 1 = 1">ln e − ln 1 = 1</span></td></tr>
+<tr><td><span data-tex="\int_0^1 e^{2x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td><span data-tex="\frac{1}{2}\,e^{2x}">1/2 e²ˣ</span></td><td><span data-tex="\frac{e^2 - 1}{2} \approx 3.19">(e² − 1)/2 ≈ 3.19</span></td></tr>
+<tr><td><span data-tex="\int_0^6 (4 - x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td><span data-tex="4x - \frac{x^2}{2}">4x − x²/2</span></td><td><span data-tex="24 - 18 = 6">24 − 18 = 6</span></td></tr>
+</tbody>
+</table></div>
+<p>The last one agrees with the two triangles of Lesson 8.2.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: integral and total area</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = x^2 - 4">f(x) = x² − 4</span> from 0 to 3, with the antiderivative <span data-tex="F(x) = \frac{x^3}{3} - 4x">F(x) = x³/3 − 4x</span>.</p>
+<p><b>Integral:</b> <span data-tex="F(3) - F(0) = 9 - 12 = -3">F(3) − F(0) = 9 − 12 = −3</span>.</p>
+<p><b>Total area:</b> the graph crosses the axis at <span data-tex="x = 2">x = 2</span>, so split there. From 0 to 2 the integral is <span data-tex="\frac{8}{3} - 8 = -\frac{16}{3}">8/3 − 8 = −16/3</span>. From 2 to 3 it is <span data-tex="-3 + \frac{16}{3} = \frac{7}{3}">−3 + 16/3 = 7/3</span>. The total area is <span data-tex="\frac{16}{3} + \frac{7}{3} = \frac{23}{3} \approx 7.67">16/3 + 7/3 = 23/3 ≈ 7.67</span>.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">First check that the function is continuous</div>
+<div class="block-body">
+<p>For <span data-tex="\int_{-1}^{1} \frac{1}{x^2}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>, the shortcut with <span data-tex="F(x) = -\frac{1}{x}">F(x) = −1/x</span> would give <span data-tex="-1 - 1 = -2">−1 − 1 = −2</span>. A negative number for a function that is always positive cannot be right. The function has no value at <span data-tex="x = 0">x = 0</span> and grows without bound near it, so the theorem does not apply.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The integral of the sigmoid</div>
+<div class="block-body">
+<p>The sigmoid <span data-tex="\sigma(x) = \frac{1}{1 + e^{-x}}">σ(x) = 1/(1 + e⁻ˣ)</span> from Week 6 turns any number into one between 0 and 1. Multiply its top and bottom by <span data-tex="e^x">eˣ</span> to get <span data-tex="\sigma(x) = \frac{e^x}{1 + e^x}">σ(x) = eˣ/(1 + eˣ)</span>. The top is the derivative of the bottom, so by the chain rule</p>
+<div class="math-display" data-tex-display="\left( \ln(1 + e^x) \right)&#x27; = \frac{e^x}{1 + e^x} = \sigma(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi><mo>=</mo><mfrac><msup><mi>e</mi><mi>x</mi></msup><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mi>x</mi></msup></mrow></mfrac><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>So <span data-tex="\ln(1 + e^x)">ln(1 + eˣ)</span> is an antiderivative of the sigmoid. It has a name, <b>softplus</b>, and some neural networks use it as a building block. The fundamental theorem links the two: the slope of softplus is the sigmoid, and the area under the sigmoid is the change in softplus. For example,</p>
+<div class="math-display" data-tex-display="\int_0^2 \sigma(x)\,dx = \ln(1 + e^2) - \ln 2 \approx 1.43"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mo>ln</mo><mn>2</mn><mo>≈</mo><mn>1.43</mn></mrow></semantics></math></div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Differentiate each option."
+         data-explain="$(x^4 + 7)^{\prime} = 4x^3$. The first option is the derivative of $4x^3$, not an antiderivative.">
+      <div class="prompt"><b class="qn">1.</b> Which function is an antiderivative of <span data-tex="4x^3">4x³</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="12x^2">12x²</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="x^4 + 7">x⁴ + 7</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="4x^4">4x⁴</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\frac{x^4}{4}">x⁴/4</span></label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Differentiate the choices."
+         data-explain="The derivatives of $\frac{1}{3}x^3$, $\ln x$, $\frac{1}{3}e^{3x}$ and $3x$ are $x^2$, $\frac{1}{x}$, $e^{3x}$ and 3.">
+      <div class="prompt"><b class="qn">2.</b> Match each function with one of its antiderivatives.</div>
+      <div class="match">
+        <span><span data-tex="x^2">x²</span></span>
+        <select data-answer="p" aria-label="Match for x²"><option value="">Choose…</option><option value="c">3x</option><option value="l">ln x</option><option value="e">e³ˣ / 3</option><option value="p">x³ / 3</option></select>
+        <span><span data-tex="\frac{1}{x}">1/x</span> for <span data-tex="x &gt; 0">x &gt; 0</span></span>
+        <select data-answer="l" aria-label="Match for 1/x$ for $x &gt; 0"><option value="">Choose…</option><option value="c">3x</option><option value="l">ln x</option><option value="e">e³ˣ / 3</option><option value="p">x³ / 3</option></select>
+        <span><span data-tex="e^{3x}">e³ˣ</span></span>
+        <select data-answer="e" aria-label="Match for e³ˣ"><option value="">Choose…</option><option value="c">3x</option><option value="l">ln x</option><option value="e">e³ˣ / 3</option><option value="p">x³ / 3</option></select>
+        <span><span data-tex="3">3</span></span>
+        <select data-answer="c" aria-label="Match for 3"><option value="">Choose…</option><option value="c">3x</option><option value="l">ln x</option><option value="e">e³ˣ / 3</option><option value="p">x³ / 3</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="8" data-hint="An antiderivative is $x^3$."
+         data-explain="$2^3 - 0^3 = 8$.">
+      <div class="prompt"><b class="qn">3.</b> What is <span data-tex="\int_0^2 3x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="An antiderivative is $x^2 + x$."
+         data-explain="$(9 + 3) - (1 + 1) = 10$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\int_1^3 (2x + 1)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="1" data-hint="All antiderivatives are $x^2 + C$."
+         data-explain="$9 + C = 10$ gives $C = 1$, so $F(x) = x^2 + 1$ and $F(0) = 1$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="F^{\prime}(x) = 2x">F&#x27;(x) = 2x</span> and <span data-tex="F(3) = 10">F(3) = 10</span>. What is <span data-tex="F(0)">F(0)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="The area grows at the rate given by the height."
+         data-explain="By part 1, $A^{\prime}(x) = \sqrt{x}$, and $\sqrt{9} = 3$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="A(x) = \int_2^x \sqrt{t}\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>2</mn><mi>x</mi></msubsup><msqrt><mi>t</mi></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span>. What is <span data-tex="A^{\prime}(9)">A&#x27;(9)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> 0</label>
+      <label class="opt"><input type="radio" value="b"> 3</label>
+      <label class="opt"><input type="radio" value="c"> 7</label>
+      <label class="opt"><input type="radio" value="d"> 18</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="You can use an antiderivative, or notice that one part cancels."
+         data-explain="$\left[ \frac{x^4}{4} + 3x \right]_{-1}^{1} = \left(\frac{1}{4} + 3\right) - \left(\frac{1}{4} - 3\right) = 6$.">
+      <div class="prompt"><b class="qn">7.</b> What is <span data-tex="\int_{-1}^{1} (x^3 + 3)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>NumPy can find the antiderivative of a polynomial with <code>np.polyint</code>. For everything else, find it on paper and let Python compare your answer with a large sum of rectangles.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Antiderivatives of polynomials</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+p = [6, -4, 5]          # 6x^2 - 4x + 5
+P = np.polyint(p)       # an antiderivative, with C = 0
+print("antiderivative:", P)
+print("check:         ", np.polyder(P))
+
+print("from 0 to 2:", np.polyval(P, 2) - np.polyval(P, 0))</textarea></div>
+    <p>The numbers 2, <span data-tex="-2">−2</span>, 5, 0 mean <span data-tex="2x^3 - 2x^2 + 5x">2x³ − 2x² + 5x</span>. Differentiating gives back the function.</p>
+    <h4>2. The theorem against the rectangles</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+tests = [
+    ("x^2, 0 to 3",   lambda x: x**2,        lambda x: x**3 / 3,        0, 3),
+    ("1/x, 1 to e",   lambda x: 1 / x,       lambda x: np.log(x),       1, np.e),
+    ("e^(2x), 0 to 1", lambda x: np.exp(2*x), lambda x: np.exp(2*x) / 2, 0, 1),
+]
+for name, f, F, a, b in tests:
+    print(f"{name:15s} F(b) - F(a) = {F(b) - F(a):.4f}   rectangles = {integral(f, a, b):.4f}")</textarea></div>
+    <p>Two values of <span data-tex="F">F</span> do the work of 10,000 rectangles.</p>
+    <h4>3. The area function and its slope</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(t):
+    return 4*t - t**2
+
+def A(x, n=10000):              # area from 0 to x
+    dt = x / n
+    mid = dt * (np.arange(n) + 0.5)
+    return (f(mid) * dt).sum()
+
+h = 0.001
+for x in [1, 2, 3, 4]:
+    slope = (A(x + h) - A(x - h)) / (2 * h)
+    print("x =", x, " area:", round(A(x), 4), " slope of A:", round(slope, 4), " f(x):", f(x))</textarea></div>
+    <p>The last two columns agree. This is part 1 of the theorem. At <span data-tex="x = 4">x = 4</span> the height is 0, so the area stops growing. (The <code>-0.0</code> is a tiny negative number, rounded.)</p>
+    <h4>4. A family of antiderivatives</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 100)
+for C in [-2, 0, 2, 4]:
+    plt.plot(x, x**2 + C, label=f"C = {C}")
+plt.axvline(1, color="gray", linestyle="--")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()</textarea></div>
+    <p>All four curves have the derivative <span data-tex="2x">2x</span>. At <span data-tex="x = 1">x = 1</span> (dashed line) they all have the slope 2.</p>
+    <h4>5. Sigmoid and softplus</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def softplus(x):
+    return np.log(1 + np.exp(x))
+
+print("area under the sigmoid from 0 to 2:", round(softplus(2) - softplus(0), 4))
+
+x = np.linspace(-4, 4, 200)
+plt.plot(x, sigmoid(x), color="#D9692A", label="sigmoid")
+plt.plot(x, softplus(x), color="#7A1F2B", label="softplus")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>On the right the sigmoid is close to 1, and there softplus climbs with a slope of almost 1.</p>
+    <h4>Your turn</h4>
+    <p>Compute <span data-tex="\int_1^2 (4x^3 - 6x + 2)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>6</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>. Find an antiderivative on paper, write it as the function <code>F</code>, and replace the second <code>None</code> with the value of the integral, using <code>F</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def f(x):
+    return 4*x**3 - 6*x + 2
+
+def F(x):
+    return None    # an antiderivative of f
+
+value = None       # the integral from 1 to 2, using F
+
+n = 10000
+mid = 1 + (np.arange(n) + 0.5) / n
+print("your value:", value)
+print("rectangles:", round(f(mid).sum() / n, 4))</textarea><script type="text/plain" class="check">
+def _check():
+    if F(1) is None:
+        print("Hint: raise each power by 1 and divide by the new power. The first term becomes x**4.")
+        return
+    if any(abs((F(q) - F(0)) - (q**4 - 3*q**2 + 2*q)) > 1e-6 for q in (1, 2, 3, -1)):
+        print("Hint: F is not right yet. Differentiate it on paper: do you get 4x^3 - 6x + 2?")
+        return
+    if value is None or abs(value - 8) > 1e-6:
+        print("Hint: F is right. The integral is F(2) - F(1).")
+        return
+    print("\u2713 Correct. F(2) - F(1) = 8, and the rectangles agree.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-8-2.html">8.2 The definite integral</a><a class="btn" href="lesson-8-4.html">8.4 Using integrals</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
