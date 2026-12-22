@@ -91,9 +91,7 @@ def person(x, y, s=1):
 <path d="M-26 -130C-32 -168 -30 -206 -4 -214C22 -221 42 -206 42 -178C42 -158 35 -142 33 -130Z" fill="url(#gGold)"/>
 <path d="M-26 -130H33V-138H-27Z" fill="#A98516"/>
 <path d="M-4 -232H12V-210Q4 -203 -4 -210Z" fill="{SKIN_D}"/>
-<g class="nod"><path d="M-14 -254Q-15 -228 0 -226Q17 -226 17 -248V-262H-13Z" fill="{SKIN}"/><path d="M-12 -248L-21 -239Q-18 -236 -11 -236Z" fill="{SKIN}"/>
-<circle cx="-7" cy="-247" r="1.7" fill="#1D070C"/><path d="M-9 -234Q-5 -231 -1 -234" stroke="#7A3F25" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M-17 -256Q-24 -272 -8 -274Q2 -284 14 -276Q29 -275 26 -259Q29 -247 19 -241Q15 -244 14 -252Q4 -252 2 -259Q-8 -253 -17 -256Z" fill="#35101A"/></g>
+<g class="nod"><path d="M-14 -254Q-15 -228 0 -226Q17 -226 17 -248V-262H-13Z" fill="{SKIN}"/><path d="M-17 -256Q-24 -272 -8 -274Q2 -284 14 -276Q29 -275 26 -259Q29 -247 19 -241Q15 -244 14 -252Q4 -252 2 -259Q-8 -253 -17 -256Z" fill="#35101A"/></g>
 <path d="M-54 -172L-14 -166L-6 -138L-48 -142Z" fill="{PEACH}" stroke="{RUST}" stroke-width="2" stroke-linejoin="round"/><path d="M-48 -142L-6 -138L6 -141L-2 -168L-14 -166Z" fill="#D9C6A8"/><circle cx="-31" cy="-155" r="4" fill="{ROSE}"/>
 <path d="M28 -194Q50 -162 32 -148Q20 -140 0 -142" stroke="#DDB53A" stroke-width="18" stroke-linecap="round"/><circle cx="-6" cy="-141" r="7.5" fill="{SKIN}"/></g>"""
 
@@ -143,26 +141,22 @@ def hero():
     svg("hero-learning", 780, 500, body, css)
 
 
-# ---------- owl mascot: sits on the top edge of a panel ----------
-def owl():
-    eye = lambda x: (f'<g transform="translate({x} 104)"><circle r="33" fill="{CREAM}"/><g class="look"><circle r="14" fill="{INK}"/><circle cx="5" cy="-5" r="4.5" fill="#fff"/></g>'
-                     f'<rect class="lid" x="-34" y="-34" width="68" height="68" rx="33" fill="{RUST}"/><circle r="33" stroke="{DEEP}" stroke-width="7"/></g>')
-    body = f"""<path d="M42 176C26 120 30 78 22 42C50 58 84 58 120 58S190 58 218 42C210 78 214 120 198 176Z" fill="{ORANGE}"/>
-<path d="M66 176C64 150 84 138 120 138S176 150 174 176Z" fill="{PEACH}"/>
-<path d="M98 154l6 6l6 -6M130 154l6 6l6 -6M114 164l6 6l6 -6M84 166l6 6l6 -6M144 166l6 6l6 -6" stroke="{RUST}" stroke-width="3.5" stroke-linecap="round"/>
-{eye(80)}{eye(160)}<path d="M113 100Q120 94 127 100" stroke="{DEEP}" stroke-width="7"/>
-<path d="M108 118H132L120 140Z" fill="{GOLD_L}" stroke="{GOLD_L}" stroke-width="5" stroke-linejoin="round"/>
-<path d="M78 40V62Q120 78 162 62V40Z" fill="{GOLD}"/><path d="M120 8L204 36L120 62L36 36Z" fill="{GOLD_L}"/>
-<g transform="translate(120 34)"><path d="M0 0L66 12" stroke="{CREAM}" stroke-width="3.5"/><g transform="translate(66 12)"><g class="tassel"><path d="M0 0V26" stroke="{CREAM}" stroke-width="3.5"/><path d="M-5 24H5L7 42H-7Z" fill="{CREAM}"/></g></g><circle r="5" fill="{CREAM}"/></g>
-<path d="M30 176Q26 158 44 158T60 176ZM180 176Q178 158 196 158T210 176Z" fill="{RUST}"/>"""
+# ---------- robot mascot: peeks over the top edge of a panel ----------
+def robot():
+    body = f"""<path d="M120 44V24" stroke="{GOLD_L}" stroke-width="7"/><circle class="lamp" cx="120" cy="17" r="12" fill="{GOLD_L}"/>
+<path d="M58 176Q58 158 78 158H162Q182 158 182 176Z" fill="{ORANGE}"/><rect x="98" y="146" width="44" height="16" fill="{PEACH}"/>
+<rect x="24" y="76" width="18" height="42" rx="9" fill="{ORANGE}"/><rect x="198" y="76" width="18" height="42" rx="9" fill="{ORANGE}"/>
+<rect x="38" y="42" width="164" height="108" rx="36" fill="{CREAM}"/><rect x="56" y="62" width="128" height="68" rx="28" fill="{DEEP}"/>
+<g class="look"><g class="blink" fill="{GOLD_L}"><rect x="83" y="80" width="18" height="32" rx="9"/><rect x="139" y="80" width="18" height="32" rx="9"/></g></g>
+<path d="M14 176Q12 156 32 156T50 176ZM190 176Q188 156 208 156T226 176Z" fill="{PEACH}"/>"""
     css = """
-.lid{transform:scaleY(0);transform-origin:0 -34px;animation:blink 5s infinite}
-@keyframes blink{0%,91%,97%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+.blink{transform-origin:120px 96px;animation:blink 5s infinite}
+@keyframes blink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
 .look{animation:look 10s ease-in-out infinite}
-@keyframes look{0%,20%,100%{transform:translate(0,3px)}28%,48%{transform:translate(-9px,6px)}58%,80%{transform:translate(9px,6px)}}
-.tassel{animation:sway 2.4s ease-in-out infinite alternate}
+@keyframes look{0%,20%,100%{transform:translate(0,3px)}28%,48%{transform:translate(-13px,5px)}58%,80%{transform:translate(13px,5px)}}
+.lamp{animation:lamp 1.8s ease-in-out infinite alternate}@keyframes lamp{from{fill-opacity:.5}to{fill-opacity:1}}
 """
-    svg("owl", 240, 176, body, css)
+    svg("robot", 240, 176, body, css)
 
 
 # ---------- explorer: line art that stands on the panel's ground line ----------
@@ -180,17 +174,16 @@ def explorer():
     man = f"""<path d="M136 228C138 190 152 166 184 162H232C262 168 274 196 276 228Z" fill="{MAROON}"/>
 <path d="M190 142V168Q208 184 226 166V136Z" fill="{CREAM}" {s}/>
 <g class="scan"><path d="M178 92Q176 150 208 152Q238 150 238 104V84H180Z" fill="{CREAM}" {s}/>
-<path d="M216 136Q224 139 230 133" {s}/><path d="M178 116Q166 112 168 122T180 130" fill="{CREAM}" {s}/>
+<path d="M178 116Q166 112 168 122T180 130" fill="{CREAM}" {s}/>
 <path d="M170 110Q154 102 164 88Q154 70 174 64Q180 46 202 52Q220 40 234 54Q254 54 250 74Q258 86 242 92Q226 96 214 86Q206 98 192 92Q184 98 184 112Q176 116 170 110Z" fill="{DEEP}"/>
-<g><rect x="204" y="97" width="38" height="22" rx="6" fill="{ORANGE}" {s}/><path d="M240 94L278 88V130L240 124Z" fill="{ORANGE}" {s}/><path d="M278 86Q286 109 278 132" fill="{GOLD_L}" {s}/><path d="M212 108H232" stroke="{CREAM}" stroke-width="3" stroke-linecap="round"/></g>
+<g stroke="{ORANGE}" stroke-width="3"><circle cx="201" cy="111" r="10.5"/><circle cx="227" cy="111" r="10.5"/><path d="M211.5 110H216.5M190.5 110L182 108"/></g>
 </g>
-<path d="M262 226Q286 196 262 140" stroke="{MAROON}" stroke-width="30" stroke-linecap="round"/><path d="M262 226Q286 196 262 140" stroke="{CREAM}" stroke-width="25" stroke-linecap="round"/>
-<path d="M248 140Q244 122 254 118L270 122Q280 128 275 144" fill="{CREAM}" {s}/><path d="M255 119V131M263 121V132" {s}/>
+<path d="M262 228Q284 214 300 222Q314 224 310 214Q296 202 278 204Q262 204 248 214" fill="{CREAM}" {s}/><path d="M300 222Q292 218 286 220" {s}/>
 <path d="M150 228Q128 214 112 222Q98 224 102 214Q116 202 134 204Q150 204 164 214" fill="{CREAM}" {s}/><path d="M112 222Q120 218 126 220" {s}/>"""
     body = pot(338, 44) and right + pot(338, 44) + left + pot(78, 46) + man + f'<path d="M0 228.7H420" stroke="{MAROON}" stroke-width="2.6"/>'
     css = """
 .scan{animation:scan 9s ease-in-out infinite;transform-origin:208px 160px}
-@keyframes scan{0%,15%,100%{transform:rotate(-2deg)}40%,60%{transform:rotate(-7deg)}78%,88%{transform:rotate(3deg)}}
+@keyframes scan{0%,15%,100%{transform:rotate(-2deg)}40%,60%{transform:rotate(3deg)}78%,88%{transform:rotate(1deg)}}
 """
     svg("explorer", 420, 230, body, css)
     # A ball that hops along ever-smaller parabolas: what the explorer is watching
@@ -349,5 +342,5 @@ def icons():
 if __name__ == "__main__":
     for folder in ("icons", "still"):
         os.makedirs(os.path.join(OUT, folder), exist_ok=True)
-    hero(); owl(); explorer(); scenes(); cloud(); icons()
+    hero(); robot(); explorer(); scenes(); cloud(); icons()
     print("Wrote", len(ICONS), "icons and", len([f for f in os.listdir(OUT) if f.endswith(".svg")]), "illustrations to assets/img")

@@ -170,10 +170,10 @@
     .row .body { padding: 0 1rem 1rem; }
   }
 
-  /* How a lesson works: a cream panel on maroon, with the owl looking over its edge */
+  /* How a lesson works: a cream panel on maroon, with the robot looking over its edge */
   .stage { background: var(--accent); padding: 10.2rem clamp(.75rem, 2.5vw, 2rem) clamp(.75rem, 2.5vw, 2rem); margin: clamp(2rem, 5vw, 4rem) 0; overflow: hidden; }
   .panel { position: relative; max-width: 1320px; margin-inline: auto; background: var(--paper); border-radius: 18px; padding: 5.2rem 0 4rem; }
-  /* The owl waits behind the panel edge: a clipped window whose floor is the edge itself */
+  /* The robot waits behind the panel edge: a clipped window whose floor is the edge itself */
   .perch { position: absolute; left: 50%; bottom: 100%; width: 210px; height: 154px; margin-left: -105px; overflow: hidden; pointer-events: none; }
   .perch img { display: block; width: 210px; height: 154px; transition: transform .9s cubic-bezier(.3,1.35,.5,1); }
   .js .perch:not(.up) img { transform: translateY(100%); }
@@ -445,7 +445,7 @@
 
   <section class="stage" id="lesson">
     <div class="panel">
-      <div class="perch" id="owl"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/owl.svg"><img src="assets/img/owl.svg" width="240" height="176" alt=""></picture></div>
+      <div class="perch" id="mascot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/robot.svg"><img src="assets/img/robot.svg" width="240" height="176" alt=""></picture></div>
       <div class="wrap intro">
         <h2>Learn it, check it, code it.</h2>
         <p>Every lesson follows the same three steps, so you always know what comes next: watch the discussion, answer a question, then run the idea in Python.</p>
@@ -455,7 +455,7 @@
         </div>
       </div>
       <div class="horizon">
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/explorer.svg"><img class="who" src="assets/img/explorer.svg" width="420" height="230" alt="Illustration: a curious learner between two potted plants looks ahead through binoculars."></picture>
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/explorer.svg"><img class="who" src="assets/img/explorer.svg" width="420" height="230" alt="Illustration: a curious learner in glasses between two potted plants watches a bouncing ball."></picture>
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/img/still/hopper.svg"><img class="ball" src="assets/img/hopper.svg" width="480" height="230" alt="Illustration: a ball bounces toward a flag along smaller and smaller parabolas."></picture>
       </div>
       <div class="wrap">
@@ -728,13 +728,13 @@ window.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <script>
-// The owl rises from behind the panel when it scrolls into view.
+// The robot rises from behind the panel when it scrolls into view.
 (function () {
-  var owl = document.getElementById('owl');
-  if (!('IntersectionObserver' in window)) { owl.classList.add('up'); return; }
+  var bot = document.getElementById('mascot');
+  if (!('IntersectionObserver' in window)) { bot.classList.add('up'); return; }
   new IntersectionObserver(function (es, o) {
-    if (es[0].isIntersecting) { owl.classList.add('up'); o.disconnect(); }
-  }, { threshold: .6 }).observe(owl);
+    if (es[0].isIntersecting) { bot.classList.add('up'); o.disconnect(); }
+  }, { threshold: .6 }).observe(bot);
 })();
 </script>
 </body>
