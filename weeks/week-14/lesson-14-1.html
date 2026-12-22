@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14.1: Floating-point numbers · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 14.1: Floating-point numbers. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-14.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 14 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 14 pages">
+  <ol>
+    <li><a href="index.html">Week 14 overview</a></li>
+    <li><a href="lesson-14-1.html" aria-current="page">14.1 Floating-point numbers</a></li>
+    <li><a href="lesson-14-2.html">14.2 Round-off and truncation</a></li>
+    <li><a href="lesson-14-3.html">14.3 Bisection</a></li>
+    <li><a href="lesson-14-4.html">14.4 Newton–Raphson</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 14 · Lesson 14.1</span>
+    <h1>Floating-point numbers</h1>
+    <p class="lead">A computer has only a limited number of digits for each number. Learn what it really stores, and why 0.1 + 0.2 is not exactly 0.3.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-14-1.svg"><img class="art" src="../../assets/img/lesson-14-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Explain how a computer stores real numbers, find the gap between two neighbors, and avoid common mistakes with floating-point numbers.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week14-lesson14-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 14.1 video: Floating-point numbers">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>A strange answer</h3>
+<p>In Lesson 1.2 you saw something strange. Ask Python for <code>0.1 + 0.2</code>, and it answers <code>0.30000000000000004</code>. Python is not broken. Almost every programming language gives the same answer.</p>
+<p>The reason is simple. There are infinitely many real numbers, but a computer has only a limited space for each one. So most numbers are stored with a tiny error. In this lesson you learn how large this error is, and when you must care about it.</p>
+
+<h3>The point can float</h3>
+<p>You know <b>scientific notation</b>: a few digits, and a power of 10.</p>
+<div class="math-display" data-tex-display="299{,}792{,}458 \approx 2.998 \times 10^8 \qquad 0.0000613 = 6.13 \times 10^{-5}">299,792,458 ≈ 2.998 × 10⁸ 0.0000613 = 6.13 × 10⁻⁵</div>
+<p>The digits in front say <em>what</em> the number looks like. They are called <b>significant digits</b>. The exponent says <em>where</em> the point is. When the exponent changes, the point moves, or “floats”. That is why computers call such numbers <b>floating-point numbers</b>, or <b>floats</b>.</p>
+<p>A computer does the same with one difference: it uses powers of 2, not powers of 10.</p>
+
+<h3>Binary fractions</h3>
+<p>In the decimal system, the places after the point are worth <span data-tex="\frac{1}{10}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>10</mn></mfrac></semantics></math></span>, <span data-tex="\frac{1}{100}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>100</mn></mfrac></semantics></math></span>, <span data-tex="\frac{1}{1000}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>1000</mn></mfrac></semantics></math></span> and so on. In the binary system there are only the digits 0 and 1, and the places are worth <span data-tex="\frac{1}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac></semantics></math></span>, <span data-tex="\frac{1}{4}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>4</mn></mfrac></semantics></math></span>, <span data-tex="\frac{1}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>8</mn></mfrac></semantics></math></span>, <span data-tex="\frac{1}{16}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>16</mn></mfrac></semantics></math></span> and so on.</p>
+<div class="block example">
+<div class="block-title">Worked example: from binary to decimal</div>
+<div class="block-body">
+<p>The small 2 says that a number is written in binary.</p>
+<div class="math-display" data-tex-display="0.101_2 = 1 \cdot \frac{1}{2} + 0 \cdot \frac{1}{4} + 1 \cdot \frac{1}{8} = 0.5 + 0.125 = 0.625"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>0.101</mn><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mn>0</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mn>1</mn><mo>⋅</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.5</mn><mo>+</mo><mn>0.125</mn><mo>=</mo><mn>0.625</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: from decimal to binary</div>
+<div class="block-body">
+<p>To find the binary digits of a fraction, double it again and again. The digit in front of the point is the next binary digit. Then continue with the part after the point.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Step</th><th><span data-tex="0.625">0.625</span></th><th><span data-tex="0.1">0.1</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span data-tex="2 \cdot 0.625 = 1.25">2 · 0.625 = 1.25</span>, digit <b>1</b></td><td><span data-tex="2 \cdot 0.1 = 0.2">2 · 0.1 = 0.2</span>, digit <b>0</b></td></tr>
+<tr><td>2</td><td><span data-tex="2 \cdot 0.25 = 0.5">2 · 0.25 = 0.5</span>, digit <b>0</b></td><td><span data-tex="2 \cdot 0.2 = 0.4">2 · 0.2 = 0.4</span>, digit <b>0</b></td></tr>
+<tr><td>3</td><td><span data-tex="2 \cdot 0.5 = 1">2 · 0.5 = 1</span>, digit <b>1</b>, done</td><td><span data-tex="2 \cdot 0.4 = 0.8">2 · 0.4 = 0.8</span>, digit <b>0</b></td></tr>
+<tr><td>4</td><td></td><td><span data-tex="2 \cdot 0.8 = 1.6">2 · 0.8 = 1.6</span>, digit <b>1</b></td></tr>
+<tr><td>5</td><td></td><td><span data-tex="2 \cdot 0.6 = 1.2">2 · 0.6 = 1.2</span>, digit <b>1</b></td></tr>
+<tr><td>6</td><td></td><td><span data-tex="2 \cdot 0.2 = 0.4">2 · 0.2 = 0.4</span>, digit <b>0</b></td></tr>
+</tbody>
+</table></div>
+<p>For 0.625 you are done after three digits. For 0.1, step 6 is the same as step 2, so the digits repeat forever:</p>
+<div class="math-display" data-tex-display="0.1 = 0.0\,0011\,0011\,0011\ldots_2">0.1 = 0.0 0011 0011 0011…₂</div>
+</div>
+</div>
+<figure class="ix" data-fig="binary-point">
+<div class="ix-static"><svg viewBox="0 0 500 214" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Twelve tiles for the binary places one half, one quarter, one eighth and so on. A tile with the digit 1 is dark. Below, a bar shows how close the sum of the dark tiles comes to the number."><rect x="1" y="1" width="498" height="212" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-binary-point"><rect x="2" y="2" width="496" height="210" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-binary-point)"><g></g><g class="ix-live"><text x="24.0" y="63.0" text-anchor="middle" font-size="22" font-weight="600" fill="#2B2B2B">0.</text><rect x="42.0" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="58.5" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="58.5" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/2</text><rect x="79.4" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="95.9" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="95.9" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/4</text><rect x="116.8" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="133.3" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="133.3" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/8</text><rect x="154.2" y="34.0" width="33.0" height="42.0" fill="#7A1F2B" rx="7" stroke="#7A1F2B" stroke-width="1.4"></rect><text x="170.7" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">1</text><text x="170.7" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/16</text><rect x="191.6" y="34.0" width="33.0" height="42.0" fill="#7A1F2B" rx="7" stroke="#7A1F2B" stroke-width="1.4"></rect><text x="208.1" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">1</text><text x="208.1" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/32</text><rect x="229.0" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="245.5" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="245.5" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/64</text><rect x="266.4" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="282.9" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="282.9" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/128</text><rect x="303.8" y="34.0" width="33.0" height="42.0" fill="#7A1F2B" rx="7" stroke="#7A1F2B" stroke-width="1.4"></rect><text x="320.3" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">1</text><text x="320.3" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/256</text><rect x="341.2" y="34.0" width="33.0" height="42.0" fill="#7A1F2B" rx="7" stroke="#7A1F2B" stroke-width="1.4"></rect><text x="357.7" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">1</text><text x="357.7" y="95.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6E675F">1/512</text><rect x="378.6" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="395.1" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="395.1" y="95.0" text-anchor="middle" font-size="10" font-weight="600" fill="#6E675F">1/1024</text><rect x="416.0" y="34.0" width="33.0" height="42.0" fill="#FBF6EC" rx="7" stroke="#E7DED0" stroke-width="1.4"></rect><text x="432.5" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#2B2B2B">0</text><text x="432.5" y="95.0" text-anchor="middle" font-size="10" font-weight="600" fill="#6E675F">1/2048</text><rect x="453.4" y="34.0" width="33.0" height="42.0" fill="#7A1F2B" rx="7" stroke="#7A1F2B" stroke-width="1.4"></rect><text x="469.9" y="62.0" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">1</text><text x="469.9" y="95.0" text-anchor="middle" font-size="10" font-weight="600" fill="#6E675F">1/4096</text><rect x="42.0" y="132.0" width="400.0" height="26.0" fill="#FBF6EC" rx="5" stroke="#E7DED0"></rect><rect x="42.0" y="132.0" width="399.4" height="26.0" fill="#F0B086" rx="5"></rect><path d="M442.0 122.0L442.0 168.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="442.0" y="189.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.1</text><text x="42.0" y="189.0" text-anchor="middle" font-size="14" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0</text><text x="240.0" y="189.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sum of the dark tiles</text></g></g></svg></div>
+<figcaption>Each tile is worth half of the tile before it. More tiles bring you closer to 0.1, but you never reach it.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: which fractions end in binary?</div>
+<div class="block-body">
+<p>A fraction <span data-tex="\frac{a}{b}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac></semantics></math></span> in lowest terms has a binary expansion that ends exactly when <span data-tex="b">b</span> is a <b>power of 2</b>.</p>
+<p><b>Why:</b> a number with <span data-tex="k">k</span> binary places is a whole number divided by <span data-tex="2^k">2ᵏ</span>. So after you simplify, the denominator is a power of 2. And if <span data-tex="b = 2^k">b = 2ᵏ</span>, then <span data-tex="\frac{a}{b}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac></semantics></math></span> needs only <span data-tex="k">k</span> places.</p>
+</div>
+</div>
+<p>So <span data-tex="0.375 = \frac{3}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.375</mn><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac></mrow></semantics></math></span> is stored exactly. But <span data-tex="0.1 = \frac{1}{10}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac></mrow></semantics></math></span> and <span data-tex="0.2 = \frac{1}{5}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow></semantics></math></span> are not. It is the same problem as <span data-tex="\frac{1}{3} = 0.333\ldots"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mn>0.333</mn><mi>…</mi></mrow></semantics></math></span> in the decimal system.</p>
+
+<h3>What the computer keeps</h3>
+<p>A normal Python number has 64 bits. A <b>bit</b> is one binary digit. This format is called <b>double precision</b>, or <b>float64</b>.</p>
+<div class="block">
+<div class="block-title">The float64 format</div>
+<div class="block-body">
+<p>A number is stored as</p>
+<div class="math-display" data-tex-display="\pm\, 1.d_1 d_2 d_3 \ldots d_{52} \times 2^{e}">± 1.d₁ d₂ d₃ … d₅₂ × 2e</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>Bits</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>sign</td><td>1</td><td>plus or minus</td></tr>
+<tr><td>exponent <span data-tex="e">e</span></td><td>11</td><td>moves the point</td></tr>
+<tr><td>digits <span data-tex="d_1">d₁</span> to <span data-tex="d_{52}">d₅₂</span></td><td>52</td><td>the significant digits</td></tr>
+</tbody>
+</table></div>
+<p>The 1 in front is always there, so it needs no space. Together these are 53 significant binary digits. This is about <b>16 significant decimal digits</b>.</p>
+</div>
+</div>
+<p>The digits of 0.1 never end, so the computer must <b>round</b> after 53 significant digits. The stored number is not 0.1, but</p>
+<div class="math-display" data-tex-display="0.1000000000000000055511151231\ldots">0.1000000000000000055511151231…</div>
+<p>The numbers 0.2 and 0.3 are rounded as well. The small errors of 0.1 and 0.2 add up, and the sum lands on the float just above the one that stands for 0.3. That is the whole secret of <code>0.30000000000000004</code>.</p>
+
+<h3>Gaps on the number line</h3>
+<p>Floats are like marks on a ruler. Between two marks there is nothing. But on this ruler the marks are not evenly spaced: near 0 they are close together, and far away they are far apart.</p>
+<figure class="ix" data-fig="gaps">
+<div class="ix-static"><svg viewBox="0 0 500 190" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A number line from 0 to 8 with a mark for every number that a tiny computer can store. The marks are close together near 0 and far apart near 8. A point shows a real number, and an arrow leads to the nearest mark."><rect x="1" y="1" width="498" height="188" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-gaps"><rect x="2" y="2" width="496" height="186" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-gaps)"><g></g><g class="ix-live"><rect x="40.0" y="66.0" width="14.0" height="62.0" fill="#F8F2E7"></rect><rect x="54.0" y="66.0" width="28.0" height="62.0" fill="#FBE9D8"></rect><rect x="82.0" y="66.0" width="56.0" height="62.0" fill="#F8F2E7"></rect><rect x="138.0" y="66.0" width="112.0" height="62.0" fill="#FBE9D8"></rect><rect x="250.0" y="66.0" width="224.0" height="62.0" fill="#F8F2E7"></rect><path d="M26.0 128.0L474.0 128.0" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round"></path><path d="M40.0 78.0L40.0 128.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M43.5 100.0L43.5 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M47.0 100.0L47.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M50.5 100.0L50.5 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M54.0 78.0L54.0 128.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M61.0 100.0L61.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M68.0 100.0L68.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M75.0 100.0L75.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M82.0 78.0L82.0 128.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M96.0 100.0L96.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M110.0 100.0L110.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M124.0 100.0L124.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M138.0 78.0L138.0 128.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M166.0 100.0L166.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M194.0 100.0L194.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M222.0 100.0L222.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M250.0 78.0L250.0 128.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M306.0 100.0L306.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M362.0 100.0L362.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><path d="M418.0 100.0L418.0 128.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round"></path><text x="26.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">0</text><text x="82.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">1</text><text x="138.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">2</text><text x="194.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">3</text><text x="250.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">4</text><text x="306.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">5</text><text x="362.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">6</text><text x="418.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">7</text><text x="474.0" y="148.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">8</text><path d="M328.4 46.0L306.0 74.0" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><circle cx="306.0" cy="78.0" r="5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="328.4" cy="42.0" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="328.4" y="27.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5.4</text><text x="250.0" y="181.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">long marks: powers of 2</text></g></g></svg></div>
+<figcaption>All numbers of a tiny computer. Every time you pass a power of 2, the gap doubles.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: the gap between two floats</div>
+<div class="block-body">
+<p>For <span data-tex="2^e \le x &lt; 2^{e+1}">2e ≤ x &lt; 2e⁺¹</span>, the distance from one float64 number to the next is</p>
+<div class="math-display" data-tex-display="2^{e-52}">2e⁻⁵²</div>
+<p><b>Why:</b> the last digit <span data-tex="d_{52}">d₅₂</span> is worth <span data-tex="2^{-52}">2⁻⁵²</span>, and the exponent multiplies it by <span data-tex="2^e">2e</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three gaps</div>
+<div class="block-body">
+<ul>
+<li><b>At 1:</b> <span data-tex="1 = 2^0">1 = 2⁰</span>, so the gap is <span data-tex="2^{-52} \approx 2.2 \times 10^{-16}">2⁻⁵² ≈ 2.2 × 10⁻¹⁶</span>. This number has its own name: <b>machine epsilon</b>.</li>
+<li><b>At 1,000:</b> <span data-tex="512 \le 1000 &lt; 1024">512 ≤ 1000 &lt; 1024</span> and <span data-tex="512 = 2^9">512 = 2⁹</span>, so the gap is <span data-tex="2^{9-52} = 2^{-43} \approx 1.1 \times 10^{-13}">2⁹⁻⁵² = 2⁻⁴³ ≈ 1.1 × 10⁻¹³</span>.</li>
+<li><b>At <span data-tex="10^{16}">10¹⁶</span>:</b> <span data-tex="2^{53} \le 10^{16} &lt; 2^{54}">2⁵³ ≤ 10¹⁶ &lt; 2⁵⁴</span>, so the gap is <span data-tex="2^{53-52} = 2">2⁵³⁻⁵² = 2</span>. Here even whole numbers get lost: <span data-tex="10^{16} + 1">10¹⁶ + 1</span> gives <span data-tex="10^{16}">10¹⁶</span> again.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the error of one rounding</div>
+<div class="block-body">
+<p>When a real number <span data-tex="x">x</span> (not extremely large or small) is rounded to the nearest float64, the error is at most</p>
+<div class="math-display" data-tex-display="2^{-53} \cdot \lvert x \rvert \approx 1.1 \times 10^{-16} \cdot \lvert x \rvert">2⁻⁵³ · | x | ≈ 1.1 × 10⁻¹⁶ · | x |</div>
+<p><b>Why:</b> the nearest float is at most half a gap away. Half a gap is <span data-tex="2^{e-53}">2e⁻⁵³</span>, and <span data-tex="2^e \le \lvert x \rvert">2e ≤ | x |</span>.</p>
+</div>
+</div>
+<p>So the error is always tiny <b>compared to the number</b>. For the distance from the Earth to the Moon, it is less than the size of a grain of dust.</p>
+
+<h3>Too large, too small, not a number</h3>
+<p>The exponent has only 11 bits, so it has limits, too.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Situation</th><th>Example</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><b>overflow:</b> larger than about <span data-tex="1.8 \times 10^{308}">1.8 × 10³⁰⁸</span></td><td><span data-tex="10^{308} \cdot 10">10³⁰⁸ · 10</span></td><td><code>inf</code> (infinity)</td></tr>
+<tr><td><b>underflow:</b> closer to 0 than about <span data-tex="5 \times 10^{-324}">5 × 10⁻³²⁴</span></td><td><span data-tex="10^{-200} \cdot 10^{-200}">10⁻²⁰⁰ · 10⁻²⁰⁰</span></td><td><code>0.0</code></td></tr>
+<tr><td>no meaningful answer</td><td><code>inf - inf</code></td><td><code>nan</code> (“not a number”)</td></tr>
+</tbody>
+</table></div>
+<div class="block alert">
+<div class="block-title">Do not compare floats with ==</div>
+<div class="block-body">
+<p>In Python, <code>0.1 + 0.2 == 0.3</code> is <code>False</code>. So never ask if two computed floats are <b>equal</b>. Ask if they are <b>close</b>:</p>
+<p><code>math.isclose(0.1 + 0.2, 0.3)</code> is <code>True</code>.</p>
+<p>For money, count whole centavos. Whole numbers up to <span data-tex="2^{53}">2⁵³</span> (about 9 quadrillion) are stored exactly.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Why AI models use smaller numbers</div>
+<div class="block-body">
+<p>A language model with 7 billion weights must store every weight as a number.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Format</th><th>Bytes</th><th>Significant decimal digits</th><th>7 billion weights</th></tr></thead>
+<tbody>
+<tr><td>float64</td><td>8</td><td>about 16</td><td>56 GB</td></tr>
+<tr><td>float32</td><td>4</td><td>about 7</td><td>28 GB</td></tr>
+<tr><td>float16</td><td>2</td><td>about 3</td><td>14 GB</td></tr>
+</tbody>
+</table></div>
+<p>Smaller numbers need less memory, and the model answers faster. The price is a larger rounding error. For many models, 3 digits per weight are enough, because each answer comes from millions of weights together. But float16 has a trap: its largest number is only 65,504. When a sum grows past that limit, it becomes <code>inf</code>, and soon the whole model answers <code>nan</code>.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="0.75" data-hint="The first place is worth one half, and the second one is worth one quarter."
+         data-explain="$\frac{1}{2} + \frac{1}{4} = 0.75$.">
+      <div class="prompt"><b class="qn">1.</b> Write <span data-tex="0.11_2">0.11₂</span> as a decimal number.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Write each one as a fraction. Is the denominator a power of 2?"
+         data-explain="$0.375 = \frac{3}{8}$ and $8 = 2^3$. The denominators of the others are 10, 10 and 3.">
+      <div class="prompt"><b class="qn">2.</b> Which number is stored <b>exactly</b> in float64?</div>
+      <label class="opt"><input type="radio" value="a"> 0.1</label>
+      <label class="opt"><input type="radio" value="b"> 0.3</label>
+      <label class="opt"><input type="radio" value="c"> 0.375</label>
+      <label class="opt"><input type="radio" value="d"> one third</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-hint="$2 \cdot 0.375 = 0.75$, so the first digit is 0. Continue with 0.75."
+         data-explain="The digits are 0, 1, 1, so $0.375 = 0.011_2$. That fits, because $0.375 = \frac{3}{2^3}$.">
+      <div class="prompt"><b class="qn">3.</b> Double 0.375 again and again to find its binary digits. How many digits after the point does it need?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-49" data-hint="$8 = 2^3$. The gap is $2^{e-52}$."
+         data-explain="$e = 3$, so the gap is $2^{3-52} = 2^{-49}$.">
+      <div class="prompt"><b class="qn">4.</b> Between 8 and 16, the gap between two float64 numbers is <span data-tex="2^k">2ᵏ</span>. What is <span data-tex="k">k</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Is the result too large, too small, or without a meaning?"
+         data-explain="$10^{400}$ is above the largest float, and $10^{-400}$ is below the smallest one. “Infinity minus infinity” has no meaningful value.">
+      <div class="prompt"><b class="qn">5.</b> What does Python answer?</div>
+      <div class="match">
+        <span>1e200 * 1e200</span>
+        <select data-answer="i" aria-label="Match for 1e200 * 1e200"><option value="">Choose…</option><option value="z">0.0</option><option value="i">inf</option><option value="n">nan</option></select>
+        <span>1e-200 * 1e-200</span>
+        <select data-answer="z" aria-label="Match for 1e−200 * 1e−200"><option value="">Choose…</option><option value="z">0.0</option><option value="i">inf</option><option value="n">nan</option></select>
+        <span>inf - inf</span>
+        <select data-answer="n" aria-label="Match for inf − inf"><option value="">Choose…</option><option value="z">0.0</option><option value="i">inf</option><option value="n">nan</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Equal, or close?"
+         data-explain="A computed value often has a tiny rounding error. So test if the two numbers are close. The other three tests all need the exact value.">
+      <div class="prompt"><b class="qn">6.</b> You want to know if a computed float <code>x</code> is 0.3. What is the best test?</div>
+      <label class="opt"><input type="radio" value="a"> <code>x == 0.3</code></label>
+      <label class="opt"><input type="radio" value="b"> <code>math.isclose(x, 0.3)</code></label>
+      <label class="opt"><input type="radio" value="c"> <code>x - 0.3 == 0</code></label>
+      <label class="opt"><input type="radio" value="d"> <code>str(x) == &quot;0.3&quot;</code></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="A float16 number has 2 bytes."
+         data-explain="$3 \cdot 2 = 6$ GB. In float64 it would be 24 GB.">
+      <div class="prompt"><b class="qn">7.</b> A model has 3 billion weights. How many GB does it need in float16? (1 GB is 1 billion bytes.)</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Now look inside the numbers. Python can show you what it really stores.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. What is stored?</h4>
+    <div class="py-cell"><textarea>from decimal import Decimal
+from math import isclose
+
+print("0.1 + 0.2 =", 0.1 + 0.2)
+print("stored for 0.1:  ", Decimal(0.1))
+print("stored for 0.375:", Decimal(0.375))
+print("equal?", 0.1 + 0.2 == 0.3)
+print("close?", isclose(0.1 + 0.2, 0.3))</textarea></div>
+    <p><code>Decimal(...)</code> shows every digit of the stored number. Normally, Python prints only as many digits as it needs. Try 0.5 and 0.7.</p>
+    <h4>2. Binary digits by doubling</h4>
+    <div class="py-cell"><textarea>from fractions import Fraction
+
+def binary_digits(x, places):
+    digits = ""
+    for _ in range(places):
+        x = 2 * x
+        if x &gt;= 1:
+            digits += "1"
+            x = x - 1
+        else:
+            digits += "0"
+    return "0." + digits
+
+print("0.625 =", binary_digits(Fraction(5, 8), 6))
+print("0.1   =", binary_digits(Fraction(1, 10), 30))
+print("1/3   =", binary_digits(Fraction(1, 3), 30))</textarea></div>
+    <p>We use exact fractions here, so there is no rounding. In the digits of 0.1, you can see the group 0011 again and again.</p>
+    <h4>3. The gaps</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+for x in [1.0, 8.0, 1000.0, 1e9, 1e16]:
+    print(f"gap at {x:&lt;8g} {np.spacing(x):.3g}")
+
+print("machine epsilon:", np.finfo(float).eps)
+print("1e16 + 1 - 1e16 =", 1e16 + 1 - 1e16)
+print("2.0**53 + 1     =", 2.0**53 + 1)</textarea></div>
+    <p><code>np.spacing(x)</code> is the distance from <code>x</code> to the next float. At <span data-tex="10^{16}">10¹⁶</span> the gap is 2, so adding 1 changes nothing.</p>
+    <h4>4. Past the limits</h4>
+    <div class="py-cell"><textarea>import math
+
+big = 1e308
+small = 1e-200
+print("overflow: ", big * 10)
+print("underflow:", small * small)
+print("inf - inf:", math.inf - math.inf)
+print("nan == nan:", math.nan == math.nan)
+print("isnan:     ", math.isnan(math.inf - math.inf))</textarea></div>
+    <p>A <code>nan</code> is not even equal to itself. To find one, use <code>math.isnan</code>.</p>
+    <h4>5. Three sizes of numbers</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+for kind in [np.float64, np.float32, np.float16]:
+    info = np.finfo(kind)
+    print(f"{kind.__name__}: {info.bits // 8} bytes, largest {float(info.max):.3g}")
+    print("   1/3   =", kind(1 / 3))
+    print("   error =", f"{abs(float(kind(1 / 3)) - 1 / 3):.1g}")</textarea></div>
+    <p>The error of 1/3 grows when the format gets smaller. The error in the first line is shown as 0 only because we compare with a float64 number. In float16 you have 0.3333, and that is good enough for many weights in an AI model.</p>
+    <h4>Your turn</h4>
+    <p>Replace each <code>None</code>: the decimal value <code>x</code> of <span data-tex="0.1011_2">0.1011₂</span>, the <code>gap</code> between 100 and the next float64 number (as a power of 2), and <code>close</code>, a safe test if <code>0.1 * 3</code> is 0.3. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import isclose
+
+x = None         # decimal value of 0.1011 in binary
+gap = None       # gap at 100, for example 2**(...)
+close = None     # a safe test: is 0.1 * 3 close to 0.3?
+
+print("x:    ", x)
+print("gap:  ", gap)
+print("close:", close)</textarea><script type="text/plain" class="check">
+def _check():
+    if x is None or abs(x - 0.6875) > 1e-12:
+        print("Hint: 0.1011 in binary is 1/2 + 0/4 + 1/8 + 1/16.")
+        return
+    if gap is None or abs(gap / 2**-46 - 1) > 1e-9:
+        print("Hint: x is right. 64 <= 100 < 128 and 64 = 2**6, so the gap is 2**(6 - 52).")
+        return
+    if close is not True:
+        print("Hint: both are right so far. Use isclose(0.1 * 3, 0.3)")
+        return
+    print("\u2713 Correct. The value is 0.6875, the gap at 100 is 2**-46, and the two numbers are close, but not equal.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 14 overview</a><a class="btn" href="lesson-14-2.html">14.2 Round-off and truncation</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

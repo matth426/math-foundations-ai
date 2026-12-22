@@ -841,6 +841,52 @@ def scenes():
 .sm{animation:sm 4s ease-in-out infinite}@keyframes sm{0%,100%{opacity:.2;transform:translateY(8px)}50%{opacity:1;transform:translateY(-6px)}}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.8s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.96,1.07) skewX(3deg)}}""", leaves=False)
 
+    # Week 14: a magnifying glass finds the place where a curve crosses the axis
+    scene("week-14", f"""<rect x="28" y="36" width="364" height="232" rx="22" fill="url(#gFrame)"/><rect x="43" y="51" width="334" height="202" rx="13" fill="{CREAM}"/><path d="M64 102H356M64 210H356M118 66V238M172 66V238M280 66V238M334 66V238" stroke="{PAPER}" stroke-width="4" stroke-linecap="round"/>
+<path d="M62 160H358" stroke="{DEEP}" stroke-width="5" stroke-linecap="round"/><path d="M66 226C128 226 170 206 210 160S290 82 354 76" stroke="{ROSE}" stroke-width="8" stroke-linecap="round"/>
+<circle cx="210" cy="160" r="10" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/>
+<g class="glass"><path d="M248 198L292 242" stroke="{DEEP}" stroke-width="28" stroke-linecap="round"/><path d="M250 200L291 241" stroke="{ORANGE}" stroke-width="16" stroke-linecap="round"/><circle cx="210" cy="160" r="54" fill="{PEACH}" fill-opacity=".28" stroke="{DEEP}" stroke-width="18"/><circle cx="210" cy="160" r="54" stroke="{GOLD_L}" stroke-width="9"/><path d="M176 142Q184 124 202 120" stroke="#fff" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/></g>""",
+          ".glass{animation:gl 9s ease-in-out infinite}@keyframes gl{0%,100%{transform:translate(-92px,34px)}30%{transform:translate(76px,-42px)}52%{transform:translate(-28px,14px)}66%,88%{transform:none}}", leaves=False)
+
+    # 14.1: a small computer that shows a number as zeros and ones
+    lamps = ""
+    for i in range(12):
+        x, y, on = 94 + (i % 6) * 40, 84 + (i // 6) * 58, i in (3, 4, 7, 8, 11)
+        glyph = "M-5 -8L1 -13V13M-6 13H8" if on else "M0 -13C-11 -13 -11 13 0 13S11 -13 0 -13Z"
+        lamps += (f'<g class="bit" style="animation-delay:{i*.3:.1f}s"><rect x="{x-1}" y="{y}" width="34" height="46" rx="8" fill="{"url(#gGold)" if on else "#5C1620"}"/>'
+                  f'<path transform="translate({x+16} {y+23})" d="{glyph}" stroke="{DEEP if on else PEACH}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    scene("lesson-14-1", f"""<path d="M176 226H244L256 262H164Z" fill="{GOLD}" stroke="{DEEP}" stroke-width="6" stroke-linejoin="round"/><rect x="132" y="254" width="156" height="17" rx="8" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/>
+<rect x="58" y="42" width="304" height="188" rx="22" fill="url(#gFrame)" stroke="{DEEP}" stroke-width="6"/><rect x="76" y="60" width="268" height="152" rx="12" fill="{DEEP}"/>{lamps}""",
+          ".bit{animation:bit 6s ease-in-out infinite}@keyframes bit{0%,8%{opacity:.25}16%,86%{opacity:1}100%{opacity:.25}}", leaves=False)
+
+    # 14.2: a clock whose hand drifts away from the right time
+    ticks = "".join(f'<path d="M210 58V{76 if i % 3 == 0 else 69}" transform="rotate({i*30} 210 152)" stroke="{RUST}" stroke-width="{6 if i % 3 == 0 else 4}" stroke-linecap="round"/>' for i in range(12))
+    scene("lesson-14-2", f"""<path d="M142 236L122 268M278 236L298 268" stroke="{DEEP}" stroke-width="17" stroke-linecap="round"/><path d="M142 236L122 268M278 236L298 268" stroke="{GOLD}" stroke-width="7" stroke-linecap="round"/>
+<circle cx="210" cy="152" r="117" fill="{DEEP}"/><circle cx="210" cy="152" r="111" fill="url(#gFrame)"/><circle cx="210" cy="152" r="96" fill="{CREAM}"/>
+<path class="gap" d="M210 152L210 74A78 78 0 0 1 263 95Z" fill="{PEACH}" fill-opacity=".75"/>{ticks}
+<path d="M210 152L210 84" stroke="{GOLD}" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 13"/><path d="M210 152L166 178" stroke="{DEEP}" stroke-width="10" stroke-linecap="round"/><g class="late"><path d="M210 152L210 78" stroke="{ROSE}" stroke-width="9" stroke-linecap="round"/></g><circle cx="210" cy="152" r="12" fill="{MAROON}"/><circle cx="210" cy="152" r="4" fill="{GOLD_L}"/>""",
+          ".late{transform-origin:210px 152px;transform:rotate(43deg);animation:lt 9s steps(9,end) infinite}.gap{animation:gp 9s linear infinite}@keyframes lt{0%{transform:rotate(0)}80%,100%{transform:rotate(43deg)}}@keyframes gp{0%,55%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}", leaves=False)
+
+    # 14.3: an interval that becomes half as long in every row and always keeps the root
+    root, a, b, rows = 251, 62, 358, ""
+    for i in range(5):
+        y = 62 + i * 41
+        rows += (f'<rect x="58" y="{y}" width="304" height="27" rx="9" fill="#5C1620"/><g class="row" style="animation-delay:{i*.9:.1f}s"><rect x="{a:.1f}" y="{y}" width="{b-a:.1f}" height="27" rx="{min(9, (b-a)/2):.1f}" fill="url(#{("gOrange", "gGold")[i % 2]})" stroke="{DEEP}" stroke-width="4"/>'
+                 f'<path d="M{(a+b)/2:.1f} {y-3}V{y+30}" stroke="{CREAM}" stroke-width="4" stroke-dasharray="6 5"/></g>')
+        m = (a + b) / 2
+        a, b = (a, m) if root < m else (m, b)
+    scene("lesson-14-3", f"""<rect x="36" y="36" width="348" height="240" rx="24" fill="{DEEP}"/>{rows}<path d="M{root} 26V286" stroke="{GOLD_L}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><circle class="float" cx="{root}" cy="26" r="13" fill="{ROSE}" stroke="{CREAM}" stroke-width="5"/>""",
+          ".row{animation:rw 8s ease-out infinite both}@keyframes rw{0%{opacity:0;transform:translateY(-22px)}7%,92%{opacity:1;transform:none}100%{opacity:0}}", leaves=False)
+
+    # 14.4: a ball follows two tangent lines down to the flag at the root
+    scene("lesson-14-4", f"""<path d="M36 246H384" stroke="{DEEP}" stroke-width="9" stroke-linecap="round"/><path d="M36 246H384" stroke="{GOLD_L}" stroke-width="3" stroke-linecap="round"/>
+<path d="M44 262C140 262 214 214 262 158S336 76 354 40" stroke="{DEEP}" stroke-width="19" stroke-linecap="round"/><path d="M44 262C140 262 214 214 262 158S336 76 354 40" stroke="{ORANGE}" stroke-width="10" stroke-linecap="round"/>
+<path d="M332 82V246M212 205V246" stroke="{CREAM}" stroke-opacity=".7" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M332 82L212 246M212 205L146 246" stroke="{GOLD_L}" stroke-width="6" stroke-linecap="round"/>
+<path d="M124 246V150" stroke="{DEEP}" stroke-width="12" stroke-linecap="round"/><path d="M124 246V150" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><path class="wave" d="M121 150L62 170L121 192Z" fill="{ROSE}" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/>
+<circle class="ball" cx="0" cy="0" r="14" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/>""",
+          """.ball{transform:translate(146px,240px);animation:bl 8s ease-in-out infinite}@keyframes bl{0%{transform:translate(332px,240px)}16%,20%{transform:translate(332px,82px)}42%,46%{transform:translate(212px,240px)}56%,60%{transform:translate(212px,205px)}76%,96%{transform:translate(146px,240px)}100%{transform:translate(146px,240px)}}
+.wave{transform-origin:121px 170px;animation:wv 3s ease-in-out infinite alternate}@keyframes wv{from{transform:skewY(-4deg)}to{transform:skewY(5deg)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -911,6 +957,10 @@ ICONS = {
     "whisker": "M4 4v16h16M9 8v8M7.500 8h3M7.500 16h3M16 5.500v7M14.500 5.500h3M14.500 12.500h3M9 12v.01M16 9v.01",
     "scales": "M12 4v16M8 20h8M5 7l14-1.500M5 7L2.500 14h5zM19 5.500L16.500 12.500h5zM2.500 14q2.500 2.500 5 0M16.500 12.500q2.500 2.500 5 0",
     "alarm": "M6 17V11a6 6 0 0 1 12 0v6zM4 17h16M10 20.500h4M12 5V3M4.500 4.500L3 6.500M19.500 4.500L21 6.500",
+    "binary": "M4 5h5v6H4zM15 5l2-1v7M4 14l2-1v7M12 14h5v6h-5z",
+    "cutoff": "M12 4a8 8 0 1 0 8 8M12 7.500V12l3 2M15.500 3.500l5 5M20.500 3.500l-5 5",
+    "halve": "M3 6h18M3 4v4M21 4v4M3 12h9M3 10v4M12 10v4M7.500 18H12M7.500 16v4M12 16v4",
+    "newton": "M3 19h18M4 18C12 17 17 12 20 4M18.500 8L10 19M18.500 8v11",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
