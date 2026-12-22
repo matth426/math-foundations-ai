@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.3: Matrix inverses · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 5.3: Matrix inverses. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 5 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 5 pages">
+  <ol>
+    <li><a href="index.html">Week 5 overview</a></li>
+    <li><a href="lesson-5-1.html">5.1 Systems of equations</a></li>
+    <li><a href="lesson-5-2.html">5.2 Determinants</a></li>
+    <li><a href="lesson-5-3.html" aria-current="page">5.3 Inverses</a></li>
+    <li><a href="lesson-5-4.html">5.4 Eigenvalues</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 5 · Lesson 5.3</span>
+    <h1>Matrix inverses</h1>
+    <p class="lead">Find the matrix that undoes another matrix, and use it to solve systems of equations.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-5-3.svg"><img class="art" src="../../assets/img/lesson-5-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Find matrix inverses and use them to solve small systems of linear equations.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week05-lesson5-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 5.3 video: Matrix inverses">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Undoing a matrix</h3>
+<p>Multiplying by 5 is undone by multiplying by <span data-tex="\frac{1}{5}">1/5</span>, because <span data-tex="\frac{1}{5} \cdot 5 = 1">1/5 · 5 = 1</span>. For matrices, the identity matrix <span data-tex="I">I</span> plays the part of the number 1.</p>
+<div class="block">
+<div class="block-title">Inverse of a matrix</div>
+<div class="block-body">
+<p>The <b>inverse</b> of a square matrix <span data-tex="A">A</span> is the matrix <span data-tex="A^{-1}">A⁻¹</span> with</p>
+<div class="math-display" data-tex-display="A^{-1}A = I \qquad \text{and} \qquad AA^{-1} = I">A⁻¹A = I and AA⁻¹ = I</div>
+<p>If <span data-tex="A">A</span> sends <span data-tex="\mathbf{v}">v</span> to <span data-tex="\mathbf{w}">w</span>, then <span data-tex="A^{-1}">A⁻¹</span> sends <span data-tex="\mathbf{w}">w</span> back to <span data-tex="\mathbf{v}">v</span>. A matrix that has an inverse is called <b>invertible</b>.</p>
+</div>
+</div>
+<p>For some matrices from Lesson 4.4, you can say what the inverse is without computing anything.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Matrix</th><th>What it does</th><th>Inverse</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td>doubles</td><td><span data-tex="\begin{bmatrix} 0.5 &amp; 0 \\ 0 &amp; 0.5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> halves</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td>a quarter turn counterclockwise</td><td><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> a quarter turn clockwise</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td>reflects across the <span data-tex="x">x</span>-axis</td><td>itself: reflect twice and you are back</td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 360 247" role="img" aria-label="A turns v = (2, 1) a quarter turn to Av = (-1, 2); the inverse turns it back" style="display:block;max-width:360px;margin:auto"><rect x="1" y="1" width="358" height="245" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M38.3 10V237M95.0 10V237M151.7 10V237M208.3 10V237M265.0 10V237M321.7 10V237M10 237.0H350M10 180.3H350M10 123.7H350M10 67.0H350M10 10.3H350" stroke="#F1E8DA" stroke-width="1"/><path d="M10 180.3H350M151.7 10V237" stroke="#6E675F" stroke-width="1.5"/><path d="M212.5 149.9L210.3 146.0L208.0 142.2L205.4 138.6L202.5 135.2L199.5 132.0L196.2 128.9L192.7 126.1L189.1 123.6L185.3 121.2L181.4 119.2L177.3 117.4L173.1 115.8L168.9 114.5L164.5 113.6L160.1 112.9L155.7 112.5L151.3 112.3L146.8 112.5L142.4 113.0L138.0 113.7L133.7 114.8L129.4 116.1L125.3 117.7L121.2 119.5" fill="none" stroke="#2B2B2B" stroke-width="1.8"/><path d="M151.7 180.3L256.4 128.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M265.0 123.7L257.0 134.4L251.6 123.7Z" fill="#7A1F2B"/><path d="M151.7 180.3L99.3 75.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M95.0 67.0L105.7 75.0L95.0 80.4Z" fill="#B4531C"/><text x="290.5" y="117.3" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="69.5" y="55.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av</text><text x="194.2" y="94.7" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" paint-order="stroke">A</text></svg>
+<figcaption><span data-tex="A">A</span> turns <span data-tex="\mathbf{v}">v</span> into <span data-tex="A\mathbf{v}">Av</span>. The inverse <span data-tex="A^{-1}">A⁻¹</span> turns it back: <span data-tex="A^{-1}(A\mathbf{v}) = \mathbf{v}">A⁻¹(Av) = v</span>.</figcaption>
+</figure>
+
+<h3>The inverse of a 2 × 2 matrix</h3>
+<div class="block">
+<div class="block-title">Formula for a 2 × 2 inverse</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}^{-1} = \frac{1}{ad - bc} \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Swap</b> <span data-tex="a">a</span> and <span data-tex="d">d</span>, <b>change the signs</b> of <span data-tex="b">b</span> and <span data-tex="c">c</span>, and <b>divide by the determinant</b>.</p>
+<p><b>Why it works:</b></p>
+<div class="math-display" data-tex-display="\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} \begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix} = \begin{bmatrix} ad - bc &amp; 0 \\ 0 &amp; ad - bc \end{bmatrix} = (ad - bc)\,I"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>I</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 3 &amp; 1 \\ 4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. The determinant is <span data-tex="6 - 4 = 2">6 − 4 = 2</span>.</p>
+<div class="math-display" data-tex-display="A^{-1} = \frac{1}{2}\begin{bmatrix} 2 &amp; -1 \\ -4 &amp; 3 \end{bmatrix} = \begin{bmatrix} 1 &amp; -0.5 \\ -2 &amp; 1.5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Check:</b></p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 3 &amp; 1 \\ 4 &amp; 2 \end{bmatrix} \begin{bmatrix} 1 &amp; -0.5 \\ -2 &amp; 1.5 \end{bmatrix} = \begin{bmatrix} 3 - 2 &amp; -1.5 + 1.5 \\ 4 - 4 &amp; -2 + 3 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1.5</mn><mo>+</mo><mn>1.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn><mo>−</mo><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn><mo>+</mo><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Do not invert each entry</div>
+<div class="block-body">
+<p>The inverse of <span data-tex="\begin{bmatrix} 3 &amp; 1 \\ 4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> is <b>not</b> the matrix with entries <span data-tex="\frac{1}{3}">1/3</span>, <span data-tex="1">1</span>, <span data-tex="\frac{1}{4}">1/4</span> and <span data-tex="\frac{1}{2}">1/2</span>. That shortcut works only for diagonal matrices with no 0 on the diagonal.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: when does an inverse exist?</div>
+<div class="block-body">
+<p>A square matrix <span data-tex="A">A</span> has an inverse exactly when <span data-tex="\det A \ne 0">det A ≠ 0</span>, and it has only <b>one</b>.</p>
+<p><b>Why only one:</b> suppose <span data-tex="B">B</span> and <span data-tex="C">C</span> both undo <span data-tex="A">A</span>. Then <span data-tex="B = BI = B(AC) = (BA)C = IC = C">B = BI = B(AC) = (BA)C = IC = C</span>, so they are the same matrix.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a matrix with no inverse</div>
+<div class="block-body">
+<p><span data-tex="A = \begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> has determinant <span data-tex="4 - 4 = 0">4 − 4 = 0</span>. It sends <span data-tex="(2, -1)">(2, −1)</span> to <span data-tex="(0, 0)">(0, 0)</span>, and it also sends <span data-tex="(0, 0)">(0, 0)</span> to <span data-tex="(0, 0)">(0, 0)</span>. From the answer <span data-tex="(0, 0)">(0, 0)</span> you cannot tell where you started, so nothing can undo <span data-tex="A">A</span>. Such a matrix is called <b>singular</b>.</p>
+</div>
+</div>
+
+<h3>Solving a system with the inverse</h3>
+<p>Start with <span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span> and multiply both sides by <span data-tex="A^{-1}">A⁻¹</span> on the left. Since <span data-tex="A^{-1}A = I">A⁻¹A = I</span>,</p>
+<div class="math-display" data-tex-display="\mathbf{x} = A^{-1}\mathbf{b}">x = A⁻¹b</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Solve <span data-tex="3x + y = 5">3x + y = 5</span>, <span data-tex="4x + 2y = 8">4x + 2y = 8</span>. The matrix is the <span data-tex="A">A</span> from above.</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 &amp; -0.5 \\ -2 &amp; 1.5 \end{bmatrix} \begin{bmatrix} 5 \\ 8 \end{bmatrix} = \begin{bmatrix} 5 - 4 \\ -10 + 12 \end{bmatrix} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn><mo>−</mo><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>10</mn><mo>+</mo><mn>12</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Check:</b> <span data-tex="3(1) + 2 = 5">3(1) + 2 = 5</span> and <span data-tex="4(1) + 2(2) = 8">4(1) + 2(2) = 8</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: new numbers, same matrix</div>
+<div class="block-body">
+<p>Now the right-hand sides change to 7 and 10. You already have <span data-tex="A^{-1}">A⁻¹</span>, so one multiplication is enough:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; -0.5 \\ -2 &amp; 1.5 \end{bmatrix} \begin{bmatrix} 7 \\ 10 \end{bmatrix} = \begin{bmatrix} 7 - 5 \\ -14 + 15 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn><mo>−</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>14</mn><mo>+</mo><mn>15</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>For a single system, elimination is usually less work. The inverse pays off when the same matrix comes back with many right-hand sides.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Keep the side</div>
+<div class="block-body">
+<p>Order matters for matrices, so multiply both sides <b>on the same side</b>. From <span data-tex="AX = B">AX = B</span> you get <span data-tex="X = A^{-1}B">X = A⁻¹B</span>, not <span data-tex="BA^{-1}">BA⁻¹</span>.</p>
+</div>
+</div>
+
+<h3>Finding an inverse by row operations</h3>
+<p>For larger matrices, use elimination. Write <span data-tex="A">A</span> and <span data-tex="I">I</span> next to each other, and use row operations until the left half is <span data-tex="I">I</span>. The right half is then <span data-tex="A^{-1}">A⁻¹</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: 2 × 2</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Subtract 3 times row 1 from row 2. Then subtract 2 times row 2 from row 1:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 &amp; 1 &amp; 0 \\ 3 &amp; 7 &amp; 0 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; -3 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 7 &amp; -2 \\ 0 &amp; 1 &amp; -3 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>So <span data-tex="A^{-1} = \begin{bmatrix} 7 &amp; -2 \\ -3 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. The formula gives the same answer, because <span data-tex="\det A = 1">det A = 1</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: 3 × 3</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 3 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Everything below the diagonal is already 0, so clear the entries above it. Subtract 3 times row 3 from row 2, then 2 times row 2 from row 1:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 3 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 1 &amp; -2 &amp; 6 \\ 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; -3 \\ 0 &amp; 0 &amp; 1 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="A^{-1} = \begin{bmatrix} 1 &amp; -2 &amp; 6 \\ 0 &amp; 1 &amp; -3 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<p>If a row of zeros appears in the left half, stop. The determinant is 0 and there is no inverse.</p>
+
+<h3>Theorems about inverses</h3>
+<div class="block">
+<div class="block-title">Theorem: properties of inverses</div>
+<div class="block-body">
+<p>If <span data-tex="A">A</span> and <span data-tex="B">B</span> are invertible and have the same size:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Property</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(A^{-1})^{-1} = A">(A⁻¹)⁻¹ = A</span></td><td>undoing the undo</td></tr>
+<tr><td><span data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)⁻¹ = B⁻¹A⁻¹</span></td><td>the order reverses</td></tr>
+<tr><td><span data-tex="(A^T)^{-1} = (A^{-1})^T">(Aᵀ)⁻¹ = (A⁻¹)ᵀ</span></td><td>transpose and inverse can trade places</td></tr>
+<tr><td><span data-tex="\det(A^{-1}) = \frac{1}{\det A}">det(A⁻¹) = 1/(det A)</span></td><td>the area changes back</td></tr>
+</tbody>
+</table></div>
+<p><b>Why the order reverses:</b> <span data-tex="(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I">(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = AIA⁻¹ = AA⁻¹ = I</span>. In daily life, you put on socks and then shoes. To undo that, the shoes come off first.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: checking the product rule</div>
+<div class="block-body">
+<p>Take <span data-tex="A = \begin{bmatrix} 3 &amp; 1 \\ 4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> and <span data-tex="B = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>, whose inverses you know.</p>
+<ul>
+<li><b>Left side:</b> <span data-tex="AB = \begin{bmatrix} 6 &amp; 13 \\ 10 &amp; 22 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>13</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> has determinant <span data-tex="132 - 130 = 2">132 − 130 = 2</span>, so <span data-tex="(AB)^{-1} = \frac{1}{2}\begin{bmatrix} 22 &amp; -13 \\ -10 &amp; 6 \end{bmatrix} = \begin{bmatrix} 11 &amp; -6.5 \\ -5 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>13</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>6.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</li>
+<li><b>Right side:</b> <span data-tex="B^{-1}A^{-1} = \begin{bmatrix} 7 &amp; -2 \\ -3 &amp; 1 \end{bmatrix} \begin{bmatrix} 1 &amp; -0.5 \\ -2 &amp; 1.5 \end{bmatrix} = \begin{bmatrix} 11 &amp; -6.5 \\ -5 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>6.5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</li>
+</ul>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Sums have no such rule</div>
+<div class="block-body">
+<p>In general <span data-tex="(A + B)^{-1} \ne A^{-1} + B^{-1}">(A + B)⁻¹ ≠ A⁻¹ + B⁻¹</span>. With <span data-tex="A = B = I">A = B = I</span>, the left side is <span data-tex="\frac{1}{2}I">1/2I</span> and the right side is <span data-tex="2I">2I</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: four ways to say the same thing</div>
+<div class="block-body">
+<p>For a square matrix <span data-tex="A">A</span>, these statements are all true or all false together:</p>
+<ol>
+<li><span data-tex="\det A \ne 0">det A ≠ 0</span>.</li>
+<li><span data-tex="A">A</span> has an inverse.</li>
+<li><span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span> has exactly one solution for every <span data-tex="\mathbf{b}">b</span>.</li>
+<li>The only solution of <span data-tex="A\mathbf{x} = \mathbf{0}">Ax = 0</span> is <span data-tex="\mathbf{x} = \mathbf{0}">x = 0</span>.</li>
+</ol>
+<p>This connects the first three lessons of the week. You will use statement 4 in Lesson 5.4.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Turning pictures without leaving holes</div>
+<div class="block-body">
+<p>Image programs often turn, stretch or tilt pictures, for example to make more training pictures for an AI model that recognizes objects. A matrix tells where each point goes, but moving the old pixels one by one can leave gaps in the new picture.</p>
+<p>So the program works backwards. For every pixel of the <b>new</b> picture, it uses <span data-tex="A^{-1}">A⁻¹</span> to ask which point of the old picture landed there, and copies that color. For a quarter turn, the new pixel at <span data-tex="(-1, 2)">(−1, 2)</span> gets its color from</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix} \begin{bmatrix} -1 \\ 2 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="-7" data-hint="The determinant is 1. Swap $a$ and $d$, change the signs of $b$ and $c$."
+         data-explain="The determinant is $8 - 7 = 1$, so the inverse is $\begin{bmatrix} 2 &amp; -1 \\ -7 &amp; 4 \end{bmatrix}$.">
+      <div class="prompt"><b class="qn">1.</b> Find the inverse of <span data-tex="\begin{bmatrix} 4 &amp; 1 \\ 7 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. What is its entry in row 2, column 1?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Compute the determinants."
+         data-explain="$(3)(2) - (6)(1) = 0$. The first row is 3 times the second.">
+      <div class="prompt"><b class="qn">2.</b> Which matrix has <b>no</b> inverse?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 3 &amp; 6 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 3 &amp; 6 \\ 2 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.2" data-hint="The matrix is diagonal. What undoes multiplying by 5?"
+         data-explain="The inverse is $\begin{bmatrix} 0.5 &amp; 0 \\ 0 &amp; 0.2 \end{bmatrix}$. Each direction is scaled back on its own.">
+      <div class="prompt"><b class="qn">3.</b> What is the entry in row 2, column 2 of the inverse of <span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>? Give a decimal.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="$\mathbf{x} = A^{-1}\mathbf{b}$."
+         data-explain="$A^{-1}\mathbf{b} = (4 + 2, \; 0 + 3) = (6, 3)$. You do not need to know $A$.">
+      <div class="prompt"><b class="qn">4.</b> You know that <span data-tex="A^{-1} = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is <span data-tex="x">x</span> in the solution <span data-tex="(x, y)">(x, y)</span> of <span data-tex="A\mathbf{x} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>𝐱</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Socks and shoes."
+         data-explain="The order reverses: $(AB)(B^{-1}A^{-1}) = AIA^{-1} = I$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="A">A</span> and <span data-tex="B">B</span> are invertible. Which expression equals <span data-tex="(AB)^{-1}">(AB)⁻¹</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="A^{-1}B^{-1}">A⁻¹B⁻¹</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="BA">BA</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="B^{-1}A^{-1}">B⁻¹A⁻¹</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(BA)^{-1}">(BA)⁻¹</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.25" data-hint="The two determinants multiply to $\det I = 1$."
+         data-explain="$\det(A^{-1}) = \frac{1}{4} = 0.25$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="\det A = 4">det A = 4</span>. What is <span data-tex="\det(A^{-1})">det(A⁻¹)</span>? Give a decimal.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Multiply both sides by $A^{-1}$ on the left."
+         data-explain="$A^{-1}(AX) = IX = X$, so $X = A^{-1}B$. The order matters.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="A">A</span> is invertible and <span data-tex="AX = B">AX = B</span>. What is <span data-tex="X">X</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="A^{-1}B">A⁻¹B</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="BA^{-1}">BA⁻¹</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="B - A">B − A</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="AB^{-1}">AB⁻¹</span></label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p><code>np.linalg.inv</code> finds the inverse of any invertible matrix. Because of rounding, compare results with <code>np.allclose</code> instead of <code>==</code>.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. An inverse and its check</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[3, 1],
+              [4, 2]])
+A_inv = np.linalg.inv(A)
+print(A_inv)
+print(np.round(A @ A_inv, 6))
+print("A times its inverse is I:", np.allclose(A @ A_inv, np.eye(2)))</textarea></div>
+    <p><code>np.round</code> hides tiny rounding errors, so the product looks like the identity matrix.</p>
+    <h4>2. The formula</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def inverse2(A):
+    a, b = A[0]
+    c, d = A[1]
+    det = a*d - b*c
+    return np.array([[d, -b], [-c, a]]) / det
+
+A = np.array([[1, 2],
+              [3, 7]])
+print(inverse2(A))
+print(np.linalg.inv(A))</textarea></div>
+    <p>Both give the matrix found by row operations in the notes.</p>
+    <h4>3. One matrix, many right-hand sides</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[3, 1],
+              [4, 2]])
+B = np.array([[5, 7],      # each column of B is one right-hand side
+              [8, 10]])
+X = np.linalg.inv(A) @ B
+print(np.round(X, 6))
+print(np.linalg.solve(A, B))</textarea></div>
+    <p>The columns are the solutions <span data-tex="(1, 2)">(1, 2)</span> and <span data-tex="(2, 1)">(2, 1)</span> from the notes. <code>solve</code> gives the same answers and is usually faster and more accurate, so use it when you need only the solution.</p>
+    <h4>4. A singular matrix</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2],
+              [2, 4]])
+print(A @ np.array([2, -1]))    # a nonzero vector sent to zero
+
+if np.isclose(np.linalg.det(A), 0):
+    print("The determinant is 0: no inverse.")
+else:
+    print(np.linalg.inv(A))</textarea></div>
+    <p>Test the determinant first. If you call <code>inv</code> on a singular matrix, NumPy stops with the error <em>Singular matrix</em> or prints <code>nan</code> (not a number).</p>
+    <h4>5. Testing the theorems</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[3, 1], [4, 2]])
+B = np.array([[1, 2], [3, 7]])
+inv = np.linalg.inv
+
+print("(AB)^-1 = B^-1 A^-1:   ", np.allclose(inv(A @ B), inv(B) @ inv(A)))
+print("(AB)^-1 = A^-1 B^-1:   ", np.allclose(inv(A @ B), inv(A) @ inv(B)))
+print("(A^T)^-1 = (A^-1)^T:   ", np.allclose(inv(A.T), inv(A).T))
+print("(A + B)^-1 = A^-1 + B^-1:", np.allclose(inv(A + B), inv(A) + inv(B)))</textarea></div>
+    <p>Two lines are <code>False</code>: the product in the wrong order, and the sum.</p>
+    <h4>Your turn</h4>
+    <p>A friend sent you a secret word. They wrote its letters as numbers (A = 1, B = 2, and so on) in the columns of a matrix <span data-tex="P">P</span>, multiplied by the key <span data-tex="K">K</span>, and sent you <span data-tex="C = KP">C = KP</span>. Replace each <code>None</code>: <code>K_inv</code> is the inverse of the key and <code>P</code> is the original matrix. Press Run, read the word, type it into <code>word</code> and run the cell again.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+K = np.array([[2, 1],
+              [5, 3]])
+C = np.array([[27, 48],
+              [68, 124]])
+
+K_inv = None
+P = None       # undo the key: K_inv times C
+word = None    # the word you read, for example "HELLO"
+
+if P is not None:
+    numbers = np.round(P.T.flatten()).astype(int)    # read down each column
+    print("Numbers:", numbers)
+    print("Letters:", [chr(64 + n) for n in numbers])</textarea><script type="text/plain" class="check">
+def _check():
+    if K_inv is None or P is None:
+        print("Hint: use np.linalg.inv(K), then multiply with @.")
+        return
+    if np.shape(K_inv) != (2, 2) or not np.allclose(K_inv, [[3, -1], [-5, 2]]):
+        print("Hint: K_inv should be np.linalg.inv(K).")
+        return
+    if np.shape(P) != (2, 2) or not np.allclose(P, [[13, 20], [1, 8]]):
+        print("Hint: K was on the left, so multiply by K_inv on the left: K_inv @ C.")
+        return
+    if word is None or str(word).strip().upper() != "MATH":
+        print("Hint: the matrix is right. Now type the four letters into word and run the cell again.")
+        return
+    print("\u2713 Correct. The inverse of the key brings back the word MATH.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-5-2.html">5.2 Determinants</a><a class="btn" href="lesson-5-4.html">5.4 Eigenvalues</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

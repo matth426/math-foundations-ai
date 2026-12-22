@@ -396,6 +396,62 @@ def scenes():
 @keyframes sh{0%,14%,100%{transform:matrix(1,0,0,1,0,0)}42%,82%{transform:matrix(1.5,0,-.5,1.5,0,0)}}
 .en{animation:en 3.5s ease-in-out infinite alternate}@keyframes en{from{fill-opacity:.55}to{fill-opacity:1}}""")
 
+    # Week 5: a grid screen where two lines cross at one point, with a lambda and an undo arrow beside it
+    LAMBDA = "M-11 -16Q-4 -17 -1 -9L10 16M2 -2L-11 16"
+    UNDO = "M-14 -6H4A10 10 0 0 1 4 14H-8M-6 -14L-14 -6L-6 2"
+    scene("week-05", f"""<rect x="92" y="70" width="236" height="172" rx="16" fill="url(#gFrame)"/><rect x="103" y="81" width="214" height="150" rx="8" fill="{CREAM}"/>
+<path d="M131 81V231M159 81V231M187 81V231M215 81V231M243 81V231M271 81V231M299 81V231M103 119H317M103 147H317M103 175H317M103 203H317" stroke="#F3E3D0" stroke-width="1.5"/>
+<path d="M131 88V224M110 203H310" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<path class="l1" pathLength="1" d="M117 105L229 217" stroke="{MAROON}" stroke-width="6" stroke-linecap="round" transform="translate(28 -14)"/><path class="l2" pathLength="1" d="M117 217L299 105" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round"/>
+<circle class="ping" cx="208.500" cy="160.500" r="20" stroke="{GOLD}" stroke-width="4"/><circle class="hit" cx="208.500" cy="160.500" r="10" fill="{GOLD}" stroke="{DEEP}" stroke-width="3"/>
+<path d="M188 242h44l8 26h-60Z" fill="{DEEP}"/>""" + chip(92, 74, 30, LAMBDA, CREAM, MAROON) + chip(340, 92, 27, UNDO, GOLD_L, DEEP, "float b"),
+          """.l1,.l2{stroke-dasharray:1;animation:l1 8s ease-in-out infinite}.l2{animation-name:l2}.hit,.ping{transform-origin:208.500px 160.500px;animation:hi 8s ease-in-out infinite}.ping{animation-name:pi;stroke-opacity:.6}
+@keyframes l1{0%{stroke-dashoffset:1}22%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}@keyframes l2{0%,18%{stroke-dashoffset:1}40%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes hi{0%,40%{transform:scale(0)}48%{transform:scale(1.3)}54%,92%{transform:none}100%{transform:scale(0)}}@keyframes pi{0%,46%{transform:scale(.4);opacity:0}50%{opacity:1}68%,100%{transform:scale(1.8);opacity:0}}""")
+
+    # 5.1: two lighthouses, one beam each; the beams cross on the buoy they are both looking for
+    tower = lambda x, c: (f'<path d="M{x-15} 246L{x-10} 150H{x+10}L{x+15} 246Z" fill="{CREAM}"/><path d="M{x-13.500} 218L{x-12} 190H{x+12}L{x+13.500} 218Z" fill="{c}"/>'
+                          f'<rect x="{x-12}" y="128" width="24" height="22" rx="4" fill="{GOLD_L}"/><path d="M{x-16} 128Q{x} 104 {x+16} 128Z" fill="{c}"/>')
+    scene("lesson-5-1", f"""<g class="bm"><path d="M70 139L330 24V72Z" fill="{GOLD_L}" fill-opacity=".45"/></g><g class="bn"><path d="M350 139L90 24V72Z" fill="{PEACH}" fill-opacity=".5"/></g>
+<path d="M36 246H384V258Q384 268 374 268H46Q36 268 36 258Z" fill="{DEEP}"/>{tower(70, ROSE)}{tower(350, ORANGE)}
+<path class="m1" pathLength="1" d="M70 139L332 48" stroke="{GOLD_L}" stroke-width="5" stroke-linecap="round"/><path class="m2" pathLength="1" d="M350 139L88 48" stroke="{PEACH}" stroke-width="5" stroke-linecap="round"/>
+<circle class="ring" cx="210" cy="90.400" r="26" stroke="#fff" stroke-width="4"/><circle cx="210" cy="90.400" r="17" fill="{CREAM}"/><path d="M202 82.400L218 98.400M218 82.400L202 98.400" stroke="{MAROON}" stroke-width="5" stroke-linecap="round"/>
+<path d="M112 238Q126 228 140 238T168 238T196 238T224 238T252 238T280 238T308 238" stroke="{GOLD_L}" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>""",
+          """.bm{transform-origin:70px 139px;animation:bm 8s ease-in-out infinite}.bn{transform-origin:350px 139px;animation:bn 8s ease-in-out infinite}
+@keyframes bm{0%,100%{transform:rotate(-14deg)}40%,80%{transform:rotate(3deg)}}@keyframes bn{0%,100%{transform:rotate(14deg)}40%,80%{transform:rotate(-3deg)}}
+.m1,.m2{animation:mm 8s ease-in-out infinite}@keyframes mm{0%,38%{opacity:0}48%,80%{opacity:1}90%,100%{opacity:0}}
+.ring{transform-origin:210px 90.400px;animation:ri 2s ease-out infinite}@keyframes ri{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}""", leaves=False)
+
+    # 5.2: a square is stretched into a slanted shape, then flattened to a line, while a gauge shows the area
+    scene("lesson-5-2", f"""<rect x="58" y="56" width="306" height="210" rx="18" fill="{CREAM}"/>
+<path d="M90 76V248M124 76V248M158 76V248M192 76V248M226 76V248M260 76V248M74 100H276M74 134H276M74 168H276M74 202H276" stroke="#F3E3D0" stroke-width="2"/><path d="M90 74V248M74 236H276" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<rect x="90" y="185" width="51" height="51" stroke="{MAROON}" stroke-width="3" stroke-dasharray="6 6"/>
+<g class="par"><rect x="90" y="185" width="51" height="51" fill="{ORANGE}" fill-opacity=".45" stroke="{RUST}" stroke-width="2.500" stroke-linejoin="round"/></g>
+<path class="flat" d="M90 236L274 190" stroke="{RUST}" stroke-width="7" stroke-linecap="round" opacity="0"/><rect x="306" y="84" width="28" height="152" rx="14" fill="#F3E3D0"/><clipPath id="tube"><rect x="306" y="84" width="28" height="152" rx="14"/></clipPath><g clip-path="url(#tube)"><rect class="lvl" x="306" y="84" width="28" height="152" fill="url(#gRose)"/></g>
+<path d="M342 122H350M342 160H350M342 198H350" stroke="{RUST}" stroke-width="3" stroke-linecap="round"/>""",
+          """.par{transform-origin:90px 236px;transform:matrix(2.4,-.6,-.8,2,0,0);animation:pr 9s ease-in-out infinite}.lvl{transform-origin:320px 236px;transform:scaleY(.95);animation:lv 9s ease-in-out infinite}
+@keyframes pr{0%,8%,100%{transform:matrix(1,0,0,1,0,0)}30%,48%{transform:matrix(2.4,-.6,-.8,2,0,0)}66%,80%{transform:matrix(2.4,-.6,-1.2,.3,0,0)}}
+.flat{animation:ft 9s ease-in-out infinite}@keyframes ft{0%,62%,84%,100%{opacity:0}66%,80%{opacity:1}}
+@keyframes lv{0%,8%,100%{transform:scaleY(.18)}30%,48%{transform:scaleY(.95)}66%,80%{transform:scaleY(0)}}""")
+
+    # 5.3: a tile takes a quarter turn, and the undo arrow turns it back
+    scene("lesson-5-3", f"""<circle cx="210" cy="156" r="110" fill="{CREAM}"/><circle cx="210" cy="156" r="110" stroke="{GOLD_L}" stroke-width="9"/>
+<path d="M210 58V254M112 156H308" stroke="#F3E3D0" stroke-width="3"/>
+<g class="there"><path d="M264 92A84 84 0 0 0 156 92" stroke="{ORANGE}" stroke-width="8" stroke-linecap="round"/><path d="M146 101L152 78L170 94Z" fill="{ORANGE}" stroke="{ORANGE}" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="back"><path d="M156 220A84 84 0 0 0 264 220" stroke="{GOLD}" stroke-width="8" stroke-linecap="round"/><path d="M274 211L268 234L250 218Z" fill="{GOLD}" stroke="{GOLD}" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="tile"><rect x="172" y="118" width="76" height="76" rx="14" fill="url(#gRose)"/><path d="M198 178V136H224M198 157H218" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>""",
+          """.tile{transform-origin:210px 156px;animation:ti 8s ease-in-out infinite}@keyframes ti{0%,12%,88%,100%{transform:none}36%,62%{transform:rotate(-90deg)}}
+.there,.back{animation:th 8s ease-in-out infinite}.back{animation-name:bk}@keyframes th{0%,4%{opacity:.25}14%,36%{opacity:1}48%,100%{opacity:.25}}@keyframes bk{0%,52%{opacity:.25}62%,86%{opacity:1}96%,100%{opacity:.25}}""")
+
+    # 5.4: most arrows get turned; one keeps to its own line and only grows
+    spoke = lambda a, c, k: (f'<g transform="rotate({a} 210 160)"><g class="{k}"><path d="M210 160H262" stroke="{c}" stroke-width="7" stroke-linecap="round"/><path d="M280 160L258 149V171Z" fill="{c}"/></g></g>')
+    scene("lesson-5-4", f"""<circle cx="210" cy="160" r="112" fill="{CREAM}"/><circle cx="210" cy="160" r="112" stroke="url(#gFrame)" stroke-width="9"/><circle cx="210" cy="160" r="70" stroke="#EBD6BE" stroke-width="2.500" stroke-dasharray="5 7"/>
+<path d="M136 234L284 86" stroke="{GOLD}" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+{spoke(0, PEACH, "tu")}{spoke(-90, PEACH, "tv")}{spoke(180, PEACH, "tu")}{spoke(90, PEACH, "tv")}{spoke(-45, MAROON, "own")}
+<circle cx="210" cy="160" r="11" fill="{DEEP}"/>""" + chip(330, 74, 29, LAMBDA, GOLD_L, DEEP, "float b"),
+          """.tu,.tv,.own{transform-origin:210px 160px;animation:tu 6s ease-in-out infinite}.tv{animation-name:tv}.own{transform:scale(1.3);animation-name:ow}
+@keyframes tu{0%,12%,100%{transform:none}45%,75%{transform:rotate(-27deg)}}@keyframes tv{0%,12%,100%{transform:none}45%,75%{transform:rotate(27deg)}}@keyframes ow{0%,12%,100%{transform:scale(.7)}45%,75%{transform:scale(1.3)}}""")
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -439,6 +495,9 @@ ICONS = {
     "angle": "M4 19L18 5M12.500 5H18V10.500M4 19H21M17.500 15.500L21 19l-3.500 3.500M11 19a7 7 0 0 0-2-5",
     "matrix": "M7 4H4v16h3M17 4h3v16h-3M9 9v.01M15 9v.01M9 15v.01M15 15v.01M12 12v.01",
     "transform": "M3 14h7v7H3zM12 21l3-9h7l-3 9zM8 9.500C8 5 11 3.500 15 4.500M12.700 2.500L15.300 4.600L13 7",
+    "area": "M3 20h12l6-13H9zM7 11.500l-4 8.500M9 20l6-13M6 13.500h12",
+    "undo": "M4 9h10a5.500 5.500 0 0 1 0 11H8M8 4.500L3.500 9L8 13.500",
+    "eigen": "M4 20L19 5M13 5h6v6M4 20l6-2.500M4 20l2.500-6M9.500 8.500l-1-1M15.500 14.500l1 1",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 5 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 5 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 5 pages">
+  <ol>
+    <li><a href="index.html">Week 5 overview</a></li>
+    <li><a href="lesson-5-1.html">5.1 Systems of equations</a></li>
+    <li><a href="lesson-5-2.html">5.2 Determinants</a></li>
+    <li><a href="lesson-5-3.html">5.3 Inverses</a></li>
+    <li><a href="lesson-5-4.html">5.4 Eigenvalues</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 5 · Practice</span>
+    <h1>Week 5 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="From the second equation, $x = 1 + y$. Then $2 + 2y + 3y = 12$, so $y = 2$ and $x = 3$.">
+      <div class="prompt"><b class="qn">1.</b> Solve <span data-tex="2x + 3y = 12">2x + 3y = 12</span>, <span data-tex="x - y = 1">x − y = 1</span>. What is <span data-tex="y">y</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The second row says $0 = 5$, which is never true.">
+      <div class="prompt"><b class="qn">2.</b> Elimination turns the augmented matrix of a system in <span data-tex="x">x</span> and <span data-tex="y">y</span> into <span data-tex="\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 0 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. How many solutions does the system have?</div>
+      <label class="opt"><input type="radio" value="a"> exactly one</label>
+      <label class="opt"><input type="radio" value="b"> none</label>
+      <label class="opt"><input type="radio" value="c"> exactly two</label>
+      <label class="opt"><input type="radio" value="d"> infinitely many</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="1" data-points="1"
+         data-explain="$z = 2$, then $y = 5 - 4 = 1$, then $x = 4 - 1 - 2 = 1$.">
+      <div class="prompt"><b class="qn">3.</b> Elimination leaves <span data-tex="x + y + z = 4">x + y + z = 4</span>, <span data-tex="y + 2z = 5">y + 2z = 5</span> and <span data-tex="3z = 6">3z = 6</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="26" data-points="1"
+         data-explain="$(6)(3) - (-2)(4) = 18 + 8 = 26$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\begin{vmatrix} 6 &amp; -2 \\ 4 &amp; 3 \end{vmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-points="1"
+         data-explain="The determinant is $3 - 8 = -5$. Areas are multiplied by $|-5| = 5$, and the minus sign means that the shape is flipped. $5 \times 2 = 10$.">
+      <div class="prompt"><b class="qn">5.</b> A shape has area 2. What is its area after you apply <span data-tex="\begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-points="1"
+         data-explain="$18 - 3k = 0$ gives $k = 6$.">
+      <div class="prompt"><b class="qn">6.</b> For which <span data-tex="k">k</span> does <span data-tex="\begin{bmatrix} 2 &amp; k \\ 3 &amp; 9 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> have no inverse?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-5" data-points="1"
+         data-explain="The determinant is 1, so the inverse is $\begin{bmatrix} 2 &amp; -5 \\ -1 &amp; 3 \end{bmatrix}$.">
+      <div class="prompt"><b class="qn">7.</b> Find the inverse of <span data-tex="\begin{bmatrix} 3 &amp; 5 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. What is its entry in row 1, column 2?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="$A^{-1}\mathbf{b} = (8 - 5, \; -4 + 3) = (3, -1)$.">
+      <div class="prompt"><b class="qn">8.</b> <span data-tex="A^{-1} = \begin{bmatrix} 2 &amp; -5 \\ -1 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the solution of <span data-tex="A\mathbf{x} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>𝐱</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(3, -1)">(3, −1)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(13, 3)">(13, 3)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(8, 3)">(8, 3)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(-1, 3)">(−1, 3)</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="There is no such rule for sums. With $A = B = I$, the left side is $\frac{1}{2}I$ and the right side is $2I$. The other three are theorems.">
+      <div class="prompt"><b class="qn">9.</b> <span data-tex="A">A</span> and <span data-tex="B">B</span> are invertible matrices of the same size. Which statement is <b>not</b> true in general?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\det(AB) = (\det A)(\det B)">det(AB) = (det A)(det B)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(AB)^{-1} = B^{-1}A^{-1}">(AB)⁻¹ = B⁻¹A⁻¹</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(A^{-1})^{-1} = A">(A⁻¹)⁻¹ = A</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(A + B)^{-1} = A^{-1} + B^{-1}">(A + B)⁻¹ = A⁻¹ + B⁻¹</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-points="1"
+         data-explain="$A(1, 1) = (4, 4) = 4(1, 1)$.">
+      <div class="prompt"><b class="qn">10.</b> <span data-tex="(1, 1)">(1, 1)</span> is an eigenvector of <span data-tex="\begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. What is its eigenvalue?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="$A\mathbf{v} = \frac{1}{2}\mathbf{v}$: the same direction and half the length.">
+      <div class="prompt"><b class="qn">11.</b> <span data-tex="\mathbf{v}">v</span> is an eigenvector of <span data-tex="A">A</span> with eigenvalue <span data-tex="\frac{1}{2}">1/2</span>. What does <span data-tex="A">A</span> do to <span data-tex="\mathbf{v}">v</span>?</div>
+      <label class="opt"><input type="radio" value="a"> turns it by half a turn</label>
+      <label class="opt"><input type="radio" value="b"> makes it twice as long</label>
+      <label class="opt"><input type="radio" value="c"> makes it half as long and keeps its direction</label>
+      <label class="opt"><input type="radio" value="d"> nothing</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="$\lambda^2 - 9\lambda + 14 = (\lambda - 7)(\lambda - 2)$, so the eigenvalues are 7 and 2.">
+      <div class="prompt"><b class="qn">12.</b> What is the <b>smaller</b> eigenvalue of <span data-tex="\begin{bmatrix} 6 &amp; 2 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-5-4.html">5.4 Eigenvalues</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

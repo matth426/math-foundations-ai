@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.2: Determinants · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 5.2: Determinants. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 5 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 5 pages">
+  <ol>
+    <li><a href="index.html">Week 5 overview</a></li>
+    <li><a href="lesson-5-1.html">5.1 Systems of equations</a></li>
+    <li><a href="lesson-5-2.html" aria-current="page">5.2 Determinants</a></li>
+    <li><a href="lesson-5-3.html">5.3 Inverses</a></li>
+    <li><a href="lesson-5-4.html">5.4 Eigenvalues</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 5 · Lesson 5.2</span>
+    <h1>Determinants</h1>
+    <p class="lead">Compute one number from a square matrix that tells you how it changes area, and whether a system has exactly one solution.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-5-2.svg"><img class="art" src="../../assets/img/lesson-5-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute determinants and use them to tell whether a system has exactly one solution.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week05-lesson5-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 5.2 video: Determinants">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>The determinant of a 2 × 2 matrix</h3>
+<p>The <b>determinant</b> is one number computed from a square matrix. For a <span data-tex="2 \times 2">2 × 2</span> matrix, multiply down each diagonal and subtract.</p>
+<div class="block">
+<div class="block-title">Determinant of a 2 × 2 matrix</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\det \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} = \begin{vmatrix} a &amp; b \\ c &amp; d \end{vmatrix} = ad - bc"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{vmatrix} 3 &amp; 1 \\ 2 &amp; 4 \end{vmatrix} = (3)(4) - (1)(2) = 12 - 2 = 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>10</mn></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\begin{vmatrix} 2 &amp; -3 \\ 4 &amp; 5 \end{vmatrix} = (2)(5) - (-3)(4) = 10 + 12 = 22"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>22</mn></mrow></semantics></math></div>
+<p>In the second one, subtracting a negative product adds it.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Straight bars are not absolute value here</div>
+<div class="block-body">
+<p>Square brackets mean a matrix. Straight bars around the entries mean its determinant, which can be negative: <span data-tex="\begin{vmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{vmatrix} = 4 - 6 = -2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>4</mn><mo>−</mo><mn>6</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow></semantics></math></span>. Only <b>square</b> matrices have a determinant.</p>
+</div>
+</div>
+
+<h3>What the determinant measures</h3>
+<p>In Lesson 4.4, a matrix turned the unit square into a slanted shape. The columns of the matrix are two of its sides. The determinant tells you the <b>area</b> of that shape.</p>
+<figure>
+<svg viewBox="0 0 380 320" role="img" aria-label="The unit square and the parallelogram with corners at (3, 1), (4, 3) and (1, 2)" style="display:block;max-width:380px;margin:auto"><rect x="1" y="1" width="378" height="318" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V310M70.0 10V310M130.0 10V310M190.0 10V310M250.0 10V310M310.0 10V310M370.0 10V310M10 310.0H370M10 250.0H370M10 190.0H370M10 130.0H370M10 70.0H370M10 10.0H370" stroke="#F1E8DA" stroke-width="1"/><path d="M10 250.0H370M70.0 10V310" stroke="#6E675F" stroke-width="1.5"/><path d="M70.0 250.0L130.0 250.0L130.0 190.0L70.0 190.0Z" fill="#7A1F2B" fill-opacity=".22" stroke="#7A1F2B" stroke-width="1.6"/><path d="M70.0 250.0L250.0 190.0L310.0 70.0L130.0 130.0Z" fill="#B4531C" fill-opacity=".22" stroke="#B4531C" stroke-width="1.6"/><path d="M70.0 250.0L240.9 193.0" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M250.0 190.0L240.5 199.5L236.7 188.1Z" fill="#B4531C"/><path d="M70.0 250.0L125.7 138.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M130.0 130.0L130.0 143.4L119.3 138.0Z" fill="#B4531C"/><text x="280.0" y="216.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(3, 1)</text><text x="112.0" y="108.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(1, 2)</text></svg>
+<figcaption><span data-tex="A = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> turns the unit square, with area 1, into a shape with area <span data-tex="\det A = 6 - 1 = 5">det A = 6 − 1 = 5</span>.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: determinant and area</div>
+<div class="block-body">
+<p>A <span data-tex="2 \times 2">2 × 2</span> matrix <span data-tex="A">A</span> multiplies <b>every</b> area by the size of its determinant, <span data-tex="|\det A|">|det A|</span>. For a <span data-tex="3 \times 3">3 × 3</span> matrix, the same is true of volume.</p>
+<p><b>Checking the picture:</b> the shape fits in a <span data-tex="4 \times 3">4 × 3</span> rectangle with area 12. The parts outside it are two triangles with area 1.5, two triangles with area 1 and two squares with area 1. That leaves <span data-tex="12 - 3 - 2 - 2 = 5">12 − 3 − 2 − 2 = 5</span>.</p>
+</div>
+</div>
+<p>The sign has a meaning too. A <b>negative</b> determinant means that the matrix also flips the plane over, like a mirror. Here are some of the matrices from Lesson 4.4 again.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Matrix</th><th>Determinant</th><th>What happens to a shape</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="4">4</span></td><td>both directions double, so the area is 4 times as large</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="-1">−1</span></td><td>same area, flipped</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="1">1</span></td><td>same area, turned</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="0">0</span></td><td>flattened onto a line</td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 290 425" role="img" aria-label="The columns (1, 2) and (2, 4) lie on the same line, so the unit square is flattened onto that line" style="display:block;max-width:290px;margin:auto"><rect x="1" y="1" width="288" height="423" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V415M64.0 10V415M118.0 10V415M172.0 10V415M226.0 10V415M280.0 10V415M10 415.0H280M10 361.0H280M10 307.0H280M10 253.0H280M10 199.0H280M10 145.0H280M10 91.0H280M10 37.0H280" stroke="#F1E8DA" stroke-width="1"/><path d="M10 361.0H280M64.0 10V415" stroke="#6E675F" stroke-width="1.5"/><path d="M64.0 361.0L118.0 361.0L118.0 307.0L64.0 307.0Z" fill="#7A1F2B" fill-opacity=".22" stroke="#7A1F2B" stroke-width="1.6"/><path d="M37.0 415.0L239.5 10.0" stroke="#8F6F10" stroke-width="3" stroke-linecap="round"/><path d="M64.0 361.0L167.7 153.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M172.0 145.0L172.0 158.4L161.3 153.0Z" fill="#B4531C"/><path d="M64.0 361.0L113.7 261.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M118.0 253.0L118.0 266.4L107.3 261.0Z" fill="#B4531C"/><text x="212.5" y="155.4" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(2, 4)</text><text x="158.5" y="263.4" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(1, 2)</text></svg>
+<figcaption>Determinant 0: the columns <span data-tex="(1, 2)">(1, 2)</span> and <span data-tex="(2, 4)">(2, 4)</span> lie on one line, so the whole plane is flattened onto it and the area becomes 0.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: the area of a new shape</div>
+<div class="block-body">
+<p>A logo covers 6 cm². A design program applies <span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 1.5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1.5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> to it. The determinant is <span data-tex="(2)(1.5) - (1)(0) = 3">(2)(1.5) − (1)(0) = 3</span>, so the new logo covers <span data-tex="3 \times 6 = 18">3 × 6 = 18</span> cm².</p>
+</div>
+</div>
+
+<h3>The determinant of a 3 × 3 matrix</h3>
+<p>Go along the first row. Multiply each entry by the determinant of the <span data-tex="2 \times 2">2 × 2</span> matrix that is left when you cross out its row and column. The signs alternate: plus, minus, plus.</p>
+<div class="math-display" data-tex-display="\begin{vmatrix} a &amp; b &amp; c \\ d &amp; e &amp; f \\ g &amp; h &amp; i \end{vmatrix} = a\begin{vmatrix} e &amp; f \\ h &amp; i \end{vmatrix} - b\begin{vmatrix} d &amp; f \\ g &amp; i \end{vmatrix} + c\begin{vmatrix} d &amp; e \\ g &amp; h \end{vmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>e</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>f</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>g</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>h</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>i</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>e</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>f</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>h</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>i</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>−</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>f</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>g</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>i</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>+</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>e</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>g</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>h</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow></mrow></semantics></math></div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 4 &amp; 5 \\ 1 &amp; 0 &amp; 6 \end{vmatrix} = 1\begin{vmatrix} 4 &amp; 5 \\ 0 &amp; 6 \end{vmatrix} - 2\begin{vmatrix} 0 &amp; 5 \\ 1 &amp; 6 \end{vmatrix} + 3\begin{vmatrix} 0 &amp; 4 \\ 1 &amp; 0 \end{vmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>1</mn><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>+</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="= 1(24) - 2(-5) + 3(-4) = 24 + 10 - 12 = 22">= 1(24) − 2(−5) + 3(−4) = 24 + 10 − 12 = 22</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: watch the signs</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{vmatrix} 2 &amp; -1 &amp; 0 \\ 3 &amp; 1 &amp; 4 \\ 1 &amp; 2 &amp; -2 \end{vmatrix} = 2\begin{vmatrix} 1 &amp; 4 \\ 2 &amp; -2 \end{vmatrix} - (-1)\begin{vmatrix} 3 &amp; 4 \\ 1 &amp; -2 \end{vmatrix} + 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>+</mo><mn>0</mn></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="= 2(-10) + 1(-10) + 0 = -30">= 2(−10) + 1(−10) + 0 = −30</div>
+<p>A 0 in the first row saves you one of the three small determinants.</p>
+</div>
+</div>
+
+<h3>Theorems about determinants</h3>
+<div class="block">
+<div class="block-title">Theorem: properties of determinants</div>
+<div class="block-body">
+<p>For all <span data-tex="n \times n">n × n</span> matrices <span data-tex="A">A</span>, <span data-tex="B">B</span> and every scalar <span data-tex="c">c</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Property</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\det I = 1">det I = 1</span></td><td>the identity changes no area</td></tr>
+<tr><td><span data-tex="\det(AB) = (\det A)(\det B)">det(AB) = (det A)(det B)</span></td><td>two actions multiply their effects</td></tr>
+<tr><td><span data-tex="\det(A^T) = \det A">det(Aᵀ) = det A</span></td><td>transposing changes nothing</td></tr>
+<tr><td><span data-tex="\det(cA) = c^n \det A">det(cA) = cⁿ det A</span></td><td>each of the <span data-tex="n">n</span> rows gives one factor <span data-tex="c">c</span></td></tr>
+</tbody>
+</table></div>
+<p>If all entries below the diagonal are 0, the determinant is the <b>product of the diagonal entries</b>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: checking the product rule</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 3 &amp; 1 \\ 2 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> and <span data-tex="B = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Then <span data-tex="\det A = 10">det A = 10</span> and <span data-tex="\det B = 3">det B = 3</span>.</p>
+<div class="math-display" data-tex-display="AB = \begin{bmatrix} 3 &amp; 9 \\ 2 &amp; 16 \end{bmatrix} \qquad \det(AB) = 48 - 18 = 30 = (10)(3)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>16</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo>det</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>48</mn><mo>−</mo><mn>18</mn><mo>=</mo><mn>30</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Determinants do not add</div>
+<div class="block-body">
+<p>In general <span data-tex="\det(A + B) \ne \det A + \det B">det(A + B) ≠ det A + det B</span>. With <span data-tex="A = B = I">A = B = I</span> of size <span data-tex="2 \times 2">2 × 2</span>, the left side is <span data-tex="\det(2I) = 4">det(2I) = 4</span> and the right side is <span data-tex="1 + 1 = 2">1 + 1 = 2</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: row operations and the determinant</div>
+<div class="block-body">
+<ol>
+<li><b>Swapping</b> two rows changes the sign of the determinant.</li>
+<li><b>Multiplying</b> a row by <span data-tex="c">c</span> multiplies the determinant by <span data-tex="c">c</span>.</li>
+<li><b>Adding</b> a multiple of one row to another does not change it.</li>
+</ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a determinant by elimination</div>
+<div class="block-body">
+<p>This is the matrix of the system with three unknowns in Lesson 5.1. The elimination there only added multiples of rows, so the determinant stays the same:</p>
+<div class="math-display" data-tex-display="\begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; -1 &amp; 2 \end{vmatrix} = \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; -1 \end{vmatrix} = (1)(1)(-1) = -1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>1</mn></mrow></semantics></math></div>
+<p>Now only the diagonal matters. For large matrices, this is much faster than crossing out rows and columns, and it is how computers do it.</p>
+</div>
+</div>
+
+<h3>The determinant and systems of equations</h3>
+<div class="block">
+<div class="block-title">Theorem: when is there exactly one solution?</div>
+<div class="block-body">
+<p>Let <span data-tex="A">A</span> be a square matrix. The system <span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span> has <b>exactly one solution</b> for every <span data-tex="\mathbf{b}">b</span> when <span data-tex="\det A \ne 0">det A ≠ 0</span>.</p>
+<p>When <span data-tex="\det A = 0">det A = 0</span>, it has <b>no solution or infinitely many</b>, depending on <span data-tex="\mathbf{b}">b</span>.</p>
+<p><b>Why:</b> row operations can change the determinant, but they never turn a nonzero one into 0. If it is not 0, elimination ends with no zeros on the diagonal, and back substitution finds each unknown. If it is 0, the matrix flattens the plane. Some vectors <span data-tex="\mathbf{b}">b</span> are never reached, and the others are reached in infinitely many ways.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: testing before solving</div>
+<div class="block-body">
+<ul>
+<li><span data-tex="x + 2y = 8">x + 2y = 8</span>, <span data-tex="3x - y = 3">3x − y = 3</span>: the determinant is <span data-tex="(1)(-1) - (2)(3) = -7">(1)(−1) − (2)(3) = −7</span>. Exactly one solution.</li>
+<li><span data-tex="x + y = 2">x + y = 2</span>, <span data-tex="2x + 2y = 8">2x + 2y = 8</span>: the determinant is <span data-tex="(1)(2) - (1)(2) = 0">(1)(2) − (1)(2) = 0</span>. None or infinitely many. Elimination in Lesson 5.1 showed that there is none.</li>
+</ul>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a system with a letter in it</div>
+<div class="block-body">
+<p>For which <span data-tex="k">k</span> does the system <span data-tex="x + 2y = 3">x + 2y = 3</span>, <span data-tex="3x + ky = 5">3x + ky = 5</span> have exactly one solution?</p>
+<div class="math-display" data-tex-display="\begin{vmatrix} 1 &amp; 2 \\ 3 &amp; k \end{vmatrix} = k - 6 \ne 0 \quad\Rightarrow\quad k \ne 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>k</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mi>k</mi><mo>−</mo><mn>6</mn><mo>≠</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>k</mi><mo>≠</mo><mn>6</mn></mrow></semantics></math></div>
+<p>For <span data-tex="k = 6">k = 6</span>, subtract 3 times the first equation from the second. That leaves <span data-tex="0 = -4">0 = −4</span>, so there is no solution.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Two columns that say the same thing</div>
+<div class="block-body">
+<p>Suppose a data set records study time twice, in hours and in minutes. Two students studied 1 hour and 2 hours:</p>
+<div class="math-display" data-tex-display="X = \begin{bmatrix} 1 &amp; 60 \\ 2 &amp; 120 \end{bmatrix} \qquad \det X = 120 - 120 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>60</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>120</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo>det</mo><mi>X</mi><mo>=</mo><mn>120</mn><mo>−</mo><mn>120</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>The second column is 60 times the first, so it adds no information. If you try to find weights as in Lesson 5.1, there is no single answer. A weight of 6 per hour and 0 per minute gives the same scores as 0 per hour and 0.1 per minute.</p>
+<p>Data scientists call such columns <b>redundant features</b>, and they often remove one before training. A determinant of 0, or very close to 0, is a warning sign.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="14" data-hint="$ad - bc$."
+         data-explain="$(5)(4) - (2)(3) = 20 - 6 = 14$.">
+      <div class="prompt"><b class="qn">1.</b> What is <span data-tex="\begin{vmatrix} 5 &amp; 2 \\ 3 &amp; 4 \end{vmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Look for a row that is a multiple of the other."
+         data-explain="$(2)(6) - (3)(4) = 0$. The second row is twice the first. The others have determinants 1, $-1$ and $-2$.">
+      <div class="prompt"><b class="qn">2.</b> Which matrix has determinant 0?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 2 &amp; 3 \\ 4 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 2 &amp; 3 \\ 4 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="24" data-hint="The determinant tells you how many times larger every area becomes."
+         data-explain="The determinant is $(2)(4) - (1)(0) = 8$, and $8 \times 3 = 24$.">
+      <div class="prompt"><b class="qn">3.</b> A triangle has area 3. What is its area after you apply <span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="Go along the first row. The middle term is 0."
+         data-explain="$2(3 - 0) - 0 + 1(1 - 0) = 6 + 1 = 7$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\begin{vmatrix} 2 &amp; 0 &amp; 1 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{vmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-12" data-hint="Use the product rule."
+         data-explain="$\det(AB) = (\det A)(\det B) = (4)(-3) = -12$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="\det A = 4">det A = 4</span> and <span data-tex="\det B = -3">det B = −3</span>. What is <span data-tex="\det(AB)">det(AB)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Both rows are multiplied by 2."
+         data-explain="$\det(2A) = 2^2 \det A = 4 \cdot 5 = 20$. Every length doubles, so every area is 4 times as large.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="A">A</span> is a <span data-tex="2 \times 2">2 × 2</span> matrix with <span data-tex="\det A = 5">det A = 5</span>. What is <span data-tex="\det(2A)">det(2A)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="10">10</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="20">20</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="25">25</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="7">7</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-hint="Set the determinant equal to 0."
+         data-explain="$6k - 12 = 0$ gives $k = 2$.">
+      <div class="prompt"><b class="qn">7.</b> For which <span data-tex="k">k</span> does the system <span data-tex="kx + 4y = 1">kx + 4y = 1</span>, <span data-tex="3x + 6y = 2">3x + 6y = 2</span> <b>not</b> have exactly one solution?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p><code>np.linalg.det</code> computes determinants of any size. The cells compare it with the formula, draw the area, and test the theorems.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The formula and the function</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[3, 1],
+              [2, 4]])
+print(A[0, 0]*A[1, 1] - A[0, 1]*A[1, 0])    # ad - bc
+print(np.linalg.det(A))</textarea></div>
+    <p>The function works with decimals, so it can show a tiny rounding error, such as <code>10.000000000000002</code>. Use <code>round(np.linalg.det(A), 6)</code> for a clean answer.</p>
+    <h4>2. Seeing the area</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([[3, 1],
+              [1, 2]])
+square = np.array([[0, 1, 1, 0],     # x of each corner
+                   [0, 0, 1, 1]])    # y of each corner
+shape = A @ square
+
+plt.fill(shape[0], shape[1], color="#D9692A", alpha=0.35, label="after")
+plt.fill(square[0], square[1], color="#7A1F2B", alpha=0.5, label="before")
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+print("Area after:", round(abs(np.linalg.det(A)), 6))</textarea></div>
+    <p>Try <code>[[1, 2], [2, 4]]</code>. The shape collapses to a line and the area is 0.</p>
+    <h4>3. 3 × 3 determinants</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2, 3], [0, 4, 5], [1, 0, 6]])
+B = np.array([[2, -1, 0], [3, 1, 4], [1, 2, -2]])
+print(round(np.linalg.det(A), 6))
+print(round(np.linalg.det(B), 6))</textarea></div>
+    <p>These are the two worked examples: 22 and <span data-tex="-30">−30</span>.</p>
+    <h4>4. Testing the theorems</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(5)
+A = rng.integers(-5, 6, size=(3, 3))    # random whole numbers from -5 to 5
+B = rng.integers(-5, 6, size=(3, 3))
+det = np.linalg.det
+
+print("det(AB) = det A det B:   ", np.isclose(det(A @ B), det(A) * det(B)))
+print("det(A^T) = det A:        ", np.isclose(det(A.T), det(A)))
+print("det(2A) = 8 det A:       ", np.isclose(det(2 * A), 8 * det(A)))
+print("det(A + B) = det A + det B:", np.isclose(det(A + B), det(A) + det(B)))</textarea></div>
+    <p>The last line is <code>False</code>, as the notes warned. <code>np.isclose</code> compares decimals and ignores tiny rounding errors.</p>
+    <h4>Your turn</h4>
+    <p>Three systems have the matrices <code>S1</code>, <code>S2</code> and <code>S3</code>. Write the function <code>det2</code>, which returns <span data-tex="ad - bc">ad − bc</span> for a <span data-tex="2 \times 2">2 × 2</span> matrix. Then set <code>problem</code> to <code>&quot;S1&quot;</code>, <code>&quot;S2&quot;</code> or <code>&quot;S3&quot;</code>, the one that does <b>not</b> have exactly one solution. Press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+S1 = np.array([[2, 1], [4, 3]])
+S2 = np.array([[3, -6], [-1, 2]])
+S3 = np.array([[0, 2], [5, 1]])
+
+def det2(A):
+    return None    # ad - bc, using A[0, 0], A[0, 1], A[1, 0], A[1, 1]
+
+problem = None     # "S1", "S2" or "S3"
+
+print("Determinants:", det2(S1), det2(S2), det2(S3))
+print("No single solution:", problem)</textarea><script type="text/plain" class="check">
+def _check():
+    got = [det2(S) for S in (S1, S2, S3)]
+    if any(g is None for g in got):
+        print("Hint: det2 should return A[0, 0]*A[1, 1] - A[0, 1]*A[1, 0].")
+        return
+    if not np.allclose(got, [2, 0, -10]):
+        print("Hint: det2 is not right yet. Subtract the product b times c from a times d.")
+        return
+    if problem is None or str(problem).strip().upper() != "S2":
+        print("Hint: look for the matrix whose determinant is 0.")
+        return
+    print("\u2713 Correct. The determinants are 2, 0 and -10, so S2 is the system without a single solution.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-5-1.html">5.1 Systems of equations</a><a class="btn" href="lesson-5-3.html">5.3 Inverses</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
