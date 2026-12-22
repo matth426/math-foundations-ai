@@ -4,6 +4,7 @@
    3. Check-your-understanding items (.q) and self-scoring practice quizzes (form.quiz)
    4. In-page Python cells (.py-cell) running on Pyodide; Matplotlib figures show in the output
    5. Week progress bar under the page tabs (.stepper), filled in automatically and saved in this browser
+   6. Long exams (form.quiz[data-exam]): saved answers, coding items, and scores by part and by topic
 */
 (function () {
   'use strict';
@@ -76,6 +77,12 @@
     return s === '' ? NaN : Number(s);
   }
 
+  // For one-word answers in exams: ignores a leading article, hyphens, quote style and a plural s.
+  function loose(s) {
+    return norm(s).replace(/[\u2018\u2019]/g, "'").replace(/[.\-\u2010-\u2013]+/g, ' ').trim()
+      .replace(/^(a|an|the) /, '').replace(/\s+/g, ' ').replace(/s$/, '');
+  }
+
   // Returns true / false, or null when nothing was answered.
   function grade(q) {
     var kind = q.getAttribute('data-kind');
@@ -89,7 +96,12 @@
     if (kind === 'text') {
       var t = norm(q.querySelector('input').value);
       if (!t) return null;
-      return ans.split('|').map(norm).indexOf(t) !== -1;
+      var same = q.hasAttribute('data-loose') ? loose : norm;
+      return ans.split('|').map(same).indexOf(same(t)) !== -1;
+    }
+    if (kind === 'code') { // set by the item's tests each time its cell runs
+      var result = q.getAttribute('data-result');
+      return result ? result === 'pass' : null;
     }
     if (kind === 'mc') {
       var picked = q.querySelector('input[type="radio"]:checked');
@@ -168,10 +180,12 @@
         items.forEach(function (q) {
           var ok = grade(q);
           if (ok === null) { blank += 1; ok = false; }
+          q.setAttribute('data-scored', ok ? '1' : '0');
           if (ok) got += parseFloat(q.getAttribute('data-points') || '1');
           showFeedback(q, ok, true);
         });
         if (scoreEl) scoreEl.textContent = 'Score: ' + got + ' / ' + total + (blank ? ' (' + blank + ' left blank)' : '');
+        if (form.hasAttribute('data-exam')) return; // initExam shows the results
         if (!blank) progress.done('quiz', 0, 1);
         var first = form.querySelector('.q.wrong');
         if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -245,6 +259,11 @@
     return pyReady;
   }
 
+  function setResult(item, result) {
+    item.setAttribute('data-result', result);
+    item.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   function runCell(cell, btn) {
     var ta = cell.querySelector('textarea');
     var out = cell.querySelector('pre.out');
@@ -275,6 +294,8 @@
           var cells = [].slice.call(document.querySelectorAll('.py-cell'));
           progress.done('py', cells.indexOf(cell), cells.length);
         }
+        var item = cell.closest('.q[data-kind="code"]');
+        if (item && !ok) setResult(item, 'fail');
         if (ok && checkEl) {
           var passed = 0, failed = 0;
           // Checker lines starting with a check mark show in green, anything else as a hint in red.
@@ -284,7 +305,9 @@
             write(s + '\n', good ? 'pass' : 'err');
           } });
           return py.globals.get('_run_cell')(checkEl.textContent).then(function (ran) {
-            if (ran && passed && !failed) progress.done('py', 0, 1);
+            var good = ran && passed && !failed;
+            if (item) setResult(item, good ? 'pass' : 'fail');
+            else if (good) progress.done('py', 0, 1);
           });
         }
       });
@@ -347,7 +370,6 @@
     ta.addEventListener('scroll', sync);
     cell.classList.add('hl-on');
     update();
-    return update;
   }
 
   function initPython() {
@@ -372,8 +394,8 @@
       cell.insertBefore(bar, cell.firstChild);
       if (!cell.querySelector('pre.out')) { var pre = document.createElement('pre'); pre.className = 'out'; pre.setAttribute('aria-live', 'polite'); cell.appendChild(pre); }
       run.addEventListener('click', function () { runCell(cell, run); });
-      var refresh = attachEditor(cell, ta);
-      reset.addEventListener('click', function () { ta.value = original; refresh(); });
+      attachEditor(cell, ta);
+      reset.addEventListener('click', function () { ta.value = original; ta.dispatchEvent(new Event('input', { bubbles: true })); });
       ta.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && (e.shiftKey || e.ctrlKey || e.metaKey)) { e.preventDefault(); run.click(); return; }
         if (e.key === 'Tab' && !e.shiftKey) {
@@ -381,7 +403,7 @@
           var st = ta.selectionStart, en = ta.selectionEnd;
           ta.value = ta.value.slice(0, st) + '    ' + ta.value.slice(en);
           ta.selectionStart = ta.selectionEnd = st + 4;
-          refresh();
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
         }
       });
     });
@@ -436,7 +458,11 @@
         mark(s.mark, f); s.sr.textContent = state(f);
         s.count.textContent = f > 0 && f < 1 ? ' ' + p.d.length + '/' + p.n : '';
       });
-      if (ui.note && current) ui.note.textContent = fraction(current, 'quiz') ? 'Quiz finished' : 'Answer every item, then press Submit';
+      if (ui.note && current) {
+        var quiz = (data[current.id] || {}).quiz;
+        ui.note.textContent = quiz && quiz.n > 1 ? quiz.d.length + ' of ' + quiz.n + ' answered, saved in this browser'
+          : fraction(current, 'quiz') ? 'Quiz finished' : 'Answer every item, then press Submit';
+      }
     }
 
     function done(part, item, n) {
@@ -446,6 +472,17 @@
       var p = page[part];
       if (!p || p.n !== n) p = page[part] = { d: [], n: n };
       if (p.d.indexOf(item) === -1) p.d.push(item);
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { /* ignore */ }
+      render();
+    }
+
+    // For exams: how many of the n items have an answer now (the number can go down again)
+    function count(part, k, n) {
+      if (!current || current.parts.indexOf(part) === -1) return;
+      load();
+      var d = [];
+      for (var i = 0; i < k; i++) d.push(i);
+      (data[current.id] || (data[current.id] = {}))[part] = { d: d, n: n };
       try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { /* ignore */ }
       render();
     }
@@ -485,7 +522,7 @@
       track.setAttribute('aria-valuemin', '0'); track.setAttribute('aria-valuemax', '100');
       ui = { week: week, track: track, fill: make('span', '', track), steps: [] };
       var row = make('div', 'row', box), left = make('div', 'parts', row);
-      if (current && current.id !== 'quiz') {
+      if (current && current.parts[0] !== 'quiz') {
         current.parts.forEach(function (part) {
           var a = make('a', '', left); a.href = '#' + TARGETS[part];
           var s = { part: part, mark: make('span', '', a) };
@@ -507,11 +544,110 @@
       window.addEventListener('storage', function (e) { if (e.key === key) { load(); render(); } });
       window.addEventListener('pageshow', function (e) { if (e.persisted) { load(); render(); } }); // Back button
     }
-    return { init: init, done: done };
+    return { init: init, done: done, count: count };
   })();
 
+  /* ---------- 6. Exams ---------- */
+  // <form class="quiz" data-exam> with .exam-part[data-title] sections and .q[data-topic] items.
+  // Answers are saved in this browser until "Clear all answers".
+  function initExam() {
+    var form = document.querySelector('form.quiz[data-exam]');
+    if (!form) return;
+    var items = [].slice.call(form.querySelectorAll('.q'));
+    var scoreEl = form.querySelector('.score'), results = document.querySelector('.exam-results');
+    var clear = form.querySelector('button[type="reset"]');
+    var clearText = clear.textContent, key = 'mfai:answers:' + location.pathname.replace(/^.*\/(week-\d+)\//, '$1/');
+    var askedBlank = false, askedClear = false;
+
+    function read(q) {
+      if (q.getAttribute('data-kind') === 'mc') { var r = q.querySelector('input:checked'); return r ? r.value : ''; }
+      return q.querySelector('input, textarea').value;
+    }
+    function save() {
+      var answers = {};
+      items.forEach(function (q, i) {
+        var v = read(q), code = q.getAttribute('data-kind') === 'code';
+        if (code && v === q.querySelector('textarea').defaultValue) v = '';
+        if (v) answers[i + 1] = code ? { code: v, result: q.getAttribute('data-result') || '' } : v;
+      });
+      try { localStorage.setItem(key, JSON.stringify(answers)); } catch (e) { /* storage blocked */ }
+    }
+    function restore() {
+      var answers = {};
+      try { answers = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { /* start empty */ }
+      items.forEach(function (q, i) {
+        var v = answers[i + 1];
+        if (!v) return;
+        if (q.getAttribute('data-kind') === 'mc') { q.querySelectorAll('input').forEach(function (r) { r.checked = r.value === v; }); return; }
+        if (q.getAttribute('data-kind') !== 'code') { q.querySelector('input').value = v; return; }
+        var ta = q.querySelector('textarea');
+        ta.value = v.code; ta.dispatchEvent(new Event('input'));
+        if (v.result) q.setAttribute('data-result', v.result);
+      });
+    }
+    function blanks() { return items.filter(function (q) { return grade(q) === null; }); }
+    function update() {
+      progress.count('quiz', items.length - blanks().length, items.length);
+      if (askedBlank) { askedBlank = false; scoreEl.textContent = 'Score: \u2013 / ' + items.length; }
+      if (askedClear) { askedClear = false; clear.textContent = clearText; }
+    }
+    function row(table, name, group) {
+      var tr = document.createElement('tr');
+      var got = group.filter(function (q) { return q.getAttribute('data-scored') === '1'; }).length;
+      [name, got + ' / ' + group.length, Math.round(100 * got / group.length) + '%'].forEach(function (s) { var td = document.createElement('td'); td.textContent = s; tr.appendChild(td); });
+      table.appendChild(tr);
+    }
+
+    restore(); update();
+    form.addEventListener('input', function (e) {
+      var q = e.target.closest('.q');
+      if (q && q.getAttribute('data-kind') === 'code') q.removeAttribute('data-result'); // changed code must be run again
+      save(); update();
+    });
+    form.addEventListener('change', function () { save(); update(); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) e.preventDefault(); });
+
+    // Runs before the scoring in initQuizzes: the first press only warns when items are blank
+    document.addEventListener('submit', function (e) {
+      if (e.target !== form) return;
+      var left = blanks();
+      if (!left.length || askedBlank) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      askedBlank = true;
+      var nums = left.map(function (q) { return items.indexOf(q) + 1; });
+      scoreEl.textContent = left.length + ' blank: ' + nums.slice(0, 8).join(', ') + (nums.length > 8 ? '\u2026' : '') + '. Press Submit again to finish.';
+    }, true);
+    form.addEventListener('submit', function () {
+      askedBlank = false;
+      results.querySelector('.total').textContent = scoreEl.textContent;
+      var parts = results.querySelector('.by-part'), topics = results.querySelector('.by-topic'), byTopic = {};
+      parts.textContent = ''; topics.textContent = '';
+      form.querySelectorAll('.exam-part').forEach(function (p) { row(parts, p.getAttribute('data-title'), [].slice.call(p.querySelectorAll('.q'))); });
+      items.forEach(function (q) { var t = q.getAttribute('data-topic'); (byTopic[t] = byTopic[t] || []).push(q); });
+      Object.keys(byTopic).forEach(function (t) { row(topics, t, byTopic[t]); });
+      results.hidden = false;
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    clear.addEventListener('click', function (e) {
+      if (askedClear) return;
+      e.preventDefault(); askedClear = true; clear.textContent = 'Press again to clear';
+    });
+    form.addEventListener('reset', function () {
+      results.hidden = true;
+      setTimeout(function () { // after the browser has emptied the fields
+        items.forEach(function (q) {
+          q.removeAttribute('data-result'); q.removeAttribute('data-scored');
+          var ta = q.querySelector('textarea'), out = q.querySelector('pre.out');
+          if (ta) ta.dispatchEvent(new Event('input'));
+          if (out) { out.className = 'out'; out.textContent = ''; }
+        });
+        save(); update();
+      }, 0);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    initTabs(); initVideos(); initChecks(); initQuizzes(); initPython(); progress.init();
+    initTabs(); initVideos(); initChecks(); initQuizzes(); initPython(); progress.init(); initExam();
     // On narrow screens, bring the current page's tab into view
     var tab = document.querySelector('.stepper a[aria-current="page"]');
     if (tab) { var bar = tab.closest('ol'); bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2; }

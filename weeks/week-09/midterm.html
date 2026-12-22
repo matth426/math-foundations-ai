@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 midterm exam · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 9 midterm exam. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 9 · Midterm</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 9 pages">
+  <ol>
+    <li><a href="index.html">Week 9 overview</a></li>
+    <li><a href="midterm.html" data-parts="quiz" aria-current="page">Midterm exam</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 9 · Midterm exam</span>
+    <h1>Midterm exam</h1>
+    <p class="lead">One hundred items on everything from Weeks 1 to 8: identification, multiple choice, computation and coding.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-09.svg"><img class="art" src="../../assets/img/week-09.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Items:</b> 100</span><span><b>Points:</b> 100</span><span><b>Time:</b> 3 hours</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Before you start</h2>
+  <ul>
+    <li>There are 100 items worth 1 point each, and you have 3 hours.</li>
+    <li>Answers are saved in this browser as you work, so you can close the page and come back on the same device.</li>
+    <li>Press <b>Submit</b> at the end to see your score by part and by topic, with an explanation and a lesson to review for every item.</li>
+    <li>This page is for practice, so nothing is sent to your instructor.</li>
+  </ul>
+  <p><b>Go to:</b> <a href="#part-1">Part I</a> · <a href="#part-2">Part II</a> · <a href="#part-3">Part III</a> · <a href="#part-4">Part IV</a></p>
+
+  <section class="exam-results" hidden aria-live="polite">
+    <h2>Your results</h2>
+    <p class="total"></p>
+    <h3>By part</h3>
+    <div class="tbl-wrap"><table><tbody class="by-part"></tbody></table></div>
+    <h3>By topic</h3>
+    <div class="tbl-wrap"><table><tbody class="by-topic"></tbody></table></div>
+    <p>Scroll down to read the explanation for each item. To try again from the start, use <b>Clear all answers</b>.</p>
+  </section>
+
+  <form class="quiz" data-exam novalidate>
+  <section class="exam-part" id="part-1" data-title="Part I. Identification" aria-labelledby="p1">
+    <h2 id="p1">Part I. Identification</h2>
+    <p><b>Items 1 to 30, 1 point each.</b> Type the term that fits each description. Capital letters and plural forms do not matter.</p>
+
+    <div class="q" id="q1" data-kind="text" data-answer="NumPy" data-loose data-points="1" data-topic="1. Course orientation"
+         data-explain="Answer: &lt;b&gt;NumPy&lt;/b&gt;. It is usually loaded with &lt;code&gt;import numpy as np&lt;/code&gt;. &lt;em&gt;Review: &lt;a href=&quot;../week-01/lesson-1-3.html&quot;&gt;Lesson 1.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">1.</b> The Python library that this course uses for arrays, vectors and matrices.</div>
+      <input type="text" aria-label="Answer to item 1" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q2" data-kind="text" data-answer="variable" data-loose data-points="1" data-topic="1. Course orientation"
+         data-explain="Answer: &lt;b&gt;variable&lt;/b&gt;. For example, &lt;code&gt;x = 5&lt;/code&gt; stores 5 in the variable &lt;code&gt;x&lt;/code&gt;. &lt;em&gt;Review: &lt;a href=&quot;../week-01/lesson-1-3.html&quot;&gt;Lesson 1.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">2.</b> A name that stores a value in Python, so that you can use the value again later.</div>
+      <input type="text" aria-label="Answer to item 2" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q3" data-kind="text" data-answer="empty set|null set" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;empty set&lt;/b&gt;. It is written $\emptyset$ or $\{\,\}$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-1.html&quot;&gt;Lesson 2.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">3.</b> The set that has no elements.</div>
+      <input type="text" aria-label="Answer to item 3" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q4" data-kind="text" data-answer="cardinality" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;cardinality&lt;/b&gt;. The cardinality of $A$ is written $|A|$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-1.html&quot;&gt;Lesson 2.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">4.</b> The number of elements in a finite set.</div>
+      <input type="text" aria-label="Answer to item 4" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q5" data-kind="text" data-answer="power set" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;power set&lt;/b&gt;. If $A$ has $n$ elements, its power set has $2^n$ elements. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-1.html&quot;&gt;Lesson 2.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">5.</b> The set of all subsets of a set <span data-tex="A">A</span>.</div>
+      <input type="text" aria-label="Answer to item 5" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q6" data-kind="text" data-answer="disjoint|disjoint set" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;disjoint&lt;/b&gt;. Two sets are disjoint when $A \cap B = \emptyset$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">6.</b> The word for two sets that have no element in common.</div>
+      <input type="text" aria-label="Answer to item 6" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q7" data-kind="text" data-answer="Venn diagram" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;Venn diagram&lt;/b&gt;. The rectangle stands for the universal set. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">7.</b> A drawing that shows sets as overlapping circles inside a rectangle.</div>
+      <input type="text" aria-label="Answer to item 7" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q8" data-kind="text" data-answer="proposition" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;proposition&lt;/b&gt;. Questions and commands are not propositions. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">8.</b> A statement that is either true or false, but not both.</div>
+      <input type="text" aria-label="Answer to item 8" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q9" data-kind="text" data-answer="tautology" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;tautology&lt;/b&gt;. For example, $p \lor \neg p$. A statement that is false in every row is a contradiction. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">9.</b> A compound statement that is true in every row of its truth table.</div>
+      <input type="text" aria-label="Answer to item 9" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q10" data-kind="text" data-answer="contrapositive" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;contrapositive&lt;/b&gt;. A conditional and its contrapositive always have the same truth value. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">10.</b> The statement “if not <span data-tex="q">q</span>, then not <span data-tex="p">p</span>”, compared with “if <span data-tex="p">p</span>, then <span data-tex="q">q</span>”.</div>
+      <input type="text" aria-label="Answer to item 10" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q11" data-kind="text" data-answer="domain" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;domain&lt;/b&gt;. The set of all outputs is the range. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-3.html&quot;&gt;Lesson 3.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">11.</b> The set of all inputs that a function accepts.</div>
+      <input type="text" aria-label="Answer to item 11" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q12" data-kind="text" data-answer="vertex" data-loose data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;vertex&lt;/b&gt;. For $f(x) = ax^2 + bx + c$ it is at $x = -\frac{b}{2a}$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-3.html&quot;&gt;Lesson 3.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">12.</b> The turning point of a parabola.</div>
+      <input type="text" aria-label="Answer to item 12" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q13" data-kind="text" data-answer="norm|norm of the vector|vector norm|magnitude|Euclidean norm" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;norm&lt;/b&gt;. It is the square root of the sum of the squared components. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-1.html&quot;&gt;Lesson 4.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">13.</b> The length of a vector, written <span data-tex="\lVert \mathbf{v} \rVert">‖ v ‖</span>.</div>
+      <input type="text" aria-label="Answer to item 13" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q14" data-kind="text" data-answer="unit vector|unit" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;unit vector&lt;/b&gt;. Divide a nonzero vector by its norm to get one. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-1.html&quot;&gt;Lesson 4.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">14.</b> A vector whose length is exactly 1.</div>
+      <input type="text" aria-label="Answer to item 14" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q15" data-kind="text" data-answer="orthogonal|perpendicular|orthogonal vector|perpendicular vector" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;orthogonal&lt;/b&gt;. The angle between them is $90^\circ$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">15.</b> The word for two nonzero vectors whose dot product is 0.</div>
+      <input type="text" aria-label="Answer to item 15" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q16" data-kind="text" data-answer="cosine similarity" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;cosine similarity&lt;/b&gt;. It is the cosine of the angle between the vectors, so it is between $-1$ and $1$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">16.</b> A number that measures how alike the directions of two vectors are: their dot product divided by the product of their norms.</div>
+      <input type="text" aria-label="Answer to item 16" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q17" data-kind="text" data-answer="transpose|transposition|transposing|matrix transpose" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;transpose&lt;/b&gt;. The transpose of $A$ is written $A^T$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-3.html&quot;&gt;Lesson 4.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">17.</b> The operation that turns the rows of a matrix into columns.</div>
+      <input type="text" aria-label="Answer to item 17" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q18" data-kind="text" data-answer="identity matrix|identity" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;identity matrix&lt;/b&gt;. Multiplying by it changes nothing: $AI = IA = A$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-3.html&quot;&gt;Lesson 4.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">18.</b> The square matrix with 1s on the main diagonal and 0s everywhere else.</div>
+      <input type="text" aria-label="Answer to item 18" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q19" data-kind="text" data-answer="augmented matrix|augmented" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;augmented matrix&lt;/b&gt;. Elimination uses row operations on this matrix. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-1.html&quot;&gt;Lesson 5.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">19.</b> The matrix you get when you write the right-hand sides of a system next to its coefficients.</div>
+      <input type="text" aria-label="Answer to item 19" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q20" data-kind="text" data-answer="singular|singular matrix|noninvertible|non-invertible|not invertible" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;singular&lt;/b&gt;. Its determinant is 0. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-3.html&quot;&gt;Lesson 5.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">20.</b> The word for a square matrix that has no inverse.</div>
+      <input type="text" aria-label="Answer to item 20" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q21" data-kind="text" data-answer="eigenvector" data-loose data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;eigenvector&lt;/b&gt;. The number $\lambda$ is the eigenvalue. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-4.html&quot;&gt;Lesson 5.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">21.</b> A nonzero vector <span data-tex="\mathbf{v}">v</span> with <span data-tex="A\mathbf{v} = \lambda\mathbf{v}">Av = λv</span>. Name the vector, not the number <span data-tex="\lambda">λ</span>.</div>
+      <input type="text" aria-label="Answer to item 21" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q22" data-kind="text" data-answer="limit" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;limit&lt;/b&gt;. It is written $\lim_{x \to a} f(x)$. It does not depend on the value of $f$ at $a$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-1.html&quot;&gt;Lesson 6.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">22.</b> The value that <span data-tex="f(x)">f(x)</span> gets close to when <span data-tex="x">x</span> gets close to <span data-tex="a">a</span>.</div>
+      <input type="text" aria-label="Answer to item 22" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q23" data-kind="text" data-answer="derivative|instantaneous rate of change" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;derivative&lt;/b&gt;. It is written $f^{\prime}(x)$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-2.html&quot;&gt;Lesson 6.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">23.</b> The rate of change of a function at one point. It is the slope of the tangent line there.</div>
+      <input type="text" aria-label="Answer to item 23" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q24" data-kind="text" data-answer="chain rule" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;chain rule&lt;/b&gt;. The derivative of $f(g(x))$ is $f^{\prime}(g(x)) \cdot g^{\prime}(x)$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-4.html&quot;&gt;Lesson 6.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">24.</b> The rule for the derivative of a function inside another function.</div>
+      <input type="text" aria-label="Answer to item 24" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q25" data-kind="text" data-answer="partial derivative|partial" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;partial derivative&lt;/b&gt;. For $f(x, y)$ they are written $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-1.html&quot;&gt;Lesson 7.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">25.</b> The derivative of a function of several variables with respect to one of them, with the others held constant.</div>
+      <input type="text" aria-label="Answer to item 25" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q26" data-kind="text" data-answer="gradient|gradient vector" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;gradient&lt;/b&gt;. It is written $\nabla f$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-2.html&quot;&gt;Lesson 7.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">26.</b> The vector of all the partial derivatives of a function.</div>
+      <input type="text" aria-label="Answer to item 26" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q27" data-kind="text" data-answer="critical point|critical number|critical value" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;critical point&lt;/b&gt;. Every local maximum or minimum inside the domain is at one of these. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-3.html&quot;&gt;Lesson 7.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">27.</b> An input in the domain where the derivative is 0 or does not exist.</div>
+      <input type="text" aria-label="Answer to item 27" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q28" data-kind="text" data-answer="saddle point|saddle" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;saddle point&lt;/b&gt;. For example, $x^2 - y^2$ has one at $(0, 0)$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-4.html&quot;&gt;Lesson 7.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">28.</b> A critical point of <span data-tex="f(x, y)">f(x, y)</span> that is a minimum in one direction and a maximum in another.</div>
+      <input type="text" aria-label="Answer to item 28" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q29" data-kind="text" data-answer="Riemann sum|rectangle sum" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;Riemann sum&lt;/b&gt;. Left, right and midpoint sums are three examples. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-1.html&quot;&gt;Lesson 8.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">29.</b> A sum of the areas of rectangles that approximates the area under a curve.</div>
+      <input type="text" aria-label="Answer to item 29" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div class="q" id="q30" data-kind="text" data-answer="antiderivative|anti-derivative|indefinite integral" data-loose data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;antiderivative&lt;/b&gt;. Two of them can differ only by a constant, so we write $F(x) + C$. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-3.html&quot;&gt;Lesson 8.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">30.</b> A function <span data-tex="F">F</span> whose derivative is <span data-tex="f">f</span>.</div>
+      <input type="text" aria-label="Answer to item 30" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+  </section>
+  <section class="exam-part" id="part-2" data-title="Part II. Multiple choice" aria-labelledby="p2">
+    <h2 id="p2">Part II. Multiple choice</h2>
+    <p><b>Items 31 to 65, 1 point each.</b> Choose the one best answer.</p>
+
+    <div class="q" id="q31" data-kind="mc" data-answer="b" data-points="1" data-topic="1. Course orientation"
+         data-explain="A model is a function: data goes in, and a prediction comes out. &lt;em&gt;Review: &lt;a href=&quot;../week-01/lesson-1-2.html&quot;&gt;Lesson 1.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">31.</b> Which description of a model in AI is the best one?</div>
+      <label class="opt"><input type="radio" value="a"> A list of all the data that was collected</label>
+      <label class="opt"><input type="radio" value="b"> A function that takes inputs and returns a prediction</label>
+      <label class="opt"><input type="radio" value="c"> A computer that is faster than the others</label>
+      <label class="opt"><input type="radio" value="d"> A graph that shows the results of a test</label>
+    </div>
+
+    <div class="q" id="q32" data-kind="mc" data-answer="c" data-points="1" data-topic="1. Course orientation"
+         data-explain="Parentheses first, then the exponent, then the multiplication: $5 \cdot 16 = 80$. &lt;em&gt;Review: &lt;a href=&quot;../week-01/lesson-1-3.html&quot;&gt;Lesson 1.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">32.</b> What is the value of <code>(2 + 3) * 4 ** 2</code> in Python?</div>
+      <label class="opt"><input type="radio" value="a"> 400</label>
+      <label class="opt"><input type="radio" value="b"> 50</label>
+      <label class="opt"><input type="radio" value="c"> 80</label>
+      <label class="opt"><input type="radio" value="d"> 40</label>
+    </div>
+
+    <div class="q" id="q33" data-kind="mc" data-answer="a" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Keep the elements of $A$ that are not in $B$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">33.</b> <span data-tex="A = \{1, 2, 3, 4, 5, 6\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span> and <span data-tex="B = \{4, 5, 6, 7, 8\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span>. What is <span data-tex="A - B">A − B</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\{1, 2, 3\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\{7, 8\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\{4, 5, 6\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\{1, 2, 3, 7, 8\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q34" data-kind="mc" data-answer="d" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Every element of $\{1, 2\}$ is in $\{1, 2, 3\}$. The set $\{1\}$ is a subset, not an element, and no set is a proper subset of itself. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-1.html&quot;&gt;Lesson 2.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">34.</b> Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\{1\} \in \{1, 2, 3\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\{1, 2, 3\} \subset \{1, 2, 3\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>⊂</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="4 \in \{1, 2, 3\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\{1, 2\} \subseteq \{1, 2, 3\}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>⊆</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q35" data-kind="mc" data-answer="b" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="This is one of De Morgan’s laws. An element outside the union is outside $A$ and also outside $B$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">35.</b> Which set is always equal to <span data-tex="(A \cup B)^{\prime}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi></msup></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="A^{\prime} \cup B^{\prime}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>′</mi></msup><mo>∪</mo><msup><mi>B</mi><mi>′</mi></msup></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="A^{\prime} \cap B^{\prime}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mi>′</mi></msup><mo>∩</mo><msup><mi>B</mi><mi>′</mi></msup></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="A \cap B"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="(A \cap B)^{\prime}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>′</mi></msup></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q36" data-kind="mc" data-answer="c" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="A conditional is false only when its promise is broken: the condition holds, but the result does not. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">36.</b> When is <span data-tex="p \rightarrow q"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>→</mo><mi>q</mi></mrow></semantics></math></span> false?</div>
+      <label class="opt"><input type="radio" value="a"> <span>When <span data-tex="p">p</span> is false and <span data-tex="q">q</span> is true</span></label>
+      <label class="opt"><input type="radio" value="b"> When both are false</label>
+      <label class="opt"><input type="radio" value="c"> <span>When <span data-tex="p">p</span> is true and <span data-tex="q">q</span> is false</span></label>
+      <label class="opt"><input type="radio" value="d"> When both are true</label>
+    </div>
+
+    <div class="q" id="q37" data-kind="mc" data-answer="a" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="From $p \rightarrow q$ and $\neg q$ you may conclude $\neg p$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">37.</b> “If the file is empty, then the program stops. The program did not stop. Therefore, the file is not empty.” What kind of argument is this?</div>
+      <label class="opt"><input type="radio" value="a"> Valid, by modus tollens</label>
+      <label class="opt"><input type="radio" value="b"> Valid, by modus ponens</label>
+      <label class="opt"><input type="radio" value="c"> Not valid, because it uses the converse</label>
+      <label class="opt"><input type="radio" value="d"> Not valid, because it uses the inverse</label>
+    </div>
+
+    <div class="q" id="q38" data-kind="mc" data-answer="d" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The converse swaps the two parts. Here the converse is false: 4 is even, but it is not divisible by 6. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">38.</b> What is the converse of “If a number is divisible by 6, then it is even”?</div>
+      <label class="opt"><input type="radio" value="a"> If a number is not divisible by 6, then it is not even</label>
+      <label class="opt"><input type="radio" value="b"> If a number is not even, then it is not divisible by 6</label>
+      <label class="opt"><input type="radio" value="c"> A number is divisible by 6 and it is not even</label>
+      <label class="opt"><input type="radio" value="d"> If a number is even, then it is divisible by 6</label>
+    </div>
+
+    <div class="q" id="q39" data-kind="mc" data-answer="b" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Subtract 4 to get $-3x &lt; 6$. Dividing by $-3$ reverses the sign, so $x &gt; -2$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-1.html&quot;&gt;Lesson 3.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">39.</b> What is the solution of <span data-tex="-3x + 4 &lt; 10">−3x + 4 &lt; 10</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="x &lt; -2">x &lt; −2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="x &gt; -2">x &gt; −2</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="x &gt; 2">x &gt; 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="x &lt; 2">x &lt; 2</span></label>
+    </div>
+
+    <div class="q" id="q40" data-kind="mc" data-answer="c" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The factors are $(x - 3)(x + 2)$. The product is positive outside the roots $-2$ and $3$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-1.html&quot;&gt;Lesson 3.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">40.</b> What is the solution of <span data-tex="x^2 - x - 6 &gt; 0">x² − x − 6 &gt; 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="-2 &lt; x &lt; 3">−2 &lt; x &lt; 3</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="x &gt; 3">x &gt; 3</span> only</span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="x &lt; -2">x &lt; −2</span> or <span data-tex="x &gt; 3">x &gt; 3</span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="x &lt; -3">x &lt; −3</span> or <span data-tex="x &gt; 2">x &gt; 2</span></span></label>
+    </div>
+
+    <div class="q" id="q41" data-kind="mc" data-answer="a" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The logarithm of a product is a sum: $\log_2 8 + \log_2 x = 3 + \log_2 x$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-2.html&quot;&gt;Lesson 3.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">41.</b> Which expression is equal to <span data-tex="\log_2 (8x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span> for <span data-tex="x &gt; 0">x &gt; 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="3 + \log_2 x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><msub><mo>log</mo><mn>2</mn></msub><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="8 \log_2 x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><msub><mo>log</mo><mn>2</mn></msub><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="3 \log_2 x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mo>log</mo><mn>2</mn></msub><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="8 + \log_2 x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><msub><mo>log</mo><mn>2</mn></msub><mi>x</mi></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q42" data-kind="mc" data-answer="d" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The terms are the squares of 1, 2, 3, 4 and 5. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-2.html&quot;&gt;Lesson 3.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">42.</b> Which sum is equal to <span data-tex="1 + 4 + 9 + 16 + 25">1 + 4 + 9 + 16 + 25</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\sum_{i=1}^{5} 2i"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></msubsup><mn>2</mn><mi>i</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\sum_{i=1}^{25} i"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>25</mn></msubsup><mi>i</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\sum_{i=1}^{4} i^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></msubsup><msup><mi>i</mi><mn>2</mn></msup></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\sum_{i=1}^{5} i^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></msubsup><msup><mi>i</mi><mn>2</mn></msup></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q43" data-kind="mc" data-answer="b" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The number under the root cannot be negative, so $x - 5 \ge 0$. The input 5 is allowed because $\sqrt{0} = 0$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-3.html&quot;&gt;Lesson 3.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">43.</b> What is the domain of <span data-tex="f(x) = \sqrt{x - 5}">f(x) = √(x − 5)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="x &gt; 5">x &gt; 5</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="x \ge 5">x ≥ 5</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="x \ge 0">x ≥ 0</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="x \le 5">x ≤ 5</span></label>
+    </div>
+
+    <div class="q" id="q44" data-kind="mc" data-answer="c" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="The base is between 0 and 1, so this is exponential decay. Its values are always positive. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-3.html&quot;&gt;Lesson 3.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">44.</b> Which description fits the graph of <span data-tex="y = \left(\frac{1}{2}\right)^x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi></msup></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span>It rises from left to right and crosses the <span data-tex="x">x</span>-axis</span></label>
+      <label class="opt"><input type="radio" value="b"> It is a parabola that opens down</label>
+      <label class="opt"><input type="radio" value="c"> <span>It falls from left to right and stays above the <span data-tex="x">x</span>-axis</span></label>
+      <label class="opt"><input type="radio" value="d"> <span>It is a line with slope <span data-tex="\frac{1}{2}">1/2</span></span></label>
+    </div>
+
+    <div class="q" id="q45" data-kind="mc" data-answer="d" data-points="1" data-topic="3. Linear algebra"
+         data-explain="The dot product has the same sign as the cosine of the angle, and the cosine is negative for angles larger than $90^\circ$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">45.</b> <span data-tex="\mathbf{a} \cdot \mathbf{b}">a · b</span> is negative. What do you know about the angle between <span data-tex="\mathbf{a}">a</span> and <span data-tex="\mathbf{b}">b</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span>It is less than <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span>It is exactly <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span>It is <span data-tex="0^\circ">0°</span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span>It is more than <span data-tex="90^\circ">90°</span></span></label>
+    </div>
+
+    <div class="q" id="q46" data-kind="mc" data-answer="b" data-points="1" data-topic="3. Linear algebra"
+         data-explain="The norm is $\sqrt{25 + 144} = 13$. Divide each component by 13. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-1.html&quot;&gt;Lesson 4.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">46.</b> Which unit vector has the same direction as <span data-tex="(5, 12)">(5, 12)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\left(\frac{5}{17}, \frac{12}{17}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>5</mn><mn>17</mn></mfrac><mo>,</mo><mfrac><mn>12</mn><mn>17</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\left(\frac{5}{13}, \frac{12}{13}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>5</mn><mn>13</mn></mfrac><mo>,</mo><mfrac><mn>12</mn><mn>13</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(1, 1)">(1, 1)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\left(\frac{12}{13}, \frac{5}{13}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>12</mn><mn>13</mn></mfrac><mo>,</mo><mfrac><mn>5</mn><mn>13</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q47" data-kind="mc" data-answer="a" data-points="1" data-topic="3. Linear algebra"
+         data-explain="The inner sizes match (3 and 3), and the outer sizes give the size of the product. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-4.html&quot;&gt;Lesson 4.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">47.</b> <span data-tex="A">A</span> is a <span data-tex="2 \times 3">2 × 3</span> matrix and <span data-tex="B">B</span> is a <span data-tex="3 \times 4">3 × 4</span> matrix. What is the size of <span data-tex="AB">AB</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2 \times 4">2 × 4</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="3 \times 3">3 × 3</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="4 \times 2">4 × 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="AB">AB</span> is not defined</span></label>
+    </div>
+
+    <div class="q" id="q48" data-kind="mc" data-answer="c" data-points="1" data-topic="3. Linear algebra"
+         data-explain="The columns are the images of $(1, 0)$ and $(0, 1)$, which are $(1, 0)$ and $(0, -1)$. This is a reflection across the $x$-axis. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-4.html&quot;&gt;Lesson 4.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">48.</b> Which matrix sends every vector <span data-tex="(x, y)">(x, y)</span> to <span data-tex="(x, -y)">(x, −y)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q49" data-kind="mc" data-answer="d" data-points="1" data-topic="3. Linear algebra"
+         data-explain="A symmetric matrix is equal to its transpose, so the entries mirror each other across the main diagonal. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-3.html&quot;&gt;Lesson 4.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">49.</b> Which matrix is symmetric?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 1 &amp; 4 \\ -4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ 2 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 1 &amp; 4 \\ 4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q50" data-kind="mc" data-answer="a" data-points="1" data-topic="3. Linear algebra"
+         data-explain="No values of $x$ and $y$ can make $0 = 5$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-1.html&quot;&gt;Lesson 5.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">50.</b> During elimination you get a row that says <span data-tex="0x + 0y = 5">0x + 0y = 5</span>. How many solutions does the system have?</div>
+      <label class="opt"><input type="radio" value="a"> None</label>
+      <label class="opt"><input type="radio" value="b"> Exactly one</label>
+      <label class="opt"><input type="radio" value="c"> Exactly two</label>
+      <label class="opt"><input type="radio" value="d"> Infinitely many</label>
+    </div>
+
+    <div class="q" id="q51" data-kind="mc" data-answer="c" data-points="1" data-topic="3. Linear algebra"
+         data-explain="There is exactly one solution only when the determinant is not 0. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-2.html&quot;&gt;Lesson 5.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">51.</b> <span data-tex="A">A</span> is a square matrix and <span data-tex="\det A = 0">det A = 0</span>. What do you know about the system <span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span>?</div>
+      <label class="opt"><input type="radio" value="a"> It has exactly one solution</label>
+      <label class="opt"><input type="radio" value="b"> It always has no solution</label>
+      <label class="opt"><input type="radio" value="c"> It has no solution or infinitely many</label>
+      <label class="opt"><input type="radio" value="d"> It has exactly two solutions</label>
+    </div>
+
+    <div class="q" id="q52" data-kind="mc" data-answer="b" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Each swap multiplies the determinant by $-1$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-2.html&quot;&gt;Lesson 5.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">52.</b> You swap two rows of a square matrix. What happens to its determinant?</div>
+      <label class="opt"><input type="radio" value="a"> It stays the same</label>
+      <label class="opt"><input type="radio" value="b"> It changes its sign</label>
+      <label class="opt"><input type="radio" value="c"> It becomes 0</label>
+      <label class="opt"><input type="radio" value="d"> It doubles</label>
+    </div>
+
+    <div class="q" id="q53" data-kind="mc" data-answer="d" data-points="1" data-topic="3. Linear algebra"
+         data-explain="The order reverses: to undo two steps, undo the last one first. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-3.html&quot;&gt;Lesson 5.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">53.</b> <span data-tex="A">A</span> and <span data-tex="B">B</span> are invertible matrices of the same size. What is <span data-tex="(AB)^{-1}">(AB)⁻¹</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="A^{-1}B^{-1}">A⁻¹B⁻¹</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="BA">BA</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\frac{1}{AB}">1/AB</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="B^{-1}A^{-1}">B⁻¹A⁻¹</span></label>
+    </div>
+
+    <div class="q" id="q54" data-kind="mc" data-answer="b" data-points="1" data-topic="3. Linear algebra"
+         data-explain="$A\mathbf{v} = -\mathbf{v}$, which has the same length and points the opposite way. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-4.html&quot;&gt;Lesson 5.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">54.</b> <span data-tex="\mathbf{v}">v</span> is an eigenvector of <span data-tex="A">A</span> with eigenvalue <span data-tex="-1">−1</span>. What does <span data-tex="A">A</span> do to <span data-tex="\mathbf{v}">v</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span>It turns <span data-tex="\mathbf{v}">v</span> by <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span>It reverses <span data-tex="\mathbf{v}">v</span> and keeps its length</span></label>
+      <label class="opt"><input type="radio" value="c"> <span>It sends <span data-tex="\mathbf{v}">v</span> to the zero vector</span></label>
+      <label class="opt"><input type="radio" value="d"> <span>It leaves <span data-tex="\mathbf{v}">v</span> unchanged</span></label>
+    </div>
+
+    <div class="q" id="q55" data-kind="mc" data-answer="a" data-points="1" data-topic="4. Calculus"
+         data-explain="Both sides agree on 5. The value of $f$ at 3 does not matter for the limit. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-1.html&quot;&gt;Lesson 6.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">55.</b> <span data-tex="f(3) = 7">f(3) = 7</span>, <span data-tex="\displaystyle \lim_{x \to 3^{\scriptstyle -}} f(x) = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>3</mn><mo>−</mo></msup></mrow></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow></semantics></math></span> and <span data-tex="\displaystyle \lim_{x \to 3^{\scriptstyle +}} f(x) = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>3</mn><mo>+</mo></msup></mrow></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow></semantics></math></span>. What is <span data-tex="\lim_{x \to 3} f(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></msub><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> 5</label>
+      <label class="opt"><input type="radio" value="b"> 7</label>
+      <label class="opt"><input type="radio" value="c"> 6</label>
+      <label class="opt"><input type="radio" value="d"> It does not exist</label>
+    </div>
+
+    <div class="q" id="q56" data-kind="mc" data-answer="c" data-points="1" data-topic="4. Calculus"
+         data-explain="As $x$ grows, $e^{-x}$ goes to 0, so the sigmoid function goes to $\frac{1}{1 + 0} = 1$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-1.html&quot;&gt;Lesson 6.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">56.</b> What is <span data-tex="\lim_{x \to \infty} \frac{1}{1 + e^{-x}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mi>∞</mi></mrow></msub><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></mfrac></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> 0</label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\frac{1}{2}">1/2</span></label>
+      <label class="opt"><input type="radio" value="c"> 1</label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\infty">∞</span></label>
+    </div>
+
+    <div class="q" id="q57" data-kind="mc" data-answer="d" data-points="1" data-topic="4. Calculus"
+         data-explain="Use the product rule: $2x \cdot \ln x + x^2 \cdot \frac{1}{x} = 2x \ln x + x$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-3.html&quot;&gt;Lesson 6.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">57.</b> What is the derivative of <span data-tex="x^2 \ln x">x² ln x</span> for <span data-tex="x &gt; 0">x &gt; 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2">2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2x \ln x">2x ln x</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2x + \frac{1}{x}">2x + 1/x</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="2x \ln x + x">2x ln x + x</span></label>
+    </div>
+
+    <div class="q" id="q58" data-kind="mc" data-answer="b" data-points="1" data-topic="4. Calculus"
+         data-explain="The outside gives $5(3x + 1)^4$, and the inside gives a factor of 3. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-4.html&quot;&gt;Lesson 6.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">58.</b> What is the derivative of <span data-tex="(3x + 1)^5">(3x + 1)⁵</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="5(3x + 1)^4">5(3x + 1)⁴</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="15(3x + 1)^4">15(3x + 1)⁴</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="15x^4">15x⁴</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3(3x + 1)^5">3(3x + 1)⁵</span></label>
+    </div>
+
+    <div class="q" id="q59" data-kind="mc" data-answer="a" data-points="1" data-topic="4. Calculus"
+         data-explain="Use the quotient rule: $\frac{e^x \cdot x - e^x \cdot 1}{x^2}$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-3.html&quot;&gt;Lesson 6.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">59.</b> What is the derivative of <span data-tex="\frac{e^x}{x}">eˣ/x</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\frac{e^x (x - 1)}{x^2}">(eˣ (x − 1))/x²</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="e^x">eˣ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\frac{e^x (1 - x)}{x^2}">(eˣ (1 − x))/x²</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\frac{e^x}{x^2}">eˣ/x²</span></label>
+    </div>
+
+    <div class="q" id="q60" data-kind="mc" data-answer="c" data-points="1" data-topic="4. Calculus"
+         data-explain="Treat $x^3$ as a constant and differentiate $y^2$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-1.html&quot;&gt;Lesson 7.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">60.</b> <span data-tex="f(x, y) = x^3 y^2">f(x, y) = x³ y²</span>. What is <span data-tex="\frac{\partial f}{\partial y}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="3x^2 y^2">3x² y²</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="6x^2 y">6x² y</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2x^3 y">2x³ y</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="2y">2y</span></label>
+    </div>
+
+    <div class="q" id="q61" data-kind="mc" data-answer="d" data-points="1" data-topic="4. Calculus"
+         data-explain="The gradient points in the direction of steepest increase. Along the level curve, $f$ does not change. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-2.html&quot;&gt;Lesson 7.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">61.</b> You are at a point where <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> is not zero. In which direction does <span data-tex="f">f</span> rise fastest?</div>
+      <label class="opt"><input type="radio" value="a"> <span>Opposite to <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span>Perpendicular to <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> Along the level curve</label>
+      <label class="opt"><input type="radio" value="d"> <span>In the direction of <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" id="q62" data-kind="mc" data-answer="a" data-points="1" data-topic="4. Calculus"
+         data-explain="The slope is zero and increasing, so the graph falls before $c$ and rises after it. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-3.html&quot;&gt;Lesson 7.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">62.</b> <span data-tex="f^{\prime}(c) = 0">f&#x27;(c) = 0</span> and <span data-tex="f^{\prime\prime}(c) &gt; 0">f″(c) &gt; 0</span>. What does <span data-tex="f">f</span> have at <span data-tex="c">c</span>?</div>
+      <label class="opt"><input type="radio" value="a"> A local minimum</label>
+      <label class="opt"><input type="radio" value="b"> A local maximum</label>
+      <label class="opt"><input type="radio" value="c"> A saddle point</label>
+      <label class="opt"><input type="radio" value="d"> No derivative</label>
+    </div>
+
+    <div class="q" id="q63" data-kind="mc" data-answer="c" data-points="1" data-topic="4. Calculus"
+         data-explain="Raise each power by 1 and divide by the new power: $\frac{6x^3}{3} + \frac{4x^2}{2} + C$. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-3.html&quot;&gt;Lesson 8.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">63.</b> What is <span data-tex="\int (6x^2 + 4x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="12x + 4 + C">12x + 4 + C</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="6x^3 + 4x^2 + C">6x³ + 4x² + C</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2x^3 + 2x^2 + C">2x³ + 2x² + C</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3x^3 + 2x^2 + C">3x³ + 2x² + C</span></label>
+    </div>
+
+    <div class="q" id="q64" data-kind="mc" data-answer="b" data-points="1" data-topic="4. Calculus"
+         data-explain="In each strip, a decreasing function is highest at the left end and lowest at the right end. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-1.html&quot;&gt;Lesson 8.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">64.</b> <span data-tex="f">f</span> is positive and decreasing from <span data-tex="a">a</span> to <span data-tex="b">b</span>. Which statement about the left sum <span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> and the right sum <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> is true?</div>
+      <label class="opt"><input type="radio" value="a"> Both are too small</label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> is too large and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> is too small</span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> is too small and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> is too large</span></label>
+      <label class="opt"><input type="radio" value="d"> Both are exact</label>
+    </div>
+
+    <div class="q" id="q65" data-kind="mc" data-answer="d" data-points="1" data-topic="4. Calculus"
+         data-explain="The integral of a rate of change is the net change. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-4.html&quot;&gt;Lesson 8.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">65.</b> <span data-tex="v(t)">v(t)</span> is the velocity of a robot along a line. What does <span data-tex="\int_0^2 v(t)\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span> give?</div>
+      <label class="opt"><input type="radio" value="a"> Its speed at time 2</label>
+      <label class="opt"><input type="radio" value="b"> Its highest velocity between 0 and 2</label>
+      <label class="opt"><input type="radio" value="c"> Its acceleration at time 2</label>
+      <label class="opt"><input type="radio" value="d"> Its change of position from time 0 to time 2</label>
+    </div>
+  </section>
+  <section class="exam-part" id="part-3" data-title="Part III. Computation" aria-labelledby="p3">
+    <h2 id="p3">Part III. Computation</h2>
+    <p><b>Items 66 to 90, 1 point each.</b> Work each one on paper, then type the final answer. Minus signs, decimals and fractions such as 3/4 are fine. No calculator is needed.</p>
+
+    <div class="q" id="q66" data-kind="num" data-answer="27" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;27&lt;/b&gt;. $18 + 15 - 6 = 27$. Subtract the overlap because it was counted twice. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">66.</b> <span data-tex="|A| = 18">|A| = 18</span>, <span data-tex="|B| = 15">|B| = 15</span> and <span data-tex="|A \cap B| = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>6</mn></mrow></semantics></math></span>. What is <span data-tex="|A \cup B|"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 66" autocomplete="off">
+    </div>
+
+    <div class="q" id="q67" data-kind="num" data-answer="63" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;63&lt;/b&gt;. There are $2^6 = 64$ subsets. All of them are proper except the set itself. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-1.html&quot;&gt;Lesson 2.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">67.</b> How many <b>proper</b> subsets does a set with 6 elements have?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 67" autocomplete="off">
+    </div>
+
+    <div class="q" id="q68" data-kind="num" data-answer="11" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;11&lt;/b&gt;. $4x - 12 = 2x + 10$, so $2x = 22$ and $x = 11$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-1.html&quot;&gt;Lesson 3.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">68.</b> Solve <span data-tex="4(x - 3) = 2x + 10">4(x − 3) = 2x + 10</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 68" autocomplete="off">
+    </div>
+
+    <div class="q" id="q69" data-kind="num" data-answer="4" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;4&lt;/b&gt;. $x = \frac{5 \pm \sqrt{25 + 96}}{4} = \frac{5 \pm 11}{4}$, so $x = 4$ or $x = -1.5$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-1.html&quot;&gt;Lesson 3.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">69.</b> What is the <b>positive</b> solution of <span data-tex="2x^2 - 5x - 12 = 0">2x² − 5x − 12 = 0</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 69" autocomplete="off">
+    </div>
+
+    <div class="q" id="q70" data-kind="num" data-answer="3" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;3&lt;/b&gt;. $\log_3 \frac{54}{2} = \log_3 27 = 3$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-2.html&quot;&gt;Lesson 3.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">70.</b> What is <span data-tex="\log_3 54 - \log_3 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>3</mn></msub><mn>54</mn><mo>−</mo><msub><mo>log</mo><mn>3</mn></msub><mn>2</mn></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 70" autocomplete="off">
+    </div>
+
+    <div class="q" id="q71" data-kind="num" data-answer="48" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;48&lt;/b&gt;. $3 + 5 + 7 + 9 + 11 + 13 = 48$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-2.html&quot;&gt;Lesson 3.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">71.</b> What is <span data-tex="\sum_{k=1}^{6} (2k + 1)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 71" autocomplete="off">
+    </div>
+
+    <div class="q" id="q72" data-kind="num" data-answer="2" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="Answer: &lt;b&gt;2&lt;/b&gt;. The vertex is at $x = \frac{6}{2} = 3$, and $f(3) = 9 - 18 + 11 = 2$. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-3.html&quot;&gt;Lesson 3.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">72.</b> What is the smallest value of <span data-tex="f(x) = x^2 - 6x + 11">f(x) = x² − 6x + 11</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 72" autocomplete="off">
+    </div>
+
+    <div class="q" id="q73" data-kind="num" data-answer="-3" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;−3&lt;/b&gt;. $8 - 5 - 6 = -3$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">73.</b> What is <span data-tex="(2, -1, 3) \cdot (4, 5, -2)">(2, −1, 3) · (4, 5, −2)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 73" autocomplete="off">
+    </div>
+
+    <div class="q" id="q74" data-kind="num" data-answer="7" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;7&lt;/b&gt;. The difference is $(2, 3, 6)$, and $\sqrt{4 + 9 + 36} = \sqrt{49} = 7$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-1.html&quot;&gt;Lesson 4.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">74.</b> What is the distance between <span data-tex="(1, 2, 3)">(1, 2, 3)</span> and <span data-tex="(3, 5, 9)">(3, 5, 9)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 74" autocomplete="off">
+    </div>
+
+    <div class="q" id="q75" data-kind="num" data-answer="0.96" data-tol="0.0001" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;0.96&lt;/b&gt;. $\frac{12 + 12}{5 \cdot 5} = \frac{24}{25} = 0.96$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">75.</b> What is the cosine similarity of <span data-tex="(3, 4)">(3, 4)</span> and <span data-tex="(4, 3)">(4, 3)</span>? Give a decimal.</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 75" autocomplete="off">
+    </div>
+
+    <div class="q" id="q76" data-kind="num" data-answer="23" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;23&lt;/b&gt;. Use the second row: $3 \cdot 5 + 4 \cdot 2 = 23$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-4.html&quot;&gt;Lesson 4.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">76.</b> Compute <span data-tex="\begin{bmatrix} 2 &amp; -1 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 5 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the <b>second</b> component of the answer?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 76" autocomplete="off">
+    </div>
+
+    <div class="q" id="q77" data-kind="num" data-answer="6" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;6&lt;/b&gt;. Row 1 times column 2: $2 \cdot 4 + 1 \cdot (-2) = 6$. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-4.html&quot;&gt;Lesson 4.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">77.</b> Compute <span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 3 \end{bmatrix} \begin{bmatrix} 1 &amp; 4 \\ 5 &amp; -2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the entry in row 1, column 2 of the answer?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 77" autocomplete="off">
+    </div>
+
+    <div class="q" id="q78" data-kind="num" data-answer="4" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;4&lt;/b&gt;. From the second equation, $x = y + 2$. Then $3y + 6 + 2y = 16$, so $y = 2$ and $x = 4$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-1.html&quot;&gt;Lesson 5.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">78.</b> Solve the system <span data-tex="3x + 2y = 16">3x + 2y = 16</span>, <span data-tex="x - y = 2">x − y = 2</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 78" autocomplete="off">
+    </div>
+
+    <div class="q" id="q79" data-kind="num" data-answer="10" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;10&lt;/b&gt;. $4 \cdot 6 - 7 \cdot 2 = 24 - 14 = 10$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-2.html&quot;&gt;Lesson 5.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">79.</b> What is <span data-tex="\det \begin{bmatrix} 4 &amp; 7 \\ 2 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 79" autocomplete="off">
+    </div>
+
+    <div class="q" id="q80" data-kind="num" data-answer="21" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;21&lt;/b&gt;. Along the first row: $2(3 \cdot 4 - 2 \cdot 1) - 0 + 1(1 \cdot 1 - 3 \cdot 0) = 20 + 1 = 21$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-2.html&quot;&gt;Lesson 5.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">80.</b> What is <span data-tex="\det \begin{bmatrix} 2 &amp; 0 &amp; 1 \\ 1 &amp; 3 &amp; 2 \\ 0 &amp; 1 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>det</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 80" autocomplete="off">
+    </div>
+
+    <div class="q" id="q81" data-kind="num" data-answer="5" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Answer: &lt;b&gt;5&lt;/b&gt;. $(4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, so the eigenvalues are 5 and 2. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-4.html&quot;&gt;Lesson 5.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">81.</b> What is the <b>larger</b> eigenvalue of <span data-tex="\begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 81" autocomplete="off">
+    </div>
+
+    <div class="q" id="q82" data-kind="num" data-answer="5" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;5&lt;/b&gt;. $\frac{(x - 2)(x + 3)}{x - 2} = x + 3$, which goes to 5. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-1.html&quot;&gt;Lesson 6.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">82.</b> What is <span data-tex="\lim_{x \to 2} \frac{x^2 + x - 6}{x - 2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></msub><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 82" autocomplete="off">
+    </div>
+
+    <div class="q" id="q83" data-kind="num" data-answer="3" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;3&lt;/b&gt;. $f^{\prime}(x) = 3x^2 - 8x$, and $f^{\prime}(3) = 27 - 24 = 3$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-3.html&quot;&gt;Lesson 6.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">83.</b> <span data-tex="f(x) = x^3 - 4x^2 + 5">f(x) = x³ − 4x² + 5</span>. What is <span data-tex="f^{\prime}(3)">f&#x27;(3)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 83" autocomplete="off">
+    </div>
+
+    <div class="q" id="q84" data-kind="num" data-answer="16" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;16&lt;/b&gt;. By the chain rule, $E^{\prime}(w) = 2(2w - 10) \cdot 2 = 4(2w - 10)$, and $E^{\prime}(7) = 4 \cdot 4 = 16$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-4.html&quot;&gt;Lesson 6.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">84.</b> A model has the error <span data-tex="E(w) = (2w - 10)^2">E(w) = (2w − 10)²</span>. What is <span data-tex="E^{\prime}(7)">E&#x27;(7)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 84" autocomplete="off">
+    </div>
+
+    <div class="q" id="q85" data-kind="num" data-answer="20" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;20&lt;/b&gt;. $\frac{\partial f}{\partial x} = 2xy$, and $2 \cdot 2 \cdot 5 = 20$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-1.html&quot;&gt;Lesson 7.1&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">85.</b> <span data-tex="f(x, y) = x^2 y + 3y^2">f(x, y) = x² y + 3y²</span>. What is <span data-tex="\frac{\partial f}{\partial x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac></semantics></math></span> at <span data-tex="(2, 5)">(2, 5)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 85" autocomplete="off">
+    </div>
+
+    <div class="q" id="q86" data-kind="num" data-answer="10" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;10&lt;/b&gt;. $\nabla f = (2x, 4y) = (6, 8)$. The largest rate is its length, $\sqrt{36 + 64} = 10$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-2.html&quot;&gt;Lesson 7.2&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">86.</b> <span data-tex="f(x, y) = x^2 + 2y^2">f(x, y) = x² + 2y²</span>. What is the largest rate of increase of <span data-tex="f">f</span> at <span data-tex="(3, 2)">(3, 2)</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 86" autocomplete="off">
+    </div>
+
+    <div class="q" id="q87" data-kind="num" data-answer="17" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;17&lt;/b&gt;. $f^{\prime}(x) = 3x^2 - 12 = 0$ at $x = \pm 2$. Since $f^{\prime\prime}(-2) = -12 &lt; 0$, the maximum is at $-2$, and $f(-2) = -8 + 24 + 1 = 17$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-3.html&quot;&gt;Lesson 7.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">87.</b> <span data-tex="f(x) = x^3 - 12x + 1">f(x) = x³ − 12x + 1</span> has one local maximum. What is the <b>value of <span data-tex="f">f</span></b> there?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 87" autocomplete="off">
+    </div>
+
+    <div class="q" id="q88" data-kind="num" data-answer="2" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;2&lt;/b&gt;. $\nabla f = (2x - 4, 2y + 6)$ is zero at $(2, -3)$, and $f(2, -3) = 4 + 9 - 8 - 18 + 15 = 2$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-4.html&quot;&gt;Lesson 7.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">88.</b> What is the smallest value of <span data-tex="f(x, y) = x^2 + y^2 - 4x + 6y + 15">f(x, y) = x² + y² − 4x + 6y + 15</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 88" autocomplete="off">
+    </div>
+
+    <div class="q" id="q89" data-kind="num" data-answer="18" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;18&lt;/b&gt;. $\left[ x^3 - x^2 \right]_1^3 = (27 - 9) - (1 - 1) = 18$. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-3.html&quot;&gt;Lesson 8.3&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">89.</b> What is <span data-tex="\int_1^3 (3x^2 - 2x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 89" autocomplete="off">
+    </div>
+
+    <div class="q" id="q90" data-kind="num" data-answer="36" data-points="1" data-topic="4. Calculus"
+         data-explain="Answer: &lt;b&gt;36&lt;/b&gt;. They meet at $x = 0$ and $x = 6$, and the line is on top: $\int_0^6 (6x - x^2)\,dx = 108 - 72 = 36$. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-4.html&quot;&gt;Lesson 8.4&lt;/a&gt;.&lt;/em&gt;">
+      <div class="prompt"><b class="qn">90.</b> What is the area between <span data-tex="y = x^2">y = x²</span> and <span data-tex="y = 6x">y = 6x</span>?</div>
+      <input type="text" inputmode="text" aria-label="Answer to item 90" autocomplete="off">
+    </div>
+  </section>
+  <section class="exam-part" id="part-4" data-title="Part IV. Coding" aria-labelledby="p4">
+    <h2 id="p4">Part IV. Coding</h2>
+    <p><b>Items 91 to 100, 1 point each.</b> Complete each program and press <b>Run</b>. The tests run right after your code. An item earns its point when all of its tests pass, and you may run it as often as you like. If you change the code, run it again before you submit.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+
+    <div class="q" id="q91" data-kind="code" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="&lt;code&gt;&amp;amp;&lt;/code&gt; is the intersection and &lt;code&gt;-&lt;/code&gt; is the difference. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-2.html&quot;&gt;Lesson 2.2&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;viewed = {&quot;Ana&quot;, &quot;Ben&quot;, &quot;Carla&quot;, &quot;Dino&quot;, &quot;Ella&quot;}
+bought = {&quot;Ben&quot;, &quot;Ella&quot;, &quot;Finn&quot;}
+
+both = viewed &amp;amp; bought
+viewed_only = viewed - bought
+
+print(both)
+print(viewed_only)&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">91.</b> <code>viewed</code> and <code>bought</code> are sets of customer names. Use set operations to find the customers who did <b>both</b>, and the customers who viewed but did <b>not</b> buy.</div>
+      <div class="py-cell" data-label="Item 91"><textarea>viewed = {"Ana", "Ben", "Carla", "Dino", "Ella"}
+bought = {"Ben", "Ella", "Finn"}
+
+both = None
+viewed_only = None
+
+print(both)
+print(viewed_only)</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = both == {"Ben", "Ella"} and viewed_only == {"Ana", "Carla", "Dino"}
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q92" data-kind="code" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="$p \rightarrow q$ is equivalent to $\neg p \lor q$. &lt;em&gt;Review: &lt;a href=&quot;../week-02/lesson-2-3.html&quot;&gt;Lesson 2.3&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;def implies(p, q):
+    return (not p) or q
+
+for p in [True, False]:
+    for q in [True, False]:
+        print(p, q, implies(p, q))&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">92.</b> Complete the function so that it returns the truth value of <span data-tex="p \rightarrow q"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>→</mo><mi>q</mi></mrow></semantics></math></span> for any <code>p</code> and <code>q</code> (each is <code>True</code> or <code>False</code>).</div>
+      <div class="py-cell" data-label="Item 92"><textarea>def implies(p, q):
+    return None
+
+for p in [True, False]:
+    for q in [True, False]:
+        print(p, q, implies(p, q))</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = [implies(True, True), implies(True, False), implies(False, True), implies(False, False)] == [True, False, True, True]
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q93" data-kind="code" data-points="1" data-topic="2. Discrete and algebraic foundations"
+         data-explain="With $a &gt; 0$, the plus sign in $\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ gives the larger solution. &lt;em&gt;Review: &lt;a href=&quot;../week-03/lesson-3-1.html&quot;&gt;Lesson 3.1&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import math
+
+def larger_root(a, b, c):
+    d = b**2 - 4*a*c # the discriminant
+    return (-b + math.sqrt(d)) / (2*a) # the larger solution
+
+print(larger_root(1, -5, 6))   # should be 3.0&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">93.</b> Complete the function so that it returns the <b>larger</b> solution of <span data-tex="ax^2 + bx + c = 0">ax² + bx + c = 0</span>. You may assume that <span data-tex="a &gt; 0">a &gt; 0</span> and that there are two real solutions.</div>
+      <div class="py-cell" data-label="Item 93"><textarea>import math
+
+def larger_root(a, b, c):
+    d = None      # the discriminant
+    return None   # the larger solution
+
+print(larger_root(1, -5, 6))   # should be 3.0</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(abs(larger_root(*k) - r) < 1e-6 for k, r in [((1, -5, 6), 3), ((2, -5, -12), 4), ((1, 7, 10), -2), ((1, 0, -9), 3)])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q94" data-kind="code" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Divide the vector by its norm. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-1.html&quot;&gt;Lesson 4.1&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import numpy as np
+
+def unit(v):
+    return v / np.linalg.norm(v)
+
+print(unit(np.array([3, 4])))   # should be [0.6 0.8]&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">94.</b> Complete the function so that it returns the unit vector in the direction of the nonzero vector <code>v</code>.</div>
+      <div class="py-cell" data-label="Item 94"><textarea>import numpy as np
+
+def unit(v):
+    return None
+
+print(unit(np.array([3, 4])))   # should be [0.6 0.8]</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(np.allclose(unit(np.array(a)), b) for a, b in [([3, 4], [0.6, 0.8]), ([0, -5], [0, -1]), ([2, 3, 6], [2/7, 3/7, 6/7])])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q95" data-kind="code" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Divide the dot product by the product of the two norms. &lt;em&gt;Review: &lt;a href=&quot;../week-04/lesson-4-2.html&quot;&gt;Lesson 4.2&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import numpy as np
+
+def cosine(a, b):
+    return (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+print(cosine(np.array([1, 0]), np.array([3, 4])))   # should be 0.6&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">95.</b> Complete the function so that it returns the cosine similarity of the nonzero vectors <code>a</code> and <code>b</code>.</div>
+      <div class="py-cell" data-label="Item 95"><textarea>import numpy as np
+
+def cosine(a, b):
+    return None
+
+print(cosine(np.array([1, 0]), np.array([3, 4])))   # should be 0.6</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(abs(cosine(np.array(a), np.array(b)) - c) < 1e-9 for a, b, c in [([1, 0], [3, 4], 0.6), ([3, 4], [4, 3], 0.96), ([1, 2], [-2, 1], 0), ([1, 1, 1], [-2, -2, -2], -1)])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q96" data-kind="code" data-points="1" data-topic="3. Linear algebra"
+         data-explain="Each row of &lt;code&gt;A&lt;/code&gt; holds the coefficients of one equation. The solution is $(1, 2, 3)$. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-1.html&quot;&gt;Lesson 5.1&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import numpy as np
+
+A = np.array([[1, 1, 1],
+              [2, -1, 1],
+              [1, 2, -1]])
+b = np.array([6, 3, 2])
+solution = np.linalg.solve(A, b)
+
+print(solution)&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">96.</b> Use NumPy to solve the system <span data-tex="x + y + z = 6">x + y + z = 6</span>, <span data-tex="2x - y + z = 3">2x − y + z = 3</span>, <span data-tex="x + 2y - z = 2">x + 2y − z = 2</span>. Store the answer <span data-tex="(x, y, z)">(x, y, z)</span> in <code>solution</code>.</div>
+      <div class="py-cell" data-label="Item 96"><textarea>import numpy as np
+
+A = None
+b = None
+solution = None
+
+print(solution)</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = solution is not None and np.allclose(np.asarray(solution).ravel(), [1, 2, 3])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q97" data-kind="code" data-points="1" data-topic="3. Linear algebra"
+         data-explain="A square matrix has an inverse exactly when its determinant is not 0. Use &lt;code&gt;abs&lt;/code&gt;, because a determinant can be negative. &lt;em&gt;Review: &lt;a href=&quot;../week-05/lesson-5-3.html&quot;&gt;Lesson 5.3&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import numpy as np
+
+def has_inverse(A):
+    return abs(np.linalg.det(A)) &amp;gt; 1e-9
+
+print(has_inverse(np.array([[1, 2], [3, 4]])))   # should be True
+print(has_inverse(np.array([[1, 2], [2, 4]])))   # should be False&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">97.</b> Complete the function so that it returns <code>True</code> when the square matrix <code>A</code> has an inverse, and <code>False</code> when it does not. Rounding can turn an exact 0 into something like <code>1e-17</code>, so treat a determinant smaller than <code>1e-9</code> in size as 0.</div>
+      <div class="py-cell" data-label="Item 97"><textarea>import numpy as np
+
+def has_inverse(A):
+    return None
+
+print(has_inverse(np.array([[1, 2], [3, 4]])))   # should be True
+print(has_inverse(np.array([[1, 2], [2, 4]])))   # should be False</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = [bool(has_inverse(np.array(M))) if has_inverse(np.array(M)) is not None else None for M in ([[1, 2], [3, 4]], [[1, 2], [2, 4]], [[2, 1], [1, 0]], [[1, 2, 3], [4, 5, 6], [7, 8, 9]])] == [True, False, True, False]
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q98" data-kind="code" data-points="1" data-topic="4. Calculus"
+         data-explain="This is $\frac{f(x + h) - f(x)}{h}$ with a small $h$. &lt;em&gt;Review: &lt;a href=&quot;../week-06/lesson-6-2.html&quot;&gt;Lesson 6.2&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;def slope(f, x, h=0.00001):
+    return (f(x + h) - f(x)) / h
+
+print(slope(lambda x: x**2, 3))   # should be close to 6&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">98.</b> Complete the function so that it estimates the derivative of <code>f</code> at <code>x</code> with the average rate of change from <code>x</code> to <code>x + h</code>.</div>
+      <div class="py-cell" data-label="Item 98"><textarea>def slope(f, x, h=0.00001):
+    return None
+
+print(slope(lambda x: x**2, 3))   # should be close to 6</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(abs(slope(f, x) - d) < 1e-3 for f, x, d in [(lambda t: t**2, 3, 6), (lambda t: 5*t - 1, 2, 5), (lambda t: t**3, -1, 3)]) and abs(slope(lambda t: t**2, 1, 1) - 3) < 1e-9
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q99" data-kind="code" data-points="1" data-topic="4. Calculus"
+         data-explain="$\frac{\partial f}{\partial x} = 2x + 3y$ and $\frac{\partial f}{\partial y} = 3x$, so the gradient at $(1, 2)$ is $(8, 3)$. &lt;em&gt;Review: &lt;a href=&quot;../week-07/lesson-7-2.html&quot;&gt;Lesson 7.2&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;import numpy as np
+
+def gradient(x, y):
+    fx = 2*x + 3*y
+    fy = 3*x
+    return np.array([fx, fy])
+
+print(gradient(1, 2))&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">99.</b> <span data-tex="f(x, y) = x^2 + 3xy">f(x, y) = x² + 3xy</span>. Work out both partial derivatives by hand, then complete the function so that it returns the gradient of <span data-tex="f">f</span> at <span data-tex="(x, y)">(x, y)</span> as a NumPy array.</div>
+      <div class="py-cell" data-label="Item 99"><textarea>import numpy as np
+
+def gradient(x, y):
+    fx = None
+    fy = None
+    return np.array([fx, fy])
+
+print(gradient(1, 2))</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(np.allclose(np.array(gradient(a, b), dtype=float), [2*a + 3*b, 3*a]) for a, b in [(1, 2), (0, 0), (-2, 5), (0.5, -1)])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+
+    <div class="q" id="q100" data-kind="code" data-points="1" data-topic="4. Calculus"
+         data-explain="The right end of strip $i$ is $a + i\,\Delta x$, so its rectangle has area $f(a + i\,\Delta x)\,\Delta x$. &lt;em&gt;Review: &lt;a href=&quot;../week-08/lesson-8-1.html&quot;&gt;Lesson 8.1&lt;/a&gt;.&lt;/em&gt;&lt;pre&gt;&lt;code&gt;def right_sum(f, a, b, n):
+    dx = (b - a) / n
+    total = 0
+    for i in range(1, n + 1):
+        total = total + f(a + i*dx) * dx
+    return total
+
+print(right_sum(lambda x: x**2, 0, 3, 3))   # should be 14.0&lt;/code&gt;&lt;/pre&gt;">
+      <div class="prompt"><b class="qn">100.</b> Complete the function so that it returns the <b>right</b> sum of <code>f</code> from <code>a</code> to <code>b</code> with <code>n</code> rectangles.</div>
+      <div class="py-cell" data-label="Item 100"><textarea>def right_sum(f, a, b, n):
+    dx = (b - a) / n
+    total = 0
+    for i in range(1, n + 1):
+        total = total + 0   # replace 0 with the area of rectangle i
+    return total
+
+print(right_sum(lambda x: x**2, 0, 3, 3))   # should be 14.0</textarea><script type="text/plain" class="check">def _check():
+    try:
+        ok = all(abs(right_sum(f, a, b, n) - s) < 1e-9 for f, a, b, n, s in [(lambda t: t**2, 0, 3, 3, 14), (lambda t: 2*t + 1, 1, 3, 4, 11), (lambda t: 5, 0, 2, 10, 10)])
+    except Exception as e:
+        print("Not yet:", type(e).__name__ + ":", e)
+        return
+    print("\u2713 All tests passed." if ok else "Not yet. At least one test failed.")
+_check()</script></div>
+    </div>
+  </section>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 100</span>
+      <span><button type="reset" class="btn ghost">Clear all answers</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 9 overview</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
