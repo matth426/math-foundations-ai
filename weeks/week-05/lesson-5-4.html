@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.4: Eigenvalues and eigenvectors · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 5.4: Eigenvalues and eigenvectors. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 5 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 5 pages">
+  <ol>
+    <li><a href="index.html">Week 5 overview</a></li>
+    <li><a href="lesson-5-1.html">5.1 Systems of equations</a></li>
+    <li><a href="lesson-5-2.html">5.2 Determinants</a></li>
+    <li><a href="lesson-5-3.html">5.3 Inverses</a></li>
+    <li><a href="lesson-5-4.html" aria-current="page">5.4 Eigenvalues</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 5 · Lesson 5.4</span>
+    <h1>Eigenvalues and eigenvectors</h1>
+    <p class="lead">Find the special directions that a matrix does not turn, and see what they tell you about repeating the same step many times.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-5-4.svg"><img class="art" src="../../assets/img/lesson-5-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Explain what eigenvalues and eigenvectors mean at a conceptual level.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week05-lesson5-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 5.4 video: Eigenvalues and eigenvectors">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Directions that do not turn</h3>
+<p>Most vectors change direction when you multiply them by a matrix. A few special ones do not: they only get longer or shorter, or they flip around. Try <span data-tex="A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> on three vectors.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Vector</th><th>Result</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(1, 0)">(1, 0)</span></td><td><span data-tex="(2, 1)">(2, 1)</span></td><td>it turned</td></tr>
+<tr><td><span data-tex="(1, 1)">(1, 1)</span></td><td><span data-tex="(3, 3) = 3(1, 1)">(3, 3) = 3(1, 1)</span></td><td>same direction, 3 times as long</td></tr>
+<tr><td><span data-tex="(1, -1)">(1, −1)</span></td><td><span data-tex="(1, -1) = 1(1, -1)">(1, −1) = 1(1, −1)</span></td><td>nothing changed</td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 300 300" role="img" aria-label="v = (1, 0) and Av = (2, 1), which points in a new direction" style="display:block;max-width:300px;margin:auto"><rect x="1" y="1" width="298" height="298" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V290M66.0 10V290M122.0 10V290M178.0 10V290M234.0 10V290M290.0 10V290M10 262.0H290M10 206.0H290M10 150.0H290M10 94.0H290M10 38.0H290" stroke="#F1E8DA" stroke-width="1"/><path d="M10 206.0H290M66.0 10V290" stroke="#6E675F" stroke-width="1.5"/><path d="M66.0 206.0L169.4 154.3" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M178.0 150.0L170.0 160.7L164.6 150.0Z" fill="#B4531C"/><path d="M66.0 206.0L112.4 206.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M122.0 206.0L110.0 212.0L110.0 200.0Z" fill="#7A1F2B"/><text x="108.0" y="233.4" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="203.2" y="143.8" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av</text></svg>
+<figcaption><span data-tex="(1, 0)">(1, 0)</span> is turned, so it is <b>not</b> an eigenvector.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 300" role="img" aria-label="v = (1, 1) and Av = (3, 3), on the same line and three times as long" style="display:block;max-width:300px;margin:auto"><rect x="1" y="1" width="298" height="298" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V290M66.0 10V290M122.0 10V290M178.0 10V290M234.0 10V290M290.0 10V290M10 262.0H290M10 206.0H290M10 150.0H290M10 94.0H290M10 38.0H290" stroke="#F1E8DA" stroke-width="1"/><path d="M10 206.0H290M66.0 10V290" stroke="#6E675F" stroke-width="1.5"/><path d="M10.0 262.0L262.0 10.0" stroke="#6E675F" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M66.0 206.0L227.2 44.8" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M234.0 38.0L229.8 50.7L221.3 42.2Z" fill="#B4531C"/><path d="M66.0 206.0L115.2 156.8" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M122.0 150.0L117.8 162.7L109.3 154.2Z" fill="#7A1F2B"/><text x="136.0" y="174.6" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="242.4" y="73.8" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av = 3v</text></svg>
+<figcaption><span data-tex="(1, 1)">(1, 1)</span> stays on its own line, so it <b>is</b> an eigenvector.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Eigenvector and eigenvalue</div>
+<div class="block-body">
+<p>A nonzero vector <span data-tex="\mathbf{v}">v</span> is an <b>eigenvector</b> of a square matrix <span data-tex="A">A</span> if</p>
+<div class="math-display" data-tex-display="A\mathbf{v} = \lambda\mathbf{v}">Av = λv</div>
+<p>for some number <span data-tex="\lambda">λ</span> (the Greek letter <em>lambda</em>). That number is the <b>eigenvalue</b> of <span data-tex="\mathbf{v}">v</span>. It tells you how much the matrix stretches that direction.</p>
+</div>
+</div>
+<p>The German word <em>eigen</em> means “own”: these are the matrix's own directions.</p>
+<div class="block example">
+<div class="block-title">Worked example: is it an eigenvector?</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Multiply, then see whether the result is a multiple of the vector.</p>
+<ul>
+<li><span data-tex="A(1, 1) = (5, 5) = 5(1, 1)">A(1, 1) = (5, 5) = 5(1, 1)</span>. <b>Yes</b>, with eigenvalue 5.</li>
+<li><span data-tex="A(1, -2) = (2, -4) = 2(1, -2)">A(1, −2) = (2, −4) = 2(1, −2)</span>. <b>Yes</b>, with eigenvalue 2.</li>
+<li><span data-tex="A(1, 0) = (4, 2)">A(1, 0) = (4, 2)</span>. This is not a multiple of <span data-tex="(1, 0)">(1, 0)</span>, so <b>no</b>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Reading an eigenvalue</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Eigenvalue</th><th>What happens to the eigenvector</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\lambda &gt; 1">λ &gt; 1</span></td><td>stretches it</td></tr>
+<tr><td><span data-tex="\lambda = 1">λ = 1</span></td><td>leaves it unchanged</td></tr>
+<tr><td><span data-tex="0 &lt; \lambda &lt; 1">0 &lt; λ &lt; 1</span></td><td>shrinks it</td></tr>
+<tr><td><span data-tex="\lambda = 0">λ = 0</span></td><td>sends it to the zero vector</td></tr>
+<tr><td><span data-tex="\lambda &lt; 0">λ &lt; 0</span></td><td>turns it to point the opposite way, and scales it by the size of <span data-tex="\lambda">λ</span></td></tr>
+</tbody>
+</table></div>
+<div class="block example">
+<div class="block-title">Worked example: matrices you already know</div>
+<div class="block-body">
+<ul>
+<li><span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> doubles everything. <b>Every</b> nonzero vector is an eigenvector, with <span data-tex="\lambda = 2">λ = 2</span>.</li>
+<li><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> reflects across the <span data-tex="x">x</span>-axis. Vectors on the <span data-tex="x">x</span>-axis stay (<span data-tex="\lambda = 1">λ = 1</span>), and vectors on the <span data-tex="y">y</span>-axis flip (<span data-tex="\lambda = -1">λ = −1</span>).</li>
+<li><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> is a quarter turn. Every vector turns, so it has <b>no</b> real eigenvectors.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: an eigenvector is really a direction</div>
+<div class="block-body">
+<p>If <span data-tex="\mathbf{v}">v</span> is an eigenvector of <span data-tex="A">A</span> with eigenvalue <span data-tex="\lambda">λ</span>, then so is <span data-tex="c\mathbf{v}">cv</span> for every number <span data-tex="c \ne 0">c ≠ 0</span>, with the <b>same</b> eigenvalue.</p>
+<p><b>Why:</b> <span data-tex="A(c\mathbf{v}) = c(A\mathbf{v}) = c(\lambda\mathbf{v}) = \lambda(c\mathbf{v})">A(cv) = c(Av) = c(λv) = λ(cv)</span>.</p>
+</div>
+</div>
+<p>So <span data-tex="(1, 1)">(1, 1)</span>, <span data-tex="(2, 2)">(2, 2)</span> and <span data-tex="(-5, -5)">(−5, −5)</span> all describe the same eigenvector direction. Software usually reports the one with length 1.</p>
+<div class="block alert">
+<div class="block-title">The zero vector does not count</div>
+<div class="block-body">
+<p><span data-tex="A\mathbf{0} = \lambda\mathbf{0}">A0 = λ0</span> is true for every <span data-tex="\lambda">λ</span>, so it tells you nothing. An eigen<b>vector</b> is never <span data-tex="\mathbf{0}">0</span>. An eigen<b>value</b> may be 0.</p>
+</div>
+</div>
+
+<h3>Finding the eigenvalues of a 2 × 2 matrix</h3>
+<p>You will mostly let a computer do this, but a small case shows where the numbers come from. Move everything to one side: <span data-tex="A\mathbf{v} = \lambda\mathbf{v}">Av = λv</span> becomes <span data-tex="(A - \lambda I)\mathbf{v} = \mathbf{0}">(A − λ I)v = 0</span>. We want a solution that is not <span data-tex="\mathbf{0}">0</span>. By the last theorem of Lesson 5.3, one exists exactly when the determinant is 0.</p>
+<div class="block">
+<div class="block-title">Theorem: where eigenvalues come from</div>
+<div class="block-body">
+<p>The number <span data-tex="\lambda">λ</span> is an eigenvalue of <span data-tex="A">A</span> exactly when</p>
+<div class="math-display" data-tex-display="\det(A - \lambda I) = 0">det(A − λ I) = 0</div>
+<p>For <span data-tex="A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> this is the quadratic equation <span data-tex="\lambda^2 - (a + d)\lambda + (ad - bc) = 0">λ² − (a + d)λ + (ad − bc) = 0</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: eigenvalues, then eigenvectors</div>
+<div class="block-body">
+<p>For <span data-tex="A = \begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>:</p>
+<div class="math-display" data-tex-display="\begin{vmatrix} 4 - \lambda &amp; 1 \\ 2 &amp; 3 - \lambda \end{vmatrix} = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">∣</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn><mo>−</mo><mi>λ</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>−</mo><mi>λ</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">∣</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>λ</mi><mo>+</mo><mn>10</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>The eigenvalues are 5 and 2. Now solve <span data-tex="(A - \lambda I)\mathbf{v} = \mathbf{0}">(A − λ I)v = 0</span> for each one:</p>
+<ul>
+<li><span data-tex="\lambda = 5">λ = 5</span>: <span data-tex="\begin{bmatrix} -1 &amp; 1 \\ 2 &amp; -2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> gives <span data-tex="y = x">y = x</span>. Take <span data-tex="(1, 1)">(1, 1)</span>.</li>
+<li><span data-tex="\lambda = 2">λ = 2</span>: <span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> gives <span data-tex="y = -2x">y = −2x</span>. Take <span data-tex="(1, -2)">(1, −2)</span>.</li>
+</ul>
+<p>These are the two eigenvectors from the earlier example.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: quick checks for eigenvalues</div>
+<div class="block-body">
+<ol>
+<li>For a <span data-tex="2 \times 2">2 × 2</span> matrix, the eigenvalues <b>add up</b> to <span data-tex="a + d">a + d</span> and <b>multiply</b> to <span data-tex="\det A">det A</span>.</li>
+<li>If all entries below the diagonal are 0, the eigenvalues are the <b>diagonal entries</b>.</li>
+<li><span data-tex="A">A</span> has the eigenvalue 0 exactly when <span data-tex="\det A = 0">det A = 0</span>, that is, when <span data-tex="A">A</span> has no inverse.</li>
+<li>If <span data-tex="A">A</span> is symmetric, all its eigenvalues are real numbers, and eigenvectors with different eigenvalues are <b>perpendicular</b>.</li>
+</ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: using the checks</div>
+<div class="block-body">
+<ul>
+<li>For <span data-tex="\begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>: <span data-tex="5 + 2 = 7 = 4 + 3">5 + 2 = 7 = 4 + 3</span>, and <span data-tex="5 \cdot 2 = 10 = 12 - 2">5 · 2 = 10 = 12 − 2</span>.</li>
+<li><span data-tex="\begin{bmatrix} 3 &amp; 7 \\ 0 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> has the eigenvalues 3 and <span data-tex="-1">−1</span>. No calculation is needed.</li>
+<li><span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> is symmetric. Its eigenvectors are <span data-tex="(1, 1)">(1, 1)</span> and <span data-tex="(1, -1)">(1, −1)</span>, and <span data-tex="(1, 1) \cdot (1, -1) = 0">(1, 1) · (1, −1) = 0</span>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Repeating the same step</h3>
+<p>Eigenvectors are most useful when the same matrix is applied again and again. Along an eigenvector, a matrix acts like a single number.</p>
+<div class="block">
+<div class="block-title">Theorem: powers of a matrix</div>
+<div class="block-body">
+<p>If <span data-tex="A\mathbf{v} = \lambda\mathbf{v}">Av = λv</span>, then <span data-tex="A^k\mathbf{v} = \lambda^k\mathbf{v}">Aᵏv = λᵏv</span> for <span data-tex="k = 1, 2, 3, \dots">k = 1, 2, 3, …</span></p>
+<p><b>Why:</b> each multiplication by <span data-tex="A">A</span> gives one more factor <span data-tex="\lambda">λ</span>. For example, <span data-tex="A^2\mathbf{v} = A(\lambda\mathbf{v}) = \lambda(A\mathbf{v}) = \lambda^2\mathbf{v}">A²v = A(λv) = λ(Av) = λ²v</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a high power without the work</div>
+<div class="block-body">
+<p>Find <span data-tex="A^{4}(1, 1)">A⁴(1, 1)</span> for <span data-tex="A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Since <span data-tex="(1, 1)">(1, 1)</span> has the eigenvalue 3, the answer is <span data-tex="3^4(1, 1) = (81, 81)">3⁴(1, 1) = (81, 81)</span>. You never have to compute <span data-tex="A^4">A⁴</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: where does it settle?</div>
+<div class="block-body">
+<p>Each month, app X keeps 90% of its users and loses 10% to app Y. App Y keeps 80% and loses 20% to app X. There are 300 users in all. One month is one multiplication by</p>
+<div class="math-display" data-tex-display="A = \begin{bmatrix} 0.9 &amp; 0.2 \\ 0.1 &amp; 0.8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Try the vector <span data-tex="(200, 100)">(200, 100)</span>: <span data-tex="A(200, 100) = (180 + 20, \; 20 + 80) = (200, 100)">A(200, 100) = (180 + 20, 20 + 80) = (200, 100)</span>. It is an eigenvector with <span data-tex="\lambda = 1">λ = 1</span>, so these numbers never change.</p>
+<p>Now start with 150 users each. Split the start into eigenvectors:</p>
+<div class="math-display" data-tex-display="(150, 150) = (200, 100) + (-50, 50)">(150, 150) = (200, 100) + (−50, 50)</div>
+<p>The second part has the eigenvalue 0.7, because <span data-tex="A(-50, 50) = (-35, 35)">A(−50, 50) = (−35, 35)</span>. After <span data-tex="k">k</span> months the users are <span data-tex="(200, 100) + 0.7^k(-50, 50)">(200, 100) + 0.7ᵏ(−50, 50)</span>. Since <span data-tex="0.7^k">0.7ᵏ</span> shrinks toward 0, the apps settle at <b>200 and 100</b>.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Ranking web pages</div>
+<div class="block-body">
+<p>An early idea behind web search was to rank pages by an eigenvector. Imagine a person who keeps clicking links at random. Page A links to B and C, page B links to C, and page C links to A. Each column says where the clicks from one page go:</p>
+<div class="math-display" data-tex-display="M = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ 0.5 &amp; 0 &amp; 0 \\ 0.5 &amp; 1 &amp; 0 \end{bmatrix} \qquad M\begin{bmatrix} 2 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>M</mi><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>The vector <span data-tex="(2, 1, 2)">(2, 1, 2)</span> is an eigenvector with <span data-tex="\lambda = 1">λ = 1</span>. In the long run, pages A and C get twice as many visits as page B, so they rank higher. Google's original PageRank used this idea, with a few additions, on a matrix with millions of pages.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="Multiply, then compare the result with $(2, 1)$."
+         data-explain="$A\mathbf{v} = (10 - 2, \; 2 + 2) = (8, 4) = 4(2, 1)$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="\mathbf{v} = (2, 1)">v = (2, 1)</span> is an eigenvector of <span data-tex="\begin{bmatrix} 5 &amp; -2 \\ 1 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. What is its eigenvalue?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Which one keeps its direction? Remember which vector does not count."
+         data-explain="$A(0, 3) = (0, 15) = 5(0, 3)$. The vectors $(1, 1)$ and $(2, 5)$ are turned, and the zero vector never counts.">
+      <div class="prompt"><b class="qn">2.</b> Which vector is an eigenvector of <span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(1, 1)">(1, 1)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(2, 5)">(2, 5)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(0, 0)">(0, 0)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(0, 3)">(0, 3)</span></label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="The new vector is $\lambda\mathbf{v}$."
+         data-explain="The new vector is $\lambda\mathbf{v}$: 3 times as long, unchanged, half as long, reversed, or the zero vector.">
+      <div class="prompt"><b class="qn">3.</b> Match each eigenvalue with what happens to its eigenvector.</div>
+      <div class="match">
+        <span><span data-tex="\lambda = 3">λ = 3</span></span>
+        <select data-answer="s" aria-label="Match for λ = 3"><option value="">Choose…</option><option value="f">points the opposite way</option><option value="h">becomes half as long</option><option value="z">becomes the zero vector</option><option value="s">becomes 3 times as long</option><option value="u">stays the same</option></select>
+        <span><span data-tex="\lambda = 1">λ = 1</span></span>
+        <select data-answer="u" aria-label="Match for λ = 1"><option value="">Choose…</option><option value="f">points the opposite way</option><option value="h">becomes half as long</option><option value="z">becomes the zero vector</option><option value="s">becomes 3 times as long</option><option value="u">stays the same</option></select>
+        <span><span data-tex="\lambda = \frac{1}{2}">λ = 1/2</span></span>
+        <select data-answer="h" aria-label="Match for λ = 1/2"><option value="">Choose…</option><option value="f">points the opposite way</option><option value="h">becomes half as long</option><option value="z">becomes the zero vector</option><option value="s">becomes 3 times as long</option><option value="u">stays the same</option></select>
+        <span><span data-tex="\lambda = -1">λ = −1</span></span>
+        <select data-answer="f" aria-label="Match for λ = −1"><option value="">Choose…</option><option value="f">points the opposite way</option><option value="h">becomes half as long</option><option value="z">becomes the zero vector</option><option value="s">becomes 3 times as long</option><option value="u">stays the same</option></select>
+        <span><span data-tex="\lambda = 0">λ = 0</span></span>
+        <select data-answer="z" aria-label="Match for λ = 0"><option value="">Choose…</option><option value="f">points the opposite way</option><option value="h">becomes half as long</option><option value="z">becomes the zero vector</option><option value="s">becomes 3 times as long</option><option value="u">stays the same</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-6" data-hint="You do not need to know $A$."
+         data-explain="$A\mathbf{v} = -2(3, 1) = (-6, -2)$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="\mathbf{v} = (3, 1)">v = (3, 1)</span> is an eigenvector of <span data-tex="A">A</span> with eigenvalue <span data-tex="-2">−2</span>. What is the <b>first</b> component of <span data-tex="A\mathbf{v}">Av</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Solve $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$."
+         data-explain="$\lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1)$, so the eigenvalues are 5 and $-1$.">
+      <div class="prompt"><b class="qn">5.</b> What is the <b>larger</b> eigenvalue of <span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 4 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-hint="Use the quick checks."
+         data-explain="The eigenvalues multiply to the determinant: $3 \cdot 4 = 12$.">
+      <div class="prompt"><b class="qn">6.</b> A <span data-tex="2 \times 2">2 × 2</span> matrix has the eigenvalues 3 and 4. What is its determinant?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What must an eigenvector keep?"
+         data-explain="An eigenvector must stay on its own line. After a quarter turn, every nonzero vector is perpendicular to where it started.">
+      <div class="prompt"><b class="qn">7.</b> Why does a rotation by <span data-tex="90^\circ">90°</span> have no real eigenvectors?</div>
+      <label class="opt"><input type="radio" value="a"> Its determinant is 0.</label>
+      <label class="opt"><input type="radio" value="b"> It makes every vector longer.</label>
+      <label class="opt"><input type="radio" value="c"> It turns every nonzero vector to a new direction.</label>
+      <label class="opt"><input type="radio" value="d"> It has no inverse.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p><code>np.linalg.eig</code> finds eigenvalues and eigenvectors for you. The first cells show what the answers mean.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Testing vectors</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[4, 1],
+              [2, 3]])
+for v in ([1, 1], [1, -2], [1, 0]):
+    v = np.array(v)
+    w = A @ v
+    same_line = v[0]*w[1] - v[1]*w[0] == 0
+    print(v, "-&gt;", w, " eigenvector:", same_line)</textarea></div>
+    <p>Two vectors lie on one line exactly when the determinant of the matrix with those columns is 0. That is the test in the code.</p>
+    <h4>2. Which directions are turned?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([[2, 1],
+              [1, 2]])
+for degrees in range(0, 360, 15):
+    t = np.radians(degrees)
+    v = np.array([np.cos(t), np.sin(t)])
+    w = A @ v
+    kept = abs(v[0]*w[1] - v[1]*w[0]) &lt; 1e-9
+    plt.plot([v[0], w[0]], [v[1], w[1]], linewidth=3 if kept else 1,
+             color="#7A1F2B" if kept else "#E0A982")
+    plt.plot(v[0], v[1], "o", color="#C9A227", markersize=5)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.title("From v (gold dot) to Av")
+plt.show()</textarea></div>
+    <p>Each line runs from the tip of <span data-tex="\mathbf{v}">v</span> to the tip of <span data-tex="A\mathbf{v}">Av</span>. Along the diagonal through <span data-tex="(1, 1)">(1, 1)</span>, the maroon lines point straight out from the center. Along <span data-tex="(1, -1)">(1, −1)</span> you see only the dots, because <span data-tex="\lambda = 1">λ = 1</span> and nothing moves.</p>
+    <h4>3. Letting NumPy find them</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[4, 1],
+              [2, 3]])
+values, vectors = np.linalg.eig(A)
+values, vectors = values.real, vectors.real
+print("Eigenvalues:", values)
+print("Eigenvectors (one per column):")
+print(vectors)
+
+for i in range(2):
+    v = vectors[:, i]
+    print(np.allclose(A @ v, values[i] * v), " v / v[0] =", v / v[0])
+
+print("Sum:", round(values.sum(), 6), " Product:", round(values.prod(), 6))</textarea></div>
+    <p>Newer versions of NumPy write every eigenvalue as a complex number, such as <code>5.+0.j</code>. The eigenvalues here are real, so <code>.real</code> drops the extra part. Each eigenvector is a <b>column</b>, scaled to length 1. Dividing by the first component shows the familiar <span data-tex="(1, 1)">(1, 1)</span> and <span data-tex="(1, -2)">(1, −2)</span>. The sum is <span data-tex="4 + 3">4 + 3</span> and the product is <span data-tex="\det A">det A</span>.</p>
+    <h4>4. Repeating a step</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[0.9, 0.2],
+              [0.1, 0.8]])
+users = np.array([150, 150])
+for month in range(1, 13):
+    users = A @ users
+    if month in (1, 2, 3, 6, 12):
+        print("Month", month, np.round(users, 1))</textarea></div>
+    <p>The numbers approach 200 and 100. Try other starting values that add up to 300. They all end at the same place.</p>
+    <h4>Your turn</h4>
+    <p>Page A links to B and C. Page B links to A. Page C links to A and B. In <code>M</code>, each column shows where the clicks from one page go. Replace each <code>None</code>: <code>visits</code> is <span data-tex="M^{50}">M⁵⁰</span> times <code>start</code> (use <code>np.linalg.matrix_power(M, 50)</code>), <code>again</code> is <code>M</code> times <code>visits</code>, and <code>top</code> is the page with the most visits. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+M = np.array([[0,   1, 0.5],    # clicks that arrive at A
+              [0.5, 0, 0.5],    # clicks that arrive at B
+              [0.5, 0, 0]])     # clicks that arrive at C
+start = np.array([300, 300, 300])
+
+visits = None    # M to the power 50, times start
+again = None     # one more step
+top = None       # "A", "B" or "C"
+
+print("After 50 steps:", visits)
+print("One more step: ", again)
+print("Top page:", top)</textarea><script type="text/plain" class="check">
+def _check():
+    if visits is None or again is None:
+        print("Hint: visits = np.linalg.matrix_power(M, 50) @ start, then again = M @ visits.")
+        return
+    if np.shape(visits) != (3,) or not np.allclose(visits, [400, 300, 200]):
+        print("Hint: visits should have three numbers that add up to 900. Use matrix_power, then @ start.")
+        return
+    if np.shape(again) != (3,) or not np.allclose(again, M @ np.asarray(visits)):
+        print("Hint: again should be M @ visits.")
+        return
+    if top is None or str(top).strip().upper() != "A":
+        print("Hint: the pages are in the order A, B, C. Which number is largest?")
+        return
+    print("\u2713 Correct. One more step changes nothing, so (400, 300, 200) is an eigenvector with eigenvalue 1, and page A ranks first.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-5-3.html">5.3 Inverses</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

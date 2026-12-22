@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5.1: Systems of linear equations · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 5.1: Systems of linear equations. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 5 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 5 pages">
+  <ol>
+    <li><a href="index.html">Week 5 overview</a></li>
+    <li><a href="lesson-5-1.html" aria-current="page">5.1 Systems of equations</a></li>
+    <li><a href="lesson-5-2.html">5.2 Determinants</a></li>
+    <li><a href="lesson-5-3.html">5.3 Inverses</a></li>
+    <li><a href="lesson-5-4.html">5.4 Eigenvalues</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 5 · Lesson 5.1</span>
+    <h1>Systems of linear equations</h1>
+    <p class="lead">Find the values that make several linear equations true at once, and tell whether there is one answer, none, or infinitely many.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-5-1.svg"><img class="art" src="../../assets/img/lesson-5-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Solve small systems of linear equations and say how many solutions they have.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week05-lesson5-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 5.1 video: Systems of linear equations">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Several conditions at once</h3>
+<p>One linear equation in <span data-tex="x">x</span> and <span data-tex="y">y</span> has many solutions: every point on a line (Lesson 3.3). A <b>system of linear equations</b> is a set of linear equations that must all be true for the same values. A <b>solution</b> of the system makes every equation true.</p>
+<div class="math-display" data-tex-display="\begin{aligned} x + y &amp;= 5 \\ x - y &amp;= 1 \end{aligned}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>5</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>−</mo><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>1</mn></mtd></mtr></mtable></semantics></math></div>
+<p>The pair <span data-tex="x = 3">x = 3</span>, <span data-tex="y = 2">y = 2</span> is a solution, because <span data-tex="3 + 2 = 5">3 + 2 = 5</span> and <span data-tex="3 - 2 = 1">3 − 2 = 1</span>. The pair <span data-tex="x = 4">x = 4</span>, <span data-tex="y = 1">y = 1</span> is not. It satisfies the first equation, but <span data-tex="4 - 1 = 3">4 − 1 = 3</span>. In a picture, the solution is the point where the two lines meet.</p>
+<figure>
+<svg viewBox="0 0 420 363" role="img" aria-label="The lines x + y = 5 and x minus y = 1 cross at the point (3, 2)" style="display:block;max-width:420px;margin:auto"><rect x="1" y="1" width="418" height="361" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V353M67.1 10V353M124.3 10V353M181.4 10V353M238.6 10V353M295.7 10V353M352.9 10V353M410.0 10V353M10 353.0H410M10 295.9H410M10 238.7H410M10 181.6H410M10 124.4H410M10 67.3H410M10 10.1H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 295.9H410M67.1 10V353" stroke="#6E675F" stroke-width="1.5"/><text x="124.3" y="310.9" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="181.4" y="310.9" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="238.6" y="310.9" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="295.7" y="310.9" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="352.9" y="310.9" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="61.1" y="242.7" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="61.1" y="185.6" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="61.1" y="128.4" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="61.1" y="71.3" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><path d="M67.1 10.1L410.0 353.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/><path d="M67.1 353.0L410.0 10.1" stroke="#B4531C" stroke-width="3" stroke-linecap="round"/><circle cx="238.6" cy="181.6" r="4.8" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"/><text x="155.7" y="52.3" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">x + y = 5</text><text x="352.9" y="132.3" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">x − y = 1</text><text x="287.1" y="189.4" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" paint-order="stroke">(3, 2)</text></svg>
+<figcaption>Each line holds the solutions of one equation. The point <span data-tex="(3, 2)">(3, 2)</span> is on both.</figcaption>
+</figure>
+
+<h3>A system is one matrix equation</h3>
+<p>Put the coefficients in a matrix <span data-tex="A">A</span>, the unknowns in a vector <span data-tex="\mathbf{x}">x</span> and the right-hand sides in a vector <span data-tex="\mathbf{b}">b</span>. By the row rule of Lesson 4.4, the whole system becomes <span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span>:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>So solving a system answers this question: <b>which vector does <span data-tex="A">A</span> send to <span data-tex="\mathbf{b}">b</span>?</b></p>
+<div class="block alert">
+<div class="block-title">Line up the unknowns first</div>
+<div class="block-body">
+<p>Write every equation with the unknowns in the same order, and use 0 for a missing one. The system <span data-tex="2y + x = 7">2y + x = 7</span>, <span data-tex="3x = 9">3x = 9</span> becomes</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 0 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 7 \\ 9 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+
+<h3>Three moves that are always safe</h3>
+<p>To solve a system, replace it with a simpler one that has the same solutions. Three moves, called <b>row operations</b>, do this.</p>
+<div class="block">
+<div class="block-title">Theorem: row operations keep the solutions</div>
+<div class="block-body">
+<p>These moves never change the solutions of a system:</p>
+<ol>
+<li><b>Swap</b> two equations.</li>
+<li><b>Multiply</b> an equation by a number that is not 0.</li>
+<li><b>Add</b> a multiple of one equation to another.</li>
+</ol>
+<p><b>Why:</b> if some values make the old equations true, they also make the new ones true. Each move can also be undone by a move of the same kind, so no new solutions appear.</p>
+</div>
+</div>
+
+<h3>Elimination</h3>
+<p><b>Elimination</b> uses the moves to remove one unknown at a time. When the last equation has a single unknown, solve it and work back up. This last part is called <b>back substitution</b>.</p>
+<div class="block example">
+<div class="block-title">Worked example: two unknowns</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{aligned} x + 2y &amp;= 8 \\ 3x - y &amp;= 3 \end{aligned}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>8</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>3</mn><mi>x</mi><mo>−</mo><mi>y</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>3</mn></mtd></mtr></mtable></semantics></math></div>
+<ol>
+<li>Subtract 3 times the first equation from the second. The <span data-tex="x">x</span> disappears: <span data-tex="-7y = -21">−7y = −21</span>.</li>
+<li>Solve: <span data-tex="y = 3">y = 3</span>.</li>
+<li>Substitute into the first equation: <span data-tex="x + 6 = 8">x + 6 = 8</span>, so <span data-tex="x = 2">x = 2</span>.</li>
+</ol>
+<p><b>Check in the original system:</b> <span data-tex="2 + 2(3) = 8">2 + 2(3) = 8</span> and <span data-tex="3(2) - 3 = 3">3(2) − 3 = 3</span>. The solution is <span data-tex="(2, 3)">(2, 3)</span>.</p>
+</div>
+</div>
+<p>The letters never change, so you can work with the numbers only. Write the coefficients and the right-hand sides in one <b>augmented matrix</b>. Its last column holds the right-hand sides. Here is the same example:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 &amp; 8 \\ 3 &amp; -1 &amp; 3 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 2 &amp; 8 \\ 0 &amp; -7 &amp; -21 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>21</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>The goal is a <b>0 below the diagonal</b>. The second row now says <span data-tex="0x - 7y = -21">0x − 7y = −21</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: three unknowns</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{aligned} x + y + z &amp;= 6 \\ 2x + 3y + z &amp;= 11 \\ x - y + 2z &amp;= 5 \end{aligned}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>6</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>+</mo><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>11</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mo>−</mo><mi>y</mi><mo>+</mo><mn>2</mn><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>5</mn></mtd></mtr></mtable></semantics></math></div>
+<p><b>First column.</b> Subtract 2 times row 1 from row 2, then subtract row 1 from row 3:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 6 \\ 2 &amp; 3 &amp; 1 &amp; 11 \\ 1 &amp; -1 &amp; 2 &amp; 5 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 6 \\ 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; -2 &amp; 1 &amp; -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Second column.</b> Add 2 times row 2 to row 3:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 1 &amp; 1 &amp; 6 \\ 0 &amp; 1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; -1 &amp; -3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></div>
+<p><b>Back substitution.</b> Row 3 says <span data-tex="-z = -3">−z = −3</span>, so <span data-tex="z = 3">z = 3</span>. Row 2 says <span data-tex="y - 3 = -1">y − 3 = −1</span>, so <span data-tex="y = 2">y = 2</span>. Row 1 says <span data-tex="x + 2 + 3 = 6">x + 2 + 3 = 6</span>, so <span data-tex="x = 1">x = 1</span>.</p>
+<p><b>Check:</b> <span data-tex="1 + 2 + 3 = 6">1 + 2 + 3 = 6</span>, <span data-tex="2 + 6 + 3 = 11">2 + 6 + 3 = 11</span> and <span data-tex="1 - 2 + 6 = 5">1 − 2 + 6 = 5</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: when you need a swap</div>
+<div class="block-body">
+<p>The first row has a 0 where you need a number to eliminate with. Swap the rows:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 0 &amp; 2 &amp; 6 \\ 1 &amp; 1 &amp; 5 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 5 \\ 0 &amp; 2 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Now <span data-tex="2y = 6">2y = 6</span> gives <span data-tex="y = 3">y = 3</span>, and <span data-tex="x + 3 = 5">x + 3 = 5</span> gives <span data-tex="x = 2">x = 2</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: from words to a system</div>
+<div class="block-body">
+<p>Three notebooks and two pens cost ₱190. One notebook and four pens cost ₱130. What does each item cost?</p>
+<p>Let <span data-tex="x">x</span> be the price of a notebook and <span data-tex="y">y</span> the price of a pen. Put the simpler equation first:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 4 &amp; 130 \\ 3 &amp; 2 &amp; 190 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 4 &amp; 130 \\ 0 &amp; -10 &amp; -200 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>130</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>190</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>130</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>200</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>So <span data-tex="y = 20">y = 20</span> and <span data-tex="x = 130 - 80 = 50">x = 130 − 80 = 50</span>. A notebook costs ₱50 and a pen costs ₱20. <b>Check:</b> <span data-tex="3(50) + 2(20) = 190">3(50) + 2(20) = 190</span>.</p>
+</div>
+</div>
+
+<h3>One solution, none, or infinitely many</h3>
+<p>Two lines in the plane can cross once, never meet, or be the same line. Those are the only possibilities, and the same is true for systems of any size.</p>
+<figure>
+<svg viewBox="0 0 290 290" role="img" aria-label="Two lines crossing at one point" style="display:block;max-width:290px;margin:auto"><rect x="1" y="1" width="288" height="288" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V280M55.0 10V280M100.0 10V280M145.0 10V280M190.0 10V280M235.0 10V280M280.0 10V280M10 280.0H280M10 235.0H280M10 190.0H280M10 145.0H280M10 100.0H280M10 55.0H280M10 10.0H280" stroke="#F1E8DA" stroke-width="1"/><path d="M10 235.0H280M55.0 10V280" stroke="#6E675F" stroke-width="1.5"/><text x="100.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="145.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="190.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="235.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="49.0" y="194.0" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="49.0" y="149.0" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="49.0" y="104.0" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="49.0" y="59.0" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><path d="M55.0 100.0L235.0 280.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/><path d="M55.0 280.0L280.0 55.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"/><circle cx="145.0" cy="190.0" r="4.8" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"/></svg>
+<figcaption><b>One solution:</b> the lines cross. Here <span data-tex="x + y = 3">x + y = 3</span> and <span data-tex="x - y = 1">x − y = 1</span>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 290 290" role="img" aria-label="Two parallel lines" style="display:block;max-width:290px;margin:auto"><rect x="1" y="1" width="288" height="288" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V280M55.0 10V280M100.0 10V280M145.0 10V280M190.0 10V280M235.0 10V280M280.0 10V280M10 280.0H280M10 235.0H280M10 190.0H280M10 145.0H280M10 100.0H280M10 55.0H280M10 10.0H280" stroke="#F1E8DA" stroke-width="1"/><path d="M10 235.0H280M55.0 10V280" stroke="#6E675F" stroke-width="1.5"/><text x="100.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="145.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="190.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="235.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="49.0" y="194.0" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="49.0" y="149.0" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="49.0" y="104.0" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="49.0" y="59.0" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><path d="M10.0 100.0L190.0 280.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/><path d="M10.0 10.0L280.0 280.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"/></svg>
+<figcaption><b>No solution:</b> the lines are parallel. Here <span data-tex="x + y = 2">x + y = 2</span> and <span data-tex="2x + 2y = 8">2x + 2y = 8</span>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 290 290" role="img" aria-label="Two equations that give the same line" style="display:block;max-width:290px;margin:auto"><rect x="1" y="1" width="288" height="288" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V280M55.0 10V280M100.0 10V280M145.0 10V280M190.0 10V280M235.0 10V280M280.0 10V280M10 280.0H280M10 235.0H280M10 190.0H280M10 145.0H280M10 100.0H280M10 55.0H280M10 10.0H280" stroke="#F1E8DA" stroke-width="1"/><path d="M10 235.0H280M55.0 10V280" stroke="#6E675F" stroke-width="1.5"/><text x="100.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="145.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="190.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="235.0" y="250.0" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="49.0" y="194.0" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="49.0" y="149.0" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="49.0" y="104.0" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="49.0" y="59.0" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><path d="M10.0 100.0L190.0 280.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"/><path d="M55.0 145.0L145.0 235.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"/></svg>
+<figcaption><b>Infinitely many:</b> both equations give the same line. Here <span data-tex="x + y = 2">x + y = 2</span> and <span data-tex="2x + 2y = 4">2x + 2y = 4</span>.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: how many solutions?</div>
+<div class="block-body">
+<p>Every system of linear equations has <b>exactly one</b> solution, <b>no</b> solution, or <b>infinitely many</b>.</p>
+<p><b>Why never exactly two:</b> suppose <span data-tex="\mathbf{u}">u</span> and <span data-tex="\mathbf{v}">v</span> are different solutions, so <span data-tex="A\mathbf{u} = \mathbf{b}">Au = b</span> and <span data-tex="A\mathbf{v} = \mathbf{b}">Av = b</span>. A matrix respects sums and scalars (Lesson 4.4), so for every number <span data-tex="t">t</span></p>
+<div class="math-display" data-tex-display="A\big(\mathbf{u} + t(\mathbf{v} - \mathbf{u})\big) = \mathbf{b} + t(\mathbf{b} - \mathbf{b}) = \mathbf{b}">A(u + t(v − u)) = b + t(b − b) = b</div>
+<p>Every point on the line through <span data-tex="\mathbf{u}">u</span> and <span data-tex="\mathbf{v}">v</span> is also a solution. Two solutions give infinitely many.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: no solution</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 2 &amp; 2 &amp; 8 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>The second row says <span data-tex="0 = 4">0 = 4</span>. No values of <span data-tex="x">x</span> and <span data-tex="y">y</span> can make that true, so the system has no solution.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: infinitely many solutions</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 2 &amp; 2 &amp; 4 \end{bmatrix} \longrightarrow \begin{bmatrix} 1 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>→</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>The second row says <span data-tex="0 = 0">0 = 0</span>, which is always true and adds no information. Only <span data-tex="x + y = 2">x + y = 2</span> is left. Choose any <span data-tex="y">y</span> and set <span data-tex="x = 2 - y">x = 2 − y</span>: <span data-tex="(2, 0)">(2, 0)</span>, <span data-tex="(1, 1)">(1, 1)</span> and <span data-tex="(-3, 5)">(−3, 5)</span> are three of the solutions.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Read the last row carefully</div>
+<div class="block-body">
+<p>For two equations in two unknowns, after elimination:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Last row</th><th>It says</th><th>Solutions</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; 5 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="5y = 0">5y = 0</span>, so <span data-tex="y = 0">y = 0</span></td><td>one, and 0 is a perfectly good value</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; 0 &amp; 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="0 = 5">0 = 5</span></td><td>none</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; 0 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="0 = 0">0 = 0</span></td><td>infinitely many</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Finding weights from examples</div>
+<div class="block-body">
+<p>In Lesson 4.4 the weights were given, 6 points per hour of study and 4 per hour of sleep, and you computed the scores. Now turn the question around. You know the hours and the scores of two students. What are the weights?</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Student</th><th>Study</th><th>Sleep</th><th>Score</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>8</td><td>44</td></tr>
+<tr><td>2</td><td>5</td><td>6</td><td>54</td></tr>
+</tbody>
+</table></div>
+<div class="math-display" data-tex-display="\begin{bmatrix} 2 &amp; 8 \\ 5 &amp; 6 \end{bmatrix} \begin{bmatrix} w_1 \\ w_2 \end{bmatrix} = \begin{bmatrix} 44 \\ 54 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>w</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>w</mi><mn>2</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>44</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>54</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Halve the first equation: <span data-tex="w_1 + 4w_2 = 22">w₁ + 4w₂ = 22</span>. Subtract 5 times it from the second: <span data-tex="-14w_2 = -56">−14w₂ = −56</span>, so <span data-tex="w_2 = 4">w₂ = 4</span> and <span data-tex="w_1 = 6">w₁ = 6</span>. The examples give the weights back.</p>
+<p>Finding weights from examples is what it means to <b>train</b> a model. Real data sets have far more examples than weights, so usually no weights fit every example exactly, and the model looks for the ones that fit best.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="Add the two equations. The $y$ disappears."
+         data-explain="Adding gives $2x = 14$, so $x = 7$ and $y = 3$.">
+      <div class="prompt"><b class="qn">1.</b> Solve <span data-tex="x + y = 10">x + y = 10</span>, <span data-tex="x - y = 4">x − y = 4</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="The pair must satisfy both equations."
+         data-explain="$2(3) + 1 = 7$ and $3 - 1 = 2$. The pairs $(2, 3)$ and $(1, 5)$ satisfy only the first equation, and $(4, 2)$ only the second.">
+      <div class="prompt"><b class="qn">2.</b> Which pair is the solution of <span data-tex="2x + y = 7">2x + y = 7</span>, <span data-tex="x - y = 2">x − y = 2</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(2, 3)">(2, 3)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(4, 2)">(4, 2)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(3, 1)">(3, 1)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(1, 5)">(1, 5)</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Write the second equation with $x$ first."
+         data-explain="The second equation is $x + 2y = 5$, so its row is 1, 2. The minus sign belongs to the $y$ of the first equation.">
+      <div class="prompt"><b class="qn">3.</b> Which matrix equation is the system <span data-tex="3x - y = 4">3x − y = 4</span>, <span data-tex="2y + x = 5">2y + x = 5</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 3 &amp; -1 \\ 2 &amp; 1 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 3 &amp; -1 \\ 1 &amp; 2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 4 \\ 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-2" data-hint="$4 - 2(3)$."
+         data-explain="The new row 2 is $(0, -2, -4)$. It says $-2y = -4$, so $y = 2$, and then $x = 5 - 6 = -1$.">
+      <div class="prompt"><b class="qn">4.</b> Start with <span data-tex="\begin{bmatrix} 1 &amp; 3 &amp; 5 \\ 2 &amp; 4 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span> and subtract 2 times row 1 from row 2. What is the <b>middle</b> entry of the new row 2?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Compare the left-hand sides first. Is one a multiple of the other?"
+         data-explain="The first two lines cross at $(2, 1)$. In the second system, the second equation is twice the first, so both give the same line. In the third, the same sum cannot be 3 and 5.">
+      <div class="prompt"><b class="qn">5.</b> Match each system with its number of solutions.</div>
+      <div class="match">
+        <span><span data-tex="x + y = 3, \; x - y = 1">x + y = 3, x − y = 1</span></span>
+        <select data-answer="one" aria-label="Match for x + y = 3, x − y = 1"><option value="">Choose…</option><option value="none">no solution</option><option value="one">exactly one</option><option value="inf">infinitely many</option></select>
+        <span><span data-tex="x + y = 3, \; 2x + 2y = 6">x + y = 3, 2x + 2y = 6</span></span>
+        <select data-answer="inf" aria-label="Match for x + y = 3, 2x + 2y = 6"><option value="">Choose…</option><option value="none">no solution</option><option value="one">exactly one</option><option value="inf">infinitely many</option></select>
+        <span><span data-tex="x + y = 3, \; x + y = 5">x + y = 3, x + y = 5</span></span>
+        <select data-answer="none" aria-label="Match for x + y = 3, x + y = 5"><option value="">Choose…</option><option value="none">no solution</option><option value="one">exactly one</option><option value="inf">infinitely many</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-hint="Start with the last equation and work up."
+         data-explain="$z = 3$, then $y = 1 + 3 = 4$, then $x = 9 - 4 - 3 = 2$.">
+      <div class="prompt"><b class="qn">6.</b> Elimination leaves <span data-tex="x + y + z = 9">x + y + z = 9</span>, <span data-tex="y - z = 1">y − z = 1</span> and <span data-tex="2z = 6">2z = 6</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="50" data-hint="Subtract the second equation from the first."
+         data-explain="Subtracting leaves one adult ticket: ₱100. Then a child ticket is $150 - 100 = 50$ pesos.">
+      <div class="prompt"><b class="qn">7.</b> Two adult tickets and one child ticket cost ₱250. One adult ticket and one child ticket cost ₱150. How much is a <b>child</b> ticket, in pesos?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>NumPy solves <span data-tex="A\mathbf{x} = \mathbf{b}">Ax = b</span> with one function. The second and third cells also show the elimination steps, so you can compare them with your work on paper.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Solving a system</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2],
+              [3, -1]])
+b = np.array([8, 3])
+x = np.linalg.solve(A, b)
+print("Solution:", x)
+print("Check, A @ x:", A @ x)</textarea></div>
+    <p>Always check: <code>A @ x</code> must give back <code>b</code>.</p>
+    <h4>2. Elimination, one row at a time</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+M = np.array([[1, 2, 8],
+              [3, -1, 3]], dtype=float)
+M[1] = M[1] - 3 * M[0]    # row 2 minus 3 times row 1
+print(M)
+
+y = M[1, 2] / M[1, 1]
+x = M[0, 2] - M[0, 1] * y
+print("x =", x, " y =", y)</textarea></div>
+    <p>One line of code changes a whole row. <code>dtype=float</code> lets the entries become decimals.</p>
+    <h4>3. Three unknowns</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+M = np.array([[1, 1, 1, 6],
+              [2, 3, 1, 11],
+              [1, -1, 2, 5]], dtype=float)
+M[1] = M[1] - 2 * M[0]
+M[2] = M[2] - M[0]
+print(M)
+M[2] = M[2] + 2 * M[1]
+print(M)
+
+A = np.array([[1, 1, 1], [2, 3, 1], [1, -1, 2]])
+b = np.array([6, 11, 5])
+print("Solution:", np.linalg.solve(A, b))</textarea></div>
+    <p>The two printed matrices are the two steps in the notes.</p>
+    <h4>4. Drawing the two lines</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-1, 6, 50)
+plt.plot(x, 5 - x, color="#7A1F2B", label="x + y = 5")
+plt.plot(x, x - 1, color="#D9692A", label="x - y = 1")
+plt.plot(3, 2, "o", color="#C9A227", markersize=10)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>Change <code>x - 1</code> to <code>3 - x</code>, which is the line <span data-tex="x + y = 3">x + y = 3</span>. The lines become parallel, and they no longer pass through the gold point together.</p>
+    <h4>5. When there is no single answer</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+for b in ([2, 8], [2, 4]):
+    M = np.array([[1, 1, b[0]],
+                  [2, 2, b[1]]], dtype=float)
+    M[1] = M[1] - 2 * M[0]
+    print("b =", b, " last row:", M[1])</textarea></div>
+    <p>The last rows say <span data-tex="0 = 4">0 = 4</span> (no solution) and <span data-tex="0 = 0">0 = 0</span> (infinitely many). <code>np.linalg.solve</code> works only when there is exactly one solution. For these systems it stops with the error <em>Singular matrix</em> or prints <code>nan</code>, which means “not a number”. Lesson 5.2 shows how to test for this first.</p>
+    <h4>Your turn</h4>
+    <p>A canteen lost its price list, but it has three receipts: 2 coffees and 1 sandwich cost ₱130, 1 coffee and 2 juices cost ₱130, and 1 sandwich and 1 juice cost ₱70. Replace each <code>None</code>: <code>A</code> holds the quantities (columns in the order coffee, sandwich, juice), <code>b</code> holds the totals, and <code>prices</code> is the solution. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+A = None         # one row per receipt: coffee, sandwich, juice
+b = None         # the three totals
+prices = None    # solve the system
+
+print("Coffee, sandwich, juice:", prices)</textarea><script type="text/plain" class="check">
+def _check():
+    if A is None or b is None or prices is None:
+        print("Hint: A has 3 rows and 3 columns. Start with np.array([[2, 1, 0], ...]).")
+        return
+    if np.shape(A) != (3, 3) or not np.array_equal(A, [[2, 1, 0], [1, 0, 2], [0, 1, 1]]):
+        print("Hint: A is not right yet. Keep the receipts in order and write 0 for an item that is not on the receipt.")
+        return
+    if np.shape(b) != (3,) or not np.array_equal(b, [130, 130, 70]):
+        print("Hint: b should be the three totals, in the order of the receipts.")
+        return
+    if np.shape(prices) != (3,) or not np.allclose(prices, [50, 30, 40]):
+        print("Hint: use np.linalg.solve(A, b).")
+        return
+    print("\u2713 Correct. A coffee costs 50, a sandwich 30 and a juice 40 pesos.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 5 overview</a><a class="btn" href="lesson-5-2.html">5.2 Determinants</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
