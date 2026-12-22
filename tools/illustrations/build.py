@@ -796,6 +796,51 @@ def scenes():
 <path d="M100 238C146 232 164 150 210 150S274 232 320 238" stroke="{MAROON}" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="1 9"/>""",
           drop, leaves=False)
 
+    # Week 13: a pair of scales weighs the evidence against the null hypothesis
+    def pan(x, load):
+        return (f'<path d="M{x} 0L{x-44} 84M{x} 0L{x+44} 84" stroke="{GOLD_L}" stroke-width="4" stroke-linecap="round"/>{load}'
+                f'<path d="M{x-54} 84H{x+54}Q{x+46} 112 {x} 112T{x-54} 84Z" fill="url(#gGold)" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/>')
+    blocks = "".join(f'<rect x="{x}" y="{y}" width="25" height="19" rx="4" fill="{c}" stroke="{DEEP}" stroke-width="3"/>' for x, y, c in ((-40, 63, ORANGE), (-13, 63, ROSE), (14, 63, PEACH), (-27, 42, ROSE), (0, 42, ORANGE)))
+    curve = f'<path d="M-42 80C-20 80 -16 34 0 34S20 80 42 80Z" fill="{PEACH}" stroke="{DEEP}" stroke-width="4" stroke-linejoin="round"/>'
+    scene("week-13", f"""<rect x="201" y="74" width="18" height="170" fill="url(#gFrame)" stroke="{DEEP}" stroke-width="5"/><path d="M142 262Q144 236 176 236H244Q276 236 278 262Z" fill="url(#gRose)" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/>
+<g class="beam"><path d="M92 72H328" stroke="{DEEP}" stroke-width="19" stroke-linecap="round"/><path d="M92 72H328" stroke="{GOLD_L}" stroke-width="10" stroke-linecap="round"/><g transform="translate(92 74)"><g class="hang">{pan(0, curve)}</g></g><g transform="translate(328 74)"><g class="hang">{pan(0, blocks)}</g></g></g>
+<circle cx="210" cy="72" r="19" fill="{GOLD}" stroke="{DEEP}" stroke-width="6"/><circle cx="210" cy="72" r="6" fill="{CREAM}"/>""",
+          """.beam{transform-origin:210px 72px;transform:rotate(7deg);animation:be 8s ease-in-out infinite}.hang{transform:rotate(-7deg);animation:ha 8s ease-in-out infinite}
+@keyframes be{0%,100%{transform:rotate(-7deg)}22%{transform:rotate(4deg)}38%{transform:rotate(-2deg)}58%,86%{transform:rotate(7deg)}}@keyframes ha{0%,100%{transform:rotate(7deg)}22%{transform:rotate(-4deg)}38%{transform:rotate(2deg)}58%,86%{transform:rotate(-7deg)}}""", leaves=False)
+
+    # 13.1: ring toss. The peg stands still, and the rings are the intervals: most of them catch it
+    def ring(cls, x, y, c, half):
+        d = f"M{x-62} {y}A62 17 0 0 {1 if half == 'back' else 0} {x+62} {y}"
+        return f'<g class="{cls}"><path d="{d}" stroke="{DEEP}" stroke-width="17" stroke-linecap="round"/><path d="{d}" stroke="{c}" stroke-width="9" stroke-linecap="round"/></g>'
+    rings = [("r0", 204, 232, GOLD_L), ("r1", 226, 210, ORANGE), ("r2", 198, 188, PEACH)]
+    scene("lesson-13-1", f"""<ellipse cx="210" cy="244" rx="150" ry="28" fill="{DEEP}"/><ellipse cx="210" cy="238" rx="142" ry="24" fill="url(#gRose)"/><ellipse cx="352" cy="256" rx="46" ry="12" stroke="{DEEP}" stroke-width="15"/><ellipse cx="352" cy="256" rx="46" ry="12" stroke="{ROSE}" stroke-width="8"/>
+{"".join(ring(c, x, y, f, "back") for c, x, y, f in rings)}<rect x="198" y="84" width="24" height="158" rx="11" fill="url(#gFrame)" stroke="{DEEP}" stroke-width="6"/><circle cx="210" cy="74" r="20" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="6"/>{"".join(ring(c, x, y, f, "front") for c, x, y, f in rings)}""",
+          "".join(f".r{i}{{animation:r{i} 9s ease-in infinite}}@keyframes r{i}{{0%,{4+i*20}%{{opacity:0;transform:translate({(-60, 60, -40)[i]}px,-190px)}}{8+i*20}%{{opacity:1;transform:translate({(-20, 20, -12)[i]}px,-150px)}}{18+i*20}%,94%{{opacity:1;transform:none}}100%{{opacity:0;transform:none}}}}\n" for i in range(3)), leaves=False)
+
+    # 13.2: scores of three models with their intervals, which shrink when there is more data
+    cols = "".join(f'<rect x="{x}" y="{y}" width="52" height="{236-y}" rx="7" fill="{c}"/>' for x, y, c in ((92, 138, "url(#gOrange)"), (184, 112, "url(#gRose)"), (276, 124, "url(#gGold)")))
+    whisk = "".join(f'<g class="wh" style="animation-delay:{i*.35:.2f}s"><path d="M{x} {y-34}V{y+34}M{x-15} {y-34}H{x+15}M{x-15} {y+34}H{x+15}" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/></g><circle cx="{x}" cy="{y}" r="7" fill="{CREAM}" stroke="{DEEP}" stroke-width="4"/>' for i, (x, y) in enumerate(((118, 138), (210, 112), (302, 124))))
+    scene("lesson-13-2", f"""<rect x="28" y="36" width="364" height="232" rx="22" fill="url(#gFrame)"/><rect x="43" y="51" width="334" height="202" rx="13" fill="{CREAM}"/><path d="M64 96H356M64 142H356M64 188H356" stroke="{PAPER}" stroke-width="4" stroke-linecap="round"/>{cols}<path d="M64 66V238H358" stroke="{DEEP}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>{whisk}""",
+          ".wh{transform-box:fill-box;transform-origin:center;animation:wh 7s ease-in-out infinite}@keyframes wh{0%,12%,100%{transform:none}50%,72%{transform:scaleY(.34)}}", leaves=False)
+
+    # 13.3: the judge's gavel
+    scene("lesson-13-3", f"""<g class="hit"><path d="M118 222L92 206M302 222L328 206M126 196L108 172M294 196L312 172" stroke="{GOLD_L}" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M116 262Q116 240 138 240H282Q304 240 304 262Z" fill="url(#gRose)" stroke="{DEEP}" stroke-width="6" stroke-linejoin="round"/><rect x="148" y="222" width="124" height="20" rx="8" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/>
+<g class="gavel"><path d="M224 176L376 176" stroke="{DEEP}" stroke-width="25" stroke-linecap="round"/><path d="M224 176L376 176" stroke="{ORANGE}" stroke-width="14" stroke-linecap="round"/><path d="M352 176H376" stroke="{GOLD_L}" stroke-width="14" stroke-linecap="round"/>
+<rect x="172" y="132" width="76" height="88" rx="10" fill="url(#gOrange)" stroke="{DEEP}" stroke-width="6"/><rect x="162" y="128" width="96" height="21" rx="9" fill="url(#gGold)" stroke="{DEEP}" stroke-width="5"/><rect x="162" y="201" width="96" height="21" rx="9" fill="url(#gGold)" stroke="{DEEP}" stroke-width="5"/></g>""",
+          """.gavel{transform-origin:376px 176px;animation:ga 5s ease-in infinite}@keyframes ga{0%,100%{transform:none}26%,40%{transform:rotate(34deg)}50%{transform:none}55%{transform:rotate(6deg)}60%{transform:none}}
+.hit{animation:hq 5s ease-out infinite}@keyframes hq{0%,49%{opacity:0}51%,66%{opacity:1}80%,100%{opacity:0}}""", leaves=False)
+
+    # 13.4: a smoke alarm between burnt toast (a false alarm) and a real fire
+    waves = "".join(f'<path class="wv" style="animation-delay:{i*.25:.2f}s" d="M{210-s*(66+20*i)} {66-6*i}Q{210-s*(80+22*i)} {84} {210-s*(66+20*i)} {102+6*i}" stroke="{GOLD_L}" stroke-width="6" stroke-linecap="round"/>' for s in (1, -1) for i in range(2))
+    scene("lesson-13-4", f"""{waves}<path d="M156 58H264V84Q264 112 236 112H184Q156 112 156 84Z" fill="{CREAM}" stroke="{DEEP}" stroke-width="6" stroke-linejoin="round"/><rect x="144" y="44" width="132" height="20" rx="8" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/><path d="M182 80H214M182 93H206" stroke="{RUST}" stroke-width="5" stroke-linecap="round"/><circle class="led" cx="238" cy="87" r="9" fill="{ROSE}" stroke="{DEEP}" stroke-width="4"/>
+<path class="sm" d="M88 168Q76 152 88 138T88 108" stroke="{CREAM}" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/><path class="sm" style="animation-delay:1.4s" d="M122 168Q110 152 122 138T122 116" stroke="{CREAM}" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>
+<path d="M74 214V190Q66 176 84 174H126Q144 176 136 190V214Z" fill="{RUST}" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/><rect x="50" y="204" width="110" height="58" rx="14" fill="url(#gGold)" stroke="{DEEP}" stroke-width="6"/><path d="M66 222H112" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="238" r="8" fill="{MAROON}"/>
+<g class="fl"><path d="M312 262C268 262 256 226 276 200C282 212 290 214 294 210C286 184 304 160 326 144C324 166 344 176 352 198C358 192 358 186 356 178C382 206 374 262 312 262Z" fill="url(#gOrange)" stroke="{DEEP}" stroke-width="6" stroke-linejoin="round"/><path d="M314 254C292 254 288 234 300 220C306 228 312 224 314 206C332 218 342 254 314 254Z" fill="{GOLD_L}"/></g>""",
+          """.wv,.led{animation:wv 1.6s ease-in-out infinite}@keyframes wv{0%,100%{opacity:.25}50%{opacity:1}}
+.sm{animation:sm 4s ease-in-out infinite}@keyframes sm{0%,100%{opacity:.2;transform:translateY(8px)}50%{opacity:1;transform:translateY(-6px)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.8s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,1) skewX(-2deg)}to{transform:scale(.96,1.07) skewX(3deg)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -862,6 +907,10 @@ ICONS = {
     "tries": "M5 5a2.500 2.500 0 1 0 .01 0M12 5a2.500 2.500 0 1 0 .01 0M19 5a2.500 2.500 0 1 0 .01 0M4 20h16M7 20v-4M12 20v-7M17 20v-3",
     "sample": "M10 4a6 6 0 1 0 .01 0M14.500 14.500L20 20M8 9v.01M12 8.500v.01M10 12v.01",
     "settle": "M3 12h18M3 19L5.500 5L8 17L10.500 8.500L13 14L15.500 11L18 12.500L21 12",
+    "interval": "M4 12h16M4 7.500v9M20 7.500v9M12 9.500a2.500 2.500 0 1 0 .01 0",
+    "whisker": "M4 4v16h16M9 8v8M7.500 8h3M7.500 16h3M16 5.500v7M14.500 5.500h3M14.500 12.500h3M9 12v.01M16 9v.01",
+    "scales": "M12 4v16M8 20h8M5 7l14-1.500M5 7L2.500 14h5zM19 5.500L16.500 12.500h5zM2.500 14q2.500 2.500 5 0M16.500 12.500q2.500 2.500 5 0",
+    "alarm": "M6 17V11a6 6 0 0 1 12 0v6zM4 17h16M10 20.500h4M12 5V3M4.500 4.500L3 6.500M19.500 4.500L21 6.500",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13.1: Confidence intervals · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 13.1: Confidence intervals. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-13.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 13 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 13 pages">
+  <ol>
+    <li><a href="index.html">Week 13 overview</a></li>
+    <li><a href="lesson-13-1.html" aria-current="page">13.1 Confidence intervals</a></li>
+    <li><a href="lesson-13-2.html">13.2 Intervals for real data</a></li>
+    <li><a href="lesson-13-3.html">13.3 Hypothesis tests</a></li>
+    <li><a href="lesson-13-4.html">13.4 Errors and power</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 13 · Lesson 13.1</span>
+    <h1>Confidence intervals</h1>
+    <p class="lead">One number from a sample is almost never exactly right. Give a range instead, and say how often this method works.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-13-1.svg"><img class="art" src="../../assets/img/lesson-13-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Construct a confidence interval for a mean, interpret it correctly, and plan the sample size for a given precision.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week13-lesson13-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 13.1 video: Confidence intervals">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>From one number to a range</h3>
+<p>You ask 100 random students for their travel time. The mean is 21.3 minutes. Is the mean of <b>all</b> students 21.3 minutes? Almost certainly not exactly. In Lesson 12.2 you learned that every sample gives another answer.</p>
+<p>So “21.3” alone promises too much. A better answer is: “between 18.4 and 24.2 minutes”. A range like this is called an <b>interval estimate</b>. In this lesson you learn where its two ends come from.</p>
+
+<h3>Turn the question around</h3>
+<p>By the Central Limit Theorem (Lesson 12.4), <span data-tex="\bar{X}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover></semantics></math></span> is approximately Normal with the center <span data-tex="\mu">μ</span> and the standard deviation <span data-tex="\text{SE} = \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>. In a Normal distribution, 95% of the values lie within <b>1.96</b> standard deviations of the center. (The 2 in the 68-95-99.7 rule is this number, rounded.)</p>
+<p>So in 95% of all samples, the distance between <span data-tex="\bar{X}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover></semantics></math></span> and <span data-tex="\mu">μ</span> is at most <span data-tex="1.96 \cdot \text{SE}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.96</mn><mo>⋅</mo><mtext mathvariant="normal">SE</mtext></mrow></semantics></math></span>.</p>
+<p>Now comes the trick. A distance has no direction. If you live at most 2 km from the school, then the school is at most 2 km from you. So in the same 95% of all samples, <span data-tex="\mu">μ</span> is at most <span data-tex="1.96 \cdot \text{SE}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.96</mn><mo>⋅</mo><mtext mathvariant="normal">SE</mtext></mrow></semantics></math></span> away from <span data-tex="\bar{X}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover></semantics></math></span>.</p>
+<figure class="ix" data-fig="flip">
+<div class="ix-static"><svg viewBox="0 0 500 270" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The bell of the sample mean around mu = 22 with a light zone of 1.96 standard errors on both sides. Below, a point shows one sample mean with its interval. The interval reaches mu when the point is inside the zone."><rect x="1" y="1" width="498" height="268" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-flip"><rect x="2" y="2" width="496" height="266" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-flip)"><g><rect x="150.0" y="18.0" width="199.9" height="206.0" fill="#C9A227" fill-opacity=".16"></rect><path d="M150.0 160.0L150.0 140.5L152.5 138.6L155.0 136.5L157.5 134.3L160.0 131.9L162.5 129.4L165.0 126.8L167.5 124.0L170.0 121.1L172.5 118.0L175.0 114.9L177.5 111.5L180.0 108.1L182.5 104.6L185.0 100.9L187.5 97.2L190.0 93.4L192.5 89.5L195.0 85.6L197.5 81.7L200.0 77.7L202.5 73.8L205.0 69.9L207.5 66.0L210.0 62.2L212.5 58.5L215.0 54.9L217.5 51.4L220.0 48.1L222.5 45.0L225.0 42.1L227.5 39.3L230.0 36.9L232.5 34.6L235.0 32.6L237.5 31.0L240.0 29.5L242.5 28.4L245.0 27.7L247.5 27.2L250.0 27.0L252.5 27.2L255.0 27.7L257.5 28.4L260.0 29.5L262.5 31.0L265.0 32.6L267.5 34.6L270.0 36.9L272.5 39.3L275.0 42.1L277.5 45.0L280.0 48.1L282.5 51.4L285.0 54.9L287.5 58.5L290.0 62.2L292.5 66.0L295.0 69.9L297.5 73.8L300.0 77.7L302.5 81.7L305.0 85.6L307.5 89.5L310.0 93.4L312.5 97.2L315.0 100.9L317.5 104.6L320.0 108.1L322.5 111.5L325.0 114.9L327.5 118.0L330.0 121.1L332.5 124.0L335.0 126.8L337.5 129.4L340.0 131.9L342.5 134.3L345.0 136.5L347.5 138.6L350.0 140.5L350.0 160.0Z" fill="#F0B086" fill-opacity=".75"></path><path d="M25.6 160.0L28.4 160.0L31.2 160.0L34.0 160.0L36.8 160.0L39.6 160.0L42.4 160.0L45.2 160.0L48.0 159.9L50.8 159.9L53.7 159.9L56.5 159.9L59.3 159.9L62.1 159.9L64.9 159.8L67.7 159.8L70.5 159.7L73.3 159.7L76.1 159.6L78.9 159.5L81.7 159.4L84.5 159.3L87.3 159.2L90.1 159.0L92.9 158.8L95.7 158.6L98.5 158.4L101.3 158.1L104.1 157.8L106.9 157.4L109.8 157.0L112.6 156.5L115.4 155.9L118.2 155.3L121.0 154.6L123.8 153.8L126.6 152.9L129.4 151.9L132.2 150.8L135.0 149.5L137.8 148.2L140.6 146.7L143.4 145.0L146.2 143.2L149.0 141.3L151.8 139.1L154.6 136.9L157.4 134.4L160.2 131.7L163.0 128.9L165.8 125.9L168.7 122.7L171.5 119.4L174.3 115.9L177.1 112.2L179.9 108.3L182.7 104.4L185.5 100.3L188.3 96.0L191.1 91.7L193.9 87.4L196.7 83.0L199.5 78.5L202.3 74.1L205.1 69.7L207.9 65.4L210.7 61.1L213.5 57.0L216.3 53.0L219.1 49.3L222.0 45.7L224.8 42.4L227.6 39.3L230.4 36.5L233.2 34.1L236.0 32.0L238.8 30.2L241.6 28.8L244.4 27.8L247.2 27.2L250.0 27.0L252.8 27.2L255.6 27.8L258.4 28.8L261.2 30.2L264.0 32.0L266.8 34.1L269.6 36.5L272.4 39.3L275.2 42.4L278.1 45.7L280.9 49.3L283.7 53.0L286.5 57.0L289.3 61.1L292.1 65.4L294.9 69.7L297.7 74.1L300.5 78.5L303.3 83.0L306.1 87.4L308.9 91.7L311.7 96.0L314.5 100.3L317.3 104.4L320.1 108.3L322.9 112.2L325.7 115.9L328.5 119.4L331.3 122.7L334.2 125.9L337.0 128.9L339.8 131.7L342.6 134.4L345.4 136.9L348.2 139.1L351.0 141.3L353.8 143.2L356.6 145.0L359.4 146.7L362.2 148.2L365.0 149.5L367.8 150.8L370.6 151.9L373.4 152.9L376.2 153.8L379.0 154.6L381.8 155.3L384.6 155.9L387.4 156.5L390.3 157.0L393.1 157.4L395.9 157.8L398.7 158.1L401.5 158.4L404.3 158.6L407.1 158.8L409.9 159.0L412.7 159.2L415.5 159.3L418.3 159.4L421.1 159.5L423.9 159.6L426.7 159.7L429.5 159.7L432.3 159.8L435.1 159.8L437.9 159.9L440.7 159.9L443.5 159.9L446.4 159.9L449.2 159.9L452.0 159.9L454.8 160.0L457.6 160.0L460.4 160.0L463.2 160.0L466.0 160.0L468.8 160.0L471.6 160.0L474.4 160.0" fill="none" stroke="#B4531C" stroke-width="2.6" stroke-linejoin="round"></path><path d="M20.0 160.0L480.0 160.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><path d="M38.0 224.0L462.0 224.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M46.0 224.0L46.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">16</text><path d="M114.0 224.0L114.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="114.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">18</text><path d="M182.0 224.0L182.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="182.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M250.0 224.0L250.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">22</text><path d="M318.0 224.0L318.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="318.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">24</text><path d="M386.0 224.0L386.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="386.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">26</text><path d="M454.0 224.0L454.0 228.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="454.0" y="242.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">28</text><path d="M250.0 18.0L250.0 224.0" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="250.0" y="18.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ = 22</text><text x="308.0" y="95.0" text-anchor="middle" font-size="16" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">95%</text><text x="250.0" y="261.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean travel time in minutes</text></g><g class="ix-live"><path d="M88.8 194.0L288.8 194.0" stroke="#7A1F2B" stroke-width="4" stroke-linecap="round"></path><path d="M88.8 188.0L88.8 200.0" stroke="#7A1F2B" stroke-width="4" stroke-linecap="round"></path><path d="M288.8 188.0L288.8 200.0" stroke="#7A1F2B" stroke-width="4" stroke-linecap="round"></path><circle cx="188.8" cy="194.0" r="7" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="188.8" y="181.0" text-anchor="middle" font-size="16" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x̄</text></g></g></svg></div>
+<figcaption>The interval around <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> is as wide as the light zone around <span data-tex="\mu">μ</span>. So it reaches <span data-tex="\mu">μ</span> exactly when <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> lies inside the zone.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: confidence interval for a mean</div>
+<div class="block-body">
+<p>Take a random sample of size <span data-tex="n">n</span> from a population with a known standard deviation <span data-tex="\sigma">σ</span>. If <span data-tex="n">n</span> is large, or if the population is Normal, then</p>
+<div class="math-display" data-tex-display="\bar{x} \pm z^{\ast} \cdot \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></div>
+<p>is a <b>confidence interval</b> for <span data-tex="\mu">μ</span>. The number <span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span> depends on the <b>confidence level</b>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Confidence level</th><th>90%</th><th>95%</th><th>99%</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span></td><td><span data-tex="1.645">1.645</span></td><td><span data-tex="1.96">1.96</span></td><td><span data-tex="2.576">2.576</span></td></tr>
+</tbody>
+</table></div>
+<p><b>Why:</b> the interval contains <span data-tex="\mu">μ</span> exactly when the distance between <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> and <span data-tex="\mu">μ</span> is at most <span data-tex="z^{\ast} \cdot \text{SE}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mtext mathvariant="normal">SE</mtext></mrow></semantics></math></span>. For <span data-tex="z^{\ast} = 1.96"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>=</mo><mn>1.96</mn></mrow></semantics></math></span> this happens in 95% of all samples.</p>
+</div>
+</div>
+<p>The part after <span data-tex="\pm">±</span> is called the <b>margin of error</b>. We write <span data-tex="E = z^{\ast} \cdot \text{SE}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mtext mathvariant="normal">SE</mtext></mrow></semantics></math></span>. The interval goes from <span data-tex="\bar{x} - E"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>E</mi></mrow></semantics></math></span> to <span data-tex="\bar{x} + E"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mi>E</mi></mrow></semantics></math></span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: travel times</div>
+<div class="block-body">
+<p>You ask <span data-tex="n = 100">n = 100</span> random students and get <span data-tex="\bar{x} = 21.3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>21.3</mn></mrow></semantics></math></span> minutes. The standard deviation is known: <span data-tex="\sigma = 15">σ = 15</span> minutes. Find the 95% confidence interval.</p>
+<ol>
+<li><b>Standard error:</b> <span data-tex="\text{SE} = \frac{15}{\sqrt{100}} = 1.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mn>15</mn><msqrt><mn>100</mn></msqrt></mfrac><mo>=</mo><mn>1.5</mn></mrow></semantics></math></span></li>
+<li><b>Margin of error:</b> <span data-tex="E = 1.96 \cdot 1.5 = 2.94">E = 1.96 · 1.5 = 2.94</span></li>
+<li><b>Interval:</b> <span data-tex="21.3 - 2.94 = 18.36">21.3 − 2.94 = 18.36</span> and <span data-tex="21.3 + 2.94 = 24.24">21.3 + 2.94 = 24.24</span></li>
+</ol>
+<p>You are 95% confident that the mean travel time of all students is between 18.4 and 24.2 minutes.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Where does z* come from?</div>
+<div class="block-body">
+<p>For the level 95%, the middle of the bell holds 95%. The other 5% are split into two equal tails of 2.5%. So the area to the left of <span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span> is <span data-tex="0.95 + 0.025 = 0.975">0.95 + 0.025 = 0.975</span>, and</p>
+<div class="math-display" data-tex-display="\Phi(1.96) = 0.975">Φ(1.96) = 0.975</div>
+<p>For any level <span data-tex="C">C</span>, look for the <span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span> with <span data-tex="\Phi(z^{\ast}) = \frac{1 + C}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>z</mi><mo>∗</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>C</mi></mrow><mn>2</mn></mfrac></mrow></semantics></math></span>. In Python, this is <code>NormalDist().inv_cdf((1 + C) / 2)</code>.</p>
+</div>
+</div>
+
+<h3>What does “95% confident” mean?</h3>
+<div class="block">
+<div class="block-title">The method is right 95% of the time</div>
+<div class="block-body">
+<p>Imagine that many people each take their own random sample and compute their own 95% interval. About 95% of these intervals contain <span data-tex="\mu">μ</span>. About 5% miss it.</p>
+<p>You have only one of these intervals, and you cannot see if it is a good one. You only know that the method works in 95% of all cases.</p>
+</div>
+</div>
+<figure class="ix" data-fig="coverage">
+<div class="ix-static"><svg viewBox="0 0 500 330" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Forty horizontal intervals, one for each random sample, and a dashed line at mu = 22. Most intervals cross the line. The few that miss it are orange."><rect x="1" y="1" width="498" height="328" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-coverage"><rect x="2" y="2" width="496" height="326" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-coverage)"><g><path d="M42.0 290.0L458.0 290.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M50.0 290.0L50.0 294.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="50.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">12</text><path d="M150.0 290.0L150.0 294.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="150.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">17</text><path d="M250.0 290.0L250.0 294.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">22</text><path d="M350.0 290.0L350.0 294.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="350.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">27</text><path d="M450.0 290.0L450.0 294.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="450.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">32</text><text x="250.0" y="323.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">minutes</text></g><g class="ix-live"><path d="M206.0 28.0L323.6 28.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="264.8" cy="28.0" r="2.4" fill="#C9A227"></circle><path d="M200.8 34.5L318.4 34.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="259.6" cy="34.5" r="2.4" fill="#C9A227"></circle><path d="M186.7 41.0L304.3 41.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="245.5" cy="41.0" r="2.4" fill="#C9A227"></circle><path d="M159.8 47.5L277.4 47.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="218.6" cy="47.5" r="2.4" fill="#C9A227"></circle><path d="M201.5 54.0L319.1 54.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="260.3" cy="54.0" r="2.4" fill="#C9A227"></circle><path d="M194.5 60.5L312.1 60.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="253.3" cy="60.5" r="2.4" fill="#C9A227"></circle><path d="M139.7 67.0L257.3 67.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="198.5" cy="67.0" r="2.4" fill="#C9A227"></circle><path d="M210.3 73.5L327.9 73.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="269.1" cy="73.5" r="2.4" fill="#C9A227"></circle><path d="M215.7 80.0L333.3 80.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="274.5" cy="80.0" r="2.4" fill="#C9A227"></circle><path d="M182.7 86.5L300.3 86.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="241.5" cy="86.5" r="2.4" fill="#C9A227"></circle><path d="M193.0 93.0L310.6 93.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="251.8" cy="93.0" r="2.4" fill="#C9A227"></circle><path d="M214.0 99.5L331.6 99.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="272.8" cy="99.5" r="2.4" fill="#C9A227"></circle><path d="M167.4 106.0L285.0 106.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="226.2" cy="106.0" r="2.4" fill="#C9A227"></circle><path d="M238.7 112.5L356.3 112.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="297.5" cy="112.5" r="2.4" fill="#C9A227"></circle><path d="M190.1 119.0L307.7 119.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="248.9" cy="119.0" r="2.4" fill="#C9A227"></circle><path d="M238.4 125.5L356.0 125.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="297.2" cy="125.5" r="2.4" fill="#C9A227"></circle><path d="M177.4 132.0L295.0 132.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="236.2" cy="132.0" r="2.4" fill="#C9A227"></circle><path d="M180.3 138.5L297.9 138.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="239.1" cy="138.5" r="2.4" fill="#C9A227"></circle><path d="M205.4 145.0L323.0 145.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="264.2" cy="145.0" r="2.4" fill="#C9A227"></circle><path d="M178.3 151.5L295.9 151.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="237.1" cy="151.5" r="2.4" fill="#C9A227"></circle><path d="M212.8 158.0L330.4 158.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="271.6" cy="158.0" r="2.4" fill="#C9A227"></circle><path d="M198.5 164.5L316.1 164.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="257.3" cy="164.5" r="2.4" fill="#C9A227"></circle><path d="M127.4 171.0L245.0 171.0" stroke="#E0702A" stroke-width="3.6" stroke-linecap="round"></path><circle cx="186.2" cy="171.0" r="2.4" fill="#2B2B2B"></circle><path d="M185.3 177.5L302.9 177.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="244.1" cy="177.5" r="2.4" fill="#C9A227"></circle><path d="M179.4 184.0L297.0 184.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="238.2" cy="184.0" r="2.4" fill="#C9A227"></circle><path d="M207.1 190.5L324.7 190.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="265.9" cy="190.5" r="2.4" fill="#C9A227"></circle><path d="M159.2 197.0L276.8 197.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="218.0" cy="197.0" r="2.4" fill="#C9A227"></circle><path d="M240.5 203.5L358.1 203.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="299.3" cy="203.5" r="2.4" fill="#C9A227"></circle><path d="M222.1 210.0L339.7 210.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="280.9" cy="210.0" r="2.4" fill="#C9A227"></circle><path d="M207.6 216.5L325.2 216.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="266.4" cy="216.5" r="2.4" fill="#C9A227"></circle><path d="M216.7 223.0L334.3 223.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="275.5" cy="223.0" r="2.4" fill="#C9A227"></circle><path d="M222.4 229.5L340.0 229.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="281.2" cy="229.5" r="2.4" fill="#C9A227"></circle><path d="M171.8 236.0L289.4 236.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="230.6" cy="236.0" r="2.4" fill="#C9A227"></circle><path d="M245.9 242.5L363.5 242.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="304.7" cy="242.5" r="2.4" fill="#C9A227"></circle><path d="M235.7 249.0L353.3 249.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="294.5" cy="249.0" r="2.4" fill="#C9A227"></circle><path d="M187.5 255.5L305.1 255.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="246.3" cy="255.5" r="2.4" fill="#C9A227"></circle><path d="M196.8 262.0L314.4 262.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="255.6" cy="262.0" r="2.4" fill="#C9A227"></circle><path d="M177.5 268.5L295.1 268.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="236.3" cy="268.5" r="2.4" fill="#C9A227"></circle><path d="M180.2 275.0L297.8 275.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="239.0" cy="275.0" r="2.4" fill="#C9A227"></circle><path d="M203.7 281.5L321.3 281.5" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><circle cx="262.5" cy="281.5" r="2.4" fill="#C9A227"></circle><path d="M250.0 22.0L250.0 290.0" stroke="#2B2B2B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><text x="250.0" y="18.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ = 22</text></g></g></svg></div>
+<figcaption>Each line is the interval of one sample. The dark ones contain <span data-tex="\mu = 22">μ = 22</span>, and the orange ones miss it. The intervals move from sample to sample, but <span data-tex="\mu">μ</span> stays.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">Three wrong ways to read an interval</div>
+<div class="block-body">
+<p>The interval is 18.4 to 24.2 minutes. Do <b>not</b> say:</p>
+<ul>
+<li>“95% of the students need between 18.4 and 24.2 minutes.” The interval is about the <b>mean</b>, not about single students. Many students need 10 or 40 minutes.</li>
+<li>“95% of all sample means lie in this interval.” Other samples have their own means and their own intervals.</li>
+<li>“The probability that <span data-tex="\mu">μ</span> is in this interval is 95%.” The number <span data-tex="\mu">μ</span> is fixed, and so are your two ends. <span data-tex="\mu">μ</span> is inside or it is not. The 95% belong to the <b>method</b>, before you take the sample.</li>
+</ul>
+</div>
+</div>
+
+<h3>Narrow or safe?</h3>
+<p>You would like a narrow interval <b>and</b> a high confidence level. But one costs the other.</p>
+<div class="block example">
+<div class="block-title">Worked example: three levels for the same data</div>
+<div class="block-body">
+<p>Again <span data-tex="\bar{x} = 21.3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>21.3</mn></mrow></semantics></math></span> and <span data-tex="\text{SE} = 1.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>1.5</mn></mrow></semantics></math></span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Level</th><th><span data-tex="E = z^{\ast} \cdot \text{SE}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mtext mathvariant="normal">SE</mtext></mrow></semantics></math></span></th><th>Interval</th></tr></thead>
+<tbody>
+<tr><td>90%</td><td><span data-tex="1.645 \cdot 1.5 \approx 2.47">1.645 · 1.5 ≈ 2.47</span></td><td>18.83 to 23.77</td></tr>
+<tr><td>95%</td><td><span data-tex="1.96 \cdot 1.5 = 2.94">1.96 · 1.5 = 2.94</span></td><td>18.36 to 24.24</td></tr>
+<tr><td>99%</td><td><span data-tex="2.576 \cdot 1.5 \approx 3.86">2.576 · 1.5 ≈ 3.86</span></td><td>17.44 to 25.16</td></tr>
+</tbody>
+</table></div>
+<p>If you want to be right more often, you must allow a wider range. “Between 0 and 1,000 minutes” is always right, and useless.</p>
+</div>
+</div>
+<figure class="ix" data-fig="ci-width">
+<div class="ix-static"><svg viewBox="0 0 500 216" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Three horizontal intervals around the sample mean 21.3, for the levels 90, 95 and 99 percent. The interval for the higher level is wider."><rect x="1" y="1" width="498" height="214" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-ci-width"><rect x="2" y="2" width="496" height="212" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-ci-width)"><g><path d="M26.2 170.0L458.2 170.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M34.2 170.0L34.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="34.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">13</text><path d="M86.2 170.0L86.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="86.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><path d="M138.2 170.0L138.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="138.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">17</text><path d="M190.2 170.0L190.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="190.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">19</text><path d="M242.2 170.0L242.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="242.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">21</text><path d="M294.2 170.0L294.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="294.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">23</text><path d="M346.2 170.0L346.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="346.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">25</text><path d="M398.2 170.0L398.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="398.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">27</text><path d="M450.2 170.0L450.2 174.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="450.2" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">29</text><path d="M250.0 18.0L250.0 170.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"></path><text x="250.0" y="18.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x̄ = 21.3</text><text x="250.0" y="207.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">minutes</text></g><g class="ix-live"><path d="M185.8 46.0L314.2 46.0" stroke="#8F6F10" stroke-width="3.4" stroke-linecap="round"></path><path d="M185.8 40.0L185.8 52.0" stroke="#8F6F10" stroke-width="3.4" stroke-linecap="round"></path><path d="M314.2 40.0L314.2 52.0" stroke="#8F6F10" stroke-width="3.4" stroke-linecap="round"></path><circle cx="250.0" cy="46.0" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="342.2" y="51.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">90%</text><path d="M173.6 88.0L326.4 88.0" stroke="#7A1F2B" stroke-width="5" stroke-linecap="round"></path><path d="M173.6 82.0L173.6 94.0" stroke="#7A1F2B" stroke-width="5" stroke-linecap="round"></path><path d="M326.4 82.0L326.4 94.0" stroke="#7A1F2B" stroke-width="5" stroke-linecap="round"></path><circle cx="250.0" cy="88.0" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="354.4" y="93.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">95%</text><path d="M149.5 130.0L350.5 130.0" stroke="#2B2B2B" stroke-width="3.4" stroke-linecap="round"></path><path d="M149.5 124.0L149.5 136.0" stroke="#2B2B2B" stroke-width="3.4" stroke-linecap="round"></path><path d="M350.5 124.0L350.5 136.0" stroke="#2B2B2B" stroke-width="3.4" stroke-linecap="round"></path><circle cx="250.0" cy="130.0" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="378.5" y="135.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">99%</text></g></g></svg></div>
+<figcaption>The interval for <span data-tex="\bar{x} = 21.3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>21.3</mn></mrow></semantics></math></span> and <span data-tex="\sigma = 15">σ = 15</span>. A higher level makes it wider, and more data makes it narrower.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">What changes the width?</div>
+<div class="block-body">
+<p>The margin of error is <span data-tex="E = z^{\ast} \cdot \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>.</p>
+<ul>
+<li><b>Higher confidence level:</b> <span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span> grows, so the interval gets wider.</li>
+<li><b>More spread in the population:</b> <span data-tex="\sigma">σ</span> grows, so the interval gets wider.</li>
+<li><b>More data:</b> <span data-tex="\sqrt{n}">√n</span> grows, so the interval gets narrower. Four times the data makes it half as wide.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: sample size for a given margin of error</div>
+<div class="block-body">
+<p>To get a margin of error of at most <span data-tex="E">E</span>, you need</p>
+<div class="math-display" data-tex-display="n \ge \left(\frac{z^{\ast} \cdot \sigma}{E}\right)^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mi>σ</mi></mrow><mi>E</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></semantics></math></div>
+<p><b>Why:</b> solve <span data-tex="z^{\ast} \cdot \frac{\sigma}{\sqrt{n}} \le E"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>≤</mo><mi>E</mi></mrow></semantics></math></span> for <span data-tex="n">n</span>. Always round <b>up</b>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: plan the survey</div>
+<div class="block-body">
+<p>You want the mean travel time with a margin of 2 minutes at the 95% level. Here <span data-tex="\sigma = 15">σ = 15</span>:</p>
+<div class="math-display" data-tex-display="n \ge \left(\frac{1.96 \cdot 15}{2}\right)^2 = 14.7^2 = 216.09"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1.96</mn><mo>⋅</mo><mn>15</mn></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mn>14.7</mn><mn>2</mn></msup><mo>=</mo><mn>216.09</mn></mrow></semantics></math></div>
+<p>So ask 217 students. With 216 the margin would be a tiny bit too large.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">The interval knows only about chance</div>
+<div class="block-body">
+<p>A confidence interval measures the error by <b>chance</b>. It does not know anything about <b>bias</b> (Lesson 12.1). If you ask 10,000 students in the dormitory next door, you get a very narrow interval around 10 minutes. It is very precise, and wrong.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Is the chatbot fast enough?</div>
+<div class="block-body">
+<p>The makers of a chatbot promise answers in less than 2.5 seconds on average. You measure 400 random answers. The mean is 2.3 seconds, and from earlier tests you know <span data-tex="\sigma = 1.5">σ = 1.5</span> seconds.</p>
+<div class="math-display" data-tex-display="\text{SE} = \frac{1.5}{\sqrt{400}} = 0.075 \qquad E = 1.96 \cdot 0.075 = 0.147"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mn>1.5</mn><msqrt><mn>400</mn></msqrt></mfrac><mo>=</mo><mn>0.075</mn><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><mn>1.96</mn><mo>⋅</mo><mn>0.075</mn><mo>=</mo><mn>0.147</mn></mrow></semantics></math></div>
+<p>The 95% interval goes from about 2.15 to 2.45 seconds. The <b>whole</b> interval is below 2.5, so the data support the promise.</p>
+<p>With only 100 answers and the same mean, the interval would go from 2.01 to 2.59. Then 2.5 is inside, and you could not be sure. The mean is the same in both cases. The interval tells you how much it is worth.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="1.96" data-tol="0.005" data-hint="First find the standard error."
+         data-explain="$\text{SE} = \frac{20}{\sqrt{400}} = 1$, so $E = 1.96 \cdot 1 = 1.96$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="\sigma = 20">σ = 20</span> and <span data-tex="n = 400">n = 400</span>. What is the margin of error of the 95% interval? Use <span data-tex="z^{\ast} = 1.96"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>=</mo><mn>1.96</mn></mrow></semantics></math></span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="46.8" data-hint="$\bar{x} - E$"
+         data-explain="$50 - 3.2 = 46.8$. The upper end is $53.2$.">
+      <div class="prompt"><b class="qn">2.</b> A sample has <span data-tex="\bar{x} = 50"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>50</mn></mrow></semantics></math></span>, and the margin of error is 3.2. What is the lower end of the interval?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="15" data-hint="Where in the interval is the sample mean?"
+         data-explain="The sample mean is always in the middle: $\frac{12 + 18}{2} = 15$. The margin of error is 3.">
+      <div class="prompt"><b class="qn">3.</b> A 95% interval goes from 12 to 18. What was the sample mean?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What do the 95% belong to?"
+         data-explain="The 95% belong to the method. The true mean is fixed, and the interval is about the mean, not about single students.">
+      <div class="prompt"><b class="qn">4.</b> A 95% confidence interval for the mean height of all students goes from 164 cm to 168 cm. Which statement is right?</div>
+      <label class="opt"><input type="radio" value="a"> 95% of the students are between 164 cm and 168 cm tall.</label>
+      <label class="opt"><input type="radio" value="b"> The method gives an interval that contains the true mean in about 95% of all samples.</label>
+      <label class="opt"><input type="radio" value="c"> 95% of all sample means are between 164 cm and 168 cm.</label>
+      <label class="opt"><input type="radio" value="d"> The true mean changes, and it is in the interval 95% of the time.</label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="$E = z^{*} \cdot \frac{\sigma}{\sqrt{n}}$"
+         data-explain="A higher level means a larger $z^{*}$, and a larger $\sigma$ means a larger standard error. A larger $n$ makes the standard error smaller. The sample mean only moves the interval.">
+      <div class="prompt"><b class="qn">5.</b> What happens to the width of the interval?</div>
+      <div class="match">
+        <span>The level goes from 95% to 99%.</span>
+        <select data-answer="w" aria-label="Match for The level goes from 95% to 99%."><option value="">Choose…</option><option value="n">gets narrower</option><option value="s">stays the same</option><option value="w">gets wider</option></select>
+        <span>You take a larger sample.</span>
+        <select data-answer="n" aria-label="Match for You take a larger sample."><option value="">Choose…</option><option value="n">gets narrower</option><option value="s">stays the same</option><option value="w">gets wider</option></select>
+        <span>The population has a larger spread.</span>
+        <select data-answer="w" aria-label="Match for The population has a larger spread."><option value="">Choose…</option><option value="n">gets narrower</option><option value="s">stays the same</option><option value="w">gets wider</option></select>
+        <span>The sample mean is higher.</span>
+        <select data-answer="s" aria-label="Match for The sample mean is higher."><option value="">Choose…</option><option value="n">gets narrower</option><option value="s">stays the same</option><option value="w">gets wider</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="385" data-hint="$\left(\frac{1.96 \cdot \sigma}{E}\right)^2$, and then round up."
+         data-explain="$\left(\frac{1.96 \cdot 10}{1}\right)^2 = 19.6^2 = 384.16$. Round up to 385.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="\sigma = 10">σ = 10</span>, and you want a 95% interval with a margin of error of 1. How many values do you need?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="How many percent miss?"
+         data-explain="5% of the intervals miss $\mu$, and $0.05 \cdot 200 = 10$.">
+      <div class="prompt"><b class="qn">7.</b> 200 people each take their own random sample and compute a 95% interval. About how many of the intervals do <b>not</b> contain <span data-tex="\mu">μ</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>In real life you never see whether your interval contains the true mean. On a computer you know the truth, so you can test the method.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. One interval</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from statistics import NormalDist
+
+xbar, sigma, n = 21.3, 15, 100
+level = 0.95
+
+z = NormalDist().inv_cdf((1 + level) / 2)
+se = sigma / np.sqrt(n)
+E = z * se
+print("z*:      ", round(z, 3))
+print("SE:      ", se)
+print("margin:  ", round(E, 2))
+print("interval:", round(xbar - E, 2), "to", round(xbar + E, 2))</textarea></div>
+    <p><code>inv_cdf</code> is the opposite of <code>cdf</code>: you give it an area, and it gives you the z-value. Change <code>level</code> to 0.99 and run the cell again.</p>
+    <h4>2. Test the method 10,000 times</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(13)
+mu, sigma, n = 22, 15, 100
+means = rng.normal(mu, sigma, size=(10000, n)).mean(axis=1)
+
+E = 1.96 * sigma / np.sqrt(n)
+hit = (means - E &lt;= mu) &amp; (mu &lt;= means + E)
+print("first five intervals:")
+for m, h in zip(means[:5], hit[:5]):
+    print(f"  {m - E:.2f} to {m + E:.2f}", "contains mu" if h else "MISS")
+print("share that contains mu:", hit.mean())</textarea></div>
+    <p>Each of the 10,000 samples has its own interval. About 95% of them contain <span data-tex="\mu">μ</span>, as promised.</p>
+    <h4>3. Draw 40 intervals</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(5)
+mu, sigma, n = 22, 15, 100
+E = 1.96 * sigma / np.sqrt(n)
+means = rng.normal(mu, sigma, size=(40, n)).mean(axis=1)
+
+for i, m in enumerate(means):
+    ok = abs(m - mu) &lt;= E
+    plt.plot([m - E, m + E], [i, i], color="#7A1F2B" if ok else "#E0702A", linewidth=2)
+plt.axvline(mu, color="black", linestyle="--")
+plt.xlabel("minutes")
+plt.show()
+print("misses:", np.sum(np.abs(means - mu) &gt; E), "of 40")</textarea></div>
+    <p>With 40 intervals you expect about 2 misses. Change the seed 5 to other numbers: sometimes there is no miss, and sometimes there are 4 or 5.</p>
+    <h4>4. Level and width</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from statistics import NormalDist
+
+se = 1.5
+for level in [0.80, 0.90, 0.95, 0.99, 0.999]:
+    z = NormalDist().inv_cdf((1 + level) / 2)
+    print(f"{level:.1%}   z* = {z:.3f}   margin = {z * se:.2f}")</textarea></div>
+    <p>To go from 95% to 99.9%, you need an interval that is about 1.7 times as wide.</p>
+    <h4>5. Plan a sample</h4>
+    <div class="py-cell"><textarea>from math import ceil
+
+def sample_size(sigma, E, z=1.96):
+    return ceil((z * sigma / E)**2)
+
+for E in [4, 2, 1, 0.5]:
+    print(f"margin {E}: ask {sample_size(15, E)} students")</textarea></div>
+    <p><code>ceil</code> rounds up. Half the margin costs about four times as many students.</p>
+    <h4>Your turn</h4>
+    <p>A phone maker tests 64 random batteries. They last 10.5 hours on average, and <span data-tex="\sigma = 1.6">σ = 1.6</span> hours is known. Replace each <code>None</code>: the margin of error <code>E</code> at the 95% level (use 1.96), the two ends <code>low</code> and <code>high</code> of the interval, and the number of batteries <code>n_new</code> you need for a margin of 0.2 hours. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import sqrt, ceil
+
+xbar, sigma, n = 10.5, 1.6, 64
+
+E = None         # margin of error, 95% level
+low = None       # lower end
+high = None      # upper end
+n_new = None     # batteries needed for a margin of 0.2
+
+print("margin:  ", E)
+print("interval:", low, "to", high)
+print("n_new:   ", n_new)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-3
+    if near(E, 0.2):
+        print("Hint: this is the standard error. Multiply it by 1.96.")
+        return
+    if not near(E, 0.392):
+        print("Hint: use 1.96 * sigma / sqrt(n)")
+        return
+    if not (near(low, 10.108) and near(high, 10.892)):
+        print("Hint: E is right. The interval goes from xbar - E to xbar + E.")
+        return
+    if near(n_new, 245.8624):
+        print("Hint: you cannot test 245.86 batteries. Round up with ceil.")
+        return
+    if not near(n_new, 246):
+        print("Hint: the interval is right. Use ceil((1.96 * sigma / 0.2)**2)")
+        return
+    print("\u2713 Correct. The mean life of all batteries is between about 10.1 and 10.9 hours, with 95% confidence. For a margin of 0.2 hours, test 246 batteries.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 13 overview</a><a class="btn" href="lesson-13-2.html">13.2 Intervals for real data</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
