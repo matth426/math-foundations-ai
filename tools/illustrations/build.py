@@ -8,6 +8,7 @@ plays when the file is used in an <img>. Browsers don't pass the reduced-motion
 setting into an <img>, so each scene also gets a motionless copy in
 assets/img/still/, which the pages pick with <picture>.
 """
+import math
 import os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "img")
@@ -100,7 +101,6 @@ def person(x, y, s=1):
 
 def tangent_css():
     """Keyframes for a dot with a tangent line on the week 6 curve, from left to right and back."""
-    import math
     move, turn = [], []
     for i in range(17):
         t = .12 + .76 * i / 16
@@ -652,6 +652,57 @@ def scenes():
           "".join(f".t{i}{{animation:t{i} 7s ease-in-out infinite}}@keyframes t{i}{{0%,14%,100%{{transform:translateY({v}px)}}38%{{transform:translateY({-v*.25:.0f}px)}}50%,84%{{transform:none}}}}" for i, v in enumerate(levels))
           + ".av{animation:av 7s ease-in-out infinite}@keyframes av{0%,30%,100%{opacity:.25}52%,84%{opacity:1}}", leaves=False)
 
+    # Week 10: two dice tumble in front of a branching tree of chances
+    def die(x, y, r, pips, fill, dot, cls):
+        q = {5: ((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)), 3: ((-1, -1), (0, 0), (1, 1)), 6: ((-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1))}[pips]
+        return (f'<g transform="translate({x} {y})"><g class="{cls}"><rect x="{-r}" y="{-r}" width="{2*r}" height="{2*r}" rx="{r*.3:.0f}" fill="{fill}"/>'
+                + "".join(f'<circle cx="{a*r*.5:.0f}" cy="{b*r*.5:.0f}" r="{r*.15:.1f}" fill="{dot}"/>' for a, b in q) + "</g></g>")
+    twig = "M66 160L150 104M66 160L150 216M150 104L246 72M150 104L246 130M150 216L246 190M150 216L246 246"
+    ends = "".join(f'<circle class="end" style="animation-delay:{i*.5:.1f}s" cx="246" cy="{y}" r="11" fill="{c}"/>' for i, (y, c) in enumerate(((72, ROSE), (130, GOLD), (190, ORANGE), (246, RUST))))
+    scene("week-10", f"""<rect x="36" y="44" width="244" height="224" rx="20" fill="url(#gFrame)"/><rect x="50" y="58" width="216" height="196" rx="12" fill="{CREAM}"/>
+<path d="{twig}" stroke="{MAROON}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="160" r="9" fill="{DEEP}"/><circle cx="150" cy="104" r="9" fill="{MAROON}"/><circle cx="150" cy="216" r="9" fill="{MAROON}"/>{ends}
+{die(330, 216, 46, 5, "url(#gOrange)", CREAM, "d1")}{die(322, 100, 34, 3, CREAM, MAROON, "d2")}""",
+          """.d1{animation:da 6s ease-in-out infinite}@keyframes da{0%,8%,100%{transform:rotate(-8deg)}16%{transform:translateY(-34px) rotate(100deg)}26%,92%{transform:rotate(172deg)}}
+.d2{animation:db 6s ease-in-out infinite}@keyframes db{0%,14%,100%{transform:rotate(12deg)}24%{transform:translateY(-26px) rotate(-90deg)}36%,92%{transform:rotate(-168deg)}}
+.end{animation:en 2s ease-in-out infinite alternate}@keyframes en{from{opacity:.55}to{opacity:1}}""", leaves=False)
+
+    # 10.1: a combination lock; its three dials run through the digits
+    dials = "".join(f'<clipPath id="dl{i}"><rect x="{128+i*58}" y="158" width="48" height="72" rx="8"/></clipPath><rect x="{128+i*58}" y="158" width="48" height="72" rx="8" fill="{CREAM}"/><g clip-path="url(#dl{i})"><g class="dial" style="animation-duration:{t}s">'
+                    + "".join(f'<text x="{152+i*58}" y="{208+k*56}" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="700" fill="{MAROON}">{(k*3+i*4+1) % 10}</text>' for k in (0, 1, 2, 3, 4)) + f'<text x="{152+i*58}" y="{208+5*56}" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-weight="700" fill="{MAROON}">{(i*4+1) % 10}</text></g></g>'
+                    f'<path d="M{128+i*58} 172H{176+i*58}M{128+i*58} 217H{176+i*58}" stroke="{RUST}" stroke-opacity=".25" stroke-width="3"/>' for i, t in enumerate((20, 10, 5)))
+    scene("lesson-10-1", f"""<path d="M150 132V96A60 60 0 0 1 270 96V132" stroke="{DEEP}" stroke-width="22" stroke-linecap="round"/><path d="M150 128V96A60 60 0 0 1 270 96V128" stroke="{PEACH}" stroke-width="8" stroke-linecap="round"/>
+<rect x="96" y="122" width="228" height="146" rx="24" fill="url(#gFrame)"/><rect x="112" y="142" width="196" height="104" rx="14" fill="{RUST}"/>{dials}<path d="M106 194L120 186V202ZM314 194L300 186V202Z" fill="{CREAM}"/>""",
+          ".dial{animation:dl 10s infinite}@keyframes dl{0%,14%{transform:none}20%,34%{transform:translateY(-56px)}40%,54%{transform:translateY(-112px)}60%,74%{transform:translateY(-168px)}80%,94%{transform:translateY(-224px)}100%{transform:translateY(-280px)}}")
+
+    # 10.2: a spinner with a half, a smaller and a small sector; it turns and stops
+    def wedge(a, b, r, fill):
+        u, v = math.radians(a), math.radians(b)
+        return f'<path d="M0 0L{r*math.sin(u):.1f} {-r*math.cos(u):.1f}A{r} {r} 0 {int(b-a > 180)} 1 {r*math.sin(v):.1f} {-r*math.cos(v):.1f}Z" fill="{fill}"/>'
+    scene("lesson-10-2", f"""<path d="M210 232L170 266H250Z" fill="{DEEP}"/><circle cx="210" cy="152" r="112" fill="url(#gFrame)"/><g transform="translate(210 152)"><g class="wheel">{wedge(0, 180, 98, ROSE)}{wedge(180, 288, 98, PEACH)}{wedge(288, 360, 98, GOLD_L)}
+<path d="M0 0V-98M0 0V98M0 0L-93.200 -30.300" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="4" r="9" fill="{CREAM}"/><circle cx="-46" cy="38" r="9" fill="{CREAM}"/><circle cx="-34" cy="-52" r="9" fill="{CREAM}"/></g><circle r="17" fill="{DEEP}"/><circle r="7" fill="{GOLD_L}"/></g>
+<path d="M210 66L194 30H226Z" fill="{DEEP}"/>""",
+          ".wheel{animation:wh 8s cubic-bezier(.15,.6,.2,1) infinite}@keyframes wh{0%,6%{transform:rotate(-60deg)}70%,100%{transform:rotate(1020deg)}}")
+
+    # 10.3: a spotlight moves over a crowd of balls; only what it lights up counts
+    crowd = [(78 + (i % 7) * 44, 98 + (i // 7) * 44, (0, 0, 1, 0, 2, 1, 0, 1, 0, 0, 2, 0, 0, 1, 0, 1, 0, 0, 1, 2, 0, 2, 0, 1, 0, 0, 1, 0)[i]) for i in range(28)]
+    balls = lambda cols: "".join(f'<circle cx="{x}" cy="{y}" r="15" fill="{cols[k]}"/>' for x, y, k in crowd)
+    scene("lesson-10-3", f"""<rect x="36" y="58" width="348" height="210" rx="20" fill="{DEEP}"/><g opacity=".3">{balls((PEACH, ROSE, GOLD))}</g>
+<clipPath id="spot"><circle class="beam" cx="188" cy="164" r="70"/></clipPath><clipPath id="box"><rect x="36" y="58" width="348" height="210" rx="20"/></clipPath>
+<g clip-path="url(#box)"><g clip-path="url(#spot)"><rect x="36" y="58" width="348" height="210" fill="{CREAM}"/>{balls((ORANGE, MAROON, GOLD))}</g><circle class="beam" cx="188" cy="164" r="70" stroke="{GOLD_L}" stroke-width="8"/></g>""",
+          ".beam{animation:bm 10s ease-in-out infinite}@keyframes bm{0%,14%,100%{transform:none}30%,44%{transform:translate(104px,-14px)}62%,76%{transform:translate(-62px,20px)}}", leaves=False)
+
+    # 10.4: a balance; pieces of evidence land on one side, and the belief tips over
+    scene("lesson-10-4", f"""<path d="M210 78V250" stroke="{DEEP}" stroke-width="13" stroke-linecap="round"/><path d="M150 266Q154 242 210 242T270 266Z" fill="{DEEP}"/>
+<g class="beam"><path d="M96 88H324" stroke="url(#gGold)" stroke-width="13"/><path d="M96 88H324" stroke="{GOLD_L}" stroke-width="12" stroke-linecap="round"/></g>
+<g class="pl"><path d="M96 88L60 178M96 88L132 178" stroke="{CREAM}" stroke-width="4"/><path d="M46 178H146Q140 212 96 212T46 178Z" fill="url(#gRose)"/><rect x="74" y="146" width="44" height="32" rx="6" fill="{PEACH}"/></g>
+<g class="pr"><path d="M324 88L288 178M324 88L360 178" stroke="{CREAM}" stroke-width="4"/><path d="M274 178H374Q368 212 324 212T274 178Z" fill="url(#gOrange)"/>
+<g class="e1"><circle cx="306" cy="162" r="16" fill="{GOLD_L}"/><path d="M299 162H313M306 155V169" stroke="{DEEP}" stroke-width="4" stroke-linecap="round"/></g><g class="e2"><circle cx="342" cy="162" r="16" fill="{GOLD_L}"/><path d="M335 162H349M342 155V169" stroke="{DEEP}" stroke-width="4" stroke-linecap="round"/></g></g>
+<circle cx="210" cy="78" r="17" fill="{ROSE}"/><circle cx="210" cy="78" r="7" fill="{CREAM}"/>""",
+          """.beam{transform-origin:210px 88px;transform:rotate(7deg);animation:bt 9s ease-in-out infinite}.pl{transform:translateY(-14px);animation:lt 9s ease-in-out infinite}.pr{transform:translateY(14px);animation:rt 9s ease-in-out infinite}
+@keyframes bt{0%,20%,100%{transform:rotate(-9deg)}32%,46%{transform:rotate(0)}58%,90%{transform:rotate(9deg)}}@keyframes lt{0%,20%,100%{transform:translateY(18px)}32%,46%{transform:none}58%,90%{transform:translateY(-18px)}}@keyframes rt{0%,20%,100%{transform:translateY(-18px)}32%,46%{transform:none}58%,90%{transform:translateY(18px)}}
+.e1{animation:e1 9s ease-in infinite}@keyframes e1{0%,10%{transform:translateY(-90px);opacity:0}14%{opacity:1}22%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
+.e2{animation:e2 9s ease-in infinite}@keyframes e2{0%,38%{transform:translateY(-90px);opacity:0}42%{opacity:1}50%,92%{transform:none;opacity:1}98%,100%{opacity:0}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -711,6 +762,9 @@ ICONS = {
     "accumulate": "M4 10v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-8M4 15.500q2-1.500 4 0t4 0t4 0t4 0M12 3v8M9 8.500l3 3l3-3",
     "between": "M3 18C8 18 9 11 21 12M3 13C7 5 13 4 21 5M7 16.500V8M12 13V5M17 11.800V4.800",
     "lock": "M6 11h12v9.500H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11M12 14.500v2.500",
+    "tree": "M4 12L11 6.500M4 12L11 17.500M11 6.500L19 4M11 6.500L19 9M11 17.500L19 15M11 17.500L19 20M4 12v.01M19 4v.01M19 9v.01M19 15v.01M19 20v.01",
+    "given": "M3 4.500h18l-7 8.500v6.500l-4 1.500v-8zM7.500 8.500h9",
+    "bayes": "M4 8h13M13.500 4.500L17 8l-3.500 3.500M20 16H7M10.500 12.500L7 16l3.500 3.500",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

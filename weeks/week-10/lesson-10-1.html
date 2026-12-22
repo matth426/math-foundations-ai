@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10.1: Counting without listing · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 10.1: Counting without listing. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-10.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 10 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 10 pages">
+  <ol>
+    <li><a href="index.html">Week 10 overview</a></li>
+    <li><a href="lesson-10-1.html" aria-current="page">10.1 Counting</a></li>
+    <li><a href="lesson-10-2.html">10.2 Probability rules</a></li>
+    <li><a href="lesson-10-3.html">10.3 Conditional probability</a></li>
+    <li><a href="lesson-10-4.html">10.4 Bayes' theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 10 · Lesson 10.1</span>
+    <h1>Counting without listing</h1>
+    <p class="lead">How many passwords, teams or finishing orders are possible? Find the number with one multiplication instead of an endless list.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-10-1.svg"><img class="art" src="../../assets/img/lesson-10-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Apply the multiplication and addition principles, permutations and combinations to count outcomes.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week10-lesson10-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 10.1 video: Counting without listing">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Why count first?</h3>
+<p>This week is about chance. Many questions about chance start with counting: how many results are possible, and how many of them are the ones you want? Listing them works for 6 results. It does not work for 175 million. This lesson gives you ways to count without a list.</p>
+
+<h3>Choices one after another</h3>
+<p>You have 3 shirts and 2 pairs of pants. How many outfits can you make? For <b>each</b> of the 3 shirts there are 2 pairs of pants, so there are <span data-tex="3 \cdot 2 = 6">3 · 2 = 6</span> outfits.</p>
+<div class="block">
+<div class="block-title">Theorem: the multiplication principle</div>
+<div class="block-body">
+<p>Suppose you make a choice in <span data-tex="k">k</span> steps. Step 1 has <span data-tex="n_1">n₁</span> options, step 2 has <span data-tex="n_2">n₂</span> options, and so on, and the number of options in a step does not depend on the earlier choices. Then the number of results is</p>
+<div class="math-display" data-tex-display="n_1 \cdot n_2 \cdots n_k"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>⋅</mo><msub><mi>n</mi><mn>2</mn></msub><mi>⋯</mi><msub><mi>n</mi><mi>k</mi></msub></mrow></semantics></math></div>
+<p><b>Why:</b> draw a tree. Every branch after step 1 splits into <span data-tex="n_2">n₂</span> new branches, every one of those into <span data-tex="n_3">n₃</span>, and so on. Each path through the tree is one result.</p>
+</div>
+</div>
+<figure class="ix" data-fig="choices">
+<div class="ix-static"><svg viewBox="0 0 460 300" style="display:block;margin:auto;max-width:560px" role="img" aria-label="A tree that grows from left to right. The start splits into one branch for each option of step 1, each of these splits for step 2, and each of those for step 3."><rect x="1" y="1" width="458" height="298" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-choices"><rect x="2" y="2" width="456" height="296" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-choices)"><g><text x="100.0" y="19.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step 1</text><text x="225.0" y="19.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step 2</text><text x="355.0" y="19.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step 3</text></g><g class="ix-live"><path d="M40.0 160.0L160.0 76.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><path d="M40.0 160.0L160.0 160.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><path d="M40.0 160.0L160.0 244.0" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 76.0L290.0 55.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 76.0L290.0 97.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 160.0L290.0 139.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 160.0L290.0 181.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 244.0L290.0 223.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M160.0 244.0L290.0 265.0" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 55.0L420.0 44.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 55.0L420.0 65.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 97.0L420.0 86.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 97.0L420.0 107.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 139.0L420.0 128.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 139.0L420.0 149.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 181.0L420.0 170.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 181.0L420.0 191.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 223.0L420.0 212.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 223.0L420.0 233.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 265.0L420.0 254.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><path d="M290.0 265.0L420.0 275.5" stroke="#8F6F10" stroke-width="2.4" stroke-linecap="round"></path><circle cx="160.0" cy="76.0" r="6.0" fill="#7A1F2B"></circle><circle cx="160.0" cy="160.0" r="6.0" fill="#7A1F2B"></circle><circle cx="160.0" cy="244.0" r="6.0" fill="#7A1F2B"></circle><circle cx="290.0" cy="55.0" r="6.0" fill="#B4531C"></circle><circle cx="290.0" cy="97.0" r="6.0" fill="#B4531C"></circle><circle cx="290.0" cy="139.0" r="6.0" fill="#B4531C"></circle><circle cx="290.0" cy="181.0" r="6.0" fill="#B4531C"></circle><circle cx="290.0" cy="223.0" r="6.0" fill="#B4531C"></circle><circle cx="290.0" cy="265.0" r="6.0" fill="#B4531C"></circle><circle cx="420.0" cy="44.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="65.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="86.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="107.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="128.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="149.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="170.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="191.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="212.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="233.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="254.5" r="5.0" fill="#8F6F10"></circle><circle cx="420.0" cy="275.5" r="5.0" fill="#8F6F10"></circle><circle cx="40.0" cy="160.0" r="7.0" fill="#2B2B2B"></circle></g></g></svg></div>
+<figcaption>Each path from left to right is one result. With 3, 2 and 2 options there are <span data-tex="3 \cdot 2 \cdot 2 = 12">3 · 2 · 2 = 12</span> paths.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: PIN codes</div>
+<div class="block-body">
+<p>A PIN has 4 digits, and each digit is one of 10.</p>
+<ul>
+<li>If digits may repeat, there are <span data-tex="10 \cdot 10 \cdot 10 \cdot 10 = 10^4 = 10000">10 · 10 · 10 · 10 = 10⁴ = 10000</span> PINs.</li>
+<li>If all digits must be different, the second digit has only 9 options left, then 8, then 7. There are <span data-tex="10 \cdot 9 \cdot 8 \cdot 7 = 5040">10 · 9 · 8 · 7 = 5040</span> PINs.</li>
+</ul>
+<p>The options in the second case change from digit to digit, but their <b>number</b> is always the same: 9 for the second digit, whatever the first one was. So the principle works.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: license plates</div>
+<div class="block-body">
+<p>A plate has 3 letters followed by 4 digits. With 26 letters and 10 digits there are</p>
+<div class="math-display" data-tex-display="26^3 \cdot 10^4 = 17576 \cdot 10000 = 175760000">26³ · 10⁴ = 17576 · 10000 = 175760000</div>
+<p>different plates. No one wants to list those.</p>
+</div>
+</div>
+
+<h3>Choices from separate groups</h3>
+<p>“And” leads to a product. What about “or”?</p>
+<div class="block">
+<div class="block-title">Theorem: the addition principle</div>
+<div class="block-body">
+<p>If two groups <span data-tex="A">A</span> and <span data-tex="B">B</span> have nothing in common, then the number of ways to pick one item from <span data-tex="A">A</span> <b>or</b> from <span data-tex="B">B</span> is</p>
+<div class="math-display" data-tex-display="|A \cup B| = |A| + |B|">|A ∪ B| = |A| + |B|</div>
+<p>If they overlap, subtract the items that were counted twice (Lesson 2.2):</p>
+<div class="math-display" data-tex-display="|A \cup B| = |A| + |B| - |A \cap B|">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: numbers up to 100</div>
+<div class="block-body">
+<p>How many of the numbers from 1 to 100 can be divided by 2 or by 5?</p>
+<ul>
+<li>By 2: there are 50 of them.</li>
+<li>By 5: there are 20.</li>
+<li>By both, so by 10: there are 10.</li>
+</ul>
+<p>The answer is <span data-tex="50 + 20 - 10 = 60">50 + 20 − 10 = 60</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: count what you do not want</div>
+<div class="block-body">
+<p>How many 3-digit PINs have <b>at least one</b> repeated digit? The repeat can be in many places, so counting directly is messy. Count the opposite instead.</p>
+<ul>
+<li>All PINs: <span data-tex="10^3 = 1000">10³ = 1000</span>.</li>
+<li>PINs with no repeat: <span data-tex="10 \cdot 9 \cdot 8 = 720">10 · 9 · 8 = 720</span>.</li>
+</ul>
+<p>So <span data-tex="1000 - 720 = 280">1000 − 720 = 280</span> PINs have a repeat. Whenever you read “at least one”, try the opposite first.</p>
+</div>
+</div>
+
+<h3>Arrangements: the order matters</h3>
+<p>Five runners race. In how many orders can all five finish? The first place has 5 options, the second has 4, and so on: <span data-tex="5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120">5 · 4 · 3 · 2 · 1 = 120</span>. This product has a name.</p>
+<div class="block">
+<div class="block-title">Factorial</div>
+<div class="block-body">
+<p>For a whole number <span data-tex="n \ge 1">n ≥ 1</span>, the <b>factorial</b> is</p>
+<div class="math-display" data-tex-display="n! = n \cdot (n - 1) \cdot (n - 2) \cdots 2 \cdot 1">n! = n · (n − 1) · (n − 2) ⋯ 2 · 1</div>
+<p>By agreement <span data-tex="0! = 1">0! = 1</span>: there is exactly one way to arrange nothing. The number <span data-tex="n!">n!</span> counts the orders of <span data-tex="n">n</span> different items.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: permutations</div>
+<div class="block-body">
+<p>The number of <b>ordered</b> lists of <span data-tex="r">r</span> items from <span data-tex="n">n</span> different items, without repeating an item, is</p>
+<div class="math-display" data-tex-display="P(n, r) = n(n - 1)\cdots(n - r + 1) = \frac{n!}{(n - r)!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⋯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac></mrow></semantics></math></div>
+<p><b>Why:</b> the first place has <span data-tex="n">n</span> options, the second has <span data-tex="n - 1">n − 1</span>, and so on, for <span data-tex="r">r</span> factors. In the fraction, everything from <span data-tex="(n - r)">(n − r)</span> down cancels.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: gold, silver, bronze</div>
+<div class="block-body">
+<p>Five runners race for three medals. The number of possible results is</p>
+<div class="math-display" data-tex-display="P(5, 3) = \frac{5!}{2!} = \frac{120}{2} = 60"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>5</mn><mi>!</mi></mrow><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mfrac><mn>120</mn><mn>2</mn></mfrac><mo>=</mo><mn>60</mn></mrow></semantics></math></div>
+<p>or directly <span data-tex="5 \cdot 4 \cdot 3 = 60">5 · 4 · 3 = 60</span>.</p>
+</div>
+</div>
+
+<h3>Selections: the order does not matter</h3>
+<p>Now choose 3 of the 5 runners for a team. The team Ana, Ben, Carl is the same team as Carl, Ana, Ben. The 60 ordered lists count every team several times. How many times? As often as 3 names can be arranged: <span data-tex="3! = 6">3! = 6</span>. So there are <span data-tex="\frac{60}{6} = 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>60</mn><mn>6</mn></mfrac><mo>=</mo><mn>10</mn></mrow></semantics></math></span> teams.</p>
+<div class="block">
+<div class="block-title">Theorem: combinations</div>
+<div class="block-body">
+<p>The number of ways to choose <span data-tex="r">r</span> items from <span data-tex="n">n</span> different items, when the order does <b>not</b> matter, is</p>
+<div class="math-display" data-tex-display="\binom{n}{r} = \frac{P(n, r)}{r!} = \frac{n!}{r!\,(n - r)!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>r</mi><mi>!</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mi>!</mi></mrow><mrow><mi>r</mi><mi>!</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac></mrow></semantics></math></div>
+<p>Read <span data-tex="\binom{n}{r}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span> as “n choose r”. You also see it written as <span data-tex="C(n, r)">C(n, r)</span>.</p>
+<p><b>Why:</b> every group of <span data-tex="r">r</span> items appears in <span data-tex="r!">r!</span> different orders among the <span data-tex="P(n, r)">P(n, r)</span> lists. Divide by <span data-tex="r!">r!</span> to count each group once.</p>
+</div>
+</div>
+<figure class="ix" data-fig="lists-groups">
+<div class="ix-static"><svg viewBox="0 0 500 236" style="display:block;margin:auto;max-width:620px" role="img" aria-label="All ordered lists of letters, sorted into columns. Each column holds the same letters in every order. When counting groups, each column collapses into one card."><rect x="1" y="1" width="498" height="234" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-lists-groups"><rect x="2" y="2" width="496" height="232" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-lists-groups)"><g></g><g class="ix-live"><g opacity="0.000"><rect x="30.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="65.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">BA</text></g><g opacity="1.000"><rect x="30.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="65.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">AB</text></g><g opacity="0.000"><rect x="104.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="139.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">CA</text></g><g opacity="1.000"><rect x="104.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="139.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">AC</text></g><g opacity="0.000"><rect x="178.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="213.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">DA</text></g><g opacity="1.000"><rect x="178.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="213.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">AD</text></g><g opacity="0.000"><rect x="252.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="287.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">CB</text></g><g opacity="1.000"><rect x="252.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="287.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">BC</text></g><g opacity="0.000"><rect x="326.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="361.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">DB</text></g><g opacity="1.000"><rect x="326.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="361.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">BD</text></g><g opacity="0.000"><rect x="400.0" y="102.5" width="70.0" height="31.0" fill="#FBEBDD" rx="5" stroke="#F0B086" stroke-width="1.3"></rect><text x="435.0" y="124.0" text-anchor="middle" font-size="17.0" font-weight="600" fill="#B4531C">DC</text></g><g opacity="1.000"><rect x="400.0" y="102.5" width="70.0" height="31.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.3"></rect><text x="435.0" y="125.4" text-anchor="middle" font-size="21.3" font-weight="600" fill="#7A1F2B">CD</text></g></g></g></svg></div>
+<figcaption>Every column holds the same letters in a different order. The lists count each group several times, so divide: <span data-tex="\frac{12}{2} = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>12</mn><mn>2</mn></mfrac><mo>=</mo><mn>6</mn></mrow></semantics></math></span> groups of 2 from 4 letters.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: a team of three</div>
+<div class="block-body">
+<p>A class of 10 sends 3 students to a contest. The number of possible teams is</p>
+<div class="math-display" data-tex-display="\binom{10}{3} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = \frac{720}{6} = 120"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>⋅</mo><mn>9</mn><mo>⋅</mo><mn>8</mn></mrow><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>720</mn><mn>6</mn></mfrac><mo>=</mo><mn>120</mn></mrow></semantics></math></div>
+<p>The short way: write <span data-tex="r">r</span> factors that go down from <span data-tex="n">n</span>, and divide by <span data-tex="r!">r!</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: choose from two groups</div>
+<div class="block-body">
+<p>A project needs 2 of 5 programmers <b>and</b> 1 of 4 designers. Choose the programmers, then the designer, and multiply:</p>
+<div class="math-display" data-tex-display="\binom{5}{2} \cdot \binom{4}{1} = 10 \cdot 4 = 40"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>5</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>4</mn><mn>1</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>10</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>40</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: choosing is the same as leaving out</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\binom{n}{r} = \binom{n}{n - r}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> each choice of <span data-tex="r">r</span> items to take is also a choice of <span data-tex="n - r">n − r</span> items to leave. For example, <span data-tex="\binom{10}{8} = \binom{10}{2} = \frac{10 \cdot 9}{2} = 45"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>8</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>10</mn><mo>⋅</mo><mn>9</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>45</mn></mrow></semantics></math></span>, which is much shorter than eight factors.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Ask two questions</div>
+<div class="block-body">
+<ol>
+<li>Can an item be used <b>again</b>?</li>
+<li>Does the <b>order</b> matter?</li>
+</ol>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Situation</th><th>Again?</th><th>Order matters?</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td>3-digit code</td><td>yes</td><td>yes</td><td><span data-tex="n^r = 10^3 = 1000">nr = 10³ = 1000</span></td></tr>
+<tr><td>3 medals, 10 runners</td><td>no</td><td>yes</td><td><span data-tex="P(10, 3) = 720">P(10, 3) = 720</span></td></tr>
+<tr><td>team of 3 from 10</td><td>no</td><td>no</td><td><span data-tex="\binom{10}{3} = 120"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>120</mn></mrow></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p>If a different order gives a different result, the order matters.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: letters that repeat</div>
+<div class="block-body">
+<p>In how many ways can you arrange the letters of the word DATA? Four different letters would give <span data-tex="4! = 24">4! = 24</span>. But the two A's look the same, so every word is counted <span data-tex="2! = 2">2! = 2</span> times:</p>
+<div class="math-display" data-tex-display="\frac{4!}{2!} = \frac{24}{2} = 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>4</mn><mi>!</mi></mrow><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mfrac><mn>24</mn><mn>2</mn></mfrac><mo>=</mo><mn>12</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">How many texts are possible?</div>
+<div class="block-body">
+<p>A language model builds a text from small pieces called tokens. Suppose its list has 50,000 tokens. For a text of only 3 tokens, the multiplication principle gives</p>
+<div class="math-display" data-tex-display="50000^3 = 1.25 \cdot 10^{14}">50000³ = 1.25 · 10¹⁴</div>
+<p>possible texts. For 20 tokens there are about <span data-tex="10^{94}">10⁹⁴</span>. No computer can store a table with one entry for every text. This is why a model has to <b>learn patterns</b> and give each next token a probability. You will meet those probabilities in Lesson 10.3.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="24" data-hint="Three steps, one after another."
+         data-explain="$4 \cdot 3 \cdot 2 = 24$ by the multiplication principle.">
+      <div class="prompt"><b class="qn">1.</b> A canteen offers 4 main dishes, 3 drinks and 2 desserts. How many different meals with one of each are there?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="32" data-hint="Each place has 2 options."
+         data-explain="$2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5 = 32$.">
+      <div class="prompt"><b class="qn">2.</b> A code has 5 places, and each place is 0 or 1. How many codes are there?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="30" data-hint="Two factors, going down from 6."
+         data-explain="$6 \cdot 5 = 30$, or $\frac{6!}{4!} = \frac{720}{24}$.">
+      <div class="prompt"><b class="qn">3.</b> What is <span data-tex="P(6, 2)">P(6, 2)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="21" data-hint="Two factors going down from 7, divided by $2!$."
+         data-explain="$\frac{7 \cdot 6}{2 \cdot 1} = 21$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\binom{7}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>7</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Can an item be used again? Does the order matter?"
+         data-explain="A president and a secretary are two different jobs, so the order matters. Two people for the same job are a group. In a code, digits may repeat.">
+      <div class="prompt"><b class="qn">5.</b> Match each question with the right count.</div>
+      <div class="match">
+        <span>a president and a secretary from 8 people</span>
+        <select data-answer="p" aria-label="Match for a president and a secretary from 8 people"><option value="">Choose…</option><option value="c">8 · 7 / 2 = 28</option><option value="p">8 · 7 = 56</option><option value="r">8 · 8 = 64</option></select>
+        <span>two cleaners from 8 people</span>
+        <select data-answer="c" aria-label="Match for two cleaners from 8 people"><option value="">Choose…</option><option value="c">8 · 7 / 2 = 28</option><option value="p">8 · 7 = 56</option><option value="r">8 · 8 = 64</option></select>
+        <span>a 2-digit code with the digits 1 to 8</span>
+        <select data-answer="r" aria-label="Match for a 2−digit code with the digits 1 to 8"><option value="">Choose…</option><option value="c">8 · 7 / 2 = 28</option><option value="p">8 · 7 = 56</option><option value="r">8 · 8 = 64</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="19" data-hint="Count the PINs without any 7 first."
+         data-explain="All PINs: 100. Without a 7: $9 \cdot 9 = 81$. So $100 - 81 = 19$.">
+      <div class="prompt"><b class="qn">6.</b> How many 2-digit PINs (00 to 99) contain <b>at least one</b> 7?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What happens to the items that you do not choose?"
+         data-explain="Each group of 18 leaves out exactly one group of 2. Both are 190.">
+      <div class="prompt"><b class="qn">7.</b> Why is <span data-tex="\binom{20}{18}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>20</mn><mn>18</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span> equal to <span data-tex="\binom{20}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>20</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span>Both are equal to <span data-tex="20 \cdot 18">20 · 18</span>.</span></label>
+      <label class="opt"><input type="radio" value="b"> Choosing 18 items to take is the same as choosing 2 items to leave.</label>
+      <label class="opt"><input type="radio" value="c"> The order matters in both.</label>
+      <label class="opt"><input type="radio" value="d"> It is only true for even numbers.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python can count for you in two ways: with a formula from the <code>math</code> module, or by building the whole list with <code>itertools</code>. For small problems, use one to check the other.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Factorials, permutations and combinations</h4>
+    <div class="py-cell"><textarea>import math
+
+print("5!       =", math.factorial(5))
+print("P(5, 3)  =", math.perm(5, 3))
+print("C(5, 3)  =", math.comb(5, 3))
+print("C(10, 3) =", math.comb(10, 3))
+print("plates   =", 26**3 * 10**4)</textarea></div>
+    <p><code>perm</code> is for ordered lists, and <code>comb</code> is for groups.</p>
+    <h4>2. See the multiplication principle</h4>
+    <div class="py-cell"><textarea>from itertools import product
+
+shirts = ["red", "white", "blue"]
+pants = ["black", "brown"]
+
+outfits = list(product(shirts, pants))
+for o in outfits:
+    print(o)
+print(len(outfits), "outfits")</textarea></div>
+    <p><code>product</code> takes one item from each list in every possible way. Add a third list, for example two pairs of shoes, and pass it to <code>product</code> too.</p>
+    <h4>3. Ordered lists and groups</h4>
+    <div class="py-cell"><textarea>from itertools import permutations, combinations
+
+letters = "ABCD"
+lists = ["".join(p) for p in permutations(letters, 2)]
+groups = ["".join(c) for c in combinations(letters, 2)]
+
+print(len(lists), "ordered lists:", lists)
+print(len(groups), "groups:       ", groups)</textarea></div>
+    <p>AB and BA are two lists, but only one group. So there are half as many groups.</p>
+    <h4>4. Check a count by brute force</h4>
+    <div class="py-cell"><textarea>from itertools import product
+
+pins = list(product(range(10), repeat=3))       # all 3-digit PINs
+repeats = [p for p in pins if len(set(p)) &lt; 3]  # a set drops repeated digits
+
+print("all PINs:        ", len(pins))
+print("with a repeat:   ", len(repeats))
+print("by the opposite: ", 10**3 - 10*9*8)</textarea></div>
+    <p>The computer looks at every PIN. The formula gets the same 280 with one subtraction.</p>
+    <h4>5. Counts grow very fast</h4>
+    <div class="py-cell"><textarea>import math
+
+print("  n        2^n             n!")
+for n in [5, 10, 15, 20]:
+    print(f"{n:3d} {2**n:10d} {math.factorial(n):20d}")
+
+digits = 20 * math.log10(50000)
+print("texts of 20 tokens: about 10 to the power", round(digits))</textarea></div>
+    <p>The logarithm (Lesson 3.2) tells you the size of a number that is too long to read.</p>
+    <h4>Your turn</h4>
+    <p>A club has 9 members. Replace each <code>None</code>: the number of ways to pick a president, a secretary and a treasurer (<code>officers</code>), the number of ways to pick a group of 3 for a poster (<code>group</code>), and the number of groups of 3 that include one certain member, Mia (<code>with_mia</code>). Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import math
+
+officers = None     # three different jobs
+group = None        # three people, same job
+with_mia = None     # Mia is in; choose the other two
+
+print("officers:", officers)
+print("groups:  ", group)
+print("with Mia:", with_mia)</textarea><script type="text/plain" class="check">
+def _check():
+    if officers != 504:
+        print("Hint: the jobs are different, so the order matters. Use math.perm with 9 and 3.")
+        return
+    if group != 84:
+        print("Hint: officers is right. In a group the order does not matter. Use math.comb.")
+        return
+    if with_mia != 28:
+        print("Hint: both are right so far. Mia is already in, so choose 2 more from the other 8 members.")
+        return
+    print("\u2713 Correct. 504 = 84 * 6, because every group of 3 can take the three jobs in 3! = 6 ways.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 10 overview</a><a class="btn" href="lesson-10-2.html">10.2 Probability rules</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

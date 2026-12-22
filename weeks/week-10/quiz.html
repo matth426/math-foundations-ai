@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 10 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 10 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 10 pages">
+  <ol>
+    <li><a href="index.html">Week 10 overview</a></li>
+    <li><a href="lesson-10-1.html">10.1 Counting</a></li>
+    <li><a href="lesson-10-2.html">10.2 Probability rules</a></li>
+    <li><a href="lesson-10-3.html">10.3 Conditional probability</a></li>
+    <li><a href="lesson-10-4.html">10.4 Bayes' theorem</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 10 · Practice</span>
+    <h1>Week 10 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="6760" data-points="1"
+         data-explain="$26 \cdot 26 \cdot 10 = 6760$.">
+      <div class="prompt"><b class="qn">1.</b> A username has 2 letters (26 options each) followed by 1 digit. How many usernames are possible?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The places are different, so the order matters, and no team can take two places: $8 \cdot 7 \cdot 6 = 336$.">
+      <div class="prompt"><b class="qn">2.</b> Eight teams play in a league. In how many ways can the first, second and third place be filled?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\binom{8}{3} = 56"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>8</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>56</mn></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="P(8, 3) = 336">P(8, 3) = 336</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="8^3 = 512">8³ = 512</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3! = 6">3! = 6</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="66" data-points="1"
+         data-explain="$\binom{12}{2} = \frac{12 \cdot 11}{2} = 66$.">
+      <div class="prompt"><b class="qn">3.</b> In how many ways can you choose 2 of 12 photos for a poster?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.16667" data-tol="0.004" data-points="1"
+         data-explain="6 of the 36 outcomes are doubles: $\frac{6}{36} = \frac{1}{6}$.">
+      <div class="prompt"><b class="qn">4.</b> You roll two dice. What is the probability of a double (both numbers the same)? You can type a fraction.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.1" data-points="1"
+         data-explain="Tea or coffee: $0.5 + 0.7 - 0.3 = 0.9$. Neither: $1 - 0.9 = 0.1$.">
+      <div class="prompt"><b class="qn">5.</b> In a group, 50% like tea, 70% like coffee, and 30% like both. What is the probability that a person likes <b>neither</b>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.142857" data-tol="0.004" data-points="1"
+         data-explain="$\frac{\binom{3}{2}}{\binom{7}{2}} = \frac{3}{21} = \frac{1}{7} \approx 0.143$.">
+      <div class="prompt"><b class="qn">6.</b> A committee of 2 is chosen at random from 3 women and 4 men. What is the probability that both are women?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="The condition is the dark theme: $60 + 30 = 90$ users. Of them, 60 are students.">
+      <div class="prompt"><b class="qn">7.</b> Of 200 users, 80 are students. Of the students, 60 use the dark theme. Of the others, 30 do. What is <span data-tex="P(\text{student} \mid \text{dark theme})"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">student</mtext><mo>∣</mo><mtext mathvariant="normal">dark theme</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\frac{60}{80}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>60</mn><mn>80</mn></mfrac></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\frac{60}{200}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>60</mn><mn>200</mn></mfrac></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\frac{60}{90}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>60</mn><mn>90</mn></mfrac></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\frac{90}{200}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>90</mn><mn>200</mn></mfrac></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.75" data-points="1"
+         data-explain="$0.7 \cdot 0.9 + 0.3 \cdot 0.4 = 0.63 + 0.12 = 0.75$.">
+      <div class="prompt"><b class="qn">8.</b> A model answers easy questions correctly with the probability 0.9 and hard ones with 0.4. 70% of the questions are easy. What is the probability of a correct answer?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="$P(A \cap B) = 0.6 \cdot 0.5 = 0.3$, so $P(A \cup B) = 0.6 + 0.5 - 0.3 = 0.8$.">
+      <div class="prompt"><b class="qn">9.</b> <span data-tex="A">A</span> and <span data-tex="B">B</span> are independent with <span data-tex="P(A) = 0.6">P(A) = 0.6</span> and <span data-tex="P(B) = 0.5">P(B) = 0.5</span>. What is <span data-tex="P(A \cup B)">P(A ∪ B)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> 1.1</label>
+      <label class="opt"><input type="radio" value="b"> 0.3</label>
+      <label class="opt"><input type="radio" value="c"> 0.8</label>
+      <label class="opt"><input type="radio" value="d"> 0.55</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.992" data-tol="0.0005" data-points="1"
+         data-explain="All three miss it with $0.2^3 = 0.008$, and $1 - 0.008 = 0.992$.">
+      <div class="prompt"><b class="qn">10.</b> A sensor misses a fault with the probability 0.2. Three independent sensors watch the same machine. What is the probability that at least one notices the fault?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.39" data-tol="0.006" data-points="1"
+         data-explain="$\frac{0.02 \cdot 0.95}{0.02 \cdot 0.95 + 0.98 \cdot 0.03} = \frac{0.019}{0.0484} \approx 0.39$.">
+      <div class="prompt"><b class="qn">11.</b> 2% of the payments in a shop are fraud. An alarm goes off for 95% of the fraud and for 3% of the honest payments. The alarm goes off. What is the probability of fraud? Round to two decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="New odds: $1 \cdot 4 = 4$. Probability: $\frac{4}{1 + 4} = 0.8$.">
+      <div class="prompt"><b class="qn">12.</b> You believe a claim with the odds 1 to 1. New evidence is 4 times as likely if the claim is true. What do you believe now?</div>
+      <label class="opt"><input type="radio" value="a"> 0.8</label>
+      <label class="opt"><input type="radio" value="b"> 0.4</label>
+      <label class="opt"><input type="radio" value="c"> 4</label>
+      <label class="opt"><input type="radio" value="d"> 0.75</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-10-4.html">10.4 Bayes' theorem</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
