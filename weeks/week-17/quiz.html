@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 17 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 17 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Practice</span>
+    <h1>Week 17 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="You change the inputs a little and watch the result. So you see which inputs matter and if you can trust the answer.">
+      <div class="prompt"><b class="qn">1.</b> What does a sensitivity analysis find out?</div>
+      <label class="opt"><input type="radio" value="a"> if the code has a syntax error</label>
+      <label class="opt"><input type="radio" value="b"> how much the result changes when the inputs change</label>
+      <label class="opt"><input type="radio" value="c"> how many people like the model</label>
+      <label class="opt"><input type="radio" value="d"> which computer is the fastest</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="500" data-points="1"
+         data-explain="The profit goes from $600 - 500 = 100$ to $1100 - 500 = 600$, so the swing is 500.">
+      <div class="prompt"><b class="qn">2.</b> A stand has the profit <span data-tex="P = N(p - c) - R">P = N(p − c) − R</span> with <span data-tex="N = 80">N = 80</span>, <span data-tex="p = 30">p = 30</span>, <span data-tex="c = 20">c = 20</span> and <span data-tex="R = 500">R = 500</span>. The number of sales <span data-tex="N">N</span> is between 60 and 110. What is the swing of the profit?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="50" data-points="1"
+         data-explain="$10N - 500 = 0$ gives $N = 50$. Even the lowest value of the range, 60, is above this threshold, so the decision to open the stand is robust.">
+      <div class="prompt"><b class="qn">3.</b> Take the same stand (<span data-tex="p = 30">p = 30</span>, <span data-tex="c = 20">c = 20</span>, <span data-tex="R = 500">R = 500</span>). At how many sales is the profit exactly 0?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="The bars are sorted by their swing. The input at the top makes your answer the most uncertain.">
+      <div class="prompt"><b class="qn">4.</b> In a tornado chart, what does the bar at the top show?</div>
+      <label class="opt"><input type="radio" value="a"> the input with the largest swing</label>
+      <label class="opt"><input type="radio" value="b"> the cheapest input</label>
+      <label class="opt"><input type="radio" value="c"> the best result</label>
+      <label class="opt"><input type="radio" value="d"> the input that you measured first</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.4" data-tol="0.0026" data-points="1"
+         data-explain="$\frac{\partial f}{\partial y} = 2y = 8$, and $8 \cdot 0.05 = 0.4$.">
+      <div class="prompt"><b class="qn">5.</b> For <span data-tex="f(x, y) = 3x + y^2">f(x, y) = 3x + y²</span> at <span data-tex="x = 1">x = 1</span>, <span data-tex="y = 4">y = 4</span>: by about how much does <span data-tex="f">f</span> change if <span data-tex="y">y</span> grows by 0.05? Use the partial derivative.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-tol="0.1" data-points="1"
+         data-explain="The exponent is 2, so $E = 2$ and the error is about $2 \cdot 3 = 6$ percent. The exact value is 6.09 percent.">
+      <div class="prompt"><b class="qn">6.</b> The area of a square is <span data-tex="A = s^2">A = s²</span>. You measure the side 3% too long. By about how many percent is the area too large?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="An error of 10% in this input changes the result by only about 1%. Other inputs are more important.">
+      <div class="prompt"><b class="qn">7.</b> The relative sensitivity of a result to the input <span data-tex="x">x</span> is <span data-tex="E = 0.1">E = 0.1</span>. What do you do?</div>
+      <label class="opt"><input type="radio" value="a"> <span>Measure <span data-tex="x">x</span> much more carefully.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span>Use the present value of <span data-tex="x">x</span>, and spend your time on other inputs.</span></label>
+      <label class="opt"><input type="radio" value="c"> Throw the model away.</label>
+      <label class="opt"><input type="radio" value="d"> <span>Multiply <span data-tex="x">x</span> by 10.</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="100" data-points="1"
+         data-explain="$\frac{40}{1 - 0.6} = 100$. So 20% more in the input gives 25% more in the long run.">
+      <div class="prompt"><b class="qn">8.</b> A system follows <span data-tex="x_{n+1} = 0.5x_n + 40"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0.5</mn><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><mn>40</mn></mrow></semantics></math></span>, so it settles at 80. Where does it settle if 0.5 is really 0.6?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="It changes all inputs together and shows how often each result happens.">
+      <div class="prompt"><b class="qn">9.</b> When is a Monte Carlo simulation better than changing one input at a time?</div>
+      <label class="opt"><input type="radio" value="a"> when the model has only one input</label>
+      <label class="opt"><input type="radio" value="b"> when you want to know what is likely if all inputs are uncertain at once</label>
+      <label class="opt"><input type="radio" value="c"> when you have no computer</label>
+      <label class="opt"><input type="radio" value="d"> when all inputs are known exactly</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.08" data-tol="0.0006" data-points="1"
+         data-explain="$\frac{400}{5000} = 0.08$, so 8%.">
+      <div class="prompt"><b class="qn">10.</b> In a simulation with 5,000 runs, the battery is empty before the evening in 400 runs. Estimate the probability of an empty battery. Use decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="It says for whom the model was not tested. The others are the answer, the formulation and the validation.">
+      <div class="prompt"><b class="qn">11.</b> Which sentence belongs to the <b>limitations</b> of a report?</div>
+      <label class="opt"><input type="radio" value="a"> “The best price is 140 pesos.”</label>
+      <label class="opt"><input type="radio" value="b"> “We asked only students, so we do not know what teachers would pay.”</label>
+      <label class="opt"><input type="radio" value="c"> <span>“Let <span data-tex="p">p</span> be the price in pesos.”</span></label>
+      <label class="opt"><input type="radio" value="d"> “The mean absolute error is 0.1 minutes.”</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The bars have the lengths 1 and 3. For bars, start the axis at 0.">
+      <div class="prompt"><b class="qn">12.</b> A bar chart compares 98 and 100 points, and its axis starts at 97. What is the problem?</div>
+      <label class="opt"><input type="radio" value="a"> There is no problem.</label>
+      <label class="opt"><input type="radio" value="b"> One bar looks three times as long as the other, but the difference is only about 2%.</label>
+      <label class="opt"><input type="radio" value="c"> The numbers are wrong.</label>
+      <label class="opt"><input type="radio" value="d"> Bar charts must be horizontal.</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-17-4.html">17.4 Report and presentation</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

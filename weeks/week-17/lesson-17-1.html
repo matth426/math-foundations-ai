@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 17.1: What if? One change at a time · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 17.1: What if? One change at a time. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-17.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html" aria-current="page">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Lesson 17.1</span>
+    <h1>What if? One change at a time</h1>
+    <p class="lead">Every number in your model could be a little wrong. Change them one by one, and you see which ones really matter.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-17-1.svg"><img class="art" src="../../assets/img/lesson-17-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Test a model with a one-at-a-time sensitivity analysis: choose a baseline and ranges, compute the swings, and see if the decision changes.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week17-lesson17-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 17.1 video: What if? One change at a time">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Which number should worry you?</h3>
+<p>In Lesson 16.1, you found a model for the canteen line: <span data-tex="T = 0.8 + 1.2n">T = 0.8 + 1.2n</span>. With 7 people in front of you, you wait <span data-tex="0.8 + 1.2 \cdot 7 = 9.2">0.8 + 1.2 · 7 = 9.2</span> minutes. The next class starts in 10 minutes, so you join the line.</p>
+<p>But where does the 1.2 come from? You watched the cashier for a while. Maybe it is 1.1, or 1.4. So ask: <b>“What if this number is a little different?”</b></p>
+<ul>
+<li>What if your own order takes 1.0 minutes and not 0.8? Then <span data-tex="T = 1.0 + 8.4 = 9.4">T = 1.0 + 8.4 = 9.4</span>. You are still on time.</li>
+<li>What if each person takes 1.4 minutes and not 1.2? Then <span data-tex="T = 0.8 + 9.8 = 10.6">T = 0.8 + 9.8 = 10.6</span>. <b>You are late!</b></li>
+</ul>
+<p>Both numbers changed by 0.2. One change does almost nothing, and the other one changes your decision.</p>
+<figure class="ix" data-fig="whatif">
+<div class="ix-static"><svg viewBox="0 0 500 382" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The waiting time against the number of people in the line. A dashed line shows the old model, a solid line shows the changed model, and a horizontal line marks the limit of 10 minutes."><rect x="1" y="1" width="498" height="380" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-whatif"><rect x="2" y="2" width="496" height="378" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-whatif)"><g><path d="M10.0 10V372M48.1 10V372M86.2 10V372M124.3 10V372M162.4 10V372M200.5 10V372M238.6 10V372M276.7 10V372M314.8 10V372M352.9 10V372M391.0 10V372M429.0 10V372M467.1 10V372M10 372.0H490M10 353.0H490M10 333.9H490M10 314.9H490M10 295.8H490M10 276.8H490M10 257.7H490M10 238.7H490M10 219.6H490M10 200.6H490M10 181.5H490M10 162.5H490M10 143.4H490M10 124.4H490M10 105.3H490M10 86.3H490M10 67.2H490M10 48.2H490M10 29.1H490M10 10.1H490" stroke="#F1E8DA"></path><path d="M10 333.9H490M48.1 10V372" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="86.2" y="348.9" text-anchor="middle">1</text><text x="124.3" y="348.9" text-anchor="middle">2</text><text x="162.4" y="348.9" text-anchor="middle">3</text><text x="200.5" y="348.9" text-anchor="middle">4</text><text x="238.6" y="348.9" text-anchor="middle">5</text><text x="276.7" y="348.9" text-anchor="middle">6</text><text x="314.8" y="348.9" text-anchor="middle">7</text><text x="352.9" y="348.9" text-anchor="middle">8</text><text x="391.0" y="348.9" text-anchor="middle">9</text><text x="429.0" y="348.9" text-anchor="middle">10</text><text x="467.1" y="348.9" text-anchor="middle">11</text><text x="42.1" y="242.7" text-anchor="end">5</text><text x="42.1" y="147.4" text-anchor="end">10</text><text x="42.1" y="52.2" text-anchor="end">15</text></g><text x="406.2" y="369.9" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">people in front of you</text><text x="97.6" y="30.3" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">minutes</text><path d="M48.1 143.4L486.2 143.4" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><text x="101.4" y="135.4" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10-minute limit</text></g><g class="ix-live"><path d="M48.1 318.7L486.2 55.8" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M48.1 318.7L486.2 12.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M314.8 333.9L314.8 132.0" stroke="#B4531C" stroke-width="4" stroke-linecap="round" opacity="0.800"></path><circle cx="314.8" cy="132.0" r="7" fill="#B4531C" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The waiting time for each length of the line. The dashed line is the old model, and the orange line is your 10-minute limit.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Sensitivity analysis</div>
+<div class="block-body">
+<p>A <b>sensitivity analysis</b> finds out how much the result of a model changes when its inputs change. The simplest way is <b>one at a time</b>:</p>
+<ol>
+<li><b>Baseline.</b> Compute the result with your best values for all inputs.</li>
+<li><b>Ranges.</b> For each input, write down a low and a high value that are still possible.</li>
+<li><b>Change one.</b> Put in the low value and then the high value of <b>one</b> input. Keep all others at the baseline.</li>
+<li><b>Compare.</b> The difference between the two results is the <b>swing</b>. Sort the inputs by their swing.</li>
+</ol>
+</div>
+</div>
+
+<h3>A lemonade stand</h3>
+<div class="block example">
+<div class="block-title">Worked example: the baseline</div>
+<div class="block-body">
+<p>Your team sells lemonade at the school fair. You expect to sell <span data-tex="N = 100">N = 100</span> cups at the price <span data-tex="p = 25">p = 25</span> pesos. One cup costs <span data-tex="c = 10">c = 10</span> pesos to make, and the rent for the table is <span data-tex="R = 600">R = 600</span> pesos. The profit is</p>
+<div class="math-display" data-tex-display="P = N(p - c) - R">P = N(p − c) − R</div>
+<p>The baseline is <span data-tex="P = 100 \cdot (25 - 10) - 600 = 900">P = 100 · (25 − 10) − 600 = 900</span> pesos.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: ranges and swings</div>
+<div class="block-body">
+<p>The team talks about each number and agrees on a range.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Input</th><th>Low</th><th>High</th><th>Profit at low</th><th>Profit at high</th><th>Swing</th></tr></thead>
+<tbody>
+<tr><td>Cups <span data-tex="N">N</span></td><td><span data-tex="70">70</span></td><td><span data-tex="130">130</span></td><td><span data-tex="450">450</span></td><td><span data-tex="1350">1350</span></td><td><span data-tex="900">900</span></td></tr>
+<tr><td>Price <span data-tex="p">p</span></td><td><span data-tex="23">23</span></td><td><span data-tex="27">27</span></td><td><span data-tex="700">700</span></td><td><span data-tex="1100">1100</span></td><td><span data-tex="400">400</span></td></tr>
+<tr><td>Cost <span data-tex="c">c</span></td><td><span data-tex="9">9</span></td><td><span data-tex="12">12</span></td><td><span data-tex="1000">1000</span></td><td><span data-tex="700">700</span></td><td><span data-tex="300">300</span></td></tr>
+<tr><td>Rent <span data-tex="R">R</span></td><td><span data-tex="550">550</span></td><td><span data-tex="650">650</span></td><td><span data-tex="950">950</span></td><td><span data-tex="850">850</span></td><td><span data-tex="100">100</span></td></tr>
+</tbody>
+</table></div>
+<p>For example, the first row has <span data-tex="70 \cdot 15 - 600 = 450">70 · 15 − 600 = 450</span> and <span data-tex="130 \cdot 15 - 600 = 1350">130 · 15 − 600 = 1350</span>. The swing is <span data-tex="1350 - 450 = 900">1350 − 450 = 900</span>.</p>
+<p><b>Read the result:</b> the number of cups matters most. The rent hardly matters. So do not spend an hour on a cheaper table. Ask people if they would buy a cup.</p>
+</div>
+</div>
+<p>Draw the swings as horizontal bars, with the longest one at the top. This picture looks like a storm, so it is called a <b>tornado chart</b>.</p>
+<figure class="ix" data-fig="tornado">
+<div class="ix-static"><svg viewBox="0 0 500 264" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A tornado chart with four horizontal bars, one for each input. A vertical line marks the baseline profit of 900 pesos. The longest bar is at the top."><rect x="1" y="1" width="498" height="262" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-tornado"><rect x="2" y="2" width="496" height="260" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-tornado)"><g><path d="M78.0 22.0L78.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="78.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M135.0 22.0L135.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="135.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M192.0 22.0L192.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="192.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">600</text><path d="M249.0 22.0L249.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="249.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">800</text><path d="M306.0 22.0L306.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="306.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1000</text><path d="M363.0 22.0L363.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="363.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1200</text><path d="M420.0 22.0L420.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="420.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1400</text><path d="M477.0 22.0L477.0 212.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="477.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1600</text><text x="278.0" y="255.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">profit in pesos</text></g><g class="ix-live"><rect x="149.3" y="34.0" width="128.3" height="30.0" fill="#F0B086"></rect><rect x="277.5" y="34.0" width="128.3" height="30.0" fill="#7A1F2B"></rect><text x="66.0" y="54.0" text-anchor="end" font-size="14" font-weight="600" fill="#2B2B2B">cups</text><text x="130.3" y="53.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">70</text><text x="424.8" y="53.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">130</text><rect x="220.5" y="78.0" width="57.0" height="30.0" fill="#F0B086"></rect><rect x="277.5" y="78.0" width="57.0" height="30.0" fill="#7A1F2B"></rect><text x="66.0" y="98.0" text-anchor="end" font-size="14" font-weight="600" fill="#2B2B2B">price</text><text x="201.5" y="97.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">23</text><text x="353.5" y="97.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">27</text><rect x="220.5" y="122.0" width="57.0" height="30.0" fill="#F0B086"></rect><rect x="277.5" y="122.0" width="28.5" height="30.0" fill="#7A1F2B"></rect><text x="66.0" y="142.0" text-anchor="end" font-size="14" font-weight="600" fill="#2B2B2B">cost</text><text x="201.5" y="141.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">12</text><text x="325.0" y="141.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">9</text><rect x="263.3" y="166.0" width="14.3" height="30.0" fill="#F0B086"></rect><rect x="277.5" y="166.0" width="14.3" height="30.0" fill="#7A1F2B"></rect><text x="66.0" y="186.0" text-anchor="end" font-size="14" font-weight="600" fill="#2B2B2B">rent</text><text x="244.3" y="185.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">650</text><text x="310.8" y="185.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">550</text><path d="M277.5 20.0L277.5 212.0" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path></g></g></svg></div>
+<figcaption>A tornado chart for the lemonade stand. Each bar goes from the lowest to the highest profit when only one input changes.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">The ranges decide the winner</div>
+<div class="block-body">
+<p>Now change every input by the <b>same</b> 10%, up and down:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Input</th><th>Low</th><th>High</th><th>Swing</th></tr></thead>
+<tbody>
+<tr><td>Price <span data-tex="p">p</span></td><td><span data-tex="22.5">22.5</span></td><td><span data-tex="27.5">27.5</span></td><td><span data-tex="500">500</span></td></tr>
+<tr><td>Cups <span data-tex="N">N</span></td><td><span data-tex="90">90</span></td><td><span data-tex="110">110</span></td><td><span data-tex="300">300</span></td></tr>
+<tr><td>Cost <span data-tex="c">c</span></td><td><span data-tex="9">9</span></td><td><span data-tex="11">11</span></td><td><span data-tex="200">200</span></td></tr>
+<tr><td>Rent <span data-tex="R">R</span></td><td><span data-tex="540">540</span></td><td><span data-tex="660">660</span></td><td><span data-tex="120">120</span></td></tr>
+</tbody>
+</table></div>
+<p>Suddenly the price is at the top! Both tables are right, but they answer different questions.</p>
+<ul>
+<li><b>The same percentage:</b> which input has the strongest effect on the model?</li>
+<li><b>Realistic ranges:</b> which input makes <b>your answer</b> uncertain? You choose the price yourself, so you know it well. But you do not know how many people will come.</li>
+</ul>
+<p>In your report, say which ranges you used and why.</p>
+</div>
+</div>
+
+<h3>Does the decision change?</h3>
+<p>A swing is only a number. The real question is often: would you do something else?</p>
+<div class="block example">
+<div class="block-title">Worked example: the pizza order again</div>
+<div class="block-body">
+<p>In Lesson 16.2, you ordered <span data-tex="\frac{30 \cdot 3}{8} = 11.25"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>30</mn><mo>⋅</mo><mn>3</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>11.25</mn></mrow></semantics></math></span>, so 12 pizzas, for 30 guests who eat 3 slices each. Now change one input at a time.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Change</th><th>Pizzas</th><th>Order</th></tr></thead>
+<tbody>
+<tr><td>28 guests</td><td><span data-tex="10.5">10.5</span></td><td><span data-tex="11">11</span></td></tr>
+<tr><td>33 guests</td><td><span data-tex="12.375">12.375</span></td><td><span data-tex="13">13</span></td></tr>
+<tr><td>2.5 slices each</td><td><span data-tex="9.375">9.375</span></td><td><span data-tex="10">10</span></td></tr>
+<tr><td>3.5 slices each</td><td><span data-tex="13.125">13.125</span></td><td><span data-tex="14">14</span></td></tr>
+</tbody>
+</table></div>
+<p>Three guests more mean one more pizza. But half a slice more per person means two more. So it is more useful to ask “how hungry are you?” than to count the guests again.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The threshold: how wrong may I be?</div>
+<div class="block-body">
+<p>A <b>threshold</b> is the value of an input at which your decision changes. You find it with an equation.</p>
+<p><b>Example:</b> when does the lemonade stand lose money? Set the profit to 0:</p>
+<div class="math-display" data-tex-display="N \cdot 15 - 600 = 0 \qquad N = 40">N · 15 − 600 = 0 N = 40</div>
+<p>You expect 100 cups, and you lose money only below 40. So there is a lot of space, and the decision “yes, we open the stand” is <b>robust</b>.</p>
+<p><b>Example:</b> in the canteen, you are late when <span data-tex="0.8 + 7b &gt; 10">0.8 + 7b &gt; 10</span>, so when <span data-tex="b &gt; \frac{9.2}{7} \approx 1.31"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mfrac><mn>9.2</mn><mn>7</mn></mfrac><mo>≈</mo><mn>1.31</mn></mrow></semantics></math></span> minutes per person. Your measured value is 1.2. That is close, so this decision is <b>sensitive</b>.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">One at a time does not show everything</div>
+<div class="block-body">
+<p>What if two things go wrong together? With only 70 cups <b>and</b> a price of only 23 pesos, you get</p>
+<div class="math-display" data-tex-display="P = 70 \cdot (23 - 10) - 600 = 310">P = 70 · (23 − 10) − 600 = 310</div>
+<p>Alone, the cups cost you 450 pesos and the price costs you 200. Together this would be 650, and you expect <span data-tex="900 - 650 = 250">900 − 650 = 250</span>. But the real result is 310. The inputs work <b>together</b> in a product, and one change at a time cannot see this. In Lesson 17.3, you change all inputs at once.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">What did the model look at?</div>
+<div class="block-body">
+<p>People use the same idea to understand an AI model. They change one input and watch the output.</p>
+<p><b>Example:</b> an app predicts the delivery time of your food. For an order with 4 km, 12 minutes of cooking and no rain, it says 29 minutes. Now change one input at a time:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Change</th><th>Prediction</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>5 km and not 4 km</td><td><span data-tex="32">32</span></td><td><span data-tex="+3">+3</span></td></tr>
+<tr><td>17 minutes of cooking and not 12</td><td><span data-tex="34">34</span></td><td><span data-tex="+5">+5</span></td></tr>
+<tr><td>rain</td><td><span data-tex="35">35</span></td><td><span data-tex="+6">+6</span></td></tr>
+<tr><td>a different customer name</td><td><span data-tex="29">29</span></td><td><span data-tex="0">0</span></td></tr>
+</tbody>
+</table></div>
+<p>The last row is an important test. The name <b>should not</b> change the time. If it did, the model would have learned something wrong from its data, and you would have to go back to the formulation.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Read the box “Sensitivity analysis” and the box about the threshold again."
+         data-explain="The baseline uses the best values, the range gives the possible values of an input, the swing is the difference between two results, and the threshold is the point where the decision changes.">
+      <div class="prompt"><b class="qn">1.</b> Which word fits?</div>
+      <div class="match">
+        <span>the result with your best values</span>
+        <select data-answer="b" aria-label="Match for the result with your best values"><option value="">Choose…</option><option value="b">baseline</option><option value="r">range</option><option value="s">swing</option><option value="t">threshold</option></select>
+        <span>“between 70 and 130 cups”</span>
+        <select data-answer="r" aria-label="Match for “between 70 and 130 cups”"><option value="">Choose…</option><option value="b">baseline</option><option value="r">range</option><option value="s">swing</option><option value="t">threshold</option></select>
+        <span>highest result minus lowest result</span>
+        <select data-answer="s" aria-label="Match for highest result minus lowest result"><option value="">Choose…</option><option value="b">baseline</option><option value="r">range</option><option value="s">swing</option><option value="t">threshold</option></select>
+        <span>the value where your decision changes</span>
+        <select data-answer="t" aria-label="Match for the value where your decision changes"><option value="">Choose…</option><option value="b">baseline</option><option value="r">range</option><option value="s">swing</option><option value="t">threshold</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="45" data-hint="Compute the price for 9 km and for 12 km."
+         data-explain="$220 - 175 = 45$. The 40 pesos at the start cancel, so only the distance matters: $15 \cdot 3 = 45$.">
+      <div class="prompt"><b class="qn">2.</b> A taxi ride costs <span data-tex="40 + 15k">40 + 15k</span> pesos for <span data-tex="k">k</span> kilometers. The distance is between 9 and 12 km. What is the swing of the price?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="400" data-hint="$50 \cdot (22 - 8) - 300$"
+         data-explain="$50 \cdot 14 - 300 = 700 - 300 = 400$.">
+      <div class="prompt"><b class="qn">3.</b> A cookie stand has <span data-tex="P = N(p - c) - R">P = N(p − c) − R</span> with <span data-tex="N = 50">N = 50</span>, <span data-tex="p = 20">p = 20</span>, <span data-tex="c = 8">c = 8</span> and <span data-tex="R = 300">R = 300</span>. The baseline is 300 pesos. What is the profit if only the price changes to 22?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="25" data-hint="Solve $12N - 300 = 0$."
+         data-explain="$N = \frac{300}{12} = 25$. This is the threshold. You expect 50, so the decision is robust.">
+      <div class="prompt"><b class="qn">4.</b> In the same cookie stand (<span data-tex="p = 20">p = 20</span>, <span data-tex="c = 8">c = 8</span>, <span data-tex="R = 300">R = 300</span>), how many cookies must you sell so that the profit is exactly 0?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Which number makes your answer uncertain?"
+         data-explain="The top bar has the largest swing. A better value for this input makes the answer much more certain.">
+      <div class="prompt"><b class="qn">5.</b> Your tornado chart has the walking speed at the top and the length of the bridge at the bottom. You have one free hour. What do you do?</div>
+      <label class="opt"><input type="radio" value="a"> Measure the bridge again.</label>
+      <label class="opt"><input type="radio" value="b"> Measure the walking speed of more people.</label>
+      <label class="opt"><input type="radio" value="c"> Remove the walking speed from the model.</label>
+      <label class="opt"><input type="radio" value="d"> Make both bars equally long.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Compare the two tables for the lemonade stand."
+         data-explain="An input with a weak effect can still have a large swing if you know it very badly.">
+      <div class="prompt"><b class="qn">6.</b> Why can the order of the bars change when you use other ranges?</div>
+      <label class="opt"><input type="radio" value="a"> The model changes.</label>
+      <label class="opt"><input type="radio" value="b"> The swing depends on the effect of an input and also on how far you move it.</label>
+      <label class="opt"><input type="radio" value="c"> Tornado charts are random.</label>
+      <label class="opt"><input type="radio" value="d"> It cannot change.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Think of 70 cups at 23 pesos."
+         data-explain="All other inputs stay at the baseline, so you never see two changes at the same time.">
+      <div class="prompt"><b class="qn">7.</b> What can a one-at-a-time analysis <b>not</b> show?</div>
+      <label class="opt"><input type="radio" value="a"> which input has the largest swing</label>
+      <label class="opt"><input type="radio" value="b"> what happens when two inputs change together</label>
+      <label class="opt"><input type="radio" value="c"> the effect of the rent</label>
+      <label class="opt"><input type="radio" value="d"> the baseline</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Write the model as a function with a name for each input. Then a loop can change one input after the other.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The baseline and two questions</h4>
+    <div class="py-cell"><textarea>def wait(n, fixed=0.8, each=1.2):
+    return fixed + each * n
+
+print("baseline:           ", round(wait(7), 1), "minutes")
+print("own order takes 1.0:", round(wait(7, fixed=1.0), 1))
+print("each person takes 1.4:", round(wait(7, each=1.4), 1))
+
+# threshold: how slow may the cashier be?
+print("late above", round((10 - 0.8) / 7, 2), "minutes per person")</textarea></div>
+    <p>The values after <code>=</code> in the first line are the baseline. If you do not say anything else, Python uses them.</p>
+    <h4>2. A table of swings</h4>
+    <div class="py-cell"><textarea>def profit(cups=100, price=25, cost=10, rent=600):
+    return cups * (price - cost) - rent
+
+ranges = {"cups": (70, 130), "price": (23, 27),
+          "cost": (9, 12), "rent": (550, 650)}
+
+print("baseline:", profit())
+swing = {}
+for name, (low, high) in ranges.items():
+    a, b = profit(**{name: low}), profit(**{name: high})
+    swing[name] = abs(b - a)
+    print(f"{name:6s} {a:6.0f} {b:6.0f}   swing {swing[name]:5.0f}")
+
+print("largest swing:", max(swing, key=swing.get))</textarea></div>
+    <p><code>profit(**{name: low})</code> means: call the function and change only the input with this name. You can use the same loop for the model of your team.</p>
+    <h4>3. Draw the tornado</h4>
+    <div class="py-cell"><textarea>import matplotlib.pyplot as plt
+
+def profit(cups=100, price=25, cost=10, rent=600):
+    return cups * (price - cost) - rent
+
+ranges = {"cups": (70, 130), "price": (23, 27),
+          "cost": (9, 12), "rent": (550, 650)}
+
+bars = []
+for name, (low, high) in ranges.items():
+    a, b = sorted([profit(**{name: low}), profit(**{name: high})])
+    bars.append((b - a, a, name))
+bars.sort()                               # the longest bar comes last = on top
+
+for width, left, name in bars:
+    plt.barh(name, width, left=left, color="#B4531C")
+plt.axvline(profit(), color="#7A1F2B", linewidth=2)
+plt.xlabel("profit in pesos")
+plt.title("Lemonade stand: change one input")
+plt.show()</textarea></div>
+    <p>The vertical line is the baseline. Notice that the bar of the cost is not in balance: the cost can rise by 2 pesos, but it can fall by only 1.</p>
+    <h4>4. The same percentage for all</h4>
+    <div class="py-cell"><textarea>def profit(cups=100, price=25, cost=10, rent=600):
+    return cups * (price - cost) - rent
+
+base = {"cups": 100, "price": 25, "cost": 10, "rent": 600}
+for name, value in base.items():
+    a = profit(**{name: 0.9 * value})
+    b = profit(**{name: 1.1 * value})
+    print(f"{name:6s} swing {abs(b - a):5.0f}")</textarea></div>
+    <p>Now the price wins. Always say if you use realistic ranges or the same percentage for all inputs.</p>
+    <h4>5. When does the order change?</h4>
+    <div class="py-cell"><textarea>from math import ceil
+
+def pizzas(guests=30, slices=3, per_pizza=8):
+    return ceil(guests * slices / per_pizza)
+
+print("baseline:", pizzas())
+for g in range(26, 35):
+    print("guests", g, "-&gt; order", pizzas(guests=g))
+for s in [2, 2.5, 3, 3.5, 4]:
+    print("slices", s, "-&gt; order", pizzas(slices=s))</textarea></div>
+    <p>From 30 to 32 guests, the order stays at 12. Here a small mistake has no effect at all.</p>
+    <h4>Your turn</h4>
+    <p>Your class sells T-shirts: <code>profit = n * (price - cost) - setup</code>. The baseline is 40 shirts, a price of 250 pesos, a cost of 150 pesos and 1000 pesos for the setup. Replace each <code>None</code>: the baseline profit <code>base</code>, the swing <code>swing_n</code> when <code>n</code> goes from 30 to 50, and the swing <code>swing_cost</code> when the cost goes from 140 to 170. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>def profit(n=40, price=250, cost=150, setup=1000):
+    return n * (price - cost) - setup
+
+base = None          # profit with the best values
+swing_n = None       # n from 30 to 50
+swing_cost = None    # cost from 140 to 170 (swings are positive)
+
+print("baseline:  ", base)
+print("swing n:   ", swing_n)
+print("swing cost:", swing_cost)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(base, 3000):
+        print("Hint: the baseline is profit() without any change")
+        return
+    if not near(swing_n, 2000):
+        print("Hint: use profit(n=50) - profit(n=30)")
+        return
+    if near(swing_cost, -1200):
+        print("Hint: a higher cost gives a smaller profit. The swing is the size of the difference, so use abs(...)")
+        return
+    if not near(swing_cost, 1200):
+        print("Hint: use abs(profit(cost=170) - profit(cost=140))")
+        return
+    print("\u2713 Correct. The number of shirts matters more than the cost. So ask your class who really wants one.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 17 overview</a><a class="btn" href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

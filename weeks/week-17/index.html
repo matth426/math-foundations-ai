@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 17: Testing and Presenting Your Model · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 17: Testing and Presenting Your Model. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Topic 8, part 2 of 2</span>
+    <h1>Mathematical Modeling: Test It and Present It</h1>
+    <p class="lead">What if one of your numbers is wrong? This week you find out which numbers matter most, and you get your team project ready to present.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-17.svg"><img class="art" src="../../assets/img/week-17.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Test a model with sensitivity analysis. <em>(Lessons 17.1 to 17.3)</em></li>
+    <li>Present a team modeling project that communicates assumptions, results and limitations. <em>(Lesson 17.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO4</b>: formulating a simple real-world problem as a mathematical model, as part of a team, and evaluating its solution. It completes Topic 8. You will need the modeling cycle from <a href="../week-16/lesson-16-1.html">Lesson 16.1</a>, partial derivatives from <a href="../week-07/lesson-7-1.html">Lesson 7.1</a>, fixed points from <a href="../week-16/lesson-16-3.html">Lesson 16.3</a>, and Monte Carlo simulation from <a href="../week-15/lesson-15-4.html">Lesson 15.4</a>.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-17-1.html"><span class="dot"><img src="../../assets/img/icons/tornado.svg" alt=""></span><span class="k">Lesson 17.1</span><h3>What if? One change at a time</h3><p>Baseline, ranges and swings. See which number matters most.</p></a>
+    <a class="card" href="lesson-17-2.html"><span class="dot"><img src="../../assets/img/icons/tangent.svg" alt=""></span><span class="k">Lesson 17.2</span><h3>Derivatives measure sensitivity</h3><p>What does an error of 1% in an input do to your answer?</p></a>
+    <a class="card" href="lesson-17-3.html"><span class="dot"><img src="../../assets/img/icons/dice.svg" alt=""></span><span class="k">Lesson 17.3</span><h3>Many uncertain inputs</h3><p>Change everything at once with random numbers.</p></a>
+    <a class="card" href="lesson-17-4.html"><span class="dot"><img src="../../assets/img/icons/slides.svg" alt=""></span><span class="k">Lesson 17.4</span><h3>Report and present your model</h3><p>Assumptions, results and limits that other people can trust.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 17 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 17.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 17.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 17.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 17.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 17.1 to 17.4, with each “Your turn” exercise</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Team work: a tornado chart for your own model</td><td>20 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 17 practice quiz</td><td>10 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Finish your team project</h2>
+  <p>Last week, your team made a first simple model. This week, you test it, make it better and write it down. You present it in Week 18.</p>
+  <ol>
+    <li><b>Validate.</b> Compare the model with data that you did not use for the fit, and compute the mean absolute error (<a href="../week-16/lesson-16-1.html">Lesson 16.1</a>).</li>
+    <li><b>Improve.</b> Do the errors show a pattern? Then go around the modeling cycle once more.</li>
+    <li><b>Analyze.</b> Choose a realistic range for each input, make a tornado chart and find the threshold where your decision changes (<a href="lesson-17-1.html">Lesson 17.1</a>).</li>
+    <li><b>Write the report.</b> Use the seven parts from <a href="lesson-17-4.html">Lesson 17.4</a>. Three to five pages are enough.</li>
+    <li><b>Prepare the presentation.</b> Six slides, ten minutes, and everybody speaks. The suggested rubric is in <a href="lesson-17-4.html">Lesson 17.4</a>, too.</li>
+  </ol>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week17-lesson17-1-one-change-at-a-time.pptx">Lesson 17.1</a> ·
+      <a href="slides/week17-lesson17-2-derivatives-measure-sensitivity.pptx">Lesson 17.2</a> ·
+      <a href="slides/week17-lesson17-3-many-uncertain-inputs.pptx">Lesson 17.3</a> ·
+      <a href="slides/week17-lesson17-4-report-and-presentation.pptx">Lesson 17.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week17-sensitivity-and-project.ipynb" download>week17-sensitivity-and-project.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="\Delta x \quad \Delta f \quad \frac{\partial f}{\partial x} \quad E \quad x^{\ast} \quad \pm"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mspace width="1.0em"></mspace><mi>Δ</mi><mi>f</mi><mspace width="1.0em"></mspace><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mspace width="1.0em"></mspace><mi>E</mi><mspace width="1.0em"></mspace><msup><mi>x</mi><mo>∗</mo></msup><mspace width="1.0em"></mspace><mo>±</mo></mrow></semantics></math></span></p>
+      <p>Each one is explained in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-16/quiz.html">Week 16 practice quiz</a><a class="btn" href="lesson-17-1.html">17.1 One change at a time</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

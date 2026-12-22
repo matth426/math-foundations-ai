@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 17.4: Report and present your model · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 17.4: Report and present your model. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-17.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 17 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 17 pages">
+  <ol>
+    <li><a href="index.html">Week 17 overview</a></li>
+    <li><a href="lesson-17-1.html">17.1 One change at a time</a></li>
+    <li><a href="lesson-17-2.html">17.2 Sensitivity and derivatives</a></li>
+    <li><a href="lesson-17-3.html">17.3 Many uncertain inputs</a></li>
+    <li><a href="lesson-17-4.html" aria-current="page">17.4 Report and presentation</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 17 · Lesson 17.4</span>
+    <h1>Report and present your model</h1>
+    <p class="lead">A model helps only if other people understand it and can trust it. Show your assumptions, your results and your limits.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-17-4.svg"><img class="art" src="../../assets/img/lesson-17-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Write a short project report and give a team presentation that communicate the assumptions, the results and the limitations of a model.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week17-lesson17-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 17.4 video: Report and present your model">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Your reader has one question</h3>
+<p>Your team has worked for two weeks. You know every detail. But your reader does not want to know what you did on Tuesday. Your reader wants to know: <b>what is the answer, and can I trust it?</b></p>
+<p>So start with the answer. Then explain how you got it, and be open about what could be wrong.</p>
+<div class="block">
+<div class="block-title">The seven parts of the report</div>
+<div class="block-body">
+<p>Three to five pages are enough.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>It answers</th></tr></thead>
+<tbody>
+<tr><td>1. Question and answer</td><td>What did you want to know, and what did you find?</td></tr>
+<tr><td>2. Formulation</td><td>Which variables, parameters and assumptions do you use?</td></tr>
+<tr><td>3. Solution</td><td>How did you compute the result?</td></tr>
+<tr><td>4. Validation</td><td>How well does the model fit real data?</td></tr>
+<tr><td>5. Sensitivity</td><td>Which inputs matter, and how sure is the answer?</td></tr>
+<tr><td>6. Limitations</td><td>When should nobody use this model?</td></tr>
+<tr><td>7. Sources and team</td><td>Where do the data come from, and who did what?</td></tr>
+</tbody>
+</table></div>
+<p>The first six parts follow the modeling cycle. If you did the work of Weeks 16 and 17, then you already have all the pieces.</p>
+</div>
+</div>
+<figure class="ix" data-fig="report">
+<div class="ix-static"><svg viewBox="0 0 560 262" style="display:block;margin:auto;max-width:680px" role="img" aria-label="A page with seven headings of a report on the left. The present part is marked, and a small picture on the right shows its content."><rect x="1" y="1" width="558" height="260" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-report"><rect x="2" y="2" width="556" height="258" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-report)"><g><rect x="22.0" y="16.0" width="276.0" height="230.0" fill="#FBF6EC" rx="12" stroke="#E7DED0" stroke-width="1.6"></rect><rect x="316.0" y="50.0" width="212.0" height="162.0" fill="#fff" rx="12" stroke="#E7DED0" stroke-width="1.6"></rect></g><g class="ix-live"><text x="44.0" y="43.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">1. Question and answer</text><text x="44.0" y="74.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">2. Formulation</text><text x="44.0" y="105.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">3. Solution</text><text x="44.0" y="136.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">4. Validation</text><text x="44.0" y="167.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">5. Sensitivity</text><text x="44.0" y="198.0" text-anchor="start" font-size="15" font-weight="600" fill="#2B2B2B">6. Limitations</text><rect x="30.0" y="209.0" width="260.0" height="29.0" fill="#7A1F2B" rx="8"></rect><text x="44.0" y="229.0" text-anchor="start" font-size="15" font-weight="600" fill="#fff">7. Sources and team</text><circle cx="352" cy="112" r="13" fill="#7A1F2B"></circle><path d="M332 162q0 -30 20 -30t20 30z" fill="#7A1F2B"></path><circle cx="397" cy="112" r="13" fill="#C9A227"></circle><path d="M377 162q0 -30 20 -30t20 30z" fill="#C9A227"></path><circle cx="442" cy="112" r="13" fill="#B4531C"></circle><path d="M422 162q0 -30 20 -30t20 30z" fill="#B4531C"></path><circle cx="487" cy="112" r="13" fill="#F0B086"></circle><path d="M467 162q0 -30 20 -30t20 30z" fill="#F0B086"></path></g></g></svg></div>
+<figcaption>A complete mini-report about the canteen line, part by part. Move the slider.</figcaption>
+</figure>
+
+<h3>Part 1: the answer comes first</h3>
+<div class="block example">
+<div class="block-title">Worked example: two first sentences</div>
+<div class="block-body">
+<p><b>Weak:</b> “In this project, we looked at the canteen and made a model with Python, and we learned a lot.”</p>
+<p><b>Strong:</b> “With 10 minutes until the next class, you can join the canteen line if at most 7 people are in front of you. In about one of eight cases, you will still be late.”</p>
+<p>The strong version has the answer, a number and the uncertainty. A reader who stops here still knows the most important thing.</p>
+</div>
+</div>
+
+<h3>Part 2: assumptions with consequences</h3>
+<p>A list of assumptions is good. A list that also says <b>what happens if one is wrong</b> is much better, and you know this from your sensitivity analysis.</p>
+<div class="block example">
+<div class="block-title">Worked example: the assumption table</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Assumption</th><th>Why is it reasonable?</th><th>What if it is wrong?</th></tr></thead>
+<tbody>
+<tr><td>One person takes 1.2 minutes.</td><td>mean of our measurements</td><td>with 1.4 minutes, you are late with 7 people</td></tr>
+<tr><td>Your own order takes 0.8 minutes.</td><td>mean of the errors in round 1</td><td>almost no effect</td></tr>
+<tr><td>There is one cashier.</td><td>true on all six days</td><td>with two cashiers, the model is useless</td></tr>
+</tbody>
+</table></div>
+<p>The last column shows the reader where to be careful.</p>
+</div>
+</div>
+
+<h3>Parts 3 to 5: results that people can read</h3>
+<div class="block">
+<div class="block-title">Show only the digits that you know</div>
+<div class="block-body">
+<p>Python prints <code>9.193669032568309</code>. Do not copy this into the report! You measured the time with a stopwatch, and the answer is uncertain by more than a minute. So write <b>“about 9 minutes, and between 8 and 10.4 minutes in 90% of the cases”</b>.</p>
+<p>A simple rule: round the result so that only its <b>last digit</b> is uncertain. And always write the unit.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">A graph can lie</div>
+<div class="block-body">
+<p>In the movie ticket problem, the income is 8450 pesos without the limit of 60 seats, and 8400 pesos with it. The difference is less than 1%.</p>
+<p>Now draw two bars, but let the axis start at 8390 and not at 0. The bars have the lengths 60 and 10. So one bar looks <b>six times</b> as long as the other! Nobody wrote a wrong number, but every reader gets a wrong idea.</p>
+<p><b>For bars, start the axis at 0.</b> For points and lines, another start is fine, but show the numbers on the axis clearly.</p>
+</div>
+</div>
+<figure class="ix" data-fig="axis">
+<div class="ix-static"><svg viewBox="0 0 500 270" style="display:block;margin:auto;max-width:600px" role="img" aria-label="Two bars for the incomes 8450 and 8400 pesos. When the vertical axis starts at 0, they look almost the same. When it starts close to 8400, one bar looks many times as long as the other."><rect x="1" y="1" width="498" height="268" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-axis"><rect x="2" y="2" width="496" height="266" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-axis)"><g><text x="190.0" y="261.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">no limit</text><text x="350.0" y="261.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">60 seats</text></g><g class="ix-live"><path d="M84.0 236.0L480.0 236.0" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round"></path><text x="76.0" y="240.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">8390</text><path d="M84.0 188.5L480.0 188.5" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="76.0" y="192.5" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">8408</text><path d="M84.0 141.0L480.0 141.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="76.0" y="145.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">8425</text><path d="M84.0 93.5L480.0 93.5" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="76.0" y="97.5" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">8443</text><path d="M84.0 46.0L480.0 46.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="76.0" y="50.0" text-anchor="end" font-size="12" font-weight="600" fill="#6E675F">8460</text><rect x="140.0" y="73.1" width="100.0" height="162.9" fill="#C9A227"></rect><rect x="300.0" y="208.9" width="100.0" height="27.1" fill="#7A1F2B"></rect><text x="190.0" y="64.1" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8450</text><text x="350.0" y="199.9" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">8400</text></g></g></svg></div>
+<figcaption>The same two incomes, with a different start of the axis. Move the slider and watch what your eyes tell you.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Checklist for each graph</div>
+<div class="block-body">
+<ul>
+<li>Both axes have a name and a <b>unit</b>.</li>
+<li>The title or the caption says what the reader should see.</li>
+<li>Measured values are points, and the model is a line.</li>
+<li>Bars start at 0.</li>
+<li>You can read it from the last row of the room.</li>
+</ul>
+</div>
+</div>
+
+<h3>Part 6: honest limitations</h3>
+<p>Every model has limits. If you name them, your report becomes stronger and not weaker, because the reader sees that you understand your own work.</p>
+<div class="block example">
+<div class="block-title">Worked example: weak and strong limitations</div>
+<div class="block-body">
+<p><b>Weak:</b> “Our model may contain errors.” This is true for every model, so it says nothing.</p>
+<p><b>Strong:</b></p>
+<ul>
+<li>“We measured only on weekdays between 12 and 1 o'clock.”</li>
+<li>“Our longest line had 12 people. We do not know if the model works for 30.”</li>
+<li>“We assume one cashier. When a second one opens, the model gives times that are too long.”</li>
+</ul>
+<p>A good limitation says <b>where</b> the model stops working and <b>why</b>.</p>
+</div>
+</div>
+
+<h3>The presentation</h3>
+<p>You have about 10 minutes, and then 5 minutes for questions. Do not read your report aloud. Tell a story that follows the modeling cycle.</p>
+<div class="block">
+<div class="block-title">Six slides for ten minutes</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Slide</th><th>Content</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>the question, and why it is interesting</td><td>1 min</td></tr>
+<tr><td>2</td><td>the answer in one sentence</td><td>1 min</td></tr>
+<tr><td>3</td><td>variables and the most important assumptions</td><td>2 min</td></tr>
+<tr><td>4</td><td>the model, and one graph with the real data</td><td>3 min</td></tr>
+<tr><td>5</td><td>the tornado chart: what matters most?</td><td>2 min</td></tr>
+<tr><td>6</td><td>limitations and the next step</td><td>1 min</td></tr>
+</tbody>
+</table></div>
+<p>Everybody in the team speaks. Practice once with a clock. And prepare for the question that always comes: <b>“What happens if this assumption is wrong?”</b> You have already computed the answer.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">How the project is scored (suggested)</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Criterion</th><th>A strong project</th><th>Points</th></tr></thead>
+<tbody>
+<tr><td>Formulation</td><td>clear question, units, all assumptions with a reason</td><td><span data-tex="20">20</span></td></tr>
+<tr><td>Solution</td><td>the mathematics and the code are right and easy to follow</td><td><span data-tex="15">15</span></td></tr>
+<tr><td>Validation</td><td>tested with real data that were not used for the fit</td><td><span data-tex="15">15</span></td></tr>
+<tr><td>Sensitivity analysis</td><td>realistic ranges, a graph, and a clear conclusion</td><td><span data-tex="20">20</span></td></tr>
+<tr><td>Interpretation and limitations</td><td>an answer in ordinary words, with honest limits</td><td><span data-tex="15">15</span></td></tr>
+<tr><td>Report and presentation</td><td>clear, well organized, on time, everybody takes part</td><td><span data-tex="15">15</span></td></tr>
+<tr><td><b>Total</b></td><td></td><td><span data-tex="100">100</span></td></tr>
+</tbody>
+</table></div>
+<p>Look at the points. A simple model with a good test is worth more than a complicated model that nobody has checked.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">A report card for an AI model</div>
+<div class="block-body">
+<p>Good AI models come with the same kind of report. It is often called a <b>model card</b>. It says what the model is for, which data it learned from, how well it works, and where nobody should use it.</p>
+<p><b>Example:</b> a small app tells you the name of a plant from a photo.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>In the model card</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>names of 50 garden plants, for hobby gardeners</td></tr>
+<tr><td>Data</td><td>20,000 photos, all taken in summer</td></tr>
+<tr><td>Result</td><td>92% right on new summer photos, but only 61% on winter photos</td></tr>
+<tr><td>Limitation</td><td>do not use it to decide if a plant is safe to eat</td></tr>
+</tbody>
+</table></div>
+<p>With only the first number, 92%, you would trust the app in January. The card tells you not to. So when you use an AI model, look for its card. And when you build one, write it.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Think of the question that each part answers."
+         data-explain="An assumption belongs to the formulation. Comparing with measured data is validation. The largest swing is a result of the sensitivity analysis, and “do not use it for” is a limitation.">
+      <div class="prompt"><b class="qn">1.</b> In which part of the report does the sentence belong?</div>
+      <div class="match">
+        <span>“We assume that all buses have 50 seats.”</span>
+        <select data-answer="f" aria-label="Match for “We assume that all buses have 50 seats.”"><option value="">Choose…</option><option value="f">formulation</option><option value="v">validation</option><option value="s">sensitivity</option><option value="l">limitations</option></select>
+        <span>“On three new days, the mean absolute error was 0.2 minutes.”</span>
+        <select data-answer="v" aria-label="Match for “On three new days, the mean absolute error was 0.2 minutes.”"><option value="">Choose…</option><option value="f">formulation</option><option value="v">validation</option><option value="s">sensitivity</option><option value="l">limitations</option></select>
+        <span>“The number of guests has the largest swing.”</span>
+        <select data-answer="s" aria-label="Match for “The number of guests has the largest swing.”"><option value="">Choose…</option><option value="f">formulation</option><option value="v">validation</option><option value="s">sensitivity</option><option value="l">limitations</option></select>
+        <span>“We have no data for rainy days.”</span>
+        <select data-answer="l" aria-label="Match for “We have no data for rainy days.”"><option value="">Choose…</option><option value="f">formulation</option><option value="v">validation</option><option value="s">sensitivity</option><option value="l">limitations</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What does the reader want to know?"
+         data-explain="It gives the answer, a number and the reason in one sentence.">
+      <div class="prompt"><b class="qn">2.</b> Which sentence is the best start for a report?</div>
+      <label class="opt"><input type="radio" value="a"> “This report has seven parts.”</label>
+      <label class="opt"><input type="radio" value="b"> “We used Python and NumPy for our project.”</label>
+      <label class="opt"><input type="radio" value="c"> “A price of 140 pesos brings the most money, about 8400 pesos, because the room has only 60 seats.”</label>
+      <label class="opt"><input type="radio" value="d"> “Mathematics is everywhere in our life.”</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="How many digits do you really know?"
+         data-explain="The rounded numbers show how exact the answer is. More digits only look exact.">
+      <div class="prompt"><b class="qn">3.</b> Your simulation gives a mean of 847.3218 pesos, and 90% of the results lie between 404 and 1340. What do you write?</div>
+      <label class="opt"><input type="radio" value="a"> “The profit is 847.3218 pesos.”</label>
+      <label class="opt"><input type="radio" value="b"> “The profit is about 850 pesos, and probably between 400 and 1350 pesos.”</label>
+      <label class="opt"><input type="radio" value="c"> “The profit is somewhere between 0 and 10,000 pesos.”</label>
+      <label class="opt"><input type="radio" value="d"> “The profit cannot be computed.”</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="The bars have the lengths $105 - 100$ and $120 - 100$."
+         data-explain="$\frac{20}{5} = 4$. In reality, 120 is only about 14% more than 105.">
+      <div class="prompt"><b class="qn">4.</b> Two bars show the values 105 and 120. The axis starts at 100. How many times as long does the larger bar <b>look</b>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="It says where the model stops working, and why."
+         data-explain="It names a concrete gap in the data. The reader knows when to be careful.">
+      <div class="prompt"><b class="qn">5.</b> Which one is a strong limitation?</div>
+      <label class="opt"><input type="radio" value="a"> “There could be mistakes.”</label>
+      <label class="opt"><input type="radio" value="b"> “Models are never perfect.”</label>
+      <label class="opt"><input type="radio" value="c"> “We counted people only on Mondays, so we do not know if the model works on Fridays.”</label>
+      <label class="opt"><input type="radio" value="d"> “We had not enough time.”</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-tol="0.005" data-hint="The sizes of the errors are 0.5, 0.2 and 0.8."
+         data-explain="$\frac{0.5 + 0.2 + 0.8}{3} = \frac{1.5}{3} = 0.5$ minutes.">
+      <div class="prompt"><b class="qn">6.</b> Your team measures 5, 9 and 14 minutes on three new days. The model predicts 5.5, 8.8 and 14.8. Which mean absolute error do you write in the validation part?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Use your sensitivity analysis."
+         data-explain="It gives a number, and it says if the decision changes. This is exactly why you did the analysis.">
+      <div class="prompt"><b class="qn">7.</b> After your talk, someone asks: “What if your assumption about the price is wrong?” What is the best answer?</div>
+      <label class="opt"><input type="radio" value="a"> “It is not wrong.”</label>
+      <label class="opt"><input type="radio" value="b"> “With 10% more or less, the profit changes by 250 pesos, but we would still open the stand.”</label>
+      <label class="opt"><input type="radio" value="c"> “Good question. We do not know.”</label>
+      <label class="opt"><input type="radio" value="d"> “The computer said so.”</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>These cells make the numbers and the graphs for a report. The last one is a complete small project that you can change for your own team.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Numbers for people</h4>
+    <div class="py-cell"><textarea>mean, low, high = 9.193669032568309, 8.011309440, 10.387627930
+
+print("for the computer:", mean)
+print(f"for the report: about {mean:.0f} minutes, "
+      f"between {low:.0f} and {high:.1f} minutes in 90 % of the cases")</textarea></div>
+    <p>In an f-string, <code>:.0f</code> means no decimals and <code>:.1f</code> means one decimal.</p>
+    <h4>2. A graph that is ready for the report</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+people   = np.array([2, 5, 8, 10])
+measured = np.array([3.3, 6.7, 10.5, 12.7])
+new_people, new_measured = [4, 12], [5.7, 15.1]
+n = np.linspace(0, 13, 50)
+
+plt.fill_between(n, 0.6 + 1.1 * n, 1.0 + 1.3 * n,
+                 color="#F0B086", alpha=0.5, label="uncertain inputs")
+plt.plot(n, 0.8 + 1.2 * n, color="#7A1F2B", label="model")
+plt.plot(people, measured, "o", color="#2B2B2B", label="old days")
+plt.plot(new_people, new_measured, "s", color="#B4531C",
+         label="new days")
+plt.xlabel("people in front of you")
+plt.ylabel("waiting time (minutes)")
+plt.title("The model fits all six days")
+plt.legend()
+plt.show()</textarea></div>
+    <p>Go through the checklist: names, units, a title with a message, points for data and a line for the model.</p>
+    <h4>3. How to lie with an axis</h4>
+    <div class="py-cell"><textarea>import matplotlib.pyplot as plt
+
+names, income = ["no limit", "60 seats"], [8450, 8400]
+fig, (left, right) = plt.subplots(1, 2, figsize=(8, 3.5))
+for ax, start in [(left, 8390), (right, 0)]:
+    ax.bar(names, income, color=["#C9A227", "#7A1F2B"])
+    ax.set_ylim(start, 8500)
+    ax.set_title(f"axis starts at {start}")
+    ax.set_ylabel("income (pesos)")
+plt.tight_layout()
+plt.show()</textarea></div>
+    <p>Both pictures show the same numbers. Only the right one is fair.</p>
+    <h4>4. A complete small project</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+# 1. formulation: the model and its inputs
+def model(n=7, fixed=0.8, each=1.2):
+    return fixed + each * n
+base   = {"n": 7, "fixed": 0.8, "each": 1.2}
+ranges = {"n": (6, 8), "fixed": (0.6, 1.0), "each": (1.1, 1.4)}
+
+# 2. solution
+print("answer:", round(model(**base), 1), "minutes")
+
+# 3. validation with new data
+x_new, y_new = np.array([4, 12]), np.array([5.7, 15.1])
+mae = np.abs(y_new - model(n=x_new)).mean()
+print("mean absolute error on new data:", round(mae, 2))
+
+# 4. sensitivity: the largest swing first
+swings = [(abs(model(**{**base, k: hi}) - model(**{**base, k: lo})), k)
+          for k, (lo, hi) in ranges.items()]
+for swing, name in sorted(swings, reverse=True):
+    print(f"swing of {name:5s}: {swing:.1f}")</textarea></div>
+    <p>Copy this cell for your project. Change the function, the baseline, the ranges and the data. The rest stays the same.</p>
+    <h4>Your turn</h4>
+    <p>Write the result of the printer model <span data-tex="T = \text{start} + \text{per page} \cdot \text{pages}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mtext mathvariant="normal">start</mtext><mo>+</mo><mtext mathvariant="normal">per page</mtext><mo>⋅</mo><mtext mathvariant="normal">pages</mtext></mrow></semantics></math></span> for 100 pages. The best values are 10 seconds for the start and 1.5 seconds per page. The time per page is uncertain: between 1.4 and 1.6 seconds. Replace each <code>None</code>: the best answer <code>best</code>, the values <code>low</code> and <code>high</code>, and a <code>sentence</code> that contains all three numbers and the unit “seconds”. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>def seconds(pages, start=10, per_page=1.5):
+    return start + per_page * pages
+
+best = None
+low = None
+high = None
+
+sentence = None      # for example f"100 pages take about {best:.0f} ..."
+print(sentence)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(best, 160):
+        print("Hint: use seconds(100)")
+        return
+    if near(low, 170) and near(high, 150):
+        print("Hint: low and high are the wrong way round.")
+        return
+    if not (near(low, 150) and near(high, 170)):
+        print("Hint: use seconds(100, per_page=1.4) and seconds(100, per_page=1.6)")
+        return
+    if not isinstance(sentence, str) or not all(w in sentence for w in ("160", "150", "170")):
+        print("Hint: the sentence needs all three numbers. Write f\"... {best:.0f} ... {low:.0f} ... {high:.0f} ...\"")
+        return
+    if "second" not in sentence:
+        print("Hint: a number without a unit has no meaning. Add the word seconds.")
+        return
+    print("\u2713 Correct. This sentence can go directly into a report: an answer, a range and a unit.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-17-3.html">17.3 Many uncertain inputs</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
