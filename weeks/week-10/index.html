@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10: Counting and Probability · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 10: Counting and Probability. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 10 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 10 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 10 overview</a></li>
+    <li><a href="lesson-10-1.html">10.1 Counting</a></li>
+    <li><a href="lesson-10-2.html">10.2 Probability rules</a></li>
+    <li><a href="lesson-10-3.html">10.3 Conditional probability</a></li>
+    <li><a href="lesson-10-4.html">10.4 Bayes' theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 10 · Topic 5, part 1 of 2</span>
+    <h1>Probability: Counting, Rules and Bayes</h1>
+    <p class="lead">Nothing is certain, but you can still calculate. This week you count what can happen, give chance a number, and learn how a good guess changes when new evidence arrives.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-10.svg"><img class="art" src="../../assets/img/week-10.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Apply counting principles and the probability rules to compute probabilities of events. <em>(Lessons 10.1 and 10.2)</em></li>
+    <li>Use conditional probability, independence and Bayes' theorem to update beliefs. <em>(Lessons 10.3 and 10.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO3</b>: using probability and statistical inference to reason about uncertainty. It is the first of two weeks on Topic 5. You will need sets and Venn diagrams from <a href="../week-02/lesson-2-1.html">Lessons 2.1</a> and <a href="../week-02/lesson-2-2.html">2.2</a>, and summation from <a href="../week-03/lesson-3-2.html">Lesson 3.2</a>. Week 11 continues with random variables, expected value and the well-known distributions.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-10-1.html"><span class="dot"><img src="../../assets/img/icons/tree.svg" alt=""></span><span class="k">Lesson 10.1</span><h3>Counting without listing</h3><p>Find the number of codes, orders and teams with a multiplication instead of a list.</p></a>
+    <a class="card" href="lesson-10-2.html"><span class="dot"><img src="../../assets/img/icons/dice.svg" alt=""></span><span class="k">Lesson 10.2</span><h3>The rules of probability</h3><p>Give chance a number, and learn the rules for “not”, “or” and “at least one”.</p></a>
+    <a class="card" href="lesson-10-3.html"><span class="dot"><img src="../../assets/img/icons/given.svg" alt=""></span><span class="k">Lesson 10.3</span><h3>Conditional probability and independence</h3><p>What changes when you learn something new, and what does not.</p></a>
+    <a class="card" href="lesson-10-4.html"><span class="dot"><img src="../../assets/img/icons/bayes.svg" alt=""></span><span class="k">Lesson 10.4</span><h3>Bayes' theorem</h3><p>See the evidence and work back to the cause. Update a belief step by step.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 10 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 10.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 10.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 10.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 10.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 10.1 to 10.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 10 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week10-lesson10-1-counting.pptx">Lesson 10.1</a> ·
+      <a href="slides/week10-lesson10-2-probability-rules.pptx">Lesson 10.2</a> ·
+      <a href="slides/week10-lesson10-3-conditional-probability.pptx">Lesson 10.3</a> ·
+      <a href="slides/week10-lesson10-4-bayes-theorem.pptx">Lesson 10.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week10-probability.ipynb" download>week10-probability.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="n! \quad P(n, r) \quad \binom{n}{r} \quad S \quad P(A) \quad A&#x27; \quad A \cup B \quad A \cap B \quad P(A \mid B)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>S</mi><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>A</mi><mi>′</mi><mspace width="1.0em"></mspace><mi>A</mi><mo>∪</mo><mi>B</mi><mspace width="1.0em"></mspace><mi>A</mi><mo>∩</mo><mi>B</mi><mspace width="1.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span></p>
+      <p>Each one is introduced in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-08/quiz.html">Week 8 practice quiz</a><a class="btn" href="lesson-10-1.html">10.1 Counting</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -429,7 +429,7 @@ class Deck:
             size = it[3] if len(it) > 3 else 28
             grid = "matrix" in it[1] or "aligned" in it[1]
             tall = 1.3 * (it[1].count(r"\\") // max(1, it[1].count(r"\begin")) - 1) if grid else 0  # rows after 2
-            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or grid or "sum" in it[1] or "\\int" in it[1] else 1.3)
+            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or "binom" in it[1] or grid or "sum" in it[1] or "\\int" in it[1] else 1.3)
             self.equations.append(add_equation(s, it[1], it[2], x, y, w, int(h), size=size))
             return y + int(h)
         if kind == "block":
@@ -471,7 +471,7 @@ class Deck:
         head_h = Inches(0.5)
         body_lines = sum(est_lines(l, w - Inches(0.5), size) for l in lines if isinstance(l, str))
         eq_h = lambda l: int(Pt(28) * (3.6 if "matrix" in l[1] and l[1].count(r"\\") > l[1].count(r"\begin") else  # 3 rows
-                                       2.4 if "sum_" in l[1] or "matrix" in l[1] or "frac" in l[1] or "\\int" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
+                                       2.4 if "sum_" in l[1] or "matrix" in l[1] or "frac" in l[1] or "binom" in l[1] or "\\int" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
         eq_extra = sum(eq_h(l) for l in lines if not isinstance(l, str))
         body_h = int(body_lines * Pt(size) * 1.35 + body_lines * Inches(0.05) + eq_extra) + Inches(0.25)
         _rect(s, x, y, w, head_h + body_h, bfill, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)
@@ -589,7 +589,7 @@ class Deck:
         """Two-set Venn diagram drawn with native shapes, so it stays editable.
         shade: "A", "B", "AB" (intersection), "AuB" (union), "A-B", "B-A",
                "A'" (complement of A), "(AuB)'" (outside both) or "" for none.
-        labels: optional text per region: "A-B", "AB", "B-A", "out"."""
+        labels: optional text per region: "A-B", "AB", "B-A", "out". "U" renames the box."""
         h = Inches(height_in)
         vw = int(h * 1.6)
         vx = x + (w - vw) // 2
@@ -652,11 +652,12 @@ class Deck:
 
         label("A", c1 - r * 0.75, cy - r * 0.95, 22, MAROON, HEAD_FONT, italic=True)
         label("B", c2 + r * 0.75, cy - r * 0.95, 22, MAROON, HEAD_FONT, italic=True)
-        label("U", vx + Inches(0.3), y + Inches(0.25), 20, MAROON, HEAD_FONT, italic=True)
+        label(labels.get("U", "U"), vx + Inches(0.3), y + Inches(0.25), 20, MAROON, HEAD_FONT, italic=True)
         spots = {"A-B": (c1 - r * 0.5, cy), "AB": ((c1 + c2) / 2, cy), "B-A": (c2 + r * 0.5, cy),
                  "out": (vx + vw - Inches(0.8), y + h - Inches(0.3))}
         for k, t in labels.items():
-            label(t, *spots[k], 16)
+            if k != "U":
+                label(t, *spots[k], 16)
         return y + h
 
     @staticmethod

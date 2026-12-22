@@ -60,7 +60,7 @@
       return rows[0].length === 1 ? '(' + rows.map(r => r[0]).join(', ') + ')' : 'the matrix with rows ' + rows.map(r => '(' + r.join(', ') + ')').join(' and ');
     });
     for (let i = 0; i < 4; i++) t = t.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, '\u221A($1)').replace(/\\(?:mathbf|text|mathrm)\{([^{}]*)\}/g, '$1');
-    const names = { cdot: '\u00B7', approx: '\u2248', le: '\u2264', ge: '\u2265', ne: '\u2260', theta: '\u03B8', lambda: '\u03BB', sigma: '\u03C3', nabla: '\u2207', int: '\u222B', Delta: '\u0394', cup: '\u222A', cap: '\u2229', lVert: '\u2016', rVert: '\u2016', circ: '\u00B0', log: 'log', det: 'det', infty: '\u221E', qquad: ' ; ', quad: ' ', left: '', right: '', times: '\u00D7' };
+    const names = { cdot: '\u00B7', approx: '\u2248', le: '\u2264', ge: '\u2265', ne: '\u2260', theta: '\u03B8', lambda: '\u03BB', sigma: '\u03C3', nabla: '\u2207', int: '\u222B', Delta: '\u0394', cup: '\u222A', cap: '\u2229', mid: 'given', lVert: '\u2016', rVert: '\u2016', circ: '\u00B0', log: 'log', det: 'det', infty: '\u221E', qquad: ' ; ', quad: ' ', left: '', right: '', times: '\u00D7' };
     return t.replace(/\\([A-Za-z]+)/g, (m, w) => w in names ? names[w] : w).replace(/\\[,;! ]/g, ' ').replace(/\\([{}])/g, '\u0001$1')
       .replace(/(^|[^\u0001])[{}]/g, '$1').replace(/\u0001/g, '').replace(/\^\u00B0/g, '\u00B0').replace(/-/g, '\u2212').replace(/\s+/g, ' ').trim();
   }

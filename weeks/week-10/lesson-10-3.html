@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10.3: Conditional probability and independence · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 10.3: Conditional probability and independence. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-10.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 10 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 10 pages">
+  <ol>
+    <li><a href="index.html">Week 10 overview</a></li>
+    <li><a href="lesson-10-1.html">10.1 Counting</a></li>
+    <li><a href="lesson-10-2.html">10.2 Probability rules</a></li>
+    <li><a href="lesson-10-3.html" aria-current="page">10.3 Conditional probability</a></li>
+    <li><a href="lesson-10-4.html">10.4 Bayes' theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 10 · Lesson 10.3</span>
+    <h1>Conditional probability and independence</h1>
+    <p class="lead">New information changes a probability. Learn how to compute the change, and how to tell when there is none.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-10-3.svg"><img class="art" src="../../assets/img/lesson-10-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Use conditional probability, the multiplication rule and independence to find probabilities.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week10-lesson10-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 10.3 video: Conditional probability and independence">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Information changes the sample space</h3>
+<p>Someone rolls a die behind a screen. The probability of a 6 is <span data-tex="\frac{1}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac></semantics></math></span>. Now they tell you: “The number is even.” Only 2, 4 and 6 are left, and they are still equally likely. So the probability of a 6 is now <span data-tex="\frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac></semantics></math></span>.</p>
+<p>The die did not change. Your information did. A probability with extra information is called <b>conditional</b>.</p>
+<div class="block">
+<div class="block-title">Conditional probability</div>
+<div class="block-body">
+<p>If <span data-tex="P(B) &gt; 0">P(B) &gt; 0</span>, the <b>conditional probability</b> of <span data-tex="A">A</span> given <span data-tex="B">B</span> is</p>
+<div class="math-display" data-tex-display="P(A \mid B) = \frac{P(A \cap B)}{P(B)}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></semantics></math></div>
+<p>Read <span data-tex="P(A \mid B)">P(A | B)</span> as “the probability of A given B”. The condition <span data-tex="B">B</span> becomes the new sample space. Of the event <span data-tex="A">A</span>, only the part inside <span data-tex="B">B</span> is left.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the die again</div>
+<div class="block-body">
+<p>Let <span data-tex="A">A</span> be “the number is 6” and <span data-tex="B">B</span> be “the number is even”. Then <span data-tex="A \cap B = \{6\}">A ∩ B = {6}</span>, and</p>
+<div class="math-display" data-tex-display="P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{1/6}{3/6} = \frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><mrow><mn>3</mn><mi>/</mi><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: read it from a table</div>
+<div class="block-body">
+<p>A class of 100 students took a test. Some of them had done the review exercises.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Passed</th><th>Failed</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Reviewed</td><td><span data-tex="54">54</span></td><td><span data-tex="6">6</span></td><td><span data-tex="60">60</span></td></tr>
+<tr><td>Did not review</td><td><span data-tex="24">24</span></td><td><span data-tex="16">16</span></td><td><span data-tex="40">40</span></td></tr>
+<tr><td>Total</td><td><span data-tex="78">78</span></td><td><span data-tex="22">22</span></td><td><span data-tex="100">100</span></td></tr>
+</tbody>
+</table></div>
+<p>Pick one student. The condition tells you which row or column to look at:</p>
+<ul>
+<li><span data-tex="P(\text{passed}) = \frac{78}{100} = 0.78"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">passed</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>78</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.78</mn></mrow></semantics></math></span></li>
+<li><span data-tex="P(\text{passed} \mid \text{reviewed}) = \frac{54}{60} = 0.9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">passed</mtext><mo>∣</mo><mtext mathvariant="normal">reviewed</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>54</mn><mn>60</mn></mfrac><mo>=</mo><mn>0.9</mn></mrow></semantics></math></span></li>
+<li><span data-tex="P(\text{passed} \mid \text{did not review}) = \frac{24}{40} = 0.6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">passed</mtext><mo>∣</mo><mtext mathvariant="normal">did not review</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>24</mn><mn>40</mn></mfrac><mo>=</mo><mn>0.6</mn></mrow></semantics></math></span></li>
+</ul>
+</div>
+</div>
+<figure class="ix" data-fig="condition">
+<div class="ix-static"><svg viewBox="0 0 440 306" style="display:block;margin:auto;max-width:520px" role="img" aria-label="One hundred dots in ten rows, one for each student. The first six rows are the students who reviewed, the other four those who did not. Filled dots passed and hollow dots failed. Students who do not fit the condition fade away."><rect x="1" y="1" width="438" height="304" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-condition"><rect x="2" y="2" width="436" height="302" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-condition)"><g><text x="66.0" y="97.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">reviewed</text><text x="66.0" y="233.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">did not</text><path d="M16.0 170.0L424.0 170.0" stroke="#E7DED0" stroke-width="1.5" stroke-linecap="round"></path><circle cx="178.0" cy="292.0" r="5.5" fill="#7A1F2B"></circle><text x="214.0" y="292.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">passed</text><circle cx="268.0" cy="292.0" r="5.0" fill="#fff" stroke="#7A1F2B" stroke-width="2"></circle><text x="298.0" y="292.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">failed</text></g><g class="ix-live"><circle cx="150.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="24.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="24.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="49.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="49.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="74.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="74.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="99.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="99.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="124.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="124.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="178.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="206.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="234.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="262.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="290.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="318.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="346.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="374.0" cy="149.0" r="9.0" fill="#7A1F2B" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="402.0" cy="149.0" r="8.0" fill="#fff" stroke="#7A1F2B" stroke-width="2" opacity="1.00"></circle><circle cx="150.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="178.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="206.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="234.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="262.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="290.0" cy="182.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="318.0" cy="182.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="346.0" cy="182.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="374.0" cy="182.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="402.0" cy="182.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="150.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="178.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="206.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="234.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="262.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="290.0" cy="207.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="318.0" cy="207.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="346.0" cy="207.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="374.0" cy="207.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="402.0" cy="207.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="150.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="178.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="206.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="234.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="262.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="290.0" cy="232.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="318.0" cy="232.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="346.0" cy="232.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="374.0" cy="232.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="402.0" cy="232.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="150.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="178.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="206.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="234.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="262.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="290.0" cy="257.0" r="9.0" fill="#B4531C" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="318.0" cy="257.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="346.0" cy="257.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="374.0" cy="257.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle><circle cx="402.0" cy="257.0" r="8.0" fill="#fff" stroke="#B4531C" stroke-width="2" opacity="0.10"></circle></g></g></svg></div>
+<figcaption>One dot is one student of the class. A condition hides everyone it does not fit. Among the 60 who reviewed, 54 passed, so <span data-tex="P(\text{passed} \mid \text{reviewed}) = 0.9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">passed</mtext><mo>∣</mo><mtext mathvariant="normal">reviewed</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.9</mn></mrow></semantics></math></span>.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">The order matters</div>
+<div class="block-body">
+<p><span data-tex="P(A \mid B)">P(A | B)</span> and <span data-tex="P(B \mid A)">P(B | A)</span> are different questions. In the same table,</p>
+<div class="math-display" data-tex-display="P(\text{reviewed} \mid \text{passed}) = \frac{54}{78} \approx 0.692"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">reviewed</mtext><mo>∣</mo><mtext mathvariant="normal">passed</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>54</mn><mn>78</mn></mfrac><mo>≈</mo><mn>0.692</mn></mrow></semantics></math></div>
+<p>and not 0.9. The top of the fraction is the same, but the group you divide by is another one. Mixing up the two is one of the most common mistakes with probabilities. Lesson 10.4 shows how to get from one to the other.</p>
+</div>
+</div>
+<p>Inside the condition, all rules of Lesson 10.2 still work. For example, <span data-tex="P(A&#x27; \mid B) = 1 - P(A \mid B)">P(A&#x27; | B) = 1 − P(A | B)</span>. Of the students who reviewed, <span data-tex="1 - 0.9 = 0.1">1 − 0.9 = 0.1</span> failed.</p>
+
+<h3>And: multiply along the path</h3>
+<div class="block">
+<div class="block-title">Theorem: the multiplication rule</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="P(A \cap B) = P(B) \cdot P(A \mid B)">P(A ∩ B) = P(B) · P(A | B)</div>
+<p>For more events, keep multiplying. Each factor uses everything that has happened before:</p>
+<div class="math-display" data-tex-display="P(A \cap B \cap C) = P(A) \cdot P(B \mid A) \cdot P(C \mid A \cap B)">P(A ∩ B ∩ C) = P(A) · P(B | A) · P(C | A ∩ B)</div>
+<p><b>Why:</b> multiply the definition of <span data-tex="P(A \mid B)">P(A | B)</span> by <span data-tex="P(B)">P(B)</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: two aces</div>
+<div class="block-body">
+<p>Draw two cards from a deck of 52 and do not put the first one back. After one ace is gone, 3 aces are left among 51 cards:</p>
+<div class="math-display" data-tex-display="P(\text{two aces}) = \frac{4}{52} \cdot \frac{3}{51} = \frac{12}{2652} = \frac{1}{221} \approx 0.0045"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">two aces</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>4</mn><mn>52</mn></mfrac><mo>⋅</mo><mfrac><mn>3</mn><mn>51</mn></mfrac><mo>=</mo><mfrac><mn>12</mn><mn>2652</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>221</mn></mfrac><mo>≈</mo><mn>0.0045</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three working drives</div>
+<div class="block-body">
+<p>The box of Lesson 10.2 has 10 USB drives, and 7 of them work. Take three, one after another:</p>
+<div class="math-display" data-tex-display="P(\text{all three work}) = \frac{7}{10} \cdot \frac{6}{9} \cdot \frac{5}{8} = \frac{210}{720} = \frac{7}{24} \approx 0.292"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">all three work</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>7</mn><mn>10</mn></mfrac><mo>⋅</mo><mfrac><mn>6</mn><mn>9</mn></mfrac><mo>⋅</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo>=</mo><mfrac><mn>210</mn><mn>720</mn></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>24</mn></mfrac><mo>≈</mo><mn>0.292</mn></mrow></semantics></math></div>
+<p>Counting gives the same result: <span data-tex="\frac{35}{120}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>35</mn><mn>120</mn></mfrac></semantics></math></span>, with <span data-tex="\binom{7}{3} = 35"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>7</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>35</mn></mrow></semantics></math></span> and <span data-tex="\binom{10}{3} = 120"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>10</mn><mn>3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>120</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+
+<h3>Split into cases</h3>
+<div class="block">
+<div class="block-title">Theorem: total probability</div>
+<div class="block-body">
+<p>For any events <span data-tex="A">A</span> and <span data-tex="B">B</span> with <span data-tex="0 &lt; P(B) &lt; 1">0 &lt; P(B) &lt; 1</span>,</p>
+<div class="math-display" data-tex-display="P(A) = P(B) \cdot P(A \mid B) + P(B&#x27;) \cdot P(A \mid B&#x27;)">P(A) = P(B) · P(A | B) + P(B&#x27;) · P(A | B&#x27;)</div>
+<p>With more than two cases, add one product for each case. The cases must be disjoint and cover everything.</p>
+<p><b>Why:</b> <span data-tex="A">A</span> happens either together with <span data-tex="B">B</span> or together with <span data-tex="B&#x27;">B&#x27;</span>. These two parts are disjoint, so add them. The multiplication rule gives each part.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: two machines</div>
+<div class="block-body">
+<p>Machine 1 makes 70% of all chips, and 2% of its chips are faulty. Machine 2 makes the other 30%, and 5% of its chips are faulty. What share of all chips is faulty?</p>
+<div class="math-display" data-tex-display="P(\text{faulty}) = 0.7 \cdot 0.02 + 0.3 \cdot 0.05 = 0.014 + 0.015 = 0.029"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">faulty</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.7</mn><mo>⋅</mo><mn>0.02</mn><mo>+</mo><mn>0.3</mn><mo>⋅</mo><mn>0.05</mn><mo>=</mo><mn>0.014</mn><mo>+</mo><mn>0.015</mn><mo>=</mo><mn>0.029</mn></mrow></semantics></math></div>
+<p>So 2.9% are faulty. The answer is between 2% and 5%, and closer to 2%, because machine 1 makes more chips.</p>
+</div>
+</div>
+<figure class="ix" data-fig="prob-tree">
+<div class="ix-static"><svg viewBox="0 0 500 290" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A probability tree. The first split is machine 1 or machine 2. Each of them splits into faulty and good. The numbers on a path are multiplied."><rect x="1" y="1" width="498" height="288" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-prob-tree"><rect x="2" y="2" width="496" height="286" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-prob-tree)"><g></g><g class="ix-live"><path d="M40.0 146.0L196.0 78.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M40.0 146.0L196.0 214.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"></path><path d="M196.0 78.0L360.0 44.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M196.0 78.0L360.0 112.0" stroke="#E7DED0" stroke-width="2.4" stroke-linecap="round"></path><path d="M196.0 214.0L360.0 180.0" stroke="#B4531C" stroke-width="3" stroke-linecap="round"></path><path d="M196.0 214.0L360.0 248.0" stroke="#E7DED0" stroke-width="2.4" stroke-linecap="round"></path><circle cx="40.0" cy="146.0" r="7.0" fill="#2B2B2B"></circle><text x="112.0" y="103.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.7</text><circle cx="196.0" cy="78.0" r="7.0" fill="#7A1F2B" opacity="1"></circle><text x="192.0" y="59.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">machine 1</text><text x="112.0" y="199.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.3</text><circle cx="196.0" cy="214.0" r="7.0" fill="#B4531C" opacity="1"></circle><text x="192.0" y="243.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">machine 2</text><text x="286.0" y="55.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.02</text><circle cx="360.0" cy="44.0" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.4" opacity="1"></circle><text x="404.0" y="49.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">faulty</text><text x="466.0" y="49.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.014</text><text x="286.0" y="111.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.98</text><circle cx="360.0" cy="112.0" r="5.5" fill="#fff" stroke="#6E675F" stroke-width="1.4" opacity="1"></circle><text x="404.0" y="117.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">good</text><text x="286.0" y="191.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.05</text><circle cx="360.0" cy="180.0" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.4" opacity="1"></circle><text x="404.0" y="185.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">faulty</text><text x="466.0" y="185.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.015</text><text x="286.0" y="247.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">0.95</text><circle cx="360.0" cy="248.0" r="5.5" fill="#fff" stroke="#6E675F" stroke-width="1.4" opacity="1"></circle><text x="404.0" y="253.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" opacity="1.000">good</text></g></g></svg></div>
+<figcaption>Multiply along each path, then add the paths that end in “faulty”: <span data-tex="0.014 + 0.015 = 0.029">0.014 + 0.015 = 0.029</span>.</figcaption>
+</figure>
+
+<h3>When information changes nothing</h3>
+<p>Roll a red and a white die. You see that the red one shows 6. Does that help you to guess the white one? No. The probability stays <span data-tex="\frac{1}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac></semantics></math></span>.</p>
+<div class="block">
+<div class="block-title">Independent events</div>
+<div class="block-body">
+<p><span data-tex="A">A</span> and <span data-tex="B">B</span> are <b>independent</b> if</p>
+<div class="math-display" data-tex-display="P(A \cap B) = P(A) \cdot P(B)">P(A ∩ B) = P(A) · P(B)</div>
+<p>If <span data-tex="P(B) &gt; 0">P(B) &gt; 0</span>, this says the same as <span data-tex="P(A \mid B) = P(A)">P(A | B) = P(A)</span>: knowing that <span data-tex="B">B</span> happened does not change the probability of <span data-tex="A">A</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: test for independence</div>
+<div class="block-body">
+<p>Roll one die. Let <span data-tex="A">A</span> be “even”, <span data-tex="B">B</span> be “at most 4” and <span data-tex="C">C</span> be “at most 3”.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Pair</th><th>Both</th><th><span data-tex="P">P</span>(both)</th><th>Product</th><th>Independent?</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="A">A</span> and <span data-tex="B">B</span></td><td><span data-tex="\{2, 4\}">{2, 4}</span></td><td><span data-tex="\frac{2}{6} = \frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></span></td><td><span data-tex="\frac{1}{2} \cdot \frac{4}{6} = \frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>4</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></semantics></math></span></td><td>yes</td></tr>
+<tr><td><span data-tex="A">A</span> and <span data-tex="C">C</span></td><td><span data-tex="\{2\}">{2}</span></td><td><span data-tex="\frac{1}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac></semantics></math></span></td><td><span data-tex="\frac{1}{2} \cdot \frac{3}{6} = \frac{1}{4}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mfrac><mn>3</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></semantics></math></span></td><td>no</td></tr>
+</tbody>
+</table></div>
+<p>You cannot see this from the words. Compute both sides and compare.</p>
+</div>
+</div>
+<figure class="ix" data-fig="area-model">
+<div class="ix-static"><svg viewBox="0 0 460 270" style="display:block;margin:auto;max-width:540px" role="img" aria-label="A square with area 1, cut into a left column for B and a right column for not B. Each column is filled from below up to the probability of A in that case."><rect x="1" y="1" width="458" height="268" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-area-model"><rect x="2" y="2" width="456" height="266" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-area-model)"><g></g><g class="ix-live"><rect x="120.0" y="20.0" width="220.0" height="220.0" fill="#FBF6EC"></rect><rect x="120.0" y="130.0" width="88.0" height="110.0" fill="#7A1F2B" fill-opacity="0.38" stroke="#7A1F2B" stroke-width="1.6"></rect><rect x="208.0" y="130.0" width="132.0" height="110.0" fill="#B4531C" fill-opacity="0.32" stroke="#B4531C" stroke-width="1.6"></rect><path d="M208.0 20.0L208.0 240.0" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round"></path><rect x="120.0" y="20.0" width="220.0" height="220.0" fill="none" stroke="#2B2B2B" stroke-width="1.8"></rect><path d="M112.0 130.0L348.0 130.0" stroke="#2E6B3A" stroke-width="3" stroke-linecap="round"></path><text x="164.0" y="257.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">B</text><text x="274.0" y="257.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">not B</text><text x="164.0" y="185.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.2</text><text x="274.0" y="185.0" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.3</text><text x="62.0" y="130.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P(A | B) = 0.5</text><text x="397.4" y="130.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P(A | B′) = 0.5</text></g></g></svg></div>
+<figcaption>The area of each block is a probability. When the two columns are filled to the same height, <span data-tex="B">B</span> tells you nothing about <span data-tex="A">A</span>: the events are independent.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: independence and complements</div>
+<div class="block-body">
+<p>If <span data-tex="A">A</span> and <span data-tex="B">B</span> are independent, then <span data-tex="A">A</span> and <span data-tex="B&#x27;">B&#x27;</span> are independent too.</p>
+<p><b>Why:</b> split <span data-tex="A">A</span> into the part with <span data-tex="B">B</span> and the part without it:</p>
+<div class="math-display" data-tex-display="P(A \cap B&#x27;) = P(A) - P(A)P(B) = P(A)\big(1 - P(B)\big) = P(A) \cdot P(B&#x27;)">P(A ∩ B&#x27;) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A) · P(B&#x27;)</div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Disjoint is not independent</div>
+<div class="block-body">
+<p>If <span data-tex="A">A</span> and <span data-tex="B">B</span> are disjoint and both are possible, then they are <b>not</b> independent. When one happens, the other becomes impossible, and that is a lot of information.</p>
+<p>“Disjoint” is about adding: <span data-tex="P(A \cup B) = P(A) + P(B)">P(A ∪ B) = P(A) + P(B)</span>. “Independent” is about multiplying: <span data-tex="P(A \cap B) = P(A) \cdot P(B)">P(A ∩ B) = P(A) · P(B)</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: at least one success</div>
+<div class="block-body">
+<p>If something happens with the probability <span data-tex="p">p</span> in each of <span data-tex="n">n</span> independent tries, then</p>
+<div class="math-display" data-tex-display="P(\text{at least once}) = 1 - (1 - p)^n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">at least once</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup></mrow></semantics></math></div>
+<p><b>Why:</b> the opposite is “never”. By independence, the probability of that is <span data-tex="(1 - p)">(1 − p)</span> multiplied by itself <span data-tex="n">n</span> times.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: backups</div>
+<div class="block-body">
+<p>A disk fails within a year with the probability 0.1. You keep your data on 3 disks that fail independently.</p>
+<ul>
+<li>All three fail: <span data-tex="0.1^3 = 0.001">0.1³ = 0.001</span>. You lose the data only in this case.</li>
+<li>At least one fails: <span data-tex="1 - 0.9^3 = 1 - 0.729 = 0.271">1 − 0.9³ = 1 − 0.729 = 0.271</span>.</li>
+</ul>
+<p>The first number needs independence. If all three disks are in the same room, one flood can destroy them together, and 0.001 is far too small.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Predicting the next word</div>
+<div class="block-body">
+<p>A language model works with conditional probabilities: given the words so far, how likely is each next word? Here is a tiny version. In a collection of texts, the word “good” appears 100 times. The next word is “morning” 60 times, “luck” 25 times and “night” 15 times. So</p>
+<div class="math-display" data-tex-display="P(\text{morning} \mid \text{good}) = \frac{60}{100} = 0.6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">morning</mtext><mo>∣</mo><mtext mathvariant="normal">good</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>60</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.6</mn></mrow></semantics></math></div>
+<p>If a text starts with “good” with the probability 0.02, the multiplication rule gives the probability of the two words together:</p>
+<div class="math-display" data-tex-display="P(\text{good morning}) = 0.02 \cdot 0.6 = 0.012"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">good morning</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.02</mn><mo>⋅</mo><mn>0.6</mn><mo>=</mo><mn>0.012</mn></mrow></semantics></math></div>
+<p>A large model does the same for a long text, one factor per word. Each factor depends on <b>everything</b> before it.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="0.25" data-hint="Which numbers are still possible?"
+         data-explain="3, 4, 5 and 6 are left, so the probability is $\frac{1}{4}$.">
+      <div class="prompt"><b class="qn">1.</b> You roll a die and learn that the number is more than 2. What is the probability that it is a 5?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.3" data-hint="Divide by the probability of the condition."
+         data-explain="$\frac{0.12}{0.4} = 0.3$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="P(A \cap B) = 0.12">P(A ∩ B) = 0.12</span> and <span data-tex="P(B) = 0.4">P(B) = 0.4</span>. What is <span data-tex="P(A \mid B)">P(A | B)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.75" data-hint="How many emails have a picture? Look only at those."
+         data-explain="There are $15 + 5 = 20$ emails with a picture, and 15 of them are ads: $\frac{15}{20} = 0.75$.">
+      <div class="prompt"><b class="qn">3.</b> Of 50 emails, 20 are ads. Of the 20 ads, 15 have a picture. Of the other 30 emails, 5 have a picture. You pick an email <b>with a picture</b>. What is the probability that it is an ad?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.13333" data-tol="0.004" data-hint="After one red marble, 3 of 9 are red."
+         data-explain="$\frac{4}{10} \cdot \frac{3}{9} = \frac{12}{90} = \frac{2}{15} \approx 0.133$.">
+      <div class="prompt"><b class="qn">4.</b> A bag has 4 red and 6 blue marbles. You take two without putting the first back. What is the probability that both are red?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.18" data-hint="Two cases: rain and no rain."
+         data-explain="$0.2 \cdot 0.5 + 0.8 \cdot 0.1 = 0.10 + 0.08 = 0.18$.">
+      <div class="prompt"><b class="qn">5.</b> It rains on 20% of all days. The bus is late on 50% of the rainy days and on 10% of the other days. On what share of all days is the bus late? Give a number between 0 and 1.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Compare $P(A \cap B)$ with the product."
+         data-explain="$0.5 \cdot 0.4 = 0.2$, which is $P(A \cap B)$. They are not disjoint, because both can happen together.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="P(A) = 0.5">P(A) = 0.5</span>, <span data-tex="P(B) = 0.4">P(B) = 0.4</span> and <span data-tex="P(A \cap B) = 0.2">P(A ∩ B) = 0.2</span>. What is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="A">A</span> and <span data-tex="B">B</span> are disjoint.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="A">A</span> and <span data-tex="B">B</span> are independent.</span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="A">A</span> and <span data-tex="B">B</span> are neither.</span></label>
+      <label class="opt"><input type="radio" value="d"> You need more information.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.9375" data-tol="0.001" data-hint="The opposite: all four fail."
+         data-explain="$1 - 0.5^4 = 1 - 0.0625 = 0.9375$.">
+      <div class="prompt"><b class="qn">7.</b> A message gets through with the probability 0.5. You send it 4 times, independently. What is the probability that it gets through at least once?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A condition in Python is a filter: keep only the outcomes that fit, then count again.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A condition is a filter</h4>
+    <div class="py-cell"><textarea>S = [1, 2, 3, 4, 5, 6]
+B = [s for s in S if s % 2 == 0]     # we learn: the number is even
+A_in_B = [s for s in B if s == 6]
+
+print("left after the condition:", B)
+print("P(6 | even) =", len(A_in_B) / len(B))</textarea></div>
+    <p>Dividing by <code>len(B)</code> instead of <code>len(S)</code> is all that changes.</p>
+    <h4>2. Read a table</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+#                 passed failed
+table = np.array([[54,  6],      # reviewed
+                  [24, 16]])     # did not review
+
+print("P(passed)            =", table[:, 0].sum() / table.sum())
+print("P(passed | reviewed) =", table[0, 0] / table[0].sum())
+print("P(reviewed | passed) =", round(table[0, 0] / table[:, 0].sum(), 3))</textarea></div>
+    <p>For the first condition you divide by the sum of a <b>row</b>, and for the second one by the sum of a <b>column</b>.</p>
+    <h4>3. Total probability with a dot product</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+share = np.array([0.7, 0.3])        # machine 1, machine 2
+faulty = np.array([0.02, 0.05])     # P(faulty | machine)
+
+print("each path:", share * faulty)
+print("P(faulty) =", round(share @ faulty, 4))</textarea></div>
+    <p>Multiply matching entries and add: this is the dot product of Lesson 4.2. It works for any number of cases.</p>
+    <h4>4. Test for independence</h4>
+    <div class="py-cell"><textarea>from fractions import Fraction
+
+S = set(range(1, 7))
+P = lambda E: Fraction(len(E), len(S))
+
+A = {2, 4, 6}
+for name, B in [("at most 4", {1, 2, 3, 4}), ("at most 3", {1, 2, 3})]:
+    print(name, " both:", P(A &amp; B), " product:", P(A) * P(B), " independent:", P(A &amp; B) == P(A) * P(B))</textarea></div>
+    <p><code>Fraction</code> keeps exact fractions, so <code>==</code> is safe. <code>&amp;</code> is the intersection of two sets.</p>
+    <h4>5. The next word</h4>
+    <div class="py-cell"><textarea>from collections import Counter
+
+text = ("good morning to all good night to you good morning again "
+        "good luck and good morning").split()
+
+after = Counter(b for a, b in zip(text, text[1:]) if a == "good")
+total = sum(after.values())
+for word, n in after.most_common():
+    print("P(", word, "| good ) =", n / total)</textarea></div>
+    <p>This is the smallest possible language model. Put your own sentences into <code>text</code> and change the word <code>&quot;good&quot;</code>.</p>
+    <h4>Your turn</h4>
+    <p>An app shows a quiz question to two groups of users. 40% are new users, and they answer correctly with the probability 0.55. The others answer correctly with 0.8. Replace each <code>None</code>: the share of the other users, the probability of a correct answer, and the probability that at least one of 3 independent <b>new</b> users is correct. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>p_new = 0.4
+right_new = 0.55
+right_old = 0.8
+
+p_old = None           # share of the other users
+p_right = None         # P(correct), over all users
+p_one_of_three = None  # at least one of 3 new users is correct
+
+print("P(correct) =", p_right)
+print("at least one of three:", p_one_of_three)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(p_old, 0.6):
+        print("Hint: use the complement rule: 1 - p_new")
+        return
+    if not near(p_right, 0.7):
+        print("Hint: p_old is right. Add the two paths: p_new * right_new + p_old * right_old")
+        return
+    if not near(p_one_of_three, 1 - 0.45**3):
+        print("Hint: p_right is right. A new user is wrong with 0.45. Take 1 minus the probability that all three are wrong.")
+        return
+    print("\u2713 Correct. 0.22 + 0.48 = 0.7, and 1 - 0.45**3 is about 0.909.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-10-2.html">10.2 Probability rules</a><a class="btn" href="lesson-10-4.html">10.4 Bayes' theorem</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
