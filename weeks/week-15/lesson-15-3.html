@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15.3: Simpson’s rule · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 15.3: Simpson’s rule. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-15.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 15 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 15 pages">
+  <ol>
+    <li><a href="index.html">Week 15 overview</a></li>
+    <li><a href="lesson-15-1.html">15.1 Numerical derivatives</a></li>
+    <li><a href="lesson-15-2.html">15.2 Trapezoidal rule</a></li>
+    <li><a href="lesson-15-3.html" aria-current="page">15.3 Simpson’s rule</a></li>
+    <li><a href="lesson-15-4.html">15.4 Monte Carlo</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 15 · Lesson 15.3</span>
+    <h1>Simpson’s rule</h1>
+    <p class="lead">Straight lines are good, and parabolas are much better. With the same function values, you get many more correct digits.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-15-3.svg"><img class="art" src="../../assets/img/lesson-15-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Approximate an integral with Simpson’s rule, compare it with the trapezoidal rule, and use SciPy for integrals.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week15-lesson15-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 15.3 video: Simpson’s rule">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Let two errors cancel</h3>
+<p>In Lesson 15.2 you saw something useful. For <span data-tex="\int_0^2 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with <span data-tex="n = 4">n = 4</span>, the trapezoidal rule gives <span data-tex="T = 2.75">T = 2.75</span>, which is too large by 0.0833. The midpoint rule gives <span data-tex="M = 2.625">M = 2.625</span>, which is too small by 0.0417. The midpoint error is half as large, with the opposite sign.</p>
+<p>So mix them: take the midpoint result <b>twice</b> and the trapezoidal result <b>once</b>.</p>
+<div class="math-display" data-tex-display="\frac{2M + T}{3} = \frac{2 \cdot 2.625 + 2.75}{3} = \frac{8}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>M</mi><mo>+</mo><mi>T</mi></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mn>2.625</mn><mo>+</mo><mn>2.75</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>3</mn></mfrac></mrow></semantics></math></div>
+<p>This is the exact answer! The two errors cancel. This mixture is called <b>Simpson’s rule</b>.</p>
+
+<h3>A parabola instead of a line</h3>
+<p>There is a second way to see the same rule. The trapezoidal rule joins <b>two</b> points with a straight line. Simpson’s rule takes <b>three</b> points and draws a parabola through them. A parabola can bend, so it follows the curve much better.</p>
+<div class="block">
+<div class="block-title">One pair of strips</div>
+<div class="block-body">
+<p>Take three points with the same distance <span data-tex="\Delta x">Δ x</span> and the heights <span data-tex="y_0">y₀</span>, <span data-tex="y_1">y₁</span>, <span data-tex="y_2">y₂</span>. The area under the parabola through them is</p>
+<div class="math-display" data-tex-display="\frac{\Delta x}{3} \left( y_0 + 4y_1 + y_2 \right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mn>4</mn><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> put the middle point at <span data-tex="x = 0">x = 0</span> and write the parabola as <span data-tex="px^2 + qx + r">px² + qx + r</span>. With <span data-tex="d = \Delta x">d = Δ x</span>, its area from <span data-tex="-d">−d</span> to <span data-tex="d">d</span> is <span data-tex="\frac{2pd^3}{3} + 2rd"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>2</mn><mi>p</mi><msup><mi>d</mi><mn>3</mn></msup></mrow><mn>3</mn></mfrac><mo>+</mo><mn>2</mn><mi>r</mi><mi>d</mi></mrow></semantics></math></span>. The heights are <span data-tex="y_1 = r">y₁ = r</span> and <span data-tex="y_0 + y_2 = 2pd^2 + 2r">y₀ + y₂ = 2pd² + 2r</span>. So</p>
+<div class="math-display" data-tex-display="\frac{d}{3}(y_0 + 4y_1 + y_2) = \frac{d}{3}(2pd^2 + 6r) = \frac{2pd^3}{3} + 2rd"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mn>4</mn><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>d</mi><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>p</mi><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><mn>6</mn><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>2</mn><mi>p</mi><msup><mi>d</mi><mn>3</mn></msup></mrow><mn>3</mn></mfrac><mo>+</mo><mn>2</mn><mi>r</mi><mi>d</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Simpson’s rule</div>
+<div class="block-body">
+<p>Cut the interval into <span data-tex="n">n</span> strips, where <span data-tex="n">n</span> is <b>even</b>. Then</p>
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx \approx S_n = \frac{\Delta x}{3} \left( f(x_0) + 4f(x_1) + 2f(x_2) + \ldots + 4f(x_{n-1}) + f(x_n) \right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≈</mo><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>4</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>…</mi><mo>+</mo><mn>4</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>The factors follow the pattern <b>1, 4, 2, 4, 2, …, 4, 1</b>. A height between two pairs belongs to both of them, so it gets the factor <span data-tex="1 + 1 = 2">1 + 1 = 2</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the logarithm of 2</div>
+<div class="block-body">
+<p>You know that <span data-tex="\int_1^2 \frac{1}{x}\,dx = \ln 2 \approx 0.693147"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>ln</mo><mn>2</mn><mo>≈</mo><mn>0.693147</mn></mrow></semantics></math></span>. Take <span data-tex="n = 4">n = 4</span>, so <span data-tex="\Delta x = 0.25">Δ x = 0.25</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span></th><th><span data-tex="1">1</span></th><th><span data-tex="1.25">1.25</span></th><th><span data-tex="1.5">1.5</span></th><th><span data-tex="1.75">1.75</span></th><th><span data-tex="2">2</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="f(x) = \frac{1}{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></semantics></math></span></td><td><span data-tex="1">1</span></td><td><span data-tex="0.8">0.8</span></td><td><span data-tex="0.666667">0.666667</span></td><td><span data-tex="0.571429">0.571429</span></td><td><span data-tex="0.5">0.5</span></td></tr>
+<tr><td>Factor</td><td>1</td><td>4</td><td>2</td><td>4</td><td>1</td></tr>
+</tbody>
+</table></div>
+<div class="math-display" data-tex-display="S_4 = \frac{0.25}{3} \left( 1 + 3.2 + 1.333333 + 2.285714 + 0.5 \right) = \frac{0.25}{3} \cdot 8.319048 \approx 0.693254"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>4</mn></msub><mo>=</mo><mfrac><mn>0.25</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3.2</mn><mo>+</mo><mn>1.333333</mn><mo>+</mo><mn>2.285714</mn><mo>+</mo><mn>0.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>0.25</mn><mn>3</mn></mfrac><mo>⋅</mo><mn>8.319048</mn><mo>≈</mo><mn>0.693254</mn></mrow></semantics></math></div>
+<p>The error is about 0.0001. The trapezoidal rule with the same five heights gives 0.697024, and its error is 0.0039. That is 36 times larger.</p>
+</div>
+</div>
+<figure class="ix" data-fig="simpson">
+<div class="ix-static"><svg viewBox="0 0 480 311" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A curve above the interval from 0 to 2. Every pair of strips has a parabola as its top, which goes through three points of the curve. With more strips the parabolas and the curve cannot be told apart."><rect x="1" y="1" width="478" height="309" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-simpson"><rect x="2" y="2" width="476" height="307" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-simpson)"><g><path d="M40.0 10V301M240.0 10V301M440.0 10V301M10 268.0H470M10 208.0H470M10 148.0H470M10 88.0H470M10 28.0H470" stroke="#F1E8DA"></path><path d="M10 268.0H470M40.0 10V301" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"></g><text x="240.0" y="289.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><text x="440.0" y="289.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text></g><g class="ix-live"><path d="M40.0 268.0L40.0 148.0L48.3 133.2L56.7 119.7L65.0 107.4L73.3 96.3L81.7 86.5L90.0 77.9L98.3 70.5L106.7 64.4L115.0 59.5L123.3 55.8L131.7 53.4L140.0 52.2L148.3 52.3L156.7 53.6L165.0 56.1L173.3 59.9L181.7 64.9L190.0 71.1L198.3 78.6L206.7 87.3L215.0 97.2L223.3 108.4L231.7 120.8L240.0 134.5L240.0 268.0Z" fill="#B4531C" fill-opacity="0.26" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M240.0 268.0L240.0 134.5L248.3 150.1L256.7 164.5L265.0 177.7L273.3 189.6L281.7 200.4L290.0 209.9L298.3 218.3L306.7 225.4L315.0 231.3L323.3 236.1L331.7 239.6L340.0 241.8L348.3 242.9L356.7 242.8L365.0 241.4L373.3 238.9L381.7 235.1L390.0 230.1L398.3 223.9L406.7 216.5L415.0 207.9L423.3 198.1L431.7 187.1L440.0 174.8L440.0 268.0Z" fill="#C9A227" fill-opacity="0.26" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M40.0 148.0L42.9 143.9L45.7 139.8L48.6 135.7L51.4 131.6L54.3 127.6L57.1 123.6L60.0 119.6L62.9 115.7L65.7 111.9L68.6 108.1L71.4 104.4L74.3 100.8L77.1 97.2L80.0 93.8L82.9 90.4L85.7 87.2L88.6 84.1L91.4 81.1L94.3 78.2L97.1 75.4L100.0 72.8L102.9 70.3L105.7 68.0L108.6 65.8L111.4 63.7L114.3 61.8L117.1 60.1L120.0 58.5L122.9 57.1L125.7 55.9L128.6 54.8L131.4 53.9L134.3 53.2L137.1 52.6L140.0 52.2L142.9 52.0L145.7 52.0L148.6 52.2L151.4 52.5L154.3 53.0L157.1 53.7L160.0 54.5L162.9 55.5L165.7 56.7L168.6 58.1L171.4 59.6L174.3 61.3L177.1 63.1L180.0 65.1L182.9 67.3L185.7 69.6L188.6 72.0L191.4 74.6L194.3 77.3L197.1 80.2L200.0 83.2L202.9 86.2L205.7 89.5L208.6 92.8L211.4 96.2L214.3 99.7L217.1 103.3L220.0 107.0L222.9 110.7L225.7 114.6L228.6 118.4L231.4 122.4L234.3 126.4L237.1 130.4L240.0 134.5L242.9 138.5L245.7 142.6L248.6 146.7L251.4 150.9L254.3 155.0L257.1 159.1L260.0 163.1L262.9 167.2L265.7 171.2L268.6 175.2L271.4 179.1L274.3 183.0L277.1 186.8L280.0 190.5L282.9 194.1L285.7 197.7L288.6 201.2L291.4 204.5L294.3 207.8L297.1 211.0L300.0 214.0L302.9 217.0L305.7 219.7L308.6 222.4L311.4 224.9L314.3 227.3L317.1 229.6L320.0 231.7L322.9 233.6L325.7 235.4L328.6 237.0L331.4 238.5L334.3 239.8L337.1 240.9L340.0 241.8L342.9 242.6L345.7 243.2L348.6 243.7L351.4 243.9L354.3 244.0L357.1 243.9L360.0 243.6L362.9 243.2L365.7 242.6L368.6 241.8L371.4 240.8L374.3 239.7L377.1 238.4L380.0 236.9L382.9 235.2L385.7 233.4L388.6 231.5L391.4 229.4L394.3 227.1L397.1 224.7L400.0 222.2L402.9 219.5L405.7 216.7L408.6 213.8L411.4 210.7L414.3 207.5L417.1 204.3L420.0 200.9L422.9 197.4L425.7 193.8L428.6 190.2L431.4 186.4L434.3 182.6L437.1 178.7L440.0 174.8" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40.0 148.0L48.3 133.2L56.7 119.7L65.0 107.4L73.3 96.3L81.7 86.5L90.0 77.9L98.3 70.5L106.7 64.4L115.0 59.5L123.3 55.8L131.7 53.4L140.0 52.2L148.3 52.3L156.7 53.6L165.0 56.1L173.3 59.9L181.7 64.9L190.0 71.1L198.3 78.6L206.7 87.3L215.0 97.2L223.3 108.4L231.7 120.8L240.0 134.5" fill="none" stroke="#B4531C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M140.0 268.0L140.0 52.2" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M240.0 134.5L248.3 150.1L256.7 164.5L265.0 177.7L273.3 189.6L281.7 200.4L290.0 209.9L298.3 218.3L306.7 225.4L315.0 231.3L323.3 236.1L331.7 239.6L340.0 241.8L348.3 242.9L356.7 242.8L365.0 241.4L373.3 238.9L381.7 235.1L390.0 230.1L398.3 223.9L406.7 216.5L415.0 207.9L423.3 198.1L431.7 187.1L440.0 174.8" fill="none" stroke="#B4531C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><path d="M340.0 268.0L340.0 241.8" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><circle cx="40.0" cy="148.0" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="40.0" y="304.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><circle cx="140.0" cy="52.2" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="140.0" y="304.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4</text><circle cx="240.0" cy="134.5" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="240.0" y="304.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text><circle cx="340.0" cy="241.8" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="340.0" y="304.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4</text><circle cx="440.0" cy="174.8" r="4.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="440.0" y="304.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text></g></g></svg></div>
+<figcaption>Each pair of strips gets its own parabola. With only 2 strips you can still see a difference. With 4 strips it is almost gone.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: a Normal probability by hand</div>
+<div class="block-body">
+<p>In Lesson 11.4 you took the values of <span data-tex="\Phi">Φ</span> from Python. Now compute one yourself. The probability that a standard Normal value is between 0 and 1 is</p>
+<div class="math-display" data-tex-display="\int_0^1 \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p>There is no simple antiderivative. With <span data-tex="n = 2">n = 2</span> you need three heights: 0.398942 at 0, 0.352065 at 0.5 and 0.241971 at 1.</p>
+<div class="math-display" data-tex-display="S_2 = \frac{0.5}{3} \left( 0.398942 + 4 \cdot 0.352065 + 0.241971 \right) \approx 0.34153"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>0.5</mn><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.398942</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>0.352065</mn><mo>+</mo><mn>0.241971</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.34153</mn></mrow></semantics></math></div>
+<p>The true value is <span data-tex="0.34134\ldots">0.34134…</span> So three heights are enough for an error of only 0.0002.</p>
+</div>
+</div>
+
+<h3>How good is it?</h3>
+<div class="block">
+<div class="block-title">Theorem: Simpson’s rule is exact for cubic functions</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is a polynomial of degree 3 or less, then <span data-tex="S_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub></semantics></math></span> gives the <b>exact</b> integral, even with <span data-tex="n = 2">n = 2</span>.</p>
+<p><b>Why:</b> for a parabola this is clear, because the rule uses a parabola. Now look at <span data-tex="x^3">x³</span> from <span data-tex="-d">−d</span> to <span data-tex="d">d</span>. The part on the left is negative and the part on the right is positive, so the integral is 0. And the rule gives <span data-tex="\frac{d}{3}\left((-d)^3 + 4 \cdot 0 + d^3\right) = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>d</mi><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><msup><mi>d</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></semantics></math></span>, too.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the error of Simpson’s rule</div>
+<div class="block-body">
+<p>Let <span data-tex="K">K</span> be the largest value of the <b>fourth</b> derivative (without its sign) between <span data-tex="a">a</span> and <span data-tex="b">b</span>. Then the error of <span data-tex="S_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub></semantics></math></span> is at most</p>
+<div class="math-display" data-tex-display="\frac{(b - a)^5}{180 n^4} \cdot K"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>5</mn></msup><mrow><mn>180</mn><msup><mi>n</mi><mn>4</mn></msup></mrow></mfrac><mo>⋅</mo><mi>K</mi></mrow></semantics></math></div>
+<p>Look at <span data-tex="n^4">n⁴</span>: twice as many strips give about <b>one sixteenth</b> of the error, because <span data-tex="2^4 = 16">2⁴ = 16</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: doubling the strips</div>
+<div class="block-body">
+<p>The integral <span data-tex="\int_0^1 e^x\,dx = e - 1 = 1.718281828\ldots"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>e</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>1.718281828</mn><mi>…</mi></mrow></semantics></math></span></p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="n">n</span></th><th>Error of <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span></th><th>Error of <span data-tex="S_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>n</mi></msub></semantics></math></span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="2">2</span></td><td><span data-tex="0.0356">0.0356</span></td><td><span data-tex="0.00058">0.00058</span></td></tr>
+<tr><td><span data-tex="4">4</span></td><td><span data-tex="0.0089">0.0089</span></td><td><span data-tex="0.000037">0.000037</span></td></tr>
+<tr><td><span data-tex="8">8</span></td><td><span data-tex="0.0022">0.0022</span></td><td><span data-tex="0.0000023">0.0000023</span></td></tr>
+<tr><td><span data-tex="16">16</span></td><td><span data-tex="0.00056">0.00056</span></td><td><span data-tex="0.00000015">0.00000015</span></td></tr>
+</tbody>
+</table></div>
+<p>In each row, the first error is divided by 4 and the second one by 16.</p>
+</div>
+</div>
+<figure class="ix" data-fig="orders">
+<div class="ix-static"><svg viewBox="0 0 500 292" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The errors of the trapezoidal rule and of Simpson’s rule for 2, 4, 8 and up to 128 strips, on a scale of powers of ten. Both fall along straight lines. The line of Simpson’s rule is twice as steep."><rect x="1" y="1" width="498" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-orders"><rect x="2" y="2" width="496" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-orders)"><g><path d="M64.0 28.0L482.0 28.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="33.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">0</tspan></text><path d="M64.0 69.2L482.0 69.2" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="74.2" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−2</tspan></text><path d="M64.0 110.4L482.0 110.4" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="115.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−4</tspan></text><path d="M64.0 151.6L482.0 151.6" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="156.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−6</tspan></text><path d="M64.0 192.8L482.0 192.8" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="197.8" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−8</tspan></text><path d="M64.0 234.0L482.0 234.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="239.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−10</tspan></text><text x="102.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><text x="160.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><text x="218.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">8</text><text x="276.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">16</text><text x="334.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">32</text><text x="392.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">64</text><text x="450.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">128</text><path d="M64.0 234.0L482.0 234.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="272.0" y="281.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">number of strips</text><text x="410.0" y="97.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">trapezoidal</text><text x="286.0" y="217.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Simpson</text></g><g class="ix-live"><path d="M102.0 57.8L160.0 70.2L218.0 82.6L276.0 95.0" fill="none" stroke="#C9A227" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="102.0" cy="57.8" r="5" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="160.0" cy="70.2" r="5" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="218.0" cy="82.6" r="5" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="276.0" cy="95.0" r="5" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="276.0" cy="95.0" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><path d="M102.0 94.7L160.0 119.3L218.0 144.0L276.0 168.8" fill="none" stroke="#7A1F2B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="102.0" cy="94.7" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="160.0" cy="119.3" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="218.0" cy="144.0" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="276.0" cy="168.8" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="276.0" cy="168.8" r="6.5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The errors for <span data-tex="\int_0^1 e^x\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>, on scales where every step to the right doubles <span data-tex="n">n</span>. The line of Simpson’s rule falls twice as steeply.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: how many strips for six digits?</div>
+<div class="block-body">
+<p>You want <span data-tex="\ln 2 = \int_1^2 \frac{1}{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mn>2</mn><mo>=</mo><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with an error below 0.000001.</p>
+<ul>
+<li><b>Trapezoidal rule:</b> <span data-tex="\lvert f&#x27;&#x27;(x) \rvert">| f&#x27;&#x27;(x) |</span> is at most 2, so you need <span data-tex="\frac{2}{12 n^2} &lt; 0.000001"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mrow><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>&lt;</mo><mn>0.000001</mn></mrow></semantics></math></span>. This gives <span data-tex="n = 409">n = 409</span>.</li>
+<li><b>Simpson’s rule:</b> the fourth derivative is at most 24, so you need <span data-tex="\frac{24}{180 n^4} &lt; 0.000001"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>24</mn><mrow><mn>180</mn><msup><mi>n</mi><mn>4</mn></msup></mrow></mfrac><mo>&lt;</mo><mn>0.000001</mn></mrow></semantics></math></span>. This gives <span data-tex="n &gt; 19.1">n &gt; 19.1</span>. The number must be even, so <span data-tex="n = 20">n = 20</span>.</li>
+</ul>
+</div>
+</div>
+
+<h3>When Simpson’s rule is not the best choice</h3>
+<div class="block alert">
+<div class="block-title">Look at the function first</div>
+<div class="block-body">
+<ul>
+<li><b>An odd number of strips.</b> The rule needs pairs. With 5 strips, one of them has no partner.</li>
+<li><b>A corner or a jump.</b> The rule hopes that the curve is smooth. At a corner, as in <span data-tex="\lvert x \rvert">| x |</span>, the parabola does not fit, and the great speed is lost. Cut the interval <b>at the corner</b> and add the two parts.</li>
+<li><b>Noisy data.</b> The factors 4 and 2 give some values more weight than others, without a good reason. The trapezoidal rule is the safer choice.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Which rule should you take?</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Trapezoidal</th><th>Simpson</th></tr></thead>
+<tbody>
+<tr><td>Top of a strip</td><td>straight line</td><td>parabola over two strips</td></tr>
+<tr><td>Number of strips</td><td>any</td><td>even</td></tr>
+<tr><td>Exact for</td><td>straight lines</td><td>polynomials up to degree 3</td></tr>
+<tr><td>Twice as many strips</td><td>error divided by 4</td><td>error divided by 16</td></tr>
+<tr><td>Best for</td><td>tables and noisy data</td><td>smooth functions</td></tr>
+</tbody>
+</table></div>
+<p>For a formula in Python, use <code>quad</code> from SciPy. It chooses the strips itself: many where the function changes quickly, and few where it is calm. It also tells you how large the error may be.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The bell curve inside a language model</div>
+<div class="block-body">
+<p>Between the matrix multiplications, a neural network sends every number through a small function. Many language models, for example BERT and GPT-2, use a function called <b>GELU</b>:</p>
+<div class="math-display" data-tex-display="\text{GELU}(x) = x \cdot \Phi(x) \qquad \Phi(x) = \frac{1}{2} + \int_0^x \frac{1}{\sqrt{2\pi}} e^{-\frac{t^2}{2}}\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">GELU</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mo>⋅</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></div>
+<p>There is no simple formula for this integral. With your result from above, <span data-tex="\Phi(1) \approx 0.5 + 0.3415 = 0.8415">Φ(1) ≈ 0.5 + 0.3415 = 0.8415</span>, so <span data-tex="\text{GELU}(1) \approx 0.8415"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">GELU</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.8415</mn></mrow></semantics></math></span>. The value from SciPy is 0.8413.</p>
+<p>A model needs this function billions of times. So the programs do not add strips every time. They use a fast formula that people have fitted to the exact values. And to test such a fast formula, you compare it with a careful numerical integral.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="$\frac{\Delta x}{3}(y_0 + 4y_1 + y_2)$"
+         data-explain="$\frac{1}{3}(1 + 12 + 2) = 5$.">
+      <div class="prompt"><b class="qn">1.</b> Three points have the distance <span data-tex="\Delta x = 1">Δ x = 1</span> and the heights 1, 3 and 2. What does Simpson’s rule give?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="There are three pairs, and each one has the factors 1, 4, 1."
+         data-explain="Where two pairs meet, the factor is 1 + 1 = 2. The middle of each pair has the factor 4.">
+      <div class="prompt"><b class="qn">2.</b> What are the factors in Simpson’s rule for <span data-tex="n = 6">n = 6</span>?</div>
+      <label class="opt"><input type="radio" value="a"> 1, 2, 2, 2, 2, 2, 1</label>
+      <label class="opt"><input type="radio" value="b"> 1, 4, 4, 4, 4, 4, 1</label>
+      <label class="opt"><input type="radio" value="c"> 1, 4, 2, 4, 2, 4, 1</label>
+      <label class="opt"><input type="radio" value="d"> 1, 4, 2, 2, 2, 4, 1</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="The heights are 0, 1 and 8."
+         data-explain="$\frac{1}{3}(0 + 4 + 8) = 4$. This is exact, because the rule is exact for cubic functions.">
+      <div class="prompt"><b class="qn">3.</b> Use Simpson’s rule with <span data-tex="n = 2">n = 2</span> for <span data-tex="\int_0^2 x^3\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Take the midpoint result twice."
+         data-explain="$\frac{9 + 6}{3} = 5$.">
+      <div class="prompt"><b class="qn">4.</b> For the same strips you have <span data-tex="T = 6">T = 6</span> and <span data-tex="M = 4.5">M = 4.5</span>. What is <span data-tex="\frac{2M + T}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><mi>M</mi><mo>+</mo><mi>T</mi></mrow><mn>3</mn></mfrac></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.0002" data-tol="5e-06" data-hint="$2^4 = 16$"
+         data-explain="$\frac{0.0032}{16} = 0.0002$.">
+      <div class="prompt"><b class="qn">5.</b> With <span data-tex="n = 4">n = 4</span>, the error of Simpson’s rule is about 0.0032. About how large is it with <span data-tex="n = 8">n = 8</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="The strips come in pairs."
+         data-explain="Seven is odd, so one strip has no partner.">
+      <div class="prompt"><b class="qn">6.</b> Which number of strips is impossible for Simpson’s rule?</div>
+      <label class="opt"><input type="radio" value="a"> 2</label>
+      <label class="opt"><input type="radio" value="b"> 6</label>
+      <label class="opt"><input type="radio" value="c"> 7</label>
+      <label class="opt"><input type="radio" value="d"> 100</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="There is no formula, and the values are not smooth."
+         data-explain="Simpson’s rule is great for smooth functions. For noisy data, its factors 4 and 2 have no good reason. The midpoint rule needs values that you do not have.">
+      <div class="prompt"><b class="qn">7.</b> You have noisy speeds from a sensor, one every second. You want the distance. What is the best choice?</div>
+      <label class="opt"><input type="radio" value="a"> the trapezoidal rule</label>
+      <label class="opt"><input type="radio" value="b"> the antiderivative of the speed</label>
+      <label class="opt"><input type="radio" value="c"> Simpson’s rule, because its error is always smaller</label>
+      <label class="opt"><input type="radio" value="d"> the midpoint rule</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Program the pattern 1, 4, 2, 4, 1, and see how many digits you win. Then let SciPy do the work.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Simpson’s rule as a function</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def simpson(f, a, b, n):
+    if n % 2 == 1:
+        raise ValueError("n must be even")
+    x = np.linspace(a, b, n + 1)
+    w = np.ones(n + 1)            # factors 1, 4, 2, 4, ..., 4, 1
+    w[1:-1:2] = 4
+    w[2:-1:2] = 2
+    return (b - a) / n / 3 * (w * f(x)).sum()
+
+print("ln 2, 4 strips: ", simpson(lambda x: 1 / x, 1, 2, 4))
+print("ln 2, 20 strips:", simpson(lambda x: 1 / x, 1, 2, 20))
+print("exact:          ", np.log(2))
+print("x^3, 2 strips:  ", simpson(lambda x: x**3, 0, 2, 2))</textarea></div>
+    <p><code>w[1:-1:2]</code> means every second place, starting at number 1. The last line shows that the rule is exact for a cubic function.</p>
+    <h4>2. The race of the rules</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+f, exact = np.exp, np.e - 1
+ns = [2, 4, 8, 16, 32, 64]
+err_t, err_s = [], []
+for n in ns:
+    y = f(np.linspace(0, 1, n + 1))
+    T = (y.sum() - (y[0] + y[-1]) / 2) / n
+    S = (y[0] + 4 * y[1::2].sum() + 2 * y[2:-1:2].sum() + y[-1]) / (3 * n)
+    err_t.append(abs(T - exact))
+    err_s.append(abs(S - exact))
+    print(f"n = {n:2d}   trapezoidal {err_t[-1]:.1e}   Simpson {err_s[-1]:.1e}")
+
+plt.loglog(ns, err_t, "o-", color="#C9A227", label="trapezoidal")
+plt.loglog(ns, err_s, "o-", color="#7A1F2B", label="Simpson")
+plt.xlabel("number of strips n")
+plt.ylabel("error")
+plt.legend()
+plt.show()</textarea></div>
+    <p>With 64 strips, Simpson has about 9 correct decimals, and the trapezoidal rule has 4. Both rules use exactly the same function values.</p>
+    <h4>3. Your own Normal table</h4>
+    <div class="py-cell"><textarea>from math import exp, pi, sqrt
+from statistics import NormalDist
+
+def density(x):
+    return exp(-x**2 / 2) / sqrt(2 * pi)
+
+def phi(z, n=20):
+    dx = z / n
+    total = density(0) + density(z)
+    for i in range(1, n):
+        total += (4 if i % 2 == 1 else 2) * density(i * dx)
+    return 0.5 + dx / 3 * total
+
+for z in [0.5, 1, 1.96, 3]:
+    print(f"z = {z:&lt;5} Simpson: {phi(z):.8f}   Python: {NormalDist().cdf(z):.8f}")</textarea></div>
+    <p>Twenty strips are enough for a whole table of the Normal distribution. Now you know where such a table comes from.</p>
+    <h4>4. Let SciPy choose the strips</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from scipy.integrate import quad
+
+value, error = quad(lambda x: np.exp(-x**2), 0, 1)
+print("0 to 1:     ", value, "  error below", error)
+
+value, error = quad(lambda x: np.exp(-x**2), -np.inf, np.inf)
+print("whole line: ", value, "  error below", error)
+print("sqrt(pi):   ", np.sqrt(np.pi))</textarea></div>
+    <p><code>quad</code> returns two numbers: the integral and an estimate of the error. It can even go to infinity.</p>
+    <h4>5. A corner</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from scipy.integrate import simpson
+
+# corner at 1, the exact area from 0 to 4 is 5
+f = lambda x: abs(x - 1)
+x = np.linspace(0, 4, 5)
+print("4 strips, corner inside:", simpson(f(x), x=x))
+
+left = np.linspace(0, 1, 3)
+right = np.linspace(1, 4, 3)
+parts = simpson(f(left), x=left) + simpson(f(right), x=right)
+print("cut at the corner:      ", parts)</textarea></div>
+    <p>When you cut at the corner, both parts are straight lines, and the result is exact. SciPy has the rule under the name <code>simpson</code>: first the heights, then the points.</p>
+    <h4>Your turn</h4>
+    <p>The integral <span data-tex="\int_0^1 \frac{4}{1 + x^2}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mn>4</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> is exactly <span data-tex="\pi">π</span>. Compute it with Simpson’s rule and only 4 strips. Replace each <code>None</code>: the array <code>x</code> with the 5 ends, the array <code>w</code> with the 5 factors, the sum <code>S</code>, and its absolute error <code>err</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def f(x):
+    return 4 / (1 + x**2)
+
+a, b, n = 0, 1, 4
+dx = (b - a) / n
+
+x = None         # array with the 5 ends
+w = None         # np.array([...]) with the 5 factors
+S = None         # Simpson's rule
+err = None       # absolute error, compared with np.pi
+
+print("x:  ", x)
+print("w:  ", w)
+print("S:  ", S)
+print("err:", err)</textarea><script type="text/plain" class="check">
+def _check():
+    import numpy as np
+    X = np.linspace(0, 1, 5)
+    if x is None or np.shape(x) != (5,) or not np.allclose(x, X):
+        print("Hint: use np.linspace(a, b, n + 1)")
+        return
+    if w is None or np.shape(w) != (5,) or not np.allclose(w, [1, 4, 2, 4, 1]):
+        print("Hint: x is right. The pattern is 1, 4, 2, 4, 1, written as np.array([1, 4, 2, 4, 1])")
+        return
+    V = 0.25 / 3 * (np.array([1, 4, 2, 4, 1]) * 4 / (1 + X**2)).sum()
+    if S is not None and abs(S - 3 * V) < 1e-9:
+        print("Hint: do not forget to divide by 3.")
+        return
+    if S is None or abs(S - V) > 1e-9:
+        print("Hint: x and w are right. Use dx / 3 * (w * f(x)).sum()")
+        return
+    if err is None or abs(err - abs(V - np.pi)) > 1e-9:
+        print("Hint: S is right. Use abs(S - np.pi)")
+        return
+    print("\u2713 Correct. Five heights give 3.14157, and the error is only about 0.00002.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-15-2.html">15.2 Trapezoidal rule</a><a class="btn" href="lesson-15-4.html">15.4 Monte Carlo</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

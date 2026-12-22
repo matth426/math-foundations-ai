@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 15 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 15 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 15 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 15 pages">
+  <ol>
+    <li><a href="index.html">Week 15 overview</a></li>
+    <li><a href="lesson-15-1.html">15.1 Numerical derivatives</a></li>
+    <li><a href="lesson-15-2.html">15.2 Trapezoidal rule</a></li>
+    <li><a href="lesson-15-3.html">15.3 Simpson’s rule</a></li>
+    <li><a href="lesson-15-4.html">15.4 Monte Carlo</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 15 · Practice</span>
+    <h1>Week 15 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="10.2" data-points="1"
+         data-explain="$\frac{5.2^2 - 5^2}{0.2} = \frac{27.04 - 25}{0.2} = 10.2$. The exact slope is 10.">
+      <div class="prompt"><b class="qn">1.</b> Take <span data-tex="f(x) = x^2">f(x) = x²</span> at <span data-tex="x = 5">x = 5</span> with <span data-tex="h = 0.2">h = 0.2</span>. What is the forward difference?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The error of the central difference behaves like $h^2$, and the forward error behaves like $h$.">
+      <div class="prompt"><b class="qn">2.</b> Why is the central difference usually better than the forward difference?</div>
+      <label class="opt"><input type="radio" value="a"> It uses a smaller step.</label>
+      <label class="opt"><input type="radio" value="b"> It looks to both sides, so the largest part of the error cancels.</label>
+      <label class="opt"><input type="radio" value="c"> It has no round-off error.</label>
+      <label class="opt"><input type="radio" value="d"> It needs only one function value.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="A large step has a large truncation error. A tiny step has a large round-off error, because two almost equal numbers are subtracted.">
+      <div class="prompt"><b class="qn">3.</b> You make the step <span data-tex="h">h</span> of a difference smaller and smaller. What happens to the error?</div>
+      <label class="opt"><input type="radio" value="a"> It always becomes smaller.</label>
+      <label class="opt"><input type="radio" value="b"> It always becomes larger.</label>
+      <label class="opt"><input type="radio" value="c"> First it falls, and then it rises again because of round-off.</label>
+      <label class="opt"><input type="radio" value="d"> It does not change.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-points="1"
+         data-explain="$\frac{13 - 4}{4 - 1} = 3$.">
+      <div class="prompt"><b class="qn">4.</b> A drone is 4 m high after 1 second and 13 m high after 4 seconds. Estimate its speed at 2.5 seconds with the central difference, in m/s.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="9.5" data-points="1"
+         data-explain="$1 \cdot \left(\frac{0}{2} + 1 + 4 + \frac{9}{2}\right) = 9.5$. The exact value is 9. The result is too large, because the curve bends upward.">
+      <div class="prompt"><b class="qn">5.</b> Approximate <span data-tex="\int_0^3 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with the trapezoidal rule and <span data-tex="n = 3">n = 3</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="32" data-points="1"
+         data-explain="$2 \cdot \left(\frac{0}{2} + 6 + 8 + \frac{4}{2}\right) = 2 \cdot 16 = 32$.">
+      <div class="prompt"><b class="qn">6.</b> Water flows into a tank with 0, 6, 8 and 4 liters per minute, measured every 2 minutes. How many liters is that, with the trapezoidal rule?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="8" data-points="1"
+         data-explain="$\frac{1}{3}(1 + 4 \cdot 2 + 2 \cdot 3 + 4 \cdot 2 + 1) = \frac{24}{3} = 8$.">
+      <div class="prompt"><b class="qn">7.</b> Approximate <span data-tex="\int_0^4 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with Simpson’s rule. The values of <span data-tex="f">f</span> at 0, 1, 2, 3 and 4 are 1, 2, 3, 2 and 1.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The trapezoidal error behaves like $\frac{1}{n^2}$, and the Simpson error behaves like $\frac{1}{n^4}$.">
+      <div class="prompt"><b class="qn">8.</b> You double the number of strips for a smooth function. What happens to the errors?</div>
+      <label class="opt"><input type="radio" value="a"> Both are divided by 2.</label>
+      <label class="opt"><input type="radio" value="b"> Trapezoidal: divided by 4. Simpson: divided by 16.</label>
+      <label class="opt"><input type="radio" value="c"> Trapezoidal: divided by 16. Simpson: divided by 4.</label>
+      <label class="opt"><input type="radio" value="d"> Both are divided by 4.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="The rule is exact for polynomials up to degree 3. The other functions are not polynomials.">
+      <div class="prompt"><b class="qn">9.</b> For which integral does Simpson’s rule with <span data-tex="n = 2">n = 2</span> give the exact value?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\int_0^1 e^x\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mi>x</mi></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\int_1^2 \frac{1}{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\int_0^2 (x^3 - x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\int_0^1 \sqrt{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msqrt><mi>x</mi></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-points="1"
+         data-explain="$50 \cdot \frac{240}{1000} = 12$.">
+      <div class="prompt"><b class="qn">10.</b> Raindrops fall at random on a map of 50 square kilometers. 240 of 1,000 drops land in a lake. Estimate the area of the lake in square kilometers.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="18000" data-points="1"
+         data-explain="The error must become 3 times smaller, so you need $3^2 = 9$ times as many cases: $9 \cdot 2000 = 18{,}000$.">
+      <div class="prompt"><b class="qn">11.</b> A Monte Carlo estimate with 2,000 cases has the standard error 0.06. How many cases do you need for 0.02?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="You can describe the steps and simulate them, but there is no easy formula. The other three have simple and more exact methods.">
+      <div class="prompt"><b class="qn">12.</b> Which problem is the best one for Monte Carlo?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\int_0^1 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> the slope of a curve at one point</label>
+      <label class="opt"><input type="radio" value="c"> the distance from five measured speeds</label>
+      <label class="opt"><input type="radio" value="d"> the mean waiting time in a shop with many random steps</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-15-4.html">15.4 Monte Carlo</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

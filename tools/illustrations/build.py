@@ -887,6 +887,45 @@ def scenes():
           """.ball{transform:translate(146px,240px);animation:bl 8s ease-in-out infinite}@keyframes bl{0%{transform:translate(332px,240px)}16%,20%{transform:translate(332px,82px)}42%,46%{transform:translate(212px,240px)}56%,60%{transform:translate(212px,205px)}76%,96%{transform:translate(146px,240px)}100%{transform:translate(146px,240px)}}
 .wave{transform-origin:121px 170px;animation:wv 3s ease-in-out infinite alternate}@keyframes wv{from{transform:skewY(-4deg)}to{transform:skewY(5deg)}}""", leaves=False)
 
+    # Week 15: a hill filled with strips, one after the other, and rain that falls on it
+    def hill(x):
+        return 226 - 128 * math.exp(-((x - 176) / 66) ** 2) - 62 * math.exp(-((x - 300) / 46) ** 2)
+    bars = "".join(f'<path class="bar" style="animation-delay:{i*.35:.2f}s" d="M{74+28*i} 228V{hill(74+28*i):.1f}L{102+28*i} {hill(102+28*i):.1f}V228Z" fill="url(#{("gOrange", "gGold")[i % 2]})" stroke="{CREAM}" stroke-width="3" stroke-linejoin="round"/>' for i in range(10))
+    curve = "L".join(f"{x} {hill(x):.1f}" for x in range(74, 355, 7))
+    scene("week-15", f"""<rect x="28" y="36" width="364" height="232" rx="22" fill="url(#gFrame)"/><rect x="43" y="51" width="334" height="202" rx="13" fill="{CREAM}"/><path d="M60 96H360M60 140H360M60 184H360" stroke="{PAPER}" stroke-width="4" stroke-linecap="round"/>
+{bars}<path d="M{curve}" stroke="{MAROON}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 230H362" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/>
+<g class="slope"><path d="M84 222L160 98" stroke="{DEEP}" stroke-width="13" stroke-linecap="round"/><path d="M84 222L160 98" stroke="{GOLD_L}" stroke-width="6" stroke-linecap="round"/></g><circle cx="122" cy="{hill(122):.1f}" r="10" fill="{ROSE}" stroke="{DEEP}" stroke-width="5"/>""",
+          ".bar{transform-box:fill-box;transform-origin:bottom;animation:ba 9s ease-out infinite both}@keyframes ba{0%{transform:scaleY(0)}9%,90%{transform:none}100%{transform:scaleY(0)}}", leaves=False)
+
+    # 15.1: a bike rides up a slope; two posts mark the points of the difference
+    scene("lesson-15-1", f"""<path d="M30 262L390 142V262Z" fill="url(#gOrange)" stroke="{DEEP}" stroke-width="7" stroke-linejoin="round"/><path d="M30 262L390 142" stroke="{GOLD_L}" stroke-width="7" stroke-linecap="round"/>
+<path d="M108 236V120M312 168V52" stroke="{DEEP}" stroke-width="12" stroke-linecap="round"/><path d="M108 236V120M312 168V52" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/><path d="M108 120L148 134L108 150ZM312 52L352 66L312 82Z" fill="{ROSE}" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M118 252H306M306 252V182" stroke="{CREAM}" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>
+<g class="bike"><g transform="translate(210 174) rotate(-18.400)"><g stroke="{DEEP}" stroke-width="8"><circle cx="-34" cy="0" r="23" fill="{CREAM}"/><circle cx="36" cy="0" r="23" fill="{CREAM}"/></g><path d="M-34 0L-14 -36H22L4 0ZM-14 -36L4 0M22 -36L36 0M-20 -48H-6M-14 -36L-17 -48M22 -36L18 -54H32" stroke="{GOLD_L}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="0" r="6" fill="{ROSE}"/><circle cx="-34" cy="0" r="4" fill="{DEEP}"/><circle cx="36" cy="0" r="4" fill="{DEEP}"/></g></g>""",
+          ".bike{animation:bk 8s ease-in-out infinite}@keyframes bk{0%,100%{transform:translate(-84px,28px)}45%,60%{transform:translate(84px,-28px)}}", leaves=False)
+
+    # 15.2: planks of different lengths, joined by straight lines
+    tops = (118, 84, 70, 92, 80, 116, 150)
+    planks = "".join(f'<path class="pl" style="animation-delay:{i*.5:.1f}s" d="M{56+51*i} 246V{tops[i]}L{107+51*i} {tops[i+1]}V246Z" fill="url(#{("gGold", "gOrange")[i % 2]})" stroke="{DEEP}" stroke-width="5" stroke-linejoin="round"/>' for i in range(6))
+    pins = "".join(f'<circle cx="{56+51*i}" cy="{y}" r="10" fill="{ROSE}" stroke="{CREAM}" stroke-width="4"/>' for i, y in enumerate(tops))
+    scene("lesson-15-2", f"""<path d="M36 252H384" stroke="{DEEP}" stroke-width="13" stroke-linecap="round"/>{planks}<path d="M{"L".join(f"{56+51*i} {y}" for i, y in enumerate(tops))}" stroke="{CREAM}" stroke-width="6" stroke-linejoin="round"/>{pins}<path d="M36 252H384" stroke="{GOLD_L}" stroke-width="5" stroke-linecap="round"/>""",
+          ".pl{transform-box:fill-box;transform-origin:bottom;animation:pl 9s ease-out infinite both}@keyframes pl{0%{opacity:0;transform:translateY(-46px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}", leaves=False)
+
+    # 15.3: a bridge whose arches are parabolas
+    arch = "".join(f'<path d="M{x} 236Q{x+75} {40} {x+150} 236" stroke="{DEEP}" stroke-width="22" stroke-linecap="round"/><path class="ar" pathLength="1" style="animation-delay:{i*.9:.1f}s" d="M{x} 236Q{x+75} 40 {x+150} 236" stroke="{(ORANGE, GOLD)[i]}" stroke-width="12" stroke-linecap="round"/>' for i, x in enumerate((60, 210)))
+    knots = "".join(f'<circle class="float{c}" cx="{x}" cy="{y}" r="13" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="5"/>' for x, y, c in ((60, 236, ""), (135, 138, " b"), (210, 236, " c"), (285, 138, ""), (360, 236, " b")))
+    hang = "".join(f'<path d="M{x} 118V{y}" stroke="{CREAM}" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>' for x, y in ((84, 176), (108, 146), (162, 146), (186, 176), (234, 176), (258, 146), (312, 146), (336, 176)))
+    scene("lesson-15-3", f"""{hang}<path d="M34 110H386" stroke="{DEEP}" stroke-width="24" stroke-linecap="round"/><path d="M34 110H386" stroke="url(#gRose)" stroke-width="13" stroke-linecap="round"/><path d="M34 109H386" stroke="{ROSE}" stroke-width="13" stroke-linecap="round"/>{arch}{knots}<path d="M30 264Q60 252 90 264T150 264T210 264T270 264T330 264T390 264" stroke="{PEACH}" stroke-width="7" stroke-linecap="round"/>""",
+          ".ar{stroke-dasharray:1;animation:ar 8s ease-in-out infinite both}@keyframes ar{0%{stroke-dashoffset:1}22%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}", leaves=False)
+
+    # 15.4: rain falls on a square with a quarter circle, next to a die
+    wet = ((78, 222), (112, 178), (150, 214), (96, 130), (138, 142), (178, 176), (206, 216), (226, 110), (122, 88), (176, 116), (204, 80), (74, 84), (162, 246), (230, 158), (108, 240))
+    rain = "".join(f'<circle class="dr" style="animation-delay:{(i*7 % 15)*.3:.1f}s" cx="{x}" cy="{y}" r="9" fill="{MAROON if (x-50)**2+(260-y)**2 < 200**2 else GOLD}" stroke="{CREAM}" stroke-width="3"/>' for i, (x, y) in enumerate(wet))
+    scene("lesson-15-4", f"""<rect x="38" y="48" width="224" height="224" rx="16" fill="{DEEP}"/><rect x="50" y="60" width="200" height="200" fill="{CREAM}"/><path d="M50 60A200 200 0 0 1 250 260H50Z" fill="{PEACH}"/><path d="M50 60A200 200 0 0 1 250 260" stroke="{ORANGE}" stroke-width="6"/>{rain}
+<g class="die"><rect x="286" y="150" width="96" height="96" rx="20" fill="{DEEP}"/><rect x="293" y="157" width="82" height="82" rx="14" fill="url(#gRose)"/><g fill="{CREAM}"><circle cx="315" cy="179" r="8"/><circle cx="353" cy="179" r="8"/><circle cx="334" cy="198" r="8"/><circle cx="315" cy="217" r="8"/><circle cx="353" cy="217" r="8"/></g></g>""",
+          """.dr{animation:dr 7s ease-in infinite both}@keyframes dr{0%{opacity:0;transform:translateY(-90px)}7%,92%{opacity:1;transform:none}100%{opacity:0}}
+.die{transform-origin:334px 198px;transform:rotate(9deg);animation:di 6s ease-in-out infinite}@keyframes di{0%,100%{transform:rotate(9deg)}18%{transform:translateY(-52px) rotate(130deg)}34%,60%{transform:rotate(189deg)}78%{transform:translateY(-30px) rotate(280deg)}92%{transform:rotate(369deg)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -961,6 +1000,10 @@ ICONS = {
     "cutoff": "M12 4a8 8 0 1 0 8 8M12 7.500V12l3 2M15.500 3.500l5 5M20.500 3.500l-5 5",
     "halve": "M3 6h18M3 4v4M21 4v4M3 12h9M3 10v4M12 10v4M7.500 18H12M7.500 16v4M12 16v4",
     "newton": "M3 19h18M4 18C12 17 17 12 20 4M18.500 8L10 19M18.500 8v11",
+    "stepsize": "M3 20L21 6M7.500 16.500v4M16.500 9.500v11M7.500 20.500h9M7.500 14.700v.02M16.500 7.700v.02",
+    "trapezoid": "M3 20.500h18M4.500 20.500V13L10 7.500V20.500M10 7.500L15 9.500V20.500M15 9.500L19.500 5V20.500",
+    "parabola": "M3 20.500h18M4 20.500V12Q12 -1 20 12V20.500M12 5.500v15",
+    "raindrops": "M4 4h16v16H4zM4 4A16 16 0 0 1 20 20M8 9.500v.02M8 15.500v.02M12 13v.02M14 17v.02M16.500 7.500v.02",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
