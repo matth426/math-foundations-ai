@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 6 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 6 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 6 pages">
+  <ol>
+    <li><a href="index.html">Week 6 overview</a></li>
+    <li><a href="lesson-6-1.html">6.1 Limits</a></li>
+    <li><a href="lesson-6-2.html">6.2 The derivative</a></li>
+    <li><a href="lesson-6-3.html">6.3 Rules</a></li>
+    <li><a href="lesson-6-4.html">6.4 The chain rule</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 6 · Practice</span>
+    <h1>Week 6 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="8" data-points="1"
+         data-explain="Factor: $\frac{(x - 4)(x + 4)}{x - 4} = x + 4$ near 4, which approaches 8.">
+      <div class="prompt"><b class="qn">1.</b> What is <span data-tex="\lim_{x \to 4} \frac{x^2 - 16}{x - 4}">lim[x→4] (x² − 16)/(x − 4)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="The two one-sided limits must be equal. Here they are 2 and 5.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="\displaystyle \lim_{x \to 1^{\scriptstyle -}} f(x) = 2">lim[x→1⁻] f(x) = 2</span> and <span data-tex="\displaystyle \lim_{x \to 1^{\scriptstyle +}} f(x) = 5">lim[x→1⁺] f(x) = 5</span>. What is <span data-tex="\lim_{x \to 1} f(x)">lim[x→1] f(x)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2">2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="3.5">3.5</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="5">5</span></label>
+      <label class="opt"><input type="radio" value="d"> It does not exist.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-points="1"
+         data-explain="Divide the top and the bottom by $x^2$: $\frac{6 + \frac{1}{x}}{2 + \frac{5}{x^2}}$ approaches $\frac{6}{2} = 3$.">
+      <div class="prompt"><b class="qn">3.</b> What is <span data-tex="\lim_{x \to \infty} \frac{6x^2 + x}{2x^2 + 5}">lim[x→∞] (6x² + x)/(2x² + 5)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-points="1"
+         data-explain="$\frac{8 - 1}{2 - 1} = 7$.">
+      <div class="prompt"><b class="qn">4.</b> What is the average rate of change of <span data-tex="f(x) = x^3">f(x) = x³</span> from <span data-tex="x = 1">x = 1</span> to <span data-tex="x = 2">x = 2</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="The graph has no break, but it has a corner. The slope is $-1$ on the left and 1 on the right.">
+      <div class="prompt"><b class="qn">5.</b> Which statement about <span data-tex="f(x) = |x - 2|">f(x) = |x − 2|</span> at <span data-tex="x = 2">x = 2</span> is true?</div>
+      <label class="opt"><input type="radio" value="a"> It is continuous, but it has no derivative.</label>
+      <label class="opt"><input type="radio" value="b"> It has a derivative, but it is not continuous.</label>
+      <label class="opt"><input type="radio" value="c"> It is continuous and its derivative is 0.</label>
+      <label class="opt"><input type="radio" value="d"> It is not continuous and has no derivative.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-16" data-points="1"
+         data-explain="The line goes through $(4, 16)$, so $16 = 32 + b$ and $b = -16$.">
+      <div class="prompt"><b class="qn">6.</b> The tangent line to <span data-tex="y = x^2">y = x²</span> at <span data-tex="x = 4">x = 4</span> is <span data-tex="y = 8x + b">y = 8x + b</span>. What is <span data-tex="b">b</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="19" data-points="1"
+         data-explain="$f^{\prime}(x) = 6x^2 - 5$, and $6 \cdot 4 - 5 = 19$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="f(x) = 2x^3 - 5x + 1">f(x) = 2x³ − 5x + 1</span>. What is <span data-tex="f^{\prime}(2)">f&#x27;(2)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="Product rule: $3x^2e^x + x^3e^x = (x^3 + 3x^2)e^x$.">
+      <div class="prompt"><b class="qn">8.</b> What is the derivative of <span data-tex="x^3e^x">x³eˣ</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="3x^2e^x">3x²eˣ</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(x^3 + 3x^2)e^x">(x³ + 3x²)eˣ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="3x^2 + e^x">3x² + eˣ</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3x^3e^{x-1}">3x³eˣ⁻¹</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-1" data-points="1"
+         data-explain="$f^{\prime}(x) = \frac{(x - 1) - (x + 3)}{(x - 1)^2} = \frac{-4}{(x - 1)^2}$, and at 3 this is $\frac{-4}{4} = -1$.">
+      <div class="prompt"><b class="qn">9.</b> <span data-tex="f(x) = \frac{x + 3}{x - 1}">f(x) = (x + 3)/(x − 1)</span>. What is <span data-tex="f^{\prime}(3)">f&#x27;(3)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="Chain rule: $4(x^2 + 5)^3 \cdot 2x = 8x(x^2 + 5)^3$.">
+      <div class="prompt"><b class="qn">10.</b> What is the derivative of <span data-tex="(x^2 + 5)^4">(x² + 5)⁴</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="4(x^2 + 5)^3">4(x² + 5)³</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="4(2x)^3">4(2x)³</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="8x(x^2 + 5)^3">8x(x² + 5)³</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="8x(x^2 + 5)^4">8x(x² + 5)⁴</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-points="1"
+         data-explain="$f^{\prime}(x) = 3e^{3x}$, and $3e^0 = 3$.">
+      <div class="prompt"><b class="qn">11.</b> <span data-tex="f(x) = e^{3x}">f(x) = e³ˣ</span>. What is <span data-tex="f^{\prime}(0)">f&#x27;(0)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="18" data-points="1"
+         data-explain="Chain rule: $E^{\prime}(w) = 2(3w - 12) \cdot 3$, and at 5 this is $2 \cdot 3 \cdot 3 = 18$. It is positive, so a larger weight makes the error larger.">
+      <div class="prompt"><b class="qn">12.</b> A model has the error <span data-tex="E(w) = (3w - 12)^2">E(w) = (3w − 12)²</span>. What is <span data-tex="E^{\prime}(5)">E&#x27;(5)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-6-4.html">6.4 The chain rule</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

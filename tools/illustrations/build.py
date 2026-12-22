@@ -98,6 +98,23 @@ def person(x, y, s=1):
 <path d="M28 -194Q50 -162 32 -148Q20 -140 0 -142" stroke="#DDB53A" stroke-width="18" stroke-linecap="round"/><circle cx="-6" cy="-141" r="7.5" fill="{SKIN}"/></g>"""
 
 
+def tangent_css():
+    """Keyframes for a dot with a tangent line on the week 6 curve, from left to right and back."""
+    import math
+    move, turn = [], []
+    for i in range(17):
+        t = .12 + .76 * i / 16
+        x, y = 124 + 168 * t, 106 + 400 * t * (1 - t)
+        a = math.degrees(math.atan2(400 * (1 - 2 * t), 168))
+        move.append(f"{i*6.25:g}%{{transform:translate({x:.1f}px,{y:.1f}px)}}")
+        turn.append(f"{i*6.25:g}%{{transform:rotate({a:.1f}deg)}}")
+    return (".go{transform:translate(243.300px,188.400px);animation:go 7s ease-in-out infinite alternate}.tl{transform:rotate(-45deg);animation:tl 7s ease-in-out infinite alternate}\n"
+            "@keyframes go{" + "".join(move) + "}\n@keyframes tl{" + "".join(turn) + "}")
+
+
+CURVE_CSS = tangent_css()
+
+
 # ---------- landing hero ----------
 def hero():
     rows = ""
@@ -452,6 +469,68 @@ def scenes():
           """.tu,.tv,.own{transform-origin:210px 160px;animation:tu 6s ease-in-out infinite}.tv{animation-name:tv}.own{transform:scale(1.3);animation-name:ow}
 @keyframes tu{0%,12%,100%{transform:none}45%,75%{transform:rotate(-27deg)}}@keyframes tv{0%,12%,100%{transform:none}45%,75%{transform:rotate(27deg)}}@keyframes ow{0%,12%,100%{transform:scale(.7)}45%,75%{transform:scale(1.3)}}""")
 
+    # Week 6: a screen with a curve; a tangent line rolls along it, with a limit arrow and a slope triangle beside it
+    LIMIT = "M-15 -14V14M15 -14V14M-10 0H8M2 -6L9 0L2 6"
+    SLOPE = "M-14 13H14V-13ZM14 13"
+    scene("week-06", f"""<rect x="92" y="70" width="236" height="172" rx="16" fill="url(#gFrame)"/><rect x="103" y="81" width="214" height="150" rx="8" fill="{CREAM}"/>
+<path d="M131 81V231M159 81V231M187 81V231M215 81V231M243 81V231M271 81V231M299 81V231M103 119H317M103 147H317M103 175H317M103 203H317" stroke="#F3E3D0" stroke-width="1.5"/>
+<path d="M131 88V224M110 217H310" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<path d="M124 106Q208 306 292 106" stroke="{MAROON}" stroke-width="6" stroke-linecap="round"/>
+<g class="go"><g class="tl"><path d="M-46 0H46" stroke="{ORANGE}" stroke-width="5.500" stroke-linecap="round"/></g><circle r="10" fill="{GOLD}" stroke="{DEEP}" stroke-width="3"/></g>
+<path d="M188 242h44l8 26h-60Z" fill="{DEEP}"/>""" + chip(92, 74, 30, LIMIT, CREAM, MAROON) + chip(340, 92, 27, SLOPE, GOLD_L, DEEP, "float b"),
+          CURVE_CSS)
+
+    # 6.1: two walkers step toward the same gap in a bridge, from both sides, and never quite reach it
+    post = lambda x: f'<path d="M{x} 186V262" stroke="{DEEP}" stroke-width="12"/>'
+    scene("lesson-6-1", f"""<path d="M34 262H386" stroke="{GOLD_L}" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 14"/>
+{post(66)}{post(140)}{post(280)}{post(354)}
+<rect x="36" y="170" width="150" height="20" rx="6" fill="url(#gFrame)"/><rect x="234" y="170" width="150" height="20" rx="6" fill="url(#gFrame)"/>
+<circle class="gap" cx="210" cy="180" r="19" fill="{CREAM}" fill-opacity=".2" stroke="{CREAM}" stroke-width="5" stroke-dasharray="9 7"/>
+<path d="M210 146V96" stroke="{GOLD_L}" stroke-width="5" stroke-linecap="round"/><path d="M210 96H254L243 110L254 124H210Z" fill="{ROSE}"/>
+<g class="wl"><circle cx="58" cy="146" r="23" fill="{ORANGE}"/><path d="M48 146H66M60 139L68 146L60 153" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="wr"><circle cx="362" cy="146" r="23" fill="{GOLD}"/><path d="M372 146H354M360 139L352 146L360 153" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>""",
+          """.wl{transform:translateX(104px);animation:wl 8s ease-out infinite}.wr{transform:translateX(-104px);animation:wr 8s ease-out infinite}
+@keyframes wl{0%,6%{transform:none}22%,28%{transform:translateX(52px)}42%,48%{transform:translateX(78px)}60%,66%{transform:translateX(92px)}76%,92%{transform:translateX(104px)}100%{transform:none}}
+@keyframes wr{0%,6%{transform:none}22%,28%{transform:translateX(-52px)}42%,48%{transform:translateX(-78px)}60%,66%{transform:translateX(-92px)}76%,92%{transform:translateX(-104px)}100%{transform:none}}
+.gap{transform-origin:210px 180px;animation:gp 2s ease-in-out infinite alternate}@keyframes gp{from{transform:scale(.94)}to{transform:scale(1.08)}}""", leaves=False)
+
+    # 6.2: a speedometer shows the speed of a ball rolling down a hill
+    ticks = "".join(f'<path transform="rotate({a} 296 106)" d="M296 40V52" stroke="{RUST}" stroke-width="4" stroke-linecap="round"/>' for a in range(-120, 121, 40))
+    scene("lesson-6-2", f"""<path d="M34 262V128Q92 130 136 184T300 246H386V262Z" fill="url(#gGold)"/><path d="M34 128Q92 130 136 184T300 246H386" stroke="{CREAM}" stroke-width="6" stroke-linecap="round"/>
+<g class="roll"><circle r="19" fill="{ROSE}"/><path class="spin" d="M-11 0H11M0 -11V11" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="296" cy="106" r="82" fill="{CREAM}"/><circle cx="296" cy="106" r="82" stroke="url(#gFrame)" stroke-width="10"/>{ticks}
+<path class="hand" d="M296 106V80" stroke="{MAROON}" stroke-width="8" stroke-linecap="round"/><circle cx="296" cy="106" r="11" fill="{DEEP}"/>""",
+          """.roll{transform:translate(143px,162px);animation:rl 7s ease-in infinite}@keyframes rl{0%,10%{transform:translate(50px,109px)}24%{transform:translate(92px,121px)}40%{transform:translate(143px,162px)}54%{transform:translate(205px,207px)}66%,88%{transform:translate(262px,224px)}100%{transform:translate(262px,224px)}}
+.spin{animation:sp 7s ease-in infinite}@keyframes sp{0%,10%{transform:rotate(0)}66%,100%{transform:rotate(720deg)}}
+.hand{transform-origin:296px 106px;transform:rotate(60deg);animation:hd 7s ease-in-out infinite}@keyframes hd{0%,10%,100%{transform:rotate(-120deg)}40%{transform:rotate(60deg)}54%{transform:rotate(95deg)}66%{transform:rotate(20deg)}80%,92%{transform:rotate(-120deg)}}""", leaves=False)
+
+    # 6.3: a machine takes in a power of x and gives back its derivative
+    card = lambda x, y, w, inner, c: f'<g transform="translate({x} {y})"><rect width="{w}" height="58" rx="11" fill="{CREAM}" stroke="{c}" stroke-width="4"/>{inner}</g>'
+    XX = "M0 0L18 20M18 0L0 20"
+    THREE, TWO = "M0 0H10L4 6Q11 6 11 11T0 14", "M0 3Q1 -1 6 0Q11 1 9 6L0 14H11"
+    ink = lambda d, x, y, s=1, c=MAROON: f'<path transform="translate({x} {y}) scale({s})" d="{d}" stroke="{c}" stroke-width="{4.5/s**.5:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
+    cog = lambda x, y, r, c, k: (f'<g transform="translate({x} {y})"><g class="{k}">' + "".join(f'<rect x="-6" y="{-r-8}" width="12" height="16" rx="3" fill="{c}" transform="rotate({a})"/>' for a in range(0, 360, 45))
+                                 + f'<circle r="{r}" fill="{c}"/><circle r="{r*.42:.0f}" fill="{CREAM}"/></g></g>')
+    scene("lesson-6-3", f"""<path d="M24 236H396V252H24Z" fill="{DEEP}"/><g fill="{GOLD_L}"><circle cx="48" cy="244" r="5"/><circle cx="102" cy="244" r="5"/><circle cx="318" cy="244" r="5"/><circle cx="372" cy="244" r="5"/></g>
+<g class="in">{card(34, 174, 70, ink(XX, 15, 25) + ink(THREE, 42, 10), ORANGE)}</g><g class="out">{card(300, 174, 88, ink(THREE, 12, 22, 1.5) + ink(XX, 36, 25) + ink(TWO, 62, 10), GOLD)}</g>
+<rect x="128" y="92" width="164" height="146" rx="20" fill="url(#gFrame)"/><rect x="144" y="108" width="132" height="92" rx="12" fill="{CREAM}"/>
+{cog(186, 160, 23, ROSE, "cw")}{cog(236, 141, 17, RUST, "ccw")}
+<path d="M176 92V70M244 92V76" stroke="{DEEP}" stroke-width="10" stroke-linecap="round"/><circle class="lamp" cx="176" cy="62" r="13" fill="{GOLD_L}"/><circle cx="244" cy="68" r="10" fill="{ORANGE}"/>
+<path d="M160 218H260" stroke="{DEEP}" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>""",
+          """.cw{animation:cw 6s linear infinite}.ccw{animation:cw 4.500s linear infinite reverse}@keyframes cw{to{transform:rotate(360deg)}}
+.lamp{animation:lp 6s ease-in-out infinite}@keyframes lp{0%,30%,70%,100%{fill-opacity:.35}40%,60%{fill-opacity:1}}
+.in{animation:in 6s ease-in-out infinite}@keyframes in{0%{transform:translateX(-40px);opacity:0}10%,20%{transform:none;opacity:1}38%{transform:translateX(100px);opacity:1}39%,100%{transform:translateX(100px);opacity:0}}
+.out{animation:ot 6s ease-in-out infinite}@keyframes ot{0%,54%{transform:translateX(-100px);opacity:0}55%{transform:translateX(-100px);opacity:1}72%,92%{transform:none;opacity:1}100%{transform:translateX(30px);opacity:0}}""", leaves=False)
+
+    # 6.4: three gears in a row; each one drives the next, so the turning rates multiply
+    def gear(x, y, r, n, c, k, mark):
+        teeth = "".join(f'<rect x="-8" y="{-r-11}" width="16" height="20" rx="4" fill="{c}" transform="rotate({360/n*i:.1f})"/>' for i in range(n))
+        return (f'<g transform="translate({x} {y})"><g class="{k}">{teeth}<circle r="{r}" fill="{c}"/><circle r="{r-12}" fill="{CREAM}"/><path d="M0 0V{-r+18}" stroke="{c}" stroke-width="7" stroke-linecap="round"/></g>'
+                f'<circle r="{mark}" fill="{DEEP}"/></g>')
+    scene("lesson-6-4", f"""<path d="M60 262H372" stroke="{DEEP}" stroke-width="12" stroke-linecap="round"/><path d="M122 164V262M242 120V262M328 176V262" stroke="{DEEP}" stroke-width="13"/>
+{gear(122, 164, 66, 16, ROSE, "g1", 13)}{gear(242, 120, 42, 10, GOLD, "g2", 10)}{gear(328, 176, 42, 10, ORANGE, "g3", 10)}""",
+          """.g1{animation:gr 16s linear infinite}.g2{animation:gr 10s linear infinite reverse}.g3{animation:gr 10s linear infinite}@keyframes gr{to{transform:rotate(360deg)}}""", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -498,6 +577,10 @@ ICONS = {
     "area": "M3 20h12l6-13H9zM7 11.500l-4 8.500M9 20l6-13M6 13.500h12",
     "undo": "M4 9h10a5.500 5.500 0 0 1 0 11H8M8 4.500L3.500 9L8 13.500",
     "eigen": "M4 20L19 5M13 5h6v6M4 20l6-2.500M4 20l2.500-6M9.500 8.500l-1-1M15.500 14.500l1 1",
+    "limit": "M3 12h6M6.500 9L9.500 12L6.500 15M21 12h-6M17.500 9L14.500 12L17.500 15M12 4v3M12 17v3M12 11.990v.02",
+    "tangent": "M4 5Q9 27 20 7M6 20.500L21 12M12.500 16.800v.02",
+    "rules": "M5 3h14v18H5zM8.500 8h3M10 6.500v3M14 8h2M8.500 13.500l2.500 2.500M11 13.500L8.500 16M14 13.500h2M14 16h2",
+    "chain": "M10 14a4 4 0 0 1 0-5.700l2.500-2.500a4 4 0 0 1 5.700 5.700L16.500 13M14 10a4 4 0 0 1 0 5.700l-2.500 2.500a4 4 0 0 1-5.700-5.700L7.500 11",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
