@@ -2,7 +2,7 @@
    1. KaTeX math    [data-tex] inline, [data-tex-display] display (plain-text fallback stays if the CDN fails)
    2. Read / watch tabs and video placeholders
    3. Check-your-understanding items (.q) and self-scoring practice quizzes (form.quiz)
-   4. In-page Python cells (.py-cell) running on Pyodide
+   4. In-page Python cells (.py-cell) running on Pyodide; Matplotlib figures show in the output
 */
 (function () {
   'use strict';
@@ -185,7 +185,9 @@
   function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
 
   var RUNNER = [
-    'import sys, traceback',
+    'import sys, traceback, os, warnings',
+    'os.environ["MPLBACKEND"] = "agg"',   // figures are drawn to images, not to a window
+    'warnings.filterwarnings("ignore", message=".*non-interactive.*")',
     'from pyodide.code import eval_code_async',
     'async def _run_cell(src):',
     '    try:',
@@ -204,7 +206,21 @@
     '                    out.append(f"line {f.lineno}:  {lines[f.lineno - 1].strip()}")',
     '            out.append(f"{type(e).__name__}: {e}")',
     '        sys.stderr.write("\\n".join(out) + "\\n")',
-    '        return False'
+    '        return False',
+    'def _take_figures():',
+    '    if "matplotlib.pyplot" not in sys.modules:',
+    '        return ""',
+    '    import base64, io',
+    '    plt = sys.modules["matplotlib.pyplot"]',
+    '    pics = []',
+    '    for n in plt.get_fignums():',
+    '        buf = io.BytesIO()',
+    '        with warnings.catch_warnings():',
+    '            warnings.simplefilter("ignore")',
+    '            plt.figure(n).savefig(buf, format="png", dpi=144, bbox_inches="tight")',
+    '        pics.append(base64.b64encode(buf.getvalue()).decode())',
+    '    plt.close("all")',
+    '    return " ".join(pics)'
   ].join('\n');
 
   function loadPython() {
@@ -241,9 +257,15 @@
     return loadPython().then(function (py) {
       py.setStdout({ batched: function (s) { write(s + '\n'); } });
       py.setStderr({ batched: function (s) { write(s + '\n', 'err'); } });
-      return py.loadPackagesFromImports(code + '\n' + (checkEl ? checkEl.textContent : '')).then(function () {
+      return py.loadPackagesFromImports(code + '\n' + (checkEl ? checkEl.textContent : ''), { messageCallback: function () {} }).then(function () {
         return py.globals.get('_run_cell')(code);
       }).then(function (ok) {
+        py.globals.get('_take_figures')().split(' ').filter(Boolean).forEach(function (b64) {
+          var img = document.createElement('img');
+          img.className = 'plot'; img.alt = 'Graph drawn by the code above';
+          img.src = 'data:image/png;base64,' + b64;
+          out.appendChild(img);
+        });
         if (ok && checkEl) {
           // Checker lines starting with a check mark show in green, anything else as a hint in red.
           py.setStdout({ batched: function (s) { write(s + '\n', /^\s*\u2713/.test(s) ? 'pass' : 'err'); } });
@@ -253,7 +275,7 @@
     }).catch(function (err) {
       write(String(err && err.message || err) + '\n', 'err');
     }).then(function () {
-      if (!out.textContent) write('(no output)');
+      if (!out.childNodes.length) write('(no output)');
       btn.disabled = false; btn.textContent = 'Run';
     });
   }

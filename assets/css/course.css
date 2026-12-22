@@ -218,6 +218,7 @@ figcaption { font-size: .82rem; color: var(--muted); margin-top: .6rem; text-ali
 .py-cell pre.out::before { content: "OUTPUT"; display: block; font: 500 .68rem/1 var(--body); color: #E7E7E7; letter-spacing: .06em; margin-bottom: .5rem; padding-bottom: .4rem; border-bottom: 1px solid var(--code-line); }
 .py-cell pre.out.show { display: block; }
 .py-cell pre.out .err { color: #F48771; }
+.py-cell pre.out img.plot { display: block; max-width: 100%; height: auto; border-radius: 4px; margin: .3rem 0; }
 .py-cell pre.out .pass { color: #89D185; font-weight: 500; }
 
 /* Week overview: one card per lesson, with its icon */

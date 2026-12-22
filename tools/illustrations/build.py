@@ -71,6 +71,7 @@ def books(x, y, s=1):
 
 SIGMA = "M13 -13V-17H-13L3 0L-13 17H13V13"
 PI = "M-16 -10Q-14 -14 -8 -14H16M-6 -14Q-6 6 -11 14M7 -14V8Q7 15 14 13"
+ROOT = "M-17 2H-11L-4 15L4 -14H18"
 INTEGRAL = "M10 -16Q2 -22 0 -8V8Q-2 22 -10 16"
 
 
@@ -292,6 +293,50 @@ def scenes():
 @keyframes qb{0%,21%{opacity:1}25%,46%{opacity:0}50%,71%{opacity:1}75%,96%{opacity:0}100%{opacity:1}}
 @keyframes gl{0%,22%{opacity:1}25%,97%{opacity:0}100%{opacity:1}}""")
 
+    # Week 3: a graph screen that draws a parabola and a line, with a sum and a root
+    scene("week-03", f"""<rect x="92" y="70" width="236" height="172" rx="16" fill="url(#gFrame)"/><rect x="103" y="81" width="214" height="150" rx="8" fill="{CREAM}"/>
+<path d="M131 81V231M159 81V231M187 81V231M215 81V231M243 81V231M271 81V231M299 81V231M103 109H317M103 137H317M103 165H317M103 193H317" stroke="#F3E3D0" stroke-width="1.5"/>
+<path d="M131 88V224M110 204H310" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<path class="g1" pathLength="1" d="M144 96C176 250 236 250 268 96" stroke="{MAROON}" stroke-width="5.5" stroke-linecap="round"/><path class="g2" pathLength="1" d="M112 220L306 112" stroke="{ORANGE}" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M188 242h44l8 26h-60Z" fill="{DEEP}"/>""" + chip(92, 74, 30, SIGMA, CREAM, MAROON) + chip(340, 92, 27, ROOT, GOLD_L, DEEP, "float b"),
+          """.g1,.g2{stroke-dasharray:1;animation:g1 8s ease-in-out infinite}.g2{animation-name:g2}
+@keyframes g1{0%{stroke-dashoffset:1}30%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}@keyframes g2{0%,28%{stroke-dashoffset:1}52%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}""")
+
+    # 3.1: a balance scale that settles level, an unknown on one side and weights on the other
+    pan = lambda x, load: (f'<g transform="translate({x} 104)"><g class="pan"><path d="M0 0L-40 78M0 0L40 78" stroke="{GOLD_L}" stroke-width="3"/>{load}'
+                           f'<path d="M-52 78H52Q46 104 0 104T-52 78Z" fill="url(#gOrange)"/></g></g>')
+    unknown = f'<rect x="-23" y="32" width="46" height="46" rx="8" fill="{ROSE}"/><path d="M-9 46L9 65M9 46L-9 65" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
+    weights = "".join(f'<rect x="{a}" y="{b}" width="22" height="22" rx="5" fill="{c}"/>' for a, b, c in ((-36, 56, GOLD), (-11, 56, PEACH), (14, 56, GOLD), (-23, 32, PEACH), (2, 32, GOLD_L)))
+    scene("lesson-3-1", f"""<path d="M202 92H218L224 246H196Z" fill="{CREAM}"/><path d="M150 268Q152 244 176 244H244Q268 244 270 268Z" fill="{CREAM}"/>
+<g class="beam"><path d="M106 104Q160 84 210 92Q260 84 314 104" stroke="{CREAM}" stroke-width="11" stroke-linecap="round"/>{pan(106, unknown)}{pan(314, weights)}</g>
+<circle cx="210" cy="90" r="17" fill="url(#gGold)"/><circle cx="210" cy="90" r="6" fill="{MAROON}"/>
+<g stroke="{GOLD_L}" stroke-width="7" stroke-linecap="round"><path d="M196 44H224M196 58H224"/></g>""",
+          """.beam{transform-origin:210px 92px;animation:be 9s ease-in-out infinite}.pan{animation:pa 9s ease-in-out infinite}
+@keyframes be{0%,100%{transform:rotate(-9deg)}16%{transform:rotate(7deg)}30%{transform:rotate(-4deg)}42%{transform:rotate(2deg)}52%,84%{transform:none}}
+@keyframes pa{0%,100%{transform:rotate(9deg)}16%{transform:rotate(-7deg)}30%{transform:rotate(4deg)}42%{transform:rotate(-2deg)}52%,84%{transform:none}}""")
+
+    # 3.2: bars that double each step, gathered up by a large sigma
+    bars = "".join(f'<rect class="bar" style="animation-delay:{i*.45:.2f}s;transform-origin:0 236px" x="{194+i*32}" y="{236-h}" width="24" height="{h}" rx="5" fill="{c}"/>'
+                   for i, (h, c) in enumerate(((9, GOLD_L), (18, GOLD), (36, PEACH), (72, ORANGE), (144, ROSE))))
+    scene("lesson-3-2", f"""<rect x="58" y="58" width="306" height="208" rx="18" fill="{CREAM}"/><path d="M182 236H354" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>{bars}
+<path class="sig" d="M158 124V104H88L132 160L88 216H158V196" stroke="{MAROON}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>""" + chip(206, 116, 21, "M-13 -9L-1 9M-1 -9L-13 9M6 -17H15L6 -5H15", GOLD_L, DEEP, "float b"),
+          """.bar{animation:ba 7s ease-in-out infinite backwards}@keyframes ba{0%{transform:scaleY(0)}10%,88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.sig{transform-origin:122px 160px;animation:si 3.5s ease-in-out infinite alternate}@keyframes si{from{transform:scale(.96)}to{transform:scale(1.04)}}""")
+
+    # 3.3: a function machine: a circle rolls in, a square comes out
+    scene("lesson-3-3", f"""<path d="M34 218H386" stroke="{DEEP}" stroke-width="16" stroke-linecap="round"/><g fill="{PEACH}">{"".join(f'<circle cx="{x}" cy="218" r="4"/>' for x in range(46, 386, 41))}</g>
+<path d="M70 226V266M350 226V266" stroke="{DEEP}" stroke-width="10" stroke-linecap="round"/>
+<g class="in"><circle cx="78" cy="190" r="19" fill="{GOLD_L}"/><path d="M71 183L85 197M85 183L71 197" stroke="{DEEP}" stroke-width="4" stroke-linecap="round"/></g>
+<g class="out"><rect x="324" y="172" width="37" height="37" rx="7" fill="{ORANGE}"/><path d="M334 182L342.500 192L351 182M342.500 192V201" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="134" y="82" width="152" height="136" rx="18" fill="url(#gFrame)"/><path d="M122 160H146V218H122ZM274 160H298V218H274Z" fill="{RUST}"/><rect x="152" y="100" width="116" height="84" rx="9" fill="{CREAM}"/>
+<path d="M168 108V176M160 168H260" stroke="{RUST}" stroke-opacity=".5" stroke-width="2.5"/><path class="fn" pathLength="1" d="M170 164C214 162 236 146 246 110" stroke="{MAROON}" stroke-width="5" stroke-linecap="round"/>
+<path d="M210 82V58" stroke="{GOLD_L}" stroke-width="6"/><circle class="lamp" cx="210" cy="50" r="10" fill="{GOLD_L}"/>""",
+          """.in,.out,.fn,.lamp{animation:6s ease-in-out infinite}.fn{stroke-dasharray:1}
+.in{animation-name:in}@keyframes in{0%{transform:translateX(-40px);opacity:0}8%{opacity:1}32%{transform:translateX(66px);opacity:1}33%,100%{transform:translateX(66px);opacity:0}}
+.out{animation-name:ou}@keyframes ou{0%,58%{transform:translateX(-66px);opacity:0}59%{transform:translateX(-66px);opacity:1}86%{transform:none;opacity:1}96%,100%{transform:translateX(24px);opacity:0}}
+.fn{animation-name:fn}@keyframes fn{0%,32%{stroke-dashoffset:1}58%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.lamp{animation-name:la}@keyframes la{0%,30%,62%,100%{fill-opacity:.4}36%,56%{fill-opacity:1}}""")
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -329,6 +374,9 @@ ICONS = {
     "bell": "M3 19h18M3.500 18C8 18 9 5 12 5s4 13 8.500 13M12 9v10",
     "numeric": "M3 12h18M7 9v6M17 9v6M12 5v2M12 17v2M12 10.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 0 0 0-3",
     "cycle": "M19.500 9A8 8 0 0 0 5.500 7.500M4.500 15a8 8 0 0 0 14 1.500M5 3.500v4.300h4.300M19 20.500v-4.300h-4.300",
+    "balance": "M12 4v16M8 20h8M5 7l7-1.500l7 1.500M5 7l-3 7h6zM19 7l-3 7h6zM2 14a3 2.500 0 0 0 6 0M16 14a3 2.500 0 0 0 6 0",
+    "sigma": "M17.500 8V4.500H6.500L13 12l-6.500 7.500h11V16",
+    "function": "M4 3v17h17M5 17.500C12 17 16 13 18 4",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

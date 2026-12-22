@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3.1: Equations and inequalities · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 3.1: Equations and inequalities. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 3 · Discrete and Algebraic Foundations</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 3 pages">
+  <ol>
+    <li><a href="index.html">Week 3 overview</a></li>
+    <li><a href="lesson-3-1.html" aria-current="page">3.1 Equations and inequalities</a></li>
+    <li><a href="lesson-3-2.html">3.2 Exponents, logs and summation</a></li>
+    <li><a href="lesson-3-3.html">3.3 Functions and graphs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 3 · Lesson 3.1</span>
+    <h1>Equations and inequalities</h1>
+    <p class="lead">Solve linear and quadratic equations, then use the same steps on inequalities and describe their solutions on a number line.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-3-1.svg"><img class="art" src="../../assets/img/lesson-3-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Solve linear and quadratic equations and inequalities.</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week03-lesson3-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 3.1 video: Equations and inequalities">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Equations and their solutions</h3>
+<p>An <b>equation</b> says that two expressions are equal. In Lesson 2.3 you saw that “<span data-tex="x + 3 = 7">x + 3 = 7</span>” is not a proposition, because its truth depends on <span data-tex="x">x</span>. To <b>solve</b> an equation is to find every value of <span data-tex="x">x</span> that makes it true. Those values are its <b>solutions</b>, and together they form the <b>solution set</b>.</p>
+<p>The main tool is balance: an equation keeps the same solutions when you do the same thing to both sides, as long as you do not multiply or divide by zero.</p>
+
+<h3>Linear equations</h3>
+<p>A <b>linear equation</b> in one variable can be written as <span data-tex="ax + b = 0">ax + b = 0</span> with <span data-tex="a \ne 0">a ≠ 0</span>. The variable appears only to the first power. Collect the <span data-tex="x">x</span> terms on one side and the numbers on the other, then divide.</p>
+<div class="block example">
+<div class="block-title">Worked example: variables on both sides</div>
+<div class="block-body">
+<p>Solve <span data-tex="5x - 4 = 2x + 11">5x − 4 = 2x + 11</span>.</p>
+<ol>
+<li>Subtract <span data-tex="2x">2x</span> from both sides: <span data-tex="3x - 4 = 11">3x − 4 = 11</span>.</li>
+<li>Add 4 to both sides: <span data-tex="3x = 15">3x = 15</span>.</li>
+<li>Divide both sides by 3: <span data-tex="x = 5">x = 5</span>.</li>
+</ol>
+<p><b>Check</b> in the original equation: <span data-tex="5(5) - 4 = 21">5(5) − 4 = 21</span> and <span data-tex="2(5) + 11 = 21">2(5) + 11 = 21</span>. Both sides agree.</p>
+</div>
+</div>
+<p>Sometimes the variable disappears. If what is left is false, as in <span data-tex="2x + 1 = 2x + 5">2x + 1 = 2x + 5</span> (which gives <span data-tex="1 = 5">1 = 5</span>), there is <b>no solution</b>. If what is left is always true, as in <span data-tex="2(x + 1) = 2x + 2">2(x + 1) = 2x + 2</span>, <b>every real number</b> is a solution.</p>
+
+<h3>Linear inequalities</h3>
+<p>An <b>inequality</b> compares two expressions with <span data-tex="&lt;">&lt;</span>, <span data-tex="\le">≤</span>, <span data-tex="&gt;">&gt;</span> or <span data-tex="\ge">≥</span>. Its solution is usually a whole range of numbers. Solve it like an equation, with one extra rule.</p>
+<div class="block alert">
+<div class="block-title">Flip the sign</div>
+<div class="block-body">
+<p>When you <b>multiply or divide both sides by a negative number</b>, reverse the inequality sign. For example, <span data-tex="2 &lt; 5">2 &lt; 5</span> is true, but after multiplying by <span data-tex="-1">−1</span> the true statement is <span data-tex="-2 &gt; -5">−2 &gt; −5</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Solve <span data-tex="7 - 2x \le 1">7 − 2x ≤ 1</span>.</p>
+<ol>
+<li>Subtract 7 from both sides: <span data-tex="-2x \le -6">−2x ≤ −6</span>.</li>
+<li>Divide both sides by <span data-tex="-2">−2</span> and flip the sign: <span data-tex="x \ge 3">x ≥ 3</span>.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 440 72" role="img" aria-label="Number line shaded from 3 to the right, with a filled dot at 3" style="display:block;max-width:440px;margin:auto"><path d="M8 34H432M14 28L8 34L14 40M426 28L432 34L426 40" stroke="#6E675F" stroke-width="1.6" fill="none"/><path d="M30.0 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="30.0" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">−1</text><path d="M72.2 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="72.2" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">0</text><path d="M114.4 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="114.4" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">1</text><path d="M156.7 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="156.7" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">2</text><path d="M198.9 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="198.9" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">3</text><path d="M241.1 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="241.1" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">4</text><path d="M283.3 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="283.3" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">5</text><path d="M325.6 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="325.6" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">6</text><path d="M367.8 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="367.8" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">7</text><path d="M410.0 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="410.0" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">8</text><path d="M198.9 34H432.0" stroke="#B4531C" stroke-width="6"/><path d="M422 24L434 34L422 44" stroke="#B4531C" stroke-width="5" fill="none"/><circle cx="198.9" cy="34" r="7.5" fill="#B4531C" stroke="#B4531C" stroke-width="3"/></svg>
+<figcaption>The solution of <span data-tex="7 - 2x \le 1">7 − 2x ≤ 1</span>. The filled dot shows that 3 is included.</figcaption>
+</figure>
+</div>
+</div>
+<p>We write ranges of numbers in <b>interval notation</b>. A square bracket includes the endpoint and a parenthesis leaves it out. Infinity always takes a parenthesis, because it is not a number you can reach.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Inequality</th><th>Interval</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="a &lt; x &lt; b">a &lt; x &lt; b</span></td><td><span data-tex="(a, b)">(a, b)</span></td><td>between <span data-tex="a">a</span> and <span data-tex="b">b</span>, endpoints left out</td></tr>
+<tr><td><span data-tex="a \le x \le b">a ≤ x ≤ b</span></td><td><span data-tex="[a, b]">[a, b]</span></td><td>between <span data-tex="a">a</span> and <span data-tex="b">b</span>, endpoints included</td></tr>
+<tr><td><span data-tex="x \ge a">x ≥ a</span></td><td><span data-tex="[a, \infty)">[a, ∞)</span></td><td><span data-tex="a">a</span> and everything greater</td></tr>
+<tr><td><span data-tex="x &lt; b">x &lt; b</span></td><td><span data-tex="(-\infty, b)">(−∞, b)</span></td><td>everything less than <span data-tex="b">b</span></td></tr>
+</tbody>
+</table></div>
+<p>For a <b>compound inequality</b>, do the same step to all three parts. From <span data-tex="-1 \le 2x + 3 &lt; 9">−1 ≤ 2x + 3 &lt; 9</span>, subtract 3 to get <span data-tex="-4 \le 2x &lt; 6">−4 ≤ 2x &lt; 6</span>, then divide by 2 to get <span data-tex="-2 \le x &lt; 3">−2 ≤ x &lt; 3</span>.</p>
+<figure>
+<svg viewBox="0 0 440 72" role="img" aria-label="Number line shaded from negative 2 to 3, filled dot at negative 2 and open dot at 3" style="display:block;max-width:440px;margin:auto"><path d="M8 34H432M14 28L8 34L14 40M426 28L432 34L426 40" stroke="#6E675F" stroke-width="1.6" fill="none"/><path d="M30.0 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="30.0" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">−4</text><path d="M72.2 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="72.2" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">−3</text><path d="M114.4 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="114.4" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">−2</text><path d="M156.7 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="156.7" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">−1</text><path d="M198.9 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="198.9" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">0</text><path d="M241.1 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="241.1" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">1</text><path d="M283.3 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="283.3" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">2</text><path d="M325.6 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="325.6" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">3</text><path d="M367.8 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="367.8" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">4</text><path d="M410.0 28V40" stroke="#6E675F" stroke-width="1.4"/><text x="410.0" y="60" text-anchor="middle" font-size="14" fill="#2B2B2B">5</text><path d="M114.4 34H325.6" stroke="#B4531C" stroke-width="6"/><circle cx="114.4" cy="34" r="7.5" fill="#B4531C" stroke="#B4531C" stroke-width="3"/><circle cx="325.6" cy="34" r="7.5" fill="#FFFDF8" stroke="#B4531C" stroke-width="3"/></svg>
+<figcaption>The solution of <span data-tex="-1 \le 2x + 3 &lt; 9">−1 ≤ 2x + 3 &lt; 9</span>, which is <span data-tex="[-2, 3)">[−2, 3)</span>. The open dot shows that 3 is not included.</figcaption>
+</figure>
+
+<h3>Quadratic equations</h3>
+<p>A <b>quadratic equation</b> can be written as <span data-tex="ax^2 + bx + c = 0">ax² + bx + c = 0</span> with <span data-tex="a \ne 0">a ≠ 0</span>. It can have two, one or no real solutions, also called <b>roots</b>. There are two methods to know.</p>
+<p><b>Factoring.</b> If a product is zero, at least one of its factors is zero. To factor <span data-tex="x^2 - 5x + 6">x² − 5x + 6</span>, look for two numbers that multiply to 6 and add to <span data-tex="-5">−5</span>. They are <span data-tex="-2">−2</span> and <span data-tex="-3">−3</span>:</p>
+<div class="math-display" data-tex-display="x^2 - 5x + 6 = 0 \quad\Rightarrow\quad (x - 2)(x - 3) = 0 \quad\Rightarrow\quad x = 2 \text{ or } x = 3">x² − 5x + 6 = 0   ⇒   (x − 2)(x − 3) = 0   ⇒   x = 2   or   x = 3</div>
+<p><b>The quadratic formula.</b> It works for every quadratic, even when no easy factors exist.</p>
+<div class="block">
+<div class="block-title">Quadratic formula</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}">x = (−b ± √(b² − 4ac))/2a</div>
+<p>The part under the root, <span data-tex="D = b^2 - 4ac">D = b² − 4ac</span>, is the <b>discriminant</b>. It tells you how many real solutions there are.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Discriminant</th><th>Real solutions</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="D &gt; 0">D &gt; 0</span></td><td>two</td><td><span data-tex="x^2 - 5x + 6 = 0">x² − 5x + 6 = 0</span> has <span data-tex="D = 1">D = 1</span></td></tr>
+<tr><td><span data-tex="D = 0">D = 0</span></td><td>one</td><td><span data-tex="x^2 - 6x + 9 = 0">x² − 6x + 9 = 0</span> has <span data-tex="D = 0">D = 0</span></td></tr>
+<tr><td><span data-tex="D &lt; 0">D &lt; 0</span></td><td>none</td><td><span data-tex="x^2 + x + 1 = 0">x² + x + 1 = 0</span> has <span data-tex="D = -3">D = −3</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: using the formula</div>
+<div class="block-body">
+<p>Solve <span data-tex="2x^2 - 4x - 1 = 0">2x² − 4x − 1 = 0</span>. Here <span data-tex="a = 2">a = 2</span>, <span data-tex="b = -4">b = −4</span> and <span data-tex="c = -1">c = −1</span>.</p>
+<div class="math-display" data-tex-display="D = (-4)^2 - 4(2)(-1) = 16 + 8 = 24">D = (−4)² − 4(2)(−1) = 16 + 8 = 24</div>
+<div class="math-display" data-tex-display="x = \frac{4 \pm \sqrt{24}}{4} \quad\Rightarrow\quad x \approx 2.22 \text{ or } x \approx -0.22">x = (4 ± √24)/4   ⇒   x ≈ 2.22   or   x ≈ −0.22</div>
+</div>
+</div>
+
+<h3>Quadratic inequalities</h3>
+<p>To solve <span data-tex="x^2 - 5x + 6 &lt; 0">x² − 5x + 6 &lt; 0</span>, start with the equation. Its roots, 2 and 3, cut the number line into three parts. The expression can change sign only at a root, so one test point settles each part:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>Test point</th><th>Value of <span data-tex="x^2 - 5x + 6">x² − 5x + 6</span></th><th>Less than 0?</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="x &lt; 2">x &lt; 2</span></td><td><span data-tex="x = 0">x = 0</span></td><td>6</td><td>No</td></tr>
+<tr><td><span data-tex="2 &lt; x &lt; 3">2 &lt; x &lt; 3</span></td><td><span data-tex="x = 2.5">x = 2.5</span></td><td><span data-tex="-0.25">−0.25</span></td><td><b>Yes</b></td></tr>
+<tr><td><span data-tex="x &gt; 3">x &gt; 3</span></td><td><span data-tex="x = 4">x = 4</span></td><td>2</td><td>No</td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 420 280" role="img" aria-label="Parabola y = x squared minus 5x plus 6, crossing the x-axis at 2 and 3 and lying below the axis between them" style="display:block;max-width:420px;margin:auto"><defs><clipPath id="pl1"><rect x="10" y="10" width="400" height="260"/></clipPath></defs><rect x="1" y="1" width="418" height="278" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V270M67.1 10V270M124.3 10V270M181.4 10V270M238.6 10V270M295.7 10V270M352.9 10V270M410.0 10V270M10 254.7H410M10 224.1H410M10 193.5H410M10 162.9H410M10 132.4H410M10 101.8H410M10 71.2H410M10 40.6H410M10 10.0H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 224.1H410M67.1 10V270" stroke="#6E675F" stroke-width="1.5"/><text x="124.3" y="239.1" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="181.4" y="239.1" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="238.6" y="239.1" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="295.7" y="239.1" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="352.9" y="239.1" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="61.1" y="258.7" text-anchor="end" font-size="11.5" fill="#6E675F">−1</text><text x="61.1" y="197.5" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="61.1" y="166.9" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="61.1" y="136.4" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="61.1" y="105.8" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><text x="61.1" y="75.2" text-anchor="end" font-size="11.5" fill="#6E675F">5</text><text x="61.1" y="44.6" text-anchor="end" font-size="11.5" fill="#6E675F">6</text><path clip-path="url(#pl1)" d="M10.0 -60.0L14.2 -60.0L18.3 -60.0L22.5 -60.0L26.7 -60.0L30.8 -60.0L35.0 -55.1L39.2 -41.6L43.3 -28.4L47.5 -15.6L51.7 -3.1L55.8 9.1L60.0 21.0L64.2 32.5L68.3 43.8L72.5 54.7L76.7 65.2L80.8 75.5L85.0 85.4L89.2 95.0L93.3 104.3L97.5 113.2L101.7 121.8L105.8 130.1L110.0 138.1L114.2 145.7L118.3 153.1L122.5 160.0L126.7 166.7L130.8 173.1L135.0 179.1L139.2 184.8L143.3 190.1L147.5 195.2L151.7 199.9L155.8 204.3L160.0 208.3L164.2 212.1L168.3 215.5L172.5 218.6L176.7 221.4L180.8 223.8L185.0 225.9L189.2 227.7L193.3 229.2L197.5 230.3L201.7 231.1L205.8 231.6L210.0 231.8L214.2 231.6L218.3 231.1L222.5 230.3L226.7 229.2L230.8 227.7L235.0 225.9L239.2 223.8L243.3 221.4L247.5 218.6L251.7 215.5L255.8 212.1L260.0 208.3L264.2 204.3L268.3 199.9L272.5 195.2L276.7 190.1L280.8 184.8L285.0 179.1L289.2 173.1L293.3 166.7L297.5 160.0L301.7 153.1L305.8 145.7L310.0 138.1L314.2 130.1L318.3 121.8L322.5 113.2L326.7 104.3L330.8 95.0L335.0 85.4L339.2 75.5L343.3 65.2L347.5 54.7L351.7 43.8L355.8 32.5L360.0 21.0L364.2 9.1L368.3 -3.1L372.5 -15.6L376.7 -28.4L380.8 -41.6L385.0 -55.1L389.2 -60.0L393.3 -60.0L397.5 -60.0L401.7 -60.0L405.8 -60.0L410.0 -60.0" stroke="#7A1F2B" stroke-width="3" fill="none" stroke-linejoin="round"/><path clip-path="url(#pl1)" d="M181.4 224.1L182.0 224.4L182.6 224.7L183.2 225.0L183.8 225.3L184.4 225.6L185.0 225.9L185.6 226.2L186.2 226.5L186.8 226.7L187.4 227.0L188.0 227.2L188.6 227.5L189.2 227.7L189.8 227.9L190.4 228.2L191.0 228.4L191.5 228.6L192.1 228.8L192.7 229.0L193.3 229.2L193.9 229.3L194.5 229.5L195.1 229.7L195.7 229.9L196.3 230.0L196.9 230.2L197.5 230.3L198.1 230.4L198.7 230.6L199.3 230.7L199.9 230.8L200.5 230.9L201.1 231.0L201.7 231.1L202.3 231.2L202.9 231.3L203.5 231.4L204.0 231.4L204.6 231.5L205.2 231.6L205.8 231.6L206.4 231.6L207.0 231.7L207.6 231.7L208.2 231.7L208.8 231.8L209.4 231.8L210.0 231.8L210.6 231.8L211.2 231.8L211.8 231.7L212.4 231.7L213.0 231.7L213.6 231.6L214.2 231.6L214.8 231.6L215.4 231.5L216.0 231.4L216.5 231.4L217.1 231.3L217.7 231.2L218.3 231.1L218.9 231.0L219.5 230.9L220.1 230.8L220.7 230.7L221.3 230.6L221.9 230.4L222.5 230.3L223.1 230.2L223.7 230.0L224.3 229.9L224.9 229.7L225.5 229.5L226.1 229.3L226.7 229.2L227.3 229.0L227.9 228.8L228.5 228.6L229.0 228.4L229.6 228.2L230.2 227.9L230.8 227.7L231.4 227.5L232.0 227.2L232.6 227.0L233.2 226.7L233.8 226.5L234.4 226.2L235.0 225.9L235.6 225.6L236.2 225.3L236.8 225.0L237.4 224.7L238.0 224.4L238.6 224.1" stroke="#B4531C" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="181.4" cy="224.1" r="4.8" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"/><circle cx="238.6" cy="224.1" r="4.8" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"/></svg>
+<figcaption>The graph of <span data-tex="y = x^2 - 5x + 6">y = x² − 5x + 6</span>. It is below the <span data-tex="x">x</span>-axis only between the two roots, so <span data-tex="x^2 - 5x + 6 &lt; 0">x² − 5x + 6 &lt; 0</span> when <span data-tex="2 &lt; x &lt; 3">2 &lt; x &lt; 3</span>.</figcaption>
+</figure>
+<p>The solution can also come in two pieces. For <span data-tex="x^2 - x - 6 \ge 0">x² − x − 6 ≥ 0</span> the roots are <span data-tex="-2">−2</span> and 3, and the expression is positive <em>outside</em> them. The solution set is a union, just as in Lesson 2.2: <span data-tex="(-\infty, -2] \cup [3, \infty)">(−∞, −2] ∪ [3, ∞)</span>.</p>
+
+<div class="block ai">
+<div class="block-title">Decision rules</div>
+<div class="block-body">
+<p>Many AI systems compute a score and act when it passes a limit. Suppose a simple spam filter gives a message with <span data-tex="n">n</span> suspicious words the score <span data-tex="s = 0.5n - 2">s = 0.5n − 2</span> and flags it when <span data-tex="s &gt; 0">s &gt; 0</span>.</p>
+<ul>
+<li>The <b>equation</b> <span data-tex="0.5n - 2 = 0">0.5n − 2 = 0</span> gives <span data-tex="n = 4">n = 4</span>, the boundary between the two decisions.</li>
+<li>The <b>inequality</b> <span data-tex="0.5n - 2 &gt; 0">0.5n − 2 &gt; 0</span> gives <span data-tex="n &gt; 4">n &gt; 4</span>, so messages with 5 or more suspicious words are flagged.</li>
+</ul>
+<p>The numbers here are made up, but the idea is real: solving the equation tells you where the system changes its mind.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="Add 9 to both sides first."
+         data-explain="$4x = 24$, so $x = 6$. Check: $4(6) - 9 = 15$.">
+      <div class="prompt"><b class="qn">1.</b> Solve <span data-tex="4x - 9 = 15">4x − 9 = 15</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-3" data-hint="Subtract $3x$ from both sides, then subtract 2."
+         data-explain="$4x = -12$, so $x = -3$. Check: $7(-3) + 2 = -19$ and $3(-3) - 10 = -19$.">
+      <div class="prompt"><b class="qn">2.</b> Solve <span data-tex="7x + 2 = 3x - 10">7x + 2 = 3x − 10</span>. What is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What happens to the sign when you divide by a negative number?"
+         data-explain="$-3x &gt; 6$. Dividing by $-3$ flips the sign: $x &lt; -2$.">
+      <div class="prompt"><b class="qn">3.</b> What is the solution of <span data-tex="-3x + 4 &gt; 10">−3x + 4 &gt; 10</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="x &gt; -2">x &gt; −2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="x &lt; -2">x &lt; −2</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="x &gt; 2">x &gt; 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="x &lt; 2">x &lt; 2</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="A square bracket includes the endpoint."
+         data-explain="$-2$ is included, so it takes a square bracket. 5 is not included, so it takes a parenthesis: $[-2, 5)$.">
+      <div class="prompt"><b class="qn">4.</b> Which interval matches <span data-tex="-2 \le x &lt; 5">−2 ≤ x &lt; 5</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(-2, 5)">(−2, 5)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(-2, 5]">(−2, 5]</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="[-2, 5)">[−2, 5)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="[-2, 5]">[−2, 5]</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Find two numbers that multiply to $-10$ and add to $-3$."
+         data-explain="$(x - 5)(x + 2) = 0$, so $x = 5$ or $x = -2$. The larger is 5.">
+      <div class="prompt"><b class="qn">5.</b> What is the <b>larger</b> solution of <span data-tex="x^2 - 3x - 10 = 0">x² − 3x − 10 = 0</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0" data-hint="Compute the discriminant $b^2 - 4ac$."
+         data-explain="$D = 2^2 - 4(1)(5) = -16$. The discriminant is negative, so there are no real solutions.">
+      <div class="prompt"><b class="qn">6.</b> How many real solutions does <span data-tex="x^2 + 2x + 5 = 0">x² + 2x + 5 = 0</span> have?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="The roots are $-2$ and 2. Test $x = 0$."
+         data-explain="At $x = 0$ the value is $-4$, which is at most 0, so the middle part works. The roots give exactly 0, so they are included: $[-2, 2]$.">
+      <div class="prompt"><b class="qn">7.</b> What is the solution of <span data-tex="x^2 - 4 \le 0">x² − 4 ≤ 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="[-2, 2]">[−2, 2]</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(-\infty, -2] \cup [2, \infty)">(−∞, −2] ∪ [2, ∞)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(-\infty, 2]">(−∞, 2]</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(-2, 2)">(−2, 2)</span></label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python can check a solution, solve an equation from its formula and test an inequality on many values at once. Run the cells in order and compare them with your work on paper.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Checking a solution</h4>
+    <div class="py-cell"><textarea>x = 5
+left = 5*x - 4
+right = 2*x + 11
+print(left, right, left == right)</textarea></div>
+    <p>In Python, <code>=</code> stores a value and <code>==</code> asks whether two values are equal. Change <code>x</code> to 4 and run it again: the two sides no longer agree.</p>
+    <h4>2. Solving any linear equation ax + b = c</h4>
+    <div class="py-cell"><textarea>def solve_linear(a, b, c):
+    """Solve a*x + b = c, where a is not 0."""
+    return (c - b) / a
+
+print(solve_linear(4, -9, 15))    # 4x - 9 = 15
+print(solve_linear(3, -4, 11))    # 3x - 4 = 11</textarea></div>
+    <p>The function does what you do by hand: subtract <span data-tex="b">b</span>, then divide by <span data-tex="a">a</span>.</p>
+    <h4>3. Testing an inequality on many values</h4>
+    <div class="py-cell"><textarea>for x in range(0, 7):
+    print(x, 7 - 2*x &lt;= 1)</textarea></div>
+    <p>The answer changes from <code>False</code> to <code>True</code> at <span data-tex="x = 3">x = 3</span>, the boundary you found by solving <span data-tex="7 - 2x \le 1">7 − 2x ≤ 1</span>.</p>
+    <h4>4. The quadratic formula</h4>
+    <div class="py-cell"><textarea>import math
+
+def solve_quadratic(a, b, c):
+    D = b**2 - 4*a*c              # the discriminant
+    if D &lt; 0:
+        return []                 # no real solutions
+    if D == 0:
+        return [-b / (2*a)]       # one solution
+    root = math.sqrt(D)
+    return [(-b - root) / (2*a), (-b + root) / (2*a)]
+
+print(solve_quadratic(1, -5, 6))    # D &gt; 0
+print(solve_quadratic(1, -6, 9))    # D = 0
+print(solve_quadratic(1, 1, 1))     # D &lt; 0
+print(solve_quadratic(2, -4, -1))   # the worked example</textarea></div>
+    <p>The three cases in the code are the three rows of the discriminant table.</p>
+    <h4>5. A quadratic inequality with test points</h4>
+    <div class="py-cell"><textarea>def f(x):
+    return x**2 - 5*x + 6
+
+for x in [0, 2, 2.5, 3, 4]:
+    print(x, f(x), f(x) &lt; 0)</textarea></div>
+    <p>Only the test point between the roots gives a negative value. At the roots the value is exactly 0, so they are not solutions of the strict inequality.</p>
+    <h4>Your turn</h4>
+    <p>An app sends messages to an AI model in batches. A batch of <span data-tex="n">n</span> messages takes <span data-tex="20 + 1.5n">20 + 1.5n</span> milliseconds, and the app must answer within 200 milliseconds. Replace each <code>None</code>: <code>time_needed(n)</code> returns the time for <span data-tex="n">n</span> messages, <code>largest_n</code> is the largest batch allowed (solve <span data-tex="20 + 1.5n \le 200">20 + 1.5n ≤ 200</span> on paper), and <code>can_send_130</code> is a comparison that tests whether 130 messages fit. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>def time_needed(n):
+    return None
+
+largest_n = None
+can_send_130 = None    # compare time_needed(130) with 200
+
+print("Time for 100 messages:", time_needed(100))
+print("Largest batch:", largest_n)
+print("Can we send 130?", can_send_130)</textarea><script type="text/plain" class="check">
+def _check():
+    if time_needed(100) is None:
+        print("Hint: time_needed still returns None. Return 20 + 1.5*n.")
+        return
+    if abs(time_needed(100) - 170) > 1e-9 or abs(time_needed(0) - 20) > 1e-9:
+        print("Hint: time_needed(100) should be 170. Check the formula 20 + 1.5*n.")
+        return
+    if largest_n is None:
+        print("Hint: solve 20 + 1.5n <= 200. Subtract 20, then divide by 1.5.")
+        return
+    if largest_n != 120:
+        print("Hint: largest_n is not right yet. The time for largest_n messages should be exactly 200.")
+        return
+    if can_send_130 is None or bool(can_send_130):
+        print("Hint: can_send_130 should be time_needed(130) <= 200.")
+        return
+    print("\u2713 Correct. 120 messages take exactly 200 ms, and 130 would take 215 ms, which is too long.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 3 overview</a><a class="btn" href="lesson-3-2.html">3.2 Exponents, logs and summation</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

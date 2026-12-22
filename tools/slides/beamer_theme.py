@@ -18,6 +18,7 @@ import zipfile
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.dml import MSO_LINE
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn as _pptx_qn
@@ -338,6 +339,8 @@ class Deck:
            ("cols", [left elements], [right elements])
            ("flow", [(heading, title, caption), ...])  boxes joined by arrows
            ("venn", shade, height_in, {region: text})  two-set Venn diagram; see _venn
+           ("plot", height_in, options)  function graphs on axes; see _plot
+           ("numline", lo, hi, segments, dots)  solution set on a number line; see _numline
            ("gap", inches)
         """
         s = self._new()
@@ -384,7 +387,7 @@ class Deck:
             return y + h
         if kind == "eq":
             size = it[3] if len(it) > 3 else 28
-            h = Inches(0.4) + Pt(size) * (2.2 if "frac" in it[1] or "matrix" in it[1] else 1.3)
+            h = Inches(0.4) + Pt(size) * (2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
             add_equation(s, it[1], it[2], x, y, w, int(h), size=size)
             return y + int(h)
         if kind == "block":
@@ -397,6 +400,10 @@ class Deck:
             return self._table(s, it[1], it[2], it[3] if len(it) > 3 else None, x, y, w)
         if kind == "venn":
             return self._venn(s, it[1], it[2] if len(it) > 2 else 2.6, it[3] if len(it) > 3 else {}, x, y, w)
+        if kind == "plot":
+            return self._plot(s, it[1], it[2], x, y, w)
+        if kind == "numline":
+            return self._numline(s, it[1], it[2], it[3], it[4], x, y, w)
         raise ValueError(kind)
 
     def _bullets(self, s, items, x, y, w, size):
@@ -421,7 +428,8 @@ class Deck:
         tfill, tcol, bfill = BLOCK_COLORS[kind]
         head_h = Inches(0.5)
         body_lines = sum(est_lines(l, w - Inches(0.5), size) for l in lines if isinstance(l, str))
-        eq_extra = sum(int(Pt(28) * 1.6) + Inches(0.1) for l in lines if not isinstance(l, str))
+        eq_h = lambda l: int(Pt(28) * (2.4 if "sum_" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
+        eq_extra = sum(eq_h(l) for l in lines if not isinstance(l, str))
         body_h = int(body_lines * Pt(size) * 1.35 + body_lines * Inches(0.05) + eq_extra) + Inches(0.25)
         _rect(s, x, y, w, head_h + body_h, bfill, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)
         hd = _rect(s, x, y, w, head_h, tfill, MSO_SHAPE.ROUND_2_SAME_RECTANGLE, 0.25)
@@ -440,7 +448,7 @@ class Deck:
                 _rich(tb.text_frame.paragraphs[0], l, size, INK)
                 cy += lh
             else:  # ("eq", latex, fallback)
-                eh = int(Pt(28) * 1.6) + Inches(0.1)
+                eh = eq_h(l)
                 add_equation(s, l[1], l[2], x + Inches(0.1), cy, w - Inches(0.2), eh, size=24)
                 cy += eh
         return y + head_h + body_h
@@ -606,6 +614,105 @@ class Deck:
                  "out": (vx + vw - Inches(0.8), y + h - Inches(0.3))}
         for k, t in labels.items():
             label(t, *spots[k], 16)
+        return y + h
+
+    @staticmethod
+    def _stroke(s, pts, color, width_pt, dashed=False):
+        """An open polyline through pts (EMU), drawn as one editable freeform."""
+        ff = s.shapes.build_freeform(int(pts[0][0]), int(pts[0][1]), scale=1.0)
+        ff.add_line_segments([(int(a), int(b)) for a, b in pts[1:]], close=False)
+        shp = ff.convert_to_shape()
+        shp.fill.background()
+        shp.line.color.rgb = color
+        shp.line.width = Pt(width_pt)
+        shp.shadow.inherit = False
+        if dashed:
+            shp.line.dash_style = MSO_LINE.DASH
+        return shp
+
+    @staticmethod
+    def _label(s, text, cx, cy, size=14, color=INK, italic=False, width_in=1.8, align=PP_ALIGN.CENTER):
+        tw, th = Inches(width_in), Inches(0.36)
+        left = {PP_ALIGN.CENTER: cx - tw / 2, PP_ALIGN.LEFT: cx, PP_ALIGN.RIGHT: cx - tw}[align]
+        tb = s.shapes.add_textbox(int(left), int(cy - th / 2), tw, th)
+        tf = tb.text_frame
+        tf.word_wrap = True
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.paragraphs[0].alignment = align
+        _rich(tf.paragraphs[0], text, size, color, font=BODY_FONT, italic=italic)
+
+    def _plot(self, s, height_in, o, x, y, w):
+        """Function graphs on axes, drawn with native shapes.
+        o: x=(lo, hi), y=(lo, hi), curves=[(fn, lo, hi, color)],
+           points=[(px, py, text, "left"|"right"|"above"|"below")],
+           dashes=[((x1, y1), (x2, y2))], labels=[(px, py, text, color)],
+           tick=spacing of the axis numbers (default 1), aspect=width/height (default 1.4)."""
+        h = Inches(height_in)
+        pw = min(int(h * o.get("aspect", 1.4)), int(w))
+        px, (x0, x1), (y0, y1) = x + (w - pw) // 2, o["x"], o["y"]
+        X = lambda v: px + (v - x0) / (x1 - x0) * pw
+        Y = lambda v: y + h - (v - y0) / (y1 - y0) * h
+        frame = _rect(s, px, y, pw, h, WHITE)
+        frame.line.color.rgb = RGBColor(0xD8, 0xCC, 0xB8)
+        frame.line.width = Pt(1)
+        self._stroke(s, [(px, Y(0)), (px + pw, Y(0))], MUTED, 1.25)
+        self._stroke(s, [(X(0), y), (X(0), y + h)], MUTED, 1.25)
+        t = o.get("tick", 1)
+        for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1):
+            if k and x0 < k * t < x1:
+                self._stroke(s, [(X(k * t), Y(0) - Pt(3)), (X(k * t), Y(0) + Pt(3))], MUTED, 1)
+                self._label(s, str(k * t).replace("-", "\u2212"), X(k * t), Y(0) + Pt(12), 12, MUTED, width_in=0.4)
+        for k in range(math.ceil(y0 / t), math.floor(y1 / t) + 1):
+            if k and y0 < k * t < y1:
+                self._stroke(s, [(X(0) - Pt(3), Y(k * t)), (X(0) + Pt(3), Y(k * t))], MUTED, 1)
+                self._label(s, str(k * t).replace("-", "\u2212"), X(0) - Pt(6), Y(k * t), 12, MUTED,
+                            width_in=0.4, align=PP_ALIGN.RIGHT)
+        for a, b in o.get("dashes", []):
+            self._stroke(s, [(X(a[0]), Y(a[1])), (X(b[0]), Y(b[1]))], MUTED, 1.5, dashed=True)
+        for fn, lo, hi, color in o.get("curves", []):
+            n = 240
+            pts = [(lo + (hi - lo) * i / n, fn(lo + (hi - lo) * i / n)) for i in range(n + 1)]
+            pts = [(X(a), Y(b)) for a, b in pts if y0 <= b <= y1]  # keep the curve inside the frame
+            if len(pts) > 1:
+                self._stroke(s, pts, color, 3)
+        for qx, qy, text, side in o.get("points", []):
+            r = Pt(5)
+            dot = _rect(s, int(X(qx) - r), int(Y(qy) - r), 2 * r, 2 * r, GOLD, MSO_SHAPE.OVAL)
+            dot.line.color.rgb = INK
+            dot.line.width = Pt(1)
+            dx, dy, al = {"left": (-10, 0, PP_ALIGN.RIGHT), "right": (10, 0, PP_ALIGN.LEFT),
+                          "above": (0, -16, PP_ALIGN.CENTER), "below": (0, 17, PP_ALIGN.CENTER)}[side]
+            if text:
+                self._label(s, text, X(qx) + Pt(1) * dx, Y(qy) + Pt(1) * dy, 14, INK, align=al)
+        for qx, qy, text, color in o.get("labels", []):
+            self._label(s, text, X(qx), Y(qy), 17, color, italic=True)
+        return y + h
+
+    def _numline(self, s, lo, hi, segments, dots, x, y, w):
+        """Number line from lo to hi with a tick at each integer.
+        segments: [(a, b)], with None for an end that runs on forever.
+        dots: [(value, included)]: filled when the endpoint is included, open when not."""
+        h, lw = Inches(0.95), min(int(w), Inches(8))
+        lx, cy = x + (w - lw) // 2, y + Inches(0.32)
+        X = lambda v: lx + Inches(0.5) + (v - lo) / (hi - lo) * (lw - Inches(1))
+        self._stroke(s, [(lx, cy), (lx + lw, cy)], MUTED, 1.75)
+        for v in range(lo, hi + 1):
+            self._stroke(s, [(X(v), cy - Pt(6)), (X(v), cy + Pt(6))], MUTED, 1.5)
+            self._label(s, str(v).replace("-", "\u2212"), X(v), cy + Pt(22), 16, width_in=0.6)
+        for a, b in segments:
+            xa, xb = (lx if a is None else X(a)), (lx + lw if b is None else X(b))
+            self._stroke(s, [(xa, cy), (xb, cy)], ORANGE_INK, 6)
+            d = Pt(9)
+            if a is None:
+                self._stroke(s, [(xa + d, cy - d), (xa, cy), (xa + d, cy + d)], ORANGE_INK, 5)
+            if b is None:
+                self._stroke(s, [(xb - d, cy - d), (xb, cy), (xb - d, cy + d)], ORANGE_INK, 5)
+        for v, included in dots:
+            r = Pt(8)
+            dot = _rect(s, int(X(v) - r), int(cy - r), 2 * r, 2 * r, ORANGE_INK if included else CREAM, MSO_SHAPE.OVAL)
+            dot.line.color.rgb = ORANGE_INK
+            dot.line.width = Pt(3)
         return y + h
 
     def save(self, path):
