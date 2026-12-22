@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15.2: The trapezoidal rule · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 15.2: The trapezoidal rule. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-15.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 15 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 15 pages">
+  <ol>
+    <li><a href="index.html">Week 15 overview</a></li>
+    <li><a href="lesson-15-1.html">15.1 Numerical derivatives</a></li>
+    <li><a href="lesson-15-2.html" aria-current="page">15.2 Trapezoidal rule</a></li>
+    <li><a href="lesson-15-3.html">15.3 Simpson’s rule</a></li>
+    <li><a href="lesson-15-4.html">15.4 Monte Carlo</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 15 · Lesson 15.2</span>
+    <h1>The trapezoidal rule</h1>
+    <p class="lead">Most areas have no simple formula. Cut the area into strips, close each strip with a straight line, and add the pieces.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-15-2.svg"><img class="art" src="../../assets/img/lesson-15-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Approximate an integral with the trapezoidal rule, from a formula or from a table, and say how large the error can be.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week15-lesson15-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 15.2 video: The trapezoidal rule">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>When the fundamental theorem does not help</h3>
+<p>In Lesson 8.3 you found areas with an antiderivative: <span data-tex="\int_a^b f(x)\,dx = F(b) - F(a)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>. This is wonderful if you know <span data-tex="F">F</span>. But there are two problems.</p>
+<ul>
+<li><b>There is no simple formula for</b> <span data-tex="F">F</span>. The famous example is <span data-tex="e^{-x^2}">e⁻ˣ^²</span>, the bell shape behind the Normal distribution. Nobody can write its antiderivative with the functions that you know, because there is no such formula.</li>
+<li><b>There is no formula for</b> <span data-tex="f">f</span>. You have only a table of measured values.</li>
+</ul>
+<p>In both cases you can still compute the area, as exactly as you need it.</p>
+
+<h3>From rectangles to trapezoids</h3>
+<p>In Lesson 8.1 you used rectangles. The left sum takes the height at the left end of each strip, and the right sum takes the height at the right end. Both have a flat top, so they do not follow the curve.</p>
+<p>Here is a better idea: <b>join the two ends of each strip with a straight line.</b> The strip is now a <b>trapezoid</b>. Its area is the width times the average of the two heights:</p>
+<div class="math-display" data-tex-display="\Delta x \cdot \frac{f(x_0) + f(x_1)}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>⋅</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac></mrow></semantics></math></div>
+<div class="block">
+<div class="block-title">The trapezoidal rule</div>
+<div class="block-body">
+<p>Cut the interval from <span data-tex="a">a</span> to <span data-tex="b">b</span> into <span data-tex="n">n</span> strips of the width <span data-tex="\Delta x = \frac{b - a}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mi>n</mi></mfrac></mrow></semantics></math></span>. The ends of the strips are <span data-tex="x_0, x_1, \ldots, x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></semantics></math></span>. Then</p>
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx \approx T_n = \Delta x \left( \frac{f(x_0)}{2} + f(x_1) + f(x_2) + \ldots + f(x_{n-1}) + \frac{f(x_n)}{2} \right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≈</mo><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><mi>Δ</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>…</mi><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> add the areas of all trapezoids. Every height in the middle belongs to <b>two</b> strips, so it counts twice with the factor <span data-tex="\frac{1}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac></semantics></math></span>. The first and the last height belong to only one strip.</p>
+<p>This is also the average of the left sum and the right sum: <span data-tex="T_n = \frac{L_n + R_n}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mi>n</mi></msub><mo>+</mo><msub><mi>R</mi><mi>n</mi></msub></mrow><mn>2</mn></mfrac></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: four strips</div>
+<div class="block-body">
+<p>Approximate <span data-tex="\int_0^2 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with <span data-tex="n = 4">n = 4</span>. The width is <span data-tex="\Delta x = \frac{2}{4} = 0.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mfrac><mn>2</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span></th><th><span data-tex="0">0</span></th><th><span data-tex="0.5">0.5</span></th><th><span data-tex="1">1</span></th><th><span data-tex="1.5">1.5</span></th><th><span data-tex="2">2</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="f(x) = x^2">f(x) = x²</span></td><td><span data-tex="0">0</span></td><td><span data-tex="0.25">0.25</span></td><td><span data-tex="1">1</span></td><td><span data-tex="2.25">2.25</span></td><td><span data-tex="4">4</span></td></tr>
+</tbody>
+</table></div>
+<div class="math-display" data-tex-display="T_4 = 0.5 \left( \frac{0}{2} + 0.25 + 1 + 2.25 + \frac{4}{2} \right) = 0.5 \cdot 5.5 = 2.75"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>4</mn></msub><mo>=</mo><mn>0.5</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>0</mn><mn>2</mn></mfrac><mo>+</mo><mn>0.25</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2.25</mn><mo>+</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.5</mn><mo>⋅</mo><mn>5.5</mn><mo>=</mo><mn>2.75</mn></mrow></semantics></math></div>
+<p>The exact value is <span data-tex="\frac{2^3}{3} \approx 2.6667"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mn>2</mn><mn>3</mn></msup><mn>3</mn></mfrac><mo>≈</mo><mn>2.6667</mn></mrow></semantics></math></span>. The error is about 0.083, so 3%. The left sum gives 1.75 and the right sum gives 3.75.</p>
+</div>
+</div>
+<figure class="ix" data-fig="trapezoids">
+<div class="ix-static"><svg viewBox="0 0 480 317" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A curve above the interval from 0 to 2. The area below it is cut into strips. The strips have a flat top for the left and the midpoint rule, and a straight sloping top for the trapezoidal rule."><rect x="1" y="1" width="478" height="315" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-trapezoids"><rect x="2" y="2" width="476" height="313" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-trapezoids)"><g><path d="M40.0 10V307M240.0 10V307M440.0 10V307M10 274.0H470M10 214.0H470M10 154.0H470M10 94.0H470M10 34.0H470" stroke="#F1E8DA"></path><path d="M10 274.0H470M40.0 10V307" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"></g><text x="240.0" y="295.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><text x="440.0" y="295.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text></g><g class="ix-live"><path d="M40.0 274.0L40.0 274.0L140.0 259.0L140.0 274.0Z" fill="#B4531C" fill-opacity="0.26" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M140.0 274.0L140.0 259.0L240.0 214.0L240.0 274.0Z" fill="#B4531C" fill-opacity="0.26" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M240.0 274.0L240.0 214.0L340.0 139.0L340.0 274.0Z" fill="#B4531C" fill-opacity="0.26" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M340.0 274.0L340.0 139.0L440.0 34.0L440.0 274.0Z" fill="#B4531C" fill-opacity="0.26" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M40.0 274.0L42.9 274.0L45.7 274.0L48.6 273.9L51.4 273.8L54.3 273.7L57.1 273.6L60.0 273.4L62.9 273.2L65.7 273.0L68.6 272.8L71.4 272.5L74.3 272.2L77.1 271.9L80.0 271.6L82.9 271.2L85.7 270.9L88.6 270.5L91.4 270.0L94.3 269.6L97.1 269.1L100.0 268.6L102.9 268.1L105.7 267.5L108.6 266.9L111.4 266.3L114.3 265.7L117.1 265.1L120.0 264.4L122.9 263.7L125.7 263.0L128.6 262.2L131.4 261.5L134.3 260.7L137.1 259.8L140.0 259.0L142.9 258.1L145.7 257.2L148.6 256.3L151.4 255.4L154.3 254.4L157.1 253.4L160.0 252.4L162.9 251.4L165.7 250.3L168.6 249.2L171.4 248.1L174.3 247.0L177.1 245.8L180.0 244.6L182.9 243.4L185.7 242.2L188.6 240.9L191.4 239.6L194.3 238.3L197.1 237.0L200.0 235.6L202.9 234.2L205.7 232.8L208.6 231.4L211.4 229.9L214.3 228.4L217.1 226.9L220.0 225.4L222.9 223.8L225.7 222.3L228.6 220.7L231.4 219.0L234.3 217.4L237.1 215.7L240.0 214.0L242.9 212.3L245.7 210.5L248.6 208.7L251.4 206.9L254.3 205.1L257.1 203.3L260.0 201.4L262.9 199.5L265.7 197.6L268.6 195.6L271.4 193.7L274.3 191.7L277.1 189.6L280.0 187.6L282.9 185.5L285.7 183.4L288.6 181.3L291.4 179.2L294.3 177.0L297.1 174.8L300.0 172.6L302.9 170.4L305.7 168.1L308.6 165.8L311.4 163.5L314.3 161.2L317.1 158.8L320.0 156.4L322.9 154.0L325.7 151.6L328.6 149.1L331.4 146.6L334.3 144.1L337.1 141.6L340.0 139.0L342.9 136.4L345.7 133.8L348.6 131.2L351.4 128.5L354.3 125.8L357.1 123.1L360.0 120.4L362.9 117.6L365.7 114.9L368.6 112.1L371.4 109.2L374.3 106.4L377.1 103.5L380.0 100.6L382.9 97.7L385.7 94.7L388.6 91.7L391.4 88.7L394.3 85.7L397.1 82.7L400.0 79.6L402.9 76.5L405.7 73.4L408.6 70.2L411.4 67.1L414.3 63.9L417.1 60.6L420.0 57.4L422.9 54.1L425.7 50.8L428.6 47.5L431.4 44.2L434.3 40.8L437.1 37.4L440.0 34.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="40.0" cy="274.0" r="4" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="140.0" cy="259.0" r="4" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="240.0" cy="214.0" r="4" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="340.0" cy="139.0" r="4" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="440.0" cy="34.0" r="4" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Choose a rule and add more strips. The straight tops follow the curve much better than the flat ones.</figcaption>
+</figure>
+
+<h3>Too large or too small?</h3>
+<p>Look at the picture again. The curve <span data-tex="x^2">x²</span> bends upward, so each straight line lies <b>above</b> the curve, and <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span> is too large. If the curve bends downward, the lines lie below it, and <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span> is too small.</p>
+<div class="block">
+<div class="block-title">Theorem: the error of the trapezoidal rule</div>
+<div class="block-body">
+<p>Let <span data-tex="K">K</span> be the largest value of <span data-tex="\lvert f&#x27;&#x27;(x) \rvert">| f&#x27;&#x27;(x) |</span> between <span data-tex="a">a</span> and <span data-tex="b">b</span>. Then the error of <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span> is at most</p>
+<div class="math-display" data-tex-display="\frac{(b - a)^3}{12 n^2} \cdot K"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>⋅</mo><mi>K</mi></mrow></semantics></math></div>
+<p>The second derivative says how strongly the curve bends. For a straight line it is 0, and the rule is exact. And look at <span data-tex="n^2">n²</span>: <b>twice as many strips give about a quarter of the error.</b></p>
+<p><b>Why, for</b> <span data-tex="f(x) = x^2">f(x) = x²</span>: on every strip, the trapezoid is too large by exactly <span data-tex="\frac{(\Delta x)^3}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mn>6</mn></mfrac></semantics></math></span>. For the strip from 0 to <span data-tex="\Delta x">Δ x</span> you can check it: the trapezoid has the area <span data-tex="\frac{(\Delta x)^3}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mn>2</mn></mfrac></semantics></math></span>, and the exact area is <span data-tex="\frac{(\Delta x)^3}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mn>3</mn></mfrac></semantics></math></span>. All <span data-tex="n">n</span> strips together give <span data-tex="n \cdot \frac{(\Delta x)^3}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mn>6</mn></mfrac></mrow></semantics></math></span>. Here <span data-tex="K = 2">K = 2</span>, so this is exactly the limit in the theorem.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: how many strips?</div>
+<div class="block-body">
+<p>You want <span data-tex="\int_0^1 e^{-x^2}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with an error below 0.0001. For this function, <span data-tex="\lvert f&#x27;&#x27;(x) \rvert">| f&#x27;&#x27;(x) |</span> is at most 2 between 0 and 1. So you need</p>
+<div class="math-display" data-tex-display="\frac{1^3}{12 n^2} \cdot 2 &lt; 0.0001 \qquad n^2 &gt; 1666.7 \qquad n &gt; 40.8"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mn>1</mn><mn>3</mn></msup><mrow><mn>12</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac><mo>⋅</mo><mn>2</mn><mo>&lt;</mo><mn>0.0001</mn><mspace width="2.0em"></mspace><msup><mi>n</mi><mn>2</mn></msup><mo>&gt;</mo><mn>1666.7</mn><mspace width="2.0em"></mspace><mi>n</mi><mo>&gt;</mo><mn>40.8</mn></mrow></semantics></math></div>
+<p>With <span data-tex="n = 41">n = 41</span> strips you are safe. You know this before you compute the integral.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The midpoint rule is a good friend</div>
+<div class="block-body">
+<p>The midpoint sum <span data-tex="M_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>n</mi></msub></semantics></math></span> from Lesson 8.1 uses the height in the middle of each strip. Compare the two rules for <span data-tex="\int_0^2 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="n">n</span></th><th>Error of <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span></th><th>Error of <span data-tex="M_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>n</mi></msub></semantics></math></span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="2">2</span></td><td><span data-tex="+0.3333">+0.3333</span></td><td><span data-tex="-0.1667">−0.1667</span></td></tr>
+<tr><td><span data-tex="4">4</span></td><td><span data-tex="+0.0833">+0.0833</span></td><td><span data-tex="-0.0417">−0.0417</span></td></tr>
+<tr><td><span data-tex="8">8</span></td><td><span data-tex="+0.0208">+0.0208</span></td><td><span data-tex="-0.0104">−0.0104</span></td></tr>
+</tbody>
+</table></div>
+<p>The midpoint error is about half as large, and it has the <b>opposite sign</b>. This is typical for smooth functions. In the next lesson, you use it to build a much better rule.</p>
+</div>
+</div>
+
+<h3>Areas from a table</h3>
+<p>The trapezoidal rule needs only the values at the ends of the strips. So it is perfect for measured data.</p>
+<div class="block example">
+<div class="block-title">Worked example: how far did you ride?</div>
+<div class="block-body">
+<p>A bike computer shows the speed every 10 seconds.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Time (s)</th><th><span data-tex="0">0</span></th><th><span data-tex="10">10</span></th><th><span data-tex="20">20</span></th><th><span data-tex="30">30</span></th><th><span data-tex="40">40</span></th></tr></thead>
+<tbody>
+<tr><td>Speed (m/s)</td><td><span data-tex="0">0</span></td><td><span data-tex="4">4</span></td><td><span data-tex="6">6</span></td><td><span data-tex="5">5</span></td><td><span data-tex="0">0</span></td></tr>
+</tbody>
+</table></div>
+<p>The distance is the area under the speed curve (Lesson 8.4):</p>
+<div class="math-display" data-tex-display="T_4 = 10 \left( \frac{0}{2} + 4 + 6 + 5 + \frac{0}{2} \right) = 150 \text{ meters}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>4</mn></msub><mo>=</mo><mn>10</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>0</mn><mn>2</mn></mfrac><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>5</mn><mo>+</mo><mfrac><mn>0</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>150</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> meters</mtext></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<figure class="ix" data-fig="ride">
+<div class="ix-static"><svg viewBox="0 0 500 300" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A graph of speed against time with five measured points joined by straight lines. The area under the lines fills up from left to right. A bar below shows the distance."><rect x="1" y="1" width="498" height="298" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-ride"><rect x="2" y="2" width="496" height="296" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-ride)"><g><path d="M56.0 206.0L476.0 206.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="211.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M56.0 152.0L476.0 152.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="157.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M56.0 98.0L476.0 98.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="103.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><path d="M56.0 44.0L476.0 44.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="49.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6</text><text x="56.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="156.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="256.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><text x="356.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><text x="456.0" y="224.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><text x="106.0" y="25.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">speed in m/s</text><text x="452.0" y="243.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">time in s</text><rect x="56.0" y="256.0" width="400.0" height="20.0" fill="#FBF6EC" rx="5" stroke="#E7DED0"></rect></g><g class="ix-live"><path d="M56.0 206.0L56.0 206.0L156.0 98.0L156.0 206.0Z" fill="#C9A227" fill-opacity=".45" stroke="#fff" stroke-width="1.4"></path><text x="106.0" y="196.6" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B">20 m</text><path d="M156.0 206.0L156.0 98.0L256.0 44.0L256.0 206.0Z" fill="#F0B086" fill-opacity=".45" stroke="#fff" stroke-width="1.4"></path><text x="206.0" y="196.6" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B">50 m</text><path d="M256.0 206.0L256.0 44.0L356.0 71.0L356.0 206.0Z" fill="#C9A227" fill-opacity=".45" stroke="#fff" stroke-width="1.4"></path><text x="306.0" y="196.6" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B">55 m</text><path d="M356.0 206.0L356.0 71.0L456.0 206.0L456.0 206.0Z" fill="#F0B086" fill-opacity=".45" stroke="#fff" stroke-width="1.4"></path><text x="406.0" y="196.6" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B">25 m</text><path d="M56.0 206.0L476.0 206.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M56.0 206.0L156.0 98.0L256.0 44.0L356.0 71.0L456.0 206.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="56.0" cy="206.0" r="5.5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="156.0" cy="98.0" r="5.5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="256.0" cy="44.0" r="5.5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="356.0" cy="71.0" r="5.5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="456.0" cy="206.0" r="5.5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><rect x="56.0" y="256.0" width="400.0" height="20.0" fill="#B4531C" rx="5"></rect><circle cx="456.0" cy="206.0" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The area under the speed grows while you ride. Every trapezoid adds the distance of 10 seconds.</figcaption>
+</figure>
+<p>If the times are <b>not</b> evenly spaced, compute each trapezoid with its own width, and add them. The midpoint rule cannot be used with a table, because the values in the middle are missing.</p>
+<div class="block alert">
+<div class="block-title">What the rule cannot see</div>
+<div class="block-body">
+<p>The rule knows only the values at the ends of the strips. If the speed jumps to 12 m/s for two seconds between two measurements, the result does not change. So measure often enough, and when you have a formula, double <span data-tex="n">n</span> and see if the result stays the same.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">One number for a whole filter</div>
+<div class="block-body">
+<p>A spam filter gives each mail a score. You stop every mail with a score above some limit. A strict limit finds most of the spam, but it also stops good mails. So one limit is not enough to judge the filter.</p>
+<p>Try many limits, and note two rates for each one: the <b>false alarm rate</b> (good mails that are stopped) and the <b>hit rate</b> (spam mails that are stopped). Draw the points and join them. This is the <b>ROC curve</b>, and the area under it is the <b>AUC</b> (“area under the curve”).</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>False alarm rate</th><th><span data-tex="0">0</span></th><th><span data-tex="0.1">0.1</span></th><th><span data-tex="0.3">0.3</span></th><th><span data-tex="1">1</span></th></tr></thead>
+<tbody>
+<tr><td>Hit rate</td><td><span data-tex="0">0</span></td><td><span data-tex="0.6">0.6</span></td><td><span data-tex="0.9">0.9</span></td><td><span data-tex="1">1</span></td></tr>
+</tbody>
+</table></div>
+<p>The widths are different, so add the trapezoids one by one:</p>
+<div class="math-display" data-tex-display="0.1 \cdot \frac{0 + 0.6}{2} + 0.2 \cdot \frac{0.6 + 0.9}{2} + 0.7 \cdot \frac{0.9 + 1}{2} = 0.03 + 0.15 + 0.665 = 0.845"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mo>⋅</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>0.6</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mn>0.2</mn><mo>⋅</mo><mfrac><mrow><mn>0.6</mn><mo>+</mo><mn>0.9</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mn>0.7</mn><mo>⋅</mo><mfrac><mrow><mn>0.9</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.03</mn><mo>+</mo><mn>0.15</mn><mo>+</mo><mn>0.665</mn><mo>=</mo><mn>0.845</mn></mrow></semantics></math></div>
+<p>The AUC has a simple meaning: take one spam mail and one good mail at random. With the probability 0.845, the spam mail has the higher score. (A tie counts as one half.) A perfect filter has the AUC 1, and pure guessing has 0.5.</p>
+</div>
+</div>
+<figure class="ix" data-fig="roc">
+<div class="ix-static"><svg viewBox="0 0 500 336" style="display:block;margin:auto;max-width:560px" role="img" aria-label="A square with the false alarm rate on the horizontal axis and the hit rate on the vertical axis. Points for several limits are joined by straight lines, and the area under them is shaded. A dashed diagonal shows pure guessing."><rect x="1" y="1" width="498" height="334" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-roc"><rect x="2" y="2" width="496" height="332" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-roc)"><g><rect x="120.0" y="20.0" width="270.0" height="270.0" fill="#fff" stroke="#E7DED0"></rect><text x="120.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="104.0" y="294.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="255.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.5</text><text x="104.0" y="159.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0.5</text><text x="390.0" y="308.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><text x="104.0" y="24.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><text x="255.0" y="327.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">false alarm rate</text><text x="54.0" y="155.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">hit rate</text></g><g class="ix-live"><path d="M120.0 290.0L121.7 247.2L129.7 186.8L156.6 113.0L213.0 56.6L286.8 29.7L347.2 21.7L390.0 20.0L390 290Z" fill="#F0B086" fill-opacity=".42"></path><path d="M121.7 247.2L121.7 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M129.7 186.8L129.7 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M156.6 113.0L156.6 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M213.0 56.6L213.0 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M286.8 29.7L286.8 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M347.2 21.7L347.2 290.0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path><path d="M120.0 290.0L390.0 20.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M120.0 290.0L121.7 247.2L129.7 186.8L156.6 113.0L213.0 56.6L286.8 29.7L347.2 21.7L390.0 20.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="120.0" cy="290.0" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="121.7" cy="247.2" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="129.7" cy="186.8" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="156.6" cy="113.0" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="213.0" cy="56.6" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="286.8" cy="29.7" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="347.2" cy="21.7" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="390.0" cy="20.0" r="5" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><text x="318.0" y="205.0" text-anchor="middle" font-size="17" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">AUC</text></g></g></svg></div>
+<figcaption>Each point belongs to one limit. When the filter separates spam and good mails better, the curve moves to the upper left corner, and the area grows.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="8" data-hint="Width times the average height."
+         data-explain="$2 \cdot \frac{3 + 5}{2} = 8$.">
+      <div class="prompt"><b class="qn">1.</b> A strip has the width 2. The heights at its ends are 3 and 5. What is the area of the trapezoid?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-hint="The heights are 0, 1 and 4, and $\Delta x = 1$."
+         data-explain="$1 \cdot \left(\frac{0}{2} + 1 + \frac{4}{2}\right) = 3$. The exact value is about 2.667.">
+      <div class="prompt"><b class="qn">2.</b> Approximate <span data-tex="\int_0^2 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with the trapezoidal rule and <span data-tex="n = 2">n = 2</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Draw a hill and join two of its points with a straight line."
+         data-explain="The straight lines lie below the curve, so the trapezoids miss a small piece of the area.">
+      <div class="prompt"><b class="qn">3.</b> The graph of <span data-tex="f">f</span> bends <b>downward</b> everywhere, like <span data-tex="\sqrt{x}">√x</span>. What do you know about <span data-tex="T_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> It is too large.</label>
+      <label class="opt"><input type="radio" value="b"> It is too small.</label>
+      <label class="opt"><input type="radio" value="c"> It is exact.</label>
+      <label class="opt"><input type="radio" value="d"> You cannot say anything.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.02" data-tol="0.0005" data-hint="The error behaves like $\frac{1}{n^2}$."
+         data-explain="Twice as many strips give a quarter of the error: $\frac{0.08}{4} = 0.02$.">
+      <div class="prompt"><b class="qn">4.</b> With 10 strips, the error of the trapezoidal rule is about 0.08. About how large is it with 20 strips?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="45" data-hint="The first and the last speed count only half."
+         data-explain="$5 \cdot \left(\frac{0}{2} + 2 + 3 + 3 + \frac{2}{2}\right) = 5 \cdot 9 = 45$.">
+      <div class="prompt"><b class="qn">5.</b> A runner has the speeds 0, 2, 3, 3 and 2 m/s, measured every 5 seconds. About how many meters is that?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Which heights does the midpoint rule use?"
+         data-explain="The trapezoidal rule needs only the values at the ends of each strip, and these are in your table.">
+      <div class="prompt"><b class="qn">6.</b> You have a table with one value every hour. Why do you not use the midpoint rule?</div>
+      <label class="opt"><input type="radio" value="a"> It is less exact than a left sum.</label>
+      <label class="opt"><input type="radio" value="b"> It needs the values in the middle of the hours, and you do not have them.</label>
+      <label class="opt"><input type="radio" value="c"> It works only for straight lines.</label>
+      <label class="opt"><input type="radio" value="d"> It needs the derivative.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.8" data-tol="0.001" data-hint="Two trapezoids with the widths 0.2 and 0.8."
+         data-explain="$0.2 \cdot \frac{0 + 0.8}{2} + 0.8 \cdot \frac{0.8 + 1}{2} = 0.08 + 0.72 = 0.8$.">
+      <div class="prompt"><b class="qn">7.</b> An ROC curve goes through <span data-tex="(0, 0)">(0, 0)</span>, <span data-tex="(0.2, 0.8)">(0.2, 0.8)</span> and <span data-tex="(1, 1)">(1, 1)</span>. What is the area under it?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Write the rule in two lines. Then use it for a formula, for a table and for a spam filter.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The rule as a function</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def trapezoid(f, a, b, n):
+    x = np.linspace(a, b, n + 1)       # n strips have n + 1 ends
+    y = f(x)
+    dx = (b - a) / n
+    return dx * (y[0] / 2 + y[1:-1].sum() + y[-1] / 2)
+
+print("4 strips:  ", trapezoid(lambda x: x**2, 0, 2, 4))
+print("100 strips:", trapezoid(lambda x: x**2, 0, 2, 100))
+print("exact:     ", 8 / 3)</textarea></div>
+    <p><code>y[1:-1]</code> means all heights without the first one and the last one. Remember: <span data-tex="n">n</span> strips have <span data-tex="n + 1">n + 1</span> ends.</p>
+    <h4>2. Trapezoids and midpoints</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+f = lambda x: x**2
+exact = 8 / 3
+print("   n    error of T    error of M")
+for n in [2, 4, 8, 16, 32]:
+    dx = 2 / n
+    x = np.linspace(0, 2, n + 1)
+    T = dx * (f(x).sum() - (f(x[0]) + f(x[-1])) / 2)
+    M = dx * f(x[:-1] + dx / 2).sum()
+    print(f"{n:4d}    {T - exact:+.6f}     {M - exact:+.6f}")</textarea></div>
+    <p>Both errors are divided by 4 in every row. The midpoint error is always half as large, with the other sign.</p>
+    <h4>3. An integral without a formula</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: np.exp(-x**2)
+x = np.linspace(0, 1, 42)              # 41 strips
+dx = x[1] - x[0]
+T = dx * (f(x).sum() - (f(0) + f(1)) / 2)
+print("41 strips:", round(T, 6))
+print("true value: 0.746824 (from a much finer computation)")
+
+few = np.linspace(0, 1, 5)             # only 4 strips, for the picture
+fine = np.linspace(0, 1, 200)
+plt.fill_between(few, f(few), color="#F0B086", alpha=0.6)
+plt.plot(few, f(few), "o-", color="#B4531C", label="4 trapezoids")
+plt.plot(fine, f(fine), color="#7A1F2B", label="curve")
+plt.ylim(0, 1.1)
+plt.legend()
+plt.show()</textarea></div>
+    <p>The error is about 0.00004. The theorem promised less than 0.0001. Even with 4 strips, you can hardly see the difference between the trapezoids and the curve.</p>
+    <h4>4. Distance from a table</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from scipy.integrate import trapezoid
+
+time = np.array([0, 10, 20, 30, 40])
+speed = np.array([0, 4, 6, 5, 0])
+print("distance:", trapezoid(speed, time), "m")
+
+# the times do not have to be evenly spaced
+time2 = np.array([0, 5, 20, 26, 40])
+print("other times:", trapezoid(speed, time2), "m")</textarea></div>
+    <p>SciPy has the rule, too. First come the heights, and then the points. The widths can be different.</p>
+    <h4>5. The area under an ROC curve</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from scipy.integrate import trapezoid
+
+rng = np.random.default_rng(15)
+good = rng.normal(0, 1, 2000)          # scores of good mails
+spam = rng.normal(1.5, 1, 2000)        # scores of spam mails
+
+limits = np.linspace(6, -5, 200)       # from strict to generous
+false_alarms = [(good &gt; c).mean() for c in limits]
+hits = [(spam &gt; c).mean() for c in limits]
+print("AUC:", round(trapezoid(hits, false_alarms), 4))
+
+# compare every spam mail with every good mail
+wins = (spam[:, None] &gt; good[None, :]).mean()
+print("spam has the higher score:", round(wins, 4))</textarea></div>
+    <p>Two very different computations, and almost the same number. Change 1.5 to 0: now the filter is only guessing, and both numbers are close to 0.5.</p>
+    <h4>Your turn</h4>
+    <p>Approximate <span data-tex="\int_1^3 \frac{1}{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mfrac><mn>1</mn><mi>x</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with 4 strips. Replace each <code>None</code>: the width <code>dx</code>, the array <code>x</code> with the ends of the strips, the sum <code>T</code>, and the <code>limit</code> for the error from the theorem. (Here <span data-tex="\lvert f^{\prime\prime}(x) \rvert"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msup><mi>f</mi><mrow><mi>′</mi><mi>′</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">|</mo></mrow></semantics></math></span> is at most 2.) Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def f(x):
+    return 1 / x
+
+a, b, n = 1, 3, 4
+K = 2
+
+dx = None        # width of one strip
+x = None         # array with the 5 ends
+T = None         # trapezoidal rule
+limit = None     # (b - a)^3 / (12 n^2) * K
+
+print("dx:   ", dx)
+print("x:    ", x)
+print("T:    ", T)
+print("limit:", limit)
+print("exact:", np.log(3))</textarea><script type="text/plain" class="check">
+def _check():
+    import numpy as np
+    near = lambda u, v: u is not None and abs(u - v) < 1e-9
+    if not near(dx, 0.5):
+        print("Hint: the width is (b - a) / n.")
+        return
+    if x is None or np.shape(x) != (5,) or not np.allclose(x, [1, 1.5, 2, 2.5, 3]):
+        print("Hint: 4 strips have 5 ends. Use np.linspace(a, b, n + 1)")
+        return
+    y = 1 / np.array([1, 1.5, 2, 2.5, 3])
+    if near(T, 0.5 * y.sum()):
+        print("Hint: the first and the last height count only half.")
+        return
+    if not near(T, 0.5 * (y.sum() - (y[0] + y[-1]) / 2)):
+        print("Hint: use dx * (f(x[0]) / 2 + f(x[1:-1]).sum() + f(x[-1]) / 2)")
+        return
+    if not near(limit, 8 / 192 * 2):
+        print("Hint: T is right. Use (b - a)**3 / (12 * n**2) * K")
+        return
+    print("\u2713 Correct. T is about 1.1167 and the exact value is about 1.0986. The error 0.018 is below the limit 0.083.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-15-1.html">15.1 Numerical derivatives</a><a class="btn" href="lesson-15-3.html">15.3 Simpson’s rule</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

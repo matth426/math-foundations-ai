@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15.1: Numerical differentiation · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 15.1: Numerical differentiation. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-15.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 15 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 15 pages">
+  <ol>
+    <li><a href="index.html">Week 15 overview</a></li>
+    <li><a href="lesson-15-1.html" aria-current="page">15.1 Numerical derivatives</a></li>
+    <li><a href="lesson-15-2.html">15.2 Trapezoidal rule</a></li>
+    <li><a href="lesson-15-3.html">15.3 Simpson’s rule</a></li>
+    <li><a href="lesson-15-4.html">15.4 Monte Carlo</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 15 · Lesson 15.1</span>
+    <h1>Numerical differentiation</h1>
+    <p class="lead">Sometimes you have no formula to differentiate, only values. Two function values are enough for a good slope, if you choose the step well.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-15-1.svg"><img class="art" src="../../assets/img/lesson-15-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Approximate a derivative with forward, backward and central differences, and choose a step that is neither too large nor too small.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week15-lesson15-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 15.1 video: Numerical differentiation">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>A slope without a formula</h3>
+<p>In Lesson 6.3 you learned the rules for derivatives. They need a formula. But often you do not have one:</p>
+<ul>
+<li>You have a <b>table</b> of measured values, such as the position of a bike every second.</li>
+<li>You have a <b>program</b> that computes <span data-tex="f(x)">f(x)</span> in a thousand lines of code.</li>
+</ul>
+<p>In both cases you can ask for values of <span data-tex="f">f</span>, and nothing more. So go back to where the derivative came from.</p>
+
+<h3>Back to the secant line</h3>
+<p>In Lesson 6.2 the derivative was a limit of slopes of secant lines:</p>
+<div class="math-display" data-tex-display="f&#x27;(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>lim</mo><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></semantics></math></div>
+<p>A computer cannot take this limit, because that would need infinitely many steps. So we stop early: we choose a small <b>step</b> <span data-tex="h">h</span> and take the slope of the secant line. From Lesson 14.2 you know the name of this error. It is a truncation error.</p>
+<div class="block">
+<div class="block-title">Three difference formulas</div>
+<div class="block-body">
+<p>Choose a small step <span data-tex="h &gt; 0">h &gt; 0</span>.</p>
+<div class="math-display" data-tex-display="\text{forward:} \quad f&#x27;(x) \approx \frac{f(x + h) - f(x)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">forward:</mtext><mspace width="1.0em"></mspace><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\text{backward:} \quad f&#x27;(x) \approx \frac{f(x) - f(x - h)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">backward:</mtext><mspace width="1.0em"></mspace><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\text{central:} \quad f&#x27;(x) \approx \frac{f(x + h) - f(x - h)}{2h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">central:</mtext><mspace width="1.0em"></mspace><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></mrow></semantics></math></div>
+<p>The forward difference looks to the right, the backward difference looks to the left, and the central difference looks to both sides.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three answers for one slope</div>
+<div class="block-body">
+<p>Take <span data-tex="f(x) = x^3">f(x) = x³</span> at <span data-tex="x = 2">x = 2</span> with <span data-tex="h = 0.1">h = 0.1</span>. The exact slope is <span data-tex="3 \cdot 2^2 = 12">3 · 2² = 12</span>. You need three values:</p>
+<div class="math-display" data-tex-display="f(1.9) = 6.859 \qquad f(2) = 8 \qquad f(2.1) = 9.261">f(1.9) = 6.859 f(2) = 8 f(2.1) = 9.261</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Difference</th><th>Computation</th><th>Result</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>forward</td><td><span data-tex="\frac{9.261 - 8}{0.1}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>9.261</mn><mo>−</mo><mn>8</mn></mrow><mn>0.1</mn></mfrac></semantics></math></span></td><td><span data-tex="12.61">12.61</span></td><td><span data-tex="0.61">0.61</span></td></tr>
+<tr><td>backward</td><td><span data-tex="\frac{8 - 6.859}{0.1}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>8</mn><mo>−</mo><mn>6.859</mn></mrow><mn>0.1</mn></mfrac></semantics></math></span></td><td><span data-tex="11.41">11.41</span></td><td><span data-tex="0.59">0.59</span></td></tr>
+<tr><td>central</td><td><span data-tex="\frac{9.261 - 6.859}{0.2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>9.261</mn><mo>−</mo><mn>6.859</mn></mrow><mn>0.2</mn></mfrac></semantics></math></span></td><td><span data-tex="12.01">12.01</span></td><td><span data-tex="0.01">0.01</span></td></tr>
+</tbody>
+</table></div>
+<p>The central difference also uses only two values, but its error is about 60 times smaller.</p>
+</div>
+</div>
+<figure class="ix" data-fig="diffs">
+<div class="ix-static"><svg viewBox="0 0 480 401" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A curve with its tangent line at one point. A second line goes through two points of the curve: the point and its right neighbor, the point and its left neighbor, or both neighbors. When the step becomes smaller, this line comes closer to the tangent line."><rect x="1" y="1" width="478" height="399" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-diffs"><rect x="2" y="2" width="476" height="397" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-diffs)"><g><path d="M37.1 10V391M172.4 10V391M307.6 10V391M442.9 10V391M10 373.7H470M10 330.4H470M10 287.1H470M10 243.8H470M10 200.5H470M10 157.2H470M10 113.9H470M10 70.6H470M10 27.3H470" stroke="#F1E8DA"></path><path d="M10 330.4H470M37.1 10V391" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"></g><text x="172.4" y="351.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><text x="307.6" y="351.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text><text x="442.9" y="351.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3</text><path d="M37.1 308.7L40.1 308.7L43.1 308.7L46.0 308.7L49.0 308.7L52.0 308.7L55.0 308.7L58.0 308.7L61.0 308.7L64.0 308.7L67.0 308.6L70.0 308.6L73.0 308.5L76.0 308.5L79.0 308.4L82.0 308.3L85.0 308.3L88.0 308.2L91.0 308.1L94.0 307.9L97.0 307.8L100.0 307.7L103.0 307.5L106.0 307.3L109.0 307.1L112.0 306.9L114.9 306.7L117.9 306.4L120.9 306.2L123.9 305.9L126.9 305.6L129.9 305.2L132.9 304.9L135.9 304.5L138.9 304.1L141.9 303.7L144.9 303.3L147.9 302.8L150.9 302.3L153.9 301.8L156.9 301.2L159.9 300.6L162.9 300.0L165.9 299.4L168.9 298.7L171.9 298.0L174.9 297.3L177.9 296.5L180.9 295.7L183.9 294.9L186.8 294.1L189.8 293.2L192.8 292.2L195.8 291.2L198.8 290.2L201.8 289.2L204.8 288.1L207.8 287.0L210.8 285.8L213.8 284.6L216.8 283.4L219.8 282.1L222.8 280.7L225.8 279.4L228.8 277.9L231.8 276.5L234.8 275.0L237.8 273.4L240.8 271.8L243.8 270.1L246.8 268.4L249.8 266.7L252.8 264.9L255.8 263.0L258.7 261.1L261.7 259.2L264.7 257.2L267.7 255.1L270.7 253.0L273.7 250.8L276.7 248.6L279.7 246.3L282.7 244.0L285.7 241.6L288.7 239.1L291.7 236.6L294.7 234.0L297.7 231.4L300.7 228.7L303.7 225.9L306.7 223.1L309.7 220.2L312.7 217.2L315.7 214.2L318.7 211.1L321.7 208.0L324.7 204.8L327.7 201.5L330.6 198.1L333.6 194.7L336.6 191.2L339.6 187.7L342.6 184.0L345.6 180.3L348.6 176.6L351.6 172.7L354.6 168.8L357.6 164.8L360.6 160.7L363.6 156.6L366.6 152.3L369.6 148.0L372.6 143.6L375.6 139.2L378.6 134.6L381.6 130.0L384.6 125.3L387.6 120.5L390.6 115.7L393.6 110.7L396.6 105.7L399.6 100.6L402.5 95.4L405.5 90.1L408.5 84.7L411.5 79.2L414.5 73.7L417.5 68.0L420.5 62.3L423.5 56.5L426.5 50.6L429.5 44.6L432.5 38.5L435.5 32.3L438.5 26.0L441.5 19.6L444.5 13.2L447.5 6.6L450.5 -0.1L453.5 -6.8L456.5 -13.7" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M70.9 376.6L456.5 139.7" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path></g><g class="ix-live"><path d="M84.4 343.7L422.6 118.6" stroke="#B4531C" stroke-width="2.6" stroke-linecap="round"></path><path d="M145.3 330.4L145.3 303.2" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M361.8 330.4L361.8 159.1" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><circle cx="253.5" cy="264.4" r="4.5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="145.3" cy="303.2" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="361.8" cy="159.1" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="253.5" y="365.4" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x</text></g></g></svg></div>
+<figcaption>The dark line is the true tangent line. The orange line goes through the two points that the formula uses. The central one is almost parallel to the tangent line.</figcaption>
+</figure>
+
+<h3>Why the central difference is better</h3>
+<p>The forward difference is too large in this example, and the backward difference is too small. The central difference is the <b>average</b> of the two, so most of the error cancels.</p>
+<p>You can see it exactly with a little algebra. For <span data-tex="f(x) = x^3">f(x) = x³</span>, multiply out <span data-tex="(x + h)^3">(x + h)³</span> and <span data-tex="(x - h)^3">(x − h)³</span>:</p>
+<div class="math-display" data-tex-display="\text{forward: } 3x^2 + 3xh + h^2 \qquad \text{central: } 3x^2 + h^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mtext mathvariant="normal">forward: </mtext><mspace width="0.333em"></mspace></mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">central: </mtext><mspace width="0.333em"></mspace></mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></semantics></math></div>
+<p>The part with <span data-tex="h">h</span> is gone. Only <span data-tex="h^2">h²</span> is left, and the square of a small number is very small.</p>
+<div class="block">
+<div class="block-title">Theorem: the truncation error</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is smooth and <span data-tex="h">h</span> is small, then</p>
+<div class="math-display" data-tex-display="\text{forward error} \approx \frac{h}{2} \cdot f&#x27;&#x27;(x) \qquad \text{central error} \approx \frac{h^2}{6} \cdot f^{\prime\prime\prime}(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">forward error</mtext><mo>≈</mo><mfrac><mi>h</mi><mn>2</mn></mfrac><mo>⋅</mo><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mtext mathvariant="normal">central error</mtext><mo>≈</mo><mfrac><msup><mi>h</mi><mn>2</mn></msup><mn>6</mn></mfrac><mo>⋅</mo><msup><mi>f</mi><mrow><mi>′</mi><mi>′</mi><mi>′</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>Here <span data-tex="f^{\prime\prime\prime}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>f</mi><mrow><mi>′</mi><mi>′</mi><mi>′</mi></mrow></msup></semantics></math></span> is the derivative of <span data-tex="f&#x27;&#x27;">f&#x27;&#x27;</span>. You do not need to compute these errors. What matters is how they change with <span data-tex="h">h</span>:</p>
+<ul>
+<li>Half the step gives <b>half</b> the forward error.</li>
+<li>Half the step gives <b>a quarter</b> of the central error.</li>
+</ul>
+<p><b>Check with</b> <span data-tex="f(x) = x^3">f(x) = x³</span>: <span data-tex="f&#x27;&#x27;(x) = 6x">f&#x27;&#x27;(x) = 6x</span> and <span data-tex="f^{\prime\prime\prime}(x) = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>′</mi><mi>′</mi><mi>′</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn></mrow></semantics></math></span>. So the forward error is about <span data-tex="3xh">3xh</span> and the central error is <span data-tex="h^2">h²</span>, as above.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The second derivative</div>
+<div class="block-body">
+<p>Three values also give you the second derivative from Lesson 7.3:</p>
+<div class="math-display" data-tex-display="f&#x27;&#x27;(x) \approx \frac{f(x + h) - 2f(x) + f(x - h)}{h^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>″</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mi>h</mi><mn>2</mn></msup></mfrac></mrow></semantics></math></div>
+<p><b>Example:</b> for <span data-tex="f(x) = x^3">f(x) = x³</span> at <span data-tex="x = 2">x = 2</span> with <span data-tex="h = 0.1">h = 0.1</span> you get <span data-tex="\frac{9.261 - 16 + 6.859}{0.01} = 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>9.261</mn><mo>−</mo><mn>16</mn><mo>+</mo><mn>6.859</mn></mrow><mn>0.01</mn></mfrac><mo>=</mo><mn>12</mn></mrow></semantics></math></span>. The exact value is <span data-tex="6 \cdot 2 = 12">6 · 2 = 12</span>.</p>
+</div>
+</div>
+
+<h3>Smaller is not always better</h3>
+<p>If a small step is good, then a tiny step must be perfect. Try it with <span data-tex="f(x) = e^x">f(x) = eˣ</span> at <span data-tex="x = 1">x = 1</span>, where the exact slope is <span data-tex="e = 2.71828\ldots">e = 2.71828…</span></p>
+<div class="block example">
+<div class="block-title">Worked example: the step gets smaller and smaller</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="h">h</span></th><th>Error, forward</th><th>Error, central</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="10^{-1}">10⁻¹</span></td><td><span data-tex="0.14">0.14</span></td><td><span data-tex="0.0045">0.0045</span></td></tr>
+<tr><td><span data-tex="10^{-3}">10⁻³</span></td><td><span data-tex="0.0014">0.0014</span></td><td><span data-tex="0.00000045">0.00000045</span></td></tr>
+<tr><td><span data-tex="10^{-5}">10⁻⁵</span></td><td><span data-tex="0.000014">0.000014</span></td><td><span data-tex="0.00000000006">0.00000000006</span></td></tr>
+<tr><td><span data-tex="10^{-8}">10⁻⁸</span></td><td><span data-tex="0.000000007">0.000000007</span></td><td><span data-tex="0.000000007">0.000000007</span></td></tr>
+<tr><td><span data-tex="10^{-12}">10⁻¹²</span></td><td><span data-tex="0.0004">0.0004</span></td><td><span data-tex="0.0002">0.0002</span></td></tr>
+<tr><td><span data-tex="10^{-15}">10⁻¹⁵</span></td><td><span data-tex="0.39">0.39</span></td><td><span data-tex="0.17">0.17</span></td></tr>
+</tbody>
+</table></div>
+<p>First both errors fall. But then they rise again. With <span data-tex="h = 10^{-15}">h = 10⁻¹⁵</span>, the answer for the slope is about 3.1. That is worse than with <span data-tex="h = 0.1">h = 0.1</span>.</p>
+</div>
+</div>
+<p>The reason is the <b>cancellation</b> from Lesson 14.2. For a tiny <span data-tex="h">h</span>, the numbers <span data-tex="f(x + h)">f(x + h)</span> and <span data-tex="f(x)">f(x)</span> are almost equal. Their first digits cancel, and only rounded digits are left. Then you divide by the tiny <span data-tex="h">h</span>, and this makes the round-off error huge.</p>
+<figure class="ix" data-fig="valley">
+<div class="ix-static"><svg viewBox="0 0 500 292" style="display:block;margin:auto;max-width:640px" role="img" aria-label="The error of the forward and the central difference against the step, both on scales of powers of ten. Both curves have the shape of a valley. The errors fall when the step becomes smaller, and then they rise again."><rect x="1" y="1" width="498" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-valley"><rect x="2" y="2" width="496" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-valley)"><g><path d="M64.0 30.0L482.0 30.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="35.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">0</tspan></text><path d="M64.0 64.0L482.0 64.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="69.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−2</tspan></text><path d="M64.0 98.0L482.0 98.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="103.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−4</tspan></text><path d="M64.0 132.0L482.0 132.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="137.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−6</tspan></text><path d="M64.0 166.0L482.0 166.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="171.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−8</tspan></text><path d="M64.0 200.0L482.0 200.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="205.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−10</tspan></text><path d="M64.0 234.0L482.0 234.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="36.0" y="239.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−12</tspan></text><text x="470.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−1</tspan></text><text x="416.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−3</tspan></text><text x="362.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−5</tspan></text><text x="308.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−7</tspan></text><text x="254.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−9</tspan></text><text x="200.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−11</tspan></text><text x="146.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−13</tspan></text><text x="92.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−15</tspan></text><path d="M64.0 234.0L482.0 234.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="272.0" y="281.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step h</text><path d="M470.0 44.5L456.5 53.2L443.0 61.7L429.5 70.2L416.0 78.7L402.5 87.2L389.0 95.7L375.5 104.2L362.0 112.7L348.5 121.2L335.0 129.7L321.5 138.2L308.0 146.5L294.5 153.4L281.0 169.1L267.5 153.2L254.0 143.3L240.5 135.2L227.0 128.8L213.5 126.7L200.0 106.3L186.5 99.1L173.0 87.2L159.5 86.0L146.0 86.8L132.5 65.7L119.0 64.5L105.5 52.1L92.0 36.9" fill="none" stroke="#C9A227" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="470.0" cy="44.5" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="456.5" cy="53.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="443.0" cy="61.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="429.5" cy="70.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="416.0" cy="78.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="402.5" cy="87.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="389.0" cy="95.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="375.5" cy="104.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="362.0" cy="112.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="348.5" cy="121.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="335.0" cy="129.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="321.5" cy="138.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="308.0" cy="146.5" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="294.5" cy="153.4" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="281.0" cy="169.1" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="267.5" cy="153.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="254.0" cy="143.3" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="240.5" cy="135.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="227.0" cy="128.8" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="213.5" cy="126.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="200.0" cy="106.3" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="186.5" cy="99.1" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="173.0" cy="87.2" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="159.5" cy="86.0" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="146.0" cy="86.8" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="132.5" cy="65.7" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="119.0" cy="64.5" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="105.5" cy="52.1" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><circle cx="92.0" cy="36.9" r="3.4" fill="#C9A227" stroke="#fff" stroke-width="1.2"></circle><path d="M470.0 69.8L456.5 86.8L443.0 103.8L429.5 120.8L416.0 137.8L402.5 154.8L389.0 171.8L375.5 188.7L362.0 203.9L348.5 208.2L335.0 196.4L321.5 207.3L308.0 203.9L294.5 169.4L281.0 169.1L267.5 153.2L254.0 169.1L240.5 153.2L227.0 134.9L213.5 126.7L200.0 114.7L186.5 111.5L173.0 92.5L159.5 93.1L146.0 86.8L132.5 65.7L119.0 64.5L105.5 52.1L92.0 43.2" fill="none" stroke="#7A1F2B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="470.0" cy="69.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="456.5" cy="86.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="443.0" cy="103.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="429.5" cy="120.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="416.0" cy="137.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="402.5" cy="154.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="389.0" cy="171.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="375.5" cy="188.7" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="362.0" cy="203.9" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="348.5" cy="208.2" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="335.0" cy="196.4" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="321.5" cy="207.3" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="308.0" cy="203.9" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="294.5" cy="169.4" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="281.0" cy="169.1" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="267.5" cy="153.2" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="254.0" cy="169.1" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="240.5" cy="153.2" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="227.0" cy="134.9" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="213.5" cy="126.7" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="200.0" cy="114.7" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="186.5" cy="111.5" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="173.0" cy="92.5" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="159.5" cy="93.1" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="146.0" cy="86.8" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="132.5" cy="65.7" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="119.0" cy="64.5" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="105.5" cy="52.1" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><circle cx="92.0" cy="43.2" r="3.4" fill="#7A1F2B" stroke="#fff" stroke-width="1.2"></circle><text x="366.0" y="63.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">forward</text><text x="440.0" y="187.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">central</text><text x="142.0" y="211.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">round-off</text><text x="438.0" y="227.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">truncation</text></g><g class="ix-live"><path d="M362.0 22.0L362.0 234.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"></path><circle cx="362.0" cy="112.7" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="362.0" cy="203.9" r="6.5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The error for <span data-tex="e^x">eˣ</span> at <span data-tex="x = 1">x = 1</span>, on a scale of powers of 10. On the right side, the step is too large. On the left side, round-off takes over.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Which step should you take?</div>
+<div class="block-body">
+<p>The best step is where the two errors are about equal. For float64 numbers of ordinary size, these are good choices:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Difference</th><th>Good step <span data-tex="h">h</span></th><th>Correct digits, about</th></tr></thead>
+<tbody>
+<tr><td>forward or backward</td><td><span data-tex="10^{-8}">10⁻⁸</span></td><td>8</td></tr>
+<tr><td>central</td><td><span data-tex="10^{-5}">10⁻⁵</span></td><td>10</td></tr>
+</tbody>
+</table></div>
+<p>So take the <b>central</b> difference if you can, and never use a step such as <span data-tex="10^{-15}">10⁻¹⁵</span>.</p>
+</div>
+</div>
+
+<h3>Slopes from a table</h3>
+<p>With measured data you cannot choose the step. You take the neighbors that you have.</p>
+<div class="block example">
+<div class="block-title">Worked example: how fast is the bike?</div>
+<div class="block-body">
+<p>A phone records the position of a bike every second.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Time (s)</th><th><span data-tex="0">0</span></th><th><span data-tex="1">1</span></th><th><span data-tex="2">2</span></th><th><span data-tex="3">3</span></th><th><span data-tex="4">4</span></th></tr></thead>
+<tbody>
+<tr><td>Position (m)</td><td><span data-tex="0">0</span></td><td><span data-tex="3">3</span></td><td><span data-tex="8">8</span></td><td><span data-tex="15">15</span></td><td><span data-tex="22">22</span></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>In the middle</b> you have neighbors on both sides, so use the central difference. At 2 seconds: <span data-tex="\frac{15 - 3}{2} = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>15</mn><mo>−</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>6</mn></mrow></semantics></math></span> meters per second.</li>
+<li><b>At the start</b> there is nothing on the left, so use the forward difference: <span data-tex="\frac{3 - 0}{1} = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>3</mn><mo>−</mo><mn>0</mn></mrow><mn>1</mn></mfrac><mo>=</mo><mn>3</mn></mrow></semantics></math></span>.</li>
+<li><b>At the end</b> use the backward difference: <span data-tex="\frac{22 - 15}{1} = 7"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>22</mn><mo>−</mo><mn>15</mn></mrow><mn>1</mn></mfrac><mo>=</mo><mn>7</mn></mrow></semantics></math></span>.</li>
+</ul>
+<p>The function <code>np.gradient</code> in NumPy does exactly this.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Measured data are noisy</div>
+<div class="block-body">
+<p>Suppose that each position can be wrong by 0.5 m. Then the central difference with <span data-tex="h = 1">h = 1</span> can be wrong by <span data-tex="\frac{0.5 + 0.5}{2} = 0.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>0.5</mn><mo>+</mo><mn>0.5</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span> meters per second. With <span data-tex="h = 0.1">h = 0.1</span> it can be wrong by 5 meters per second. A small step makes the noise larger. So with noisy data, take a wider step or smooth the data first.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Test the code before you trust it</div>
+<div class="block-body">
+<p>Programs for AI models compute many partial derivatives (Lesson 7.1) with formulas. It is easy to make a mistake in such a formula, and the program still runs. Numerical derivatives find the mistake. This test is called a <b>gradient check</b>.</p>
+<p><b>Example:</b> the function is <span data-tex="f(x, y) = x^2 y">f(x, y) = x² y</span>. A program claims that at <span data-tex="(2, 3)">(2, 3)</span> the gradient is <span data-tex="(4, 4)">(4, 4)</span>. Check each part with a central difference and <span data-tex="h = 0.01">h = 0.01</span>, and change only one input at a time:</p>
+<div class="math-display" data-tex-display="\frac{f(2.01, 3) - f(1.99, 3)}{0.02} = \frac{12.1203 - 11.8803}{0.02} = 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2.01</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.99</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>0.02</mn></mfrac><mo>=</mo><mfrac><mrow><mn>12.1203</mn><mo>−</mo><mn>11.8803</mn></mrow><mn>0.02</mn></mfrac><mo>=</mo><mn>12</mn></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\frac{f(2, 3.01) - f(2, 2.99)}{0.02} = \frac{12.04 - 11.96}{0.02} = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3.01</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2.99</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>0.02</mn></mfrac><mo>=</mo><mfrac><mrow><mn>12.04</mn><mo>−</mo><mn>11.96</mn></mrow><mn>0.02</mn></mfrac><mo>=</mo><mn>4</mn></mrow></semantics></math></div>
+<p>The second part is right, but the first one is wrong. The programmer wrote <span data-tex="2x">2x</span> and forgot the factor <span data-tex="y">y</span>. The right formula is <span data-tex="2xy">2xy</span>, and it gives 12.</p>
+<p>Why not use differences all the time? Because you need two function values for <b>every</b> input. A model with a million weights would need two million of them for one gradient. So the formulas do the work, and the differences test them on a few inputs.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="6.1" data-hint="$f(3.1) = 9.61$ and $f(3) = 9$"
+         data-explain="$\frac{9.61 - 9}{0.1} = 6.1$. The exact slope is 6.">
+      <div class="prompt"><b class="qn">1.</b> Take <span data-tex="f(x) = x^2">f(x) = x²</span> at <span data-tex="x = 3">x = 3</span> with <span data-tex="h = 0.1">h = 0.1</span>. What is the <b>forward</b> difference?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="6" data-hint="$f(2.9) = 8.41$. Divide by $2h$."
+         data-explain="$\frac{9.61 - 8.41}{0.2} = 6$. For a parabola, the central difference is exact.">
+      <div class="prompt"><b class="qn">2.</b> Now take the <b>central</b> difference for the same function, point and step. What do you get?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Does the formula look to the right, to the left, or to both sides?"
+         data-explain="The forward difference uses $x$ and $x + h$. The backward difference uses $x - h$ and $x$. The central difference uses $x - h$ and $x + h$, so the distance is $2h$.">
+      <div class="prompt"><b class="qn">3.</b> Which difference is it?</div>
+      <div class="match">
+        <span><span data-tex="\frac{f(x) - f(x - h)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></semantics></math></span></span>
+        <select data-answer="b" aria-label="Match for (f(x) − f(x − h))/h"><option value="">Choose…</option><option value="f">forward</option><option value="b">backward</option><option value="c">central</option></select>
+        <span><span data-tex="\frac{f(x + h) - f(x - h)}{2h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></semantics></math></span></span>
+        <select data-answer="c" aria-label="Match for (f(x + h) − f(x − h))/2h"><option value="">Choose…</option><option value="f">forward</option><option value="b">backward</option><option value="c">central</option></select>
+        <span><span data-tex="\frac{f(x + h) - f(x)}{h}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac></semantics></math></span></span>
+        <select data-answer="f" aria-label="Match for (f(x + h) − f(x))/h"><option value="">Choose…</option><option value="f">forward</option><option value="b">backward</option><option value="c">central</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.002" data-tol="1e-05" data-hint="The central error behaves like $h^2$."
+         data-explain="Half the step gives a quarter of the error: $\frac{0.008}{4} = 0.002$.">
+      <div class="prompt"><b class="qn">4.</b> With <span data-tex="h = 0.2">h = 0.2</span>, the error of a central difference is 0.008. About how large is it with <span data-tex="h = 0.1">h = 0.1</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Think of Lesson 14.2. Which operation loses digits?"
+         data-explain="This is cancellation. The round-off error of the difference is then divided by $10^{-15}$, so it becomes very large.">
+      <div class="prompt"><b class="qn">5.</b> With <span data-tex="h = 10^{-15}">h = 10⁻¹⁵</span>, a program gives a very bad slope. Why?</div>
+      <label class="opt"><input type="radio" value="a"> The step is too large for a good secant line.</label>
+      <label class="opt"><input type="radio" value="b"> Two almost equal numbers are subtracted, and only rounded digits are left.</label>
+      <label class="opt"><input type="radio" value="c"> The function has no derivative.</label>
+      <label class="opt"><input type="radio" value="d"> <span>Python cannot divide by <span data-tex="10^{-15}">10⁻¹⁵</span>.</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2.5" data-hint="Use the values at 8:00 and at 10:00."
+         data-explain="$\frac{31 - 26}{2} = 2.5$.">
+      <div class="prompt"><b class="qn">6.</b> The temperature is 26 °C at 8:00, 28 °C at 9:00 and 31 °C at 10:00. How fast does it rise at 9:00, in °C per hour? Use the central difference.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="$f(5, 1.1) = 6.05$ and $f(5, 0.9) = 4.05$"
+         data-explain="$\frac{6.05 - 4.05}{0.2} = 10$. The program is wrong. The right formula is $2xy = 10$.">
+      <div class="prompt"><b class="qn">7.</b> A program claims that for <span data-tex="f(x, y) = xy^2">f(x, y) = xy²</span> the partial derivative for <span data-tex="y">y</span> at <span data-tex="(5, 1)">(5, 1)</span> is 5. Check it with a central difference and <span data-tex="h = 0.1">h = 0.1</span>. Which value do you get?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Compute slopes with nothing but function values. Then make the step too small on purpose, and see what happens.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Three differences</h4>
+    <div class="py-cell"><textarea>def f(x):
+    return x**3
+
+x, h = 2, 0.1
+forward  = (f(x + h) - f(x)) / h
+backward = (f(x) - f(x - h)) / h
+central  = (f(x + h) - f(x - h)) / (2 * h)
+
+print("forward: ", round(forward, 6))
+print("backward:", round(backward, 6))
+print("central: ", round(central, 6))
+print("exact:   ", 3 * x**2)</textarea></div>
+    <p>Change <code>h</code> to 0.05. The forward error becomes about half as large, and the central error becomes a quarter.</p>
+    <h4>2. Half the step, again and again</h4>
+    <div class="py-cell"><textarea>from math import exp
+
+x, exact = 1, exp(1)
+h = 0.4
+print("   h       forward error   central error")
+for _ in range(6):
+    forward = (exp(x + h) - exp(x)) / h
+    central = (exp(x + h) - exp(x - h)) / (2 * h)
+    print(f"{h:.4f}    {abs(forward - exact):.6f}        {abs(central - exact):.8f}")
+    h = h / 2</textarea></div>
+    <p>Go down each column. The forward error is divided by about 2 in every row, and the central error by about 4.</p>
+    <h4>3. Too small is bad</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+h = 10.0 ** -np.arange(1, 16)
+exact = np.exp(1)
+forward = abs((np.exp(1 + h) - np.exp(1)) / h - exact)
+central = abs((np.exp(1 + h) - np.exp(1 - h)) / (2 * h) - exact)
+
+plt.loglog(h, forward, "o-", color="#C9A227", label="forward")
+plt.loglog(h, central, "o-", color="#7A1F2B", label="central")
+plt.xlabel("step h")
+plt.ylabel("error")
+plt.legend()
+plt.show()
+print("smallest forward error at h =", h[forward.argmin()])
+print("smallest central error at h =", h[central.argmin()])</textarea></div>
+    <p>Both curves look like a valley. The right side is truncation, and the left side is round-off. It jumps up and down, because rounding errors are irregular. So the very best step is partly luck. For the central difference, all steps from <span data-tex="10^{-5}">10⁻⁵</span> to <span data-tex="10^{-7}">10⁻⁷</span> are about equally good here.</p>
+    <h4>4. Speed from a table</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+time = np.array([0, 1, 2, 3, 4])            # seconds
+position = np.array([0, 3, 8, 15, 22])      # meters
+
+speed = np.gradient(position, time)
+print("speed in m/s:", speed)</textarea></div>
+    <p>In the middle, <code>np.gradient</code> uses central differences. At the two ends it uses the forward and the backward difference.</p>
+    <h4>5. A gradient check</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(v):
+    x, y = v
+    return x**2 * y
+
+def claimed_gradient(v):
+    x, y = v
+    return np.array([2 * x, x**2])          # is this right?
+
+def check(v, h=1e-5):
+    slopes = []
+    for i in range(len(v)):
+        step = np.zeros(len(v))
+        step[i] = h                         # change only one input
+        slopes.append((f(v + step) - f(v - step)) / (2 * h))
+    return np.array(slopes)
+
+v = np.array([2.0, 3.0])
+print("claimed:", claimed_gradient(v))
+print("checked:", check(v).round(6))</textarea></div>
+    <p>The first numbers do not agree, so there is a mistake in the code. Repair it: write <code>2 * x * y</code> in the place of <code>2 * x</code>, and run the cell again.</p>
+    <h4>Your turn</h4>
+    <p>Approximate the slope of <span data-tex="f(x) = \sin x">f(x) = sin x</span> at <span data-tex="x = 1">x = 1</span> with <span data-tex="h = 0.01">h = 0.01</span>. Replace each <code>None</code>: the <code>forward</code> difference, the <code>central</code> difference, and the two absolute errors. The exact slope is <span data-tex="\cos 1">cos 1</span>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import sin, cos
+
+x, h = 1, 0.01
+exact = cos(x)
+
+forward = None      # forward difference
+central = None      # central difference
+err_f = None        # absolute error of forward
+err_c = None        # absolute error of central
+
+print("forward:", forward, "  error:", err_f)
+print("central:", central, "  error:", err_c)</textarea><script type="text/plain" class="check">
+def _check():
+    from math import sin as s, cos as c
+    near = lambda u, v, t=1e-9: u is not None and abs(u - v) < t
+    F, C = (s(1.01) - s(1)) / 0.01, (s(1.01) - s(0.99)) / 0.02
+    if not near(forward, F):
+        print("Hint: use (sin(x + h) - sin(x)) / h. Do not forget the brackets.")
+        return
+    if near(central, 2 * C):
+        print("Hint: the two points are 2 * h apart, so divide by (2 * h).")
+        return
+    if not near(central, C):
+        print("Hint: forward is right. Now use (sin(x + h) - sin(x - h)) / (2 * h)")
+        return
+    if not near(err_f, abs(F - c(1))) or not near(err_c, abs(C - c(1)), 1e-11):
+        print("Hint: the slopes are right. Use abs(forward - exact) and abs(central - exact)")
+        return
+    print("\u2713 Correct. The forward error is about 0.0042, and the central error is only about 0.000009.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 15 overview</a><a class="btn" href="lesson-15-2.html">15.2 Trapezoidal rule</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

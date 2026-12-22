@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15.4: Monte Carlo simulation · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 15.4: Monte Carlo simulation. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-15.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 15 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 15 pages">
+  <ol>
+    <li><a href="index.html">Week 15 overview</a></li>
+    <li><a href="lesson-15-1.html">15.1 Numerical derivatives</a></li>
+    <li><a href="lesson-15-2.html">15.2 Trapezoidal rule</a></li>
+    <li><a href="lesson-15-3.html">15.3 Simpson’s rule</a></li>
+    <li><a href="lesson-15-4.html" aria-current="page">15.4 Monte Carlo</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 15 · Lesson 15.4</span>
+    <h1>Monte Carlo simulation</h1>
+    <p class="lead">Some questions are too hard for formulas and for strips. Then let the computer try it thousands of times at random, and count.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-15-4.svg"><img class="art" src="../../assets/img/lesson-15-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Estimate a quantity by random simulation, compute its standard error, and say when Monte Carlo is the right tool.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week15-lesson15-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 15.4 video: Monte Carlo simulation">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Let chance do the calculation</h3>
+<p>What is the area of a lake? Here is a funny way to find out. Take a map with a frame around the lake, and let raindrops fall on it at random. Count how many drops land in the water. If 40% of the drops hit the lake, then the lake covers about 40% of the frame.</p>
+<p>A method that uses random numbers to estimate a quantity is called a <b>Monte Carlo method</b>. The name comes from the famous casino in Monaco. The idea was developed in the 1940s, when the first computers could produce many random numbers.</p>
+<div class="block">
+<div class="block-title">The Monte Carlo recipe</div>
+<div class="block-body">
+<ol>
+<li>Write the quantity as a <b>probability</b> or as a <b>mean</b>.</li>
+<li>Let the computer produce many random cases.</li>
+<li>Count the hits, or take the average.</li>
+<li>Compute the <b>standard error</b>, so that you know how good the estimate is.</li>
+</ol>
+</div>
+</div>
+<p>The Law of Large Numbers (Lesson 12.3) says that this works: with more and more cases, the average comes closer to the true value.</p>
+
+<h3>A classic: estimate π</h3>
+<p>Take a square with the side 1, and a quarter of a circle with the radius 1 inside it. The square has the area 1, and the quarter circle has the area <span data-tex="\frac{\pi}{4}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>π</mi><mn>4</mn></mfrac></semantics></math></span>. A random point <span data-tex="(x, y)">(x, y)</span> in the square is inside the circle if <span data-tex="x^2 + y^2 \le 1">x² + y² ≤ 1</span>. So</p>
+<div class="math-display" data-tex-display="P(\text{inside}) = \frac{\pi}{4} \qquad \pi \approx 4 \cdot \frac{\text{points inside}}{\text{all points}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">inside</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mspace width="2.0em"></mspace><mi>π</mi><mo>≈</mo><mn>4</mn><mo>⋅</mo><mfrac><mtext mathvariant="normal">points inside</mtext><mtext mathvariant="normal">all points</mtext></mfrac></mrow></semantics></math></div>
+<div class="block example">
+<div class="block-title">Worked example: 1,000 raindrops</div>
+<div class="block-body">
+<p>In a simulation, 790 of 1,000 points are inside. The estimate is</p>
+<div class="math-display" data-tex-display="4 \cdot \frac{790}{1000} = 3.16"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mfrac><mn>790</mn><mn>1000</mn></mfrac><mo>=</mo><mn>3.16</mn></mrow></semantics></math></div>
+<p>How good is it? The share <span data-tex="0.79">0.79</span> is a proportion, so its standard error is known from Lesson 13.2:</p>
+<div class="math-display" data-tex-display="\sqrt{\frac{0.79 \cdot 0.21}{1000}} \approx 0.0129"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mfrac><mrow><mn>0.79</mn><mo>⋅</mo><mn>0.21</mn></mrow><mn>1000</mn></mfrac></msqrt><mo>≈</mo><mn>0.0129</mn></mrow></semantics></math></div>
+<p>The estimate is 4 times the share, so its standard error is <span data-tex="4 \cdot 0.0129 \approx 0.052">4 · 0.0129 ≈ 0.052</span>. The 95% confidence interval is <span data-tex="3.16 \pm 1.96 \cdot 0.052">3.16 ± 1.96 · 0.052</span>, so from about 3.06 to 3.26. The true value of <span data-tex="\pi">π</span> is inside.</p>
+</div>
+</div>
+<figure class="ix" data-fig="darts">
+<div class="ix-static"><svg viewBox="0 0 560 292" style="display:block;margin:auto;max-width:680px" role="img" aria-label="On the left, a square with a quarter circle and random points. Points inside the circle are dark, and points outside are light. On the right, the estimate of pi against the number of points, with a dashed line at pi."><rect x="1" y="1" width="558" height="290" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-darts"><rect x="2" y="2" width="556" height="288" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-darts)"><g><rect x="24.0" y="24.0" width="230.0" height="230.0" fill="#FBF6EC" stroke="#E7DED0"></rect><path d="M24 24A230 230 0 0 1 254 254L24 254Z" fill="#F0B086" fill-opacity=".45"></path><path d="M318.0 221.2L540.0 221.2" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="300.0" y="226.2" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2.6</text><path d="M318.0 155.6L540.0 155.6" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="300.0" y="160.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M318.0 90.0L540.0 90.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="300.0" y="95.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3.4</text><path d="M318.0 24.4L540.0 24.4" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="300.0" y="29.4" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3.8</text><text x="318.0" y="272.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="392.0" y="272.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1,000</text><text x="466.0" y="272.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2,000</text><text x="532.0" y="272.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3,000</text><path d="M318.0 254.0L540.0 254.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M318.0 132.4L540.0 132.4" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="532.0" y="123.0" text-anchor="middle" font-size="17" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">π</text></g><g class="ix-live"><path d="M51.7 237.4h0M71.6 205.4h0M63.8 164.5h0M102.3 244.7h0M63.5 73.2h0M30.4 193.2h0M167.0 77.5h0M143.3 250.5h0M225.8 210.9h0M26.4 120.8h0M49.2 229.8h0M29.7 85.7h0M73.9 177.7h0M214.8 162.2h0M92.5 160.6h0M185.4 249.4h0M226.0 188.9h0M79.2 87.1h0M95.9 64.0h0M95.9 166.7h0M26.2 210.7h0M100.4 142.6h0M172.8 79.6h0M154.0 169.0h0M121.3 113.6h0M221.6 247.9h0M112.8 73.4h0M119.4 128.2h0M48.7 184.3h0M163.2 83.2h0M165.6 117.9h0M68.7 145.6h0M75.8 80.4h0M115.7 73.3h0M194.4 199.6h0M241.2 212.5h0M102.2 82.6h0M125.8 152.6h0M136.3 179.6h0M229.6 234.2h0M72.6 154.2h0M85.7 196.9h0M46.8 83.1h0M122.4 122.3h0M75.5 102.8h0M117.4 225.5h0M230.4 249.1h0M169.7 148.8h0M119.2 232.0h0M102.5 84.2h0M97.0 72.3h0M108.2 48.2h0M71.0 44.1h0M187.7 158.2h0M248.4 224.8h0M217.0 193.8h0M99.5 190.9h0M192.6 113.4h0M212.1 201.2h0M108.5 205.2h0M92.0 208.4h0M31.2 136.9h0M89.3 122.5h0M102.0 205.8h0M25.3 40.8h0M121.9 109.4h0M35.6 52.8h0M82.9 176.3h0M89.4 94.0h0M74.0 157.1h0M244.5 188.8h0M84.4 221.3h0M186.3 108.8h0M96.5 192.0h0M149.3 144.5h0M61.0 104.9h0M150.9 239.3h0M139.5 240.6h0M143.5 92.6h0M159.2 123.2h0M146.8 81.2h0M190.3 140.6h0M100.2 185.5h0M206.0 132.7h0M175.8 207.3h0M237.1 186.8h0M129.5 65.3h0M114.8 107.4h0M39.8 159.4h0M96.4 189.9h0M169.0 230.2h0M121.7 118.3h0M113.4 156.7h0M239.8 251.9h0M116.4 161.6h0M114.5 197.6h0M232.8 246.7h0M24.8 247.9h0M43.5 250.3h0M144.4 209.8h0M92.3 204.3h0M24.9 221.9h0M124.5 77.9h0M59.2 50.0h0M178.0 148.5h0M198.0 109.8h0M94.6 249.1h0M87.7 140.7h0M199.0 151.2h0M70.0 232.4h0M211.6 182.9h0M136.2 170.2h0M86.2 108.7h0M217.2 243.1h0M156.1 132.0h0M50.2 171.6h0M178.8 166.6h0M51.6 189.0h0M160.7 95.3h0M202.8 195.3h0M60.6 78.2h0M210.8 154.9h0M120.0 53.8h0M43.4 244.4h0M205.3 211.5h0M170.1 103.8h0M82.5 241.5h0M146.1 74.2h0M33.9 192.9h0M156.5 168.8h0M164.2 152.3h0M135.6 116.8h0M54.7 94.7h0M97.6 252.6h0M178.4 206.3h0M142.3 66.6h0M71.7 84.1h0M64.8 69.9h0M62.4 111.4h0M122.8 139.3h0M31.9 28.0h0M36.6 168.5h0M58.6 35.4h0M47.6 173.6h0M171.5 135.9h0M172.0 228.0h0M123.7 83.2h0M104.2 153.1h0M56.5 112.6h0M38.0 119.6h0M196.8 194.4h0M169.7 107.3h0M124.4 76.0h0M106.2 183.7h0M35.6 43.5h0M214.1 203.5h0M67.2 123.2h0M61.6 57.5h0M61.9 168.7h0M43.0 239.7h0M75.4 77.5h0M148.9 198.5h0M82.4 93.8h0M24.9 134.8h0M128.4 234.8h0M44.3 109.6h0M195.8 244.4h0M189.8 235.3h0M111.4 218.4h0M133.0 95.9h0M47.3 135.5h0M60.6 35.3h0M78.4 44.1h0M121.9 239.2h0M78.2 70.8h0M188.9 117.3h0M27.2 68.9h0M137.0 167.2h0M130.1 249.3h0M25.9 31.3h0M251.2 242.7h0M206.0 221.6h0M124.3 77.7h0M100.4 77.1h0M91.6 246.5h0M52.8 130.5h0M168.5 118.2h0M144.1 65.8h0M83.1 113.2h0M144.6 97.6h0M132.7 231.3h0M195.3 110.7h0M161.8 113.7h0M43.4 103.0h0M173.2 243.8h0M237.2 228.1h0M175.7 200.2h0M24.6 24.8h0M25.9 177.1h0M51.7 147.1h0M234.2 221.9h0M26.5 141.2h0M113.1 188.7h0M138.1 208.0h0M86.2 95.2h0M72.8 40.7h0M95.9 208.8h0M133.6 126.2h0M68.4 196.3h0M162.7 157.7h0M78.7 186.6h0M160.2 110.3h0M90.5 95.1h0M248.2 243.5h0M33.1 238.0h0M31.1 32.9h0M144.1 104.2h0M105.8 81.6h0M231.6 168.6h0M46.2 230.5h0M189.9 102.5h0M118.8 157.0h0M157.5 219.9h0M251.3 227.7h0M60.7 247.4h0M29.4 216.4h0M68.5 179.9h0M144.0 202.4h0M99.7 198.2h0M143.2 166.5h0M94.9 205.7h0M133.1 142.5h0M25.4 195.2h0M224.0 204.2h0M200.1 162.4h0M63.9 209.2h0M185.9 174.2h0M28.7 158.2h0M88.8 115.7h0M186.6 122.1h0M152.6 148.0h0M38.3 40.5h0M86.4 72.5h0M180.2 214.7h0M131.3 51.1h0M80.7 51.4h0M75.1 112.1h0M127.8 173.9h0M115.4 250.3h0M70.4 177.2h0M96.6 60.8h0M206.6 135.7h0M189.5 205.6h0M195.2 238.3h0M90.1 175.7h0M243.3 220.3h0M53.1 171.7h0M107.4 211.3h0M160.9 233.7h0M114.8 130.9h0M100.9 105.0h0M133.5 65.4h0M237.4 208.4h0M138.3 234.5h0M73.1 220.7h0M214.4 146.4h0M244.5 194.7h0M134.7 224.0h0M26.9 220.7h0M80.4 233.2h0M28.7 146.9h0M144.4 226.3h0M38.0 80.7h0M122.0 119.8h0M73.5 198.1h0M224.2 249.5h0M215.7 155.5h0M158.9 225.7h0M168.0 245.1h0M144.4 170.1h0M167.8 233.1h0M30.0 27.8h0M233.0 178.0h0M220.4 248.8h0M65.9 63.1h0M49.4 249.7h0M152.7 119.3h0M157.8 120.3h0M79.9 116.8h0M200.1 228.9h0M232.8 184.9h0M110.0 239.2h0M76.5 125.3h0M185.5 231.5h0M187.1 251.3h0M120.8 233.8h0M228.1 245.2h0M74.7 236.3h0M213.3 150.2h0M48.2 68.1h0M165.7 111.5h0M89.4 194.6h0M185.3 174.8h0M115.7 185.0h0M207.4 151.0h0M213.7 129.6h0M72.1 137.0h0M48.2 184.3h0M155.9 223.0h0M47.0 200.2h0M203.5 248.6h0M121.6 236.6h0M186.4 242.8h0M55.4 141.8h0M104.5 92.3h0M26.3 85.2h0M117.7 210.6h0M29.9 101.2h0M95.9 209.8h0M147.2 244.6h0M113.8 151.7h0M50.2 50.4h0M42.8 99.2h0M127.5 70.8h0M150.5 110.6h0M70.0 223.0h0M67.4 238.5h0M163.8 129.2h0M89.7 205.6h0M120.7 209.9h0M98.7 181.2h0M129.9 154.3h0M76.9 128.2h0M150.1 219.0h0M223.4 233.1h0M93.0 97.1h0M27.3 73.7h0M227.7 185.5h0M81.6 223.3h0M224.5 169.3h0M86.3 59.5h0M110.0 121.0h0M78.8 93.0h0M136.0 102.9h0M32.7 99.2h0M149.1 77.2h0M117.8 186.4h0M196.0 147.9h0M216.6 202.2h0M138.9 229.2h0M94.8 165.4h0M124.1 223.9h0M67.9 100.5h0M87.0 246.9h0M91.5 175.7h0M63.2 136.5h0M57.5 233.2h0M89.4 125.5h0M110.5 226.5h0M195.1 223.4h0M27.6 25.8h0M110.0 82.5h0M86.7 92.5h0M95.2 244.5h0M156.4 128.1h0M134.0 210.3h0M57.2 230.7h0M218.1 203.0h0M207.8 229.8h0M225.3 162.8h0M126.7 83.0h0M29.1 133.1h0M147.9 129.0h0M93.6 181.5h0M168.6 171.4h0M141.1 122.1h0M136.2 147.3h0M212.9 174.0h0M158.7 156.3h0M73.7 66.8h0M46.9 154.4h0M69.7 118.0h0M159.9 204.3h0M110.4 130.8h0M203.3 238.7h0M35.9 84.7h0M60.8 159.0h0M67.0 51.7h0M79.7 139.1h0M150.4 217.6h0M120.9 65.7h0M78.3 39.1h0M185.2 180.0h0M176.6 210.2h0M90.6 40.1h0M214.6 147.7h0M217.5 238.2h0M71.1 115.1h0M149.8 80.4h0M68.9 63.6h0M189.0 151.1h0M75.7 190.3h0M35.1 189.4h0M88.2 44.5h0M154.2 228.1h0M102.4 119.7h0M68.9 104.6h0M146.8 128.4h0M171.9 187.1h0M216.5 232.5h0M141.5 231.9h0M252.6 235.9h0M156.8 180.1h0M26.8 97.8h0M61.8 227.1h0M65.3 169.9h0M54.5 101.8h0M203.1 248.8h0M81.5 247.7h0M95.0 201.8h0M85.5 53.5h0M96.3 184.5h0M250.2 242.1h0M135.6 174.3h0M197.8 150.0h0M31.9 175.4h0M62.7 71.6h0M238.2 179.4h0M233.1 199.0h0M42.6 59.8h0M138.7 190.6h0M231.7 203.6h0M156.5 217.9h0M241.3 195.8h0M207.1 198.4h0M133.8 75.1h0M108.2 167.9h0M156.3 160.0h0M26.8 193.1h0M93.9 162.5h0M111.4 42.1h0M124.6 138.4h0M74.4 232.8h0M88.1 227.5h0M136.4 205.6h0M232.2 199.6h0M169.5 197.5h0M50.1 214.2h0M106.9 214.9h0M30.7 103.5h0M249.3 233.9h0M182.7 151.8h0M212.2 189.5h0M225.0 184.9h0M29.1 180.4h0M57.7 105.4h0M64.1 226.9h0M136.7 187.5h0M162.2 94.4h0M194.6 204.2h0M135.2 73.5h0M204.3 233.2h0M196.2 117.9h0M99.0 74.6h0M28.0 83.6h0M31.5 133.4h0M153.9 212.9h0M211.2 201.5h0M222.7 168.8h0M154.1 210.5h0M65.1 168.7h0M177.7 220.9h0M33.1 42.2h0M40.2 102.7h0M26.1 82.5h0M41.4 80.8h0M172.2 230.5h0M75.9 205.3h0M24.5 71.4h0M130.2 130.1h0M70.9 173.3h0M164.1 183.3h0M25.3 92.2h0M35.4 52.1h0M100.7 191.2h0M120.8 133.8h0M192.6 210.9h0M190.4 222.7h0M207.9 222.2h0M62.0 115.9h0M49.9 79.1h0M130.7 195.1h0M155.4 134.6h0M140.0 139.7h0M172.6 148.4h0M230.0 252.0h0M143.2 144.7h0M63.4 175.2h0M125.2 98.8h0M65.9 137.2h0M45.3 239.6h0M40.9 189.9h0M152.7 75.7h0M54.6 176.6h0M74.7 244.0h0M174.0 111.2h0M37.9 245.4h0M138.7 138.2h0M61.5 217.0h0M227.1 220.5h0M165.9 227.5h0M29.6 133.2h0M48.3 183.4h0M56.7 169.0h0M151.7 77.8h0M70.3 89.9h0M32.8 39.6h0M117.3 233.1h0M130.9 147.1h0M76.3 31.4h0M36.1 51.1h0M39.0 251.8h0M124.7 101.8h0M231.8 224.4h0M105.0 144.4h0M31.6 54.7h0M138.7 226.0h0M163.5 177.7h0M134.6 111.2h0M40.4 73.9h0M141.6 91.7h0M80.3 184.9h0M163.3 142.0h0M177.1 145.2h0M145.0 212.7h0M209.0 134.4h0M162.4 151.4h0M79.3 180.8h0M190.3 157.1h0M54.8 240.9h0M92.2 136.0h0M206.9 181.2h0M90.4 224.4h0M25.0 216.7h0M193.4 100.6h0M210.1 183.1h0M107.5 124.0h0M93.5 183.4h0M64.5 230.7h0M177.8 104.4h0M196.8 242.5h0M35.9 164.2h0M129.3 59.9h0M71.7 185.2h0M110.5 103.1h0M182.1 132.8h0M78.3 165.4h0M120.1 105.4h0M176.9 86.8h0M72.1 165.4h0M128.4 154.3h0M65.7 137.2h0M142.8 140.2h0M54.7 63.8h0M110.2 168.0h0M174.0 237.2h0M167.8 193.0h0M88.5 201.7h0M116.4 160.3h0M59.5 204.2h0M165.1 102.3h0M51.5 34.2h0M82.0 211.0h0M49.6 180.4h0M131.5 119.0h0M78.6 221.1h0M140.0 72.3h0M109.1 170.2h0M130.1 127.7h0M48.0 137.0h0M177.4 121.5h0M123.1 74.6h0M133.4 99.0h0M127.5 172.4h0M33.8 52.7h0M89.3 75.4h0M40.4 244.4h0M105.8 180.7h0M134.6 249.4h0M233.8 213.4h0M230.1 189.4h0M31.6 202.3h0M63.1 230.4h0M152.5 225.5h0M137.1 106.0h0M188.6 143.9h0M172.7 98.7h0M150.8 144.8h0M82.8 70.6h0M61.4 82.5h0M26.3 204.4h0M31.8 132.0h0M30.1 249.9h0M50.3 107.5h0M24.6 67.5h0M58.1 205.3h0M192.5 120.1h0M58.7 116.2h0M132.4 136.8h0M216.9 131.1h0M116.4 158.6h0M225.2 162.4h0M196.3 179.1h0M187.2 150.2h0M58.9 52.5h0M68.4 80.4h0M122.0 53.4h0M147.1 184.9h0M98.7 201.0h0M70.8 166.3h0M193.6 223.9h0M89.0 202.6h0M30.4 101.3h0M142.4 143.7h0M94.2 249.2h0M211.6 239.6h0M91.9 69.6h0M101.0 72.1h0M182.6 99.2h0M55.7 76.9h0M149.4 127.4h0M138.8 90.0h0M31.8 27.7h0M126.3 69.1h0M100.4 87.6h0M162.1 134.1h0M41.8 110.8h0M123.5 236.7h0M145.5 210.2h0M204.2 192.6h0M187.7 180.6h0M40.0 250.7h0M199.4 173.0h0M53.2 53.7h0M163.4 146.9h0M111.5 79.5h0M216.6 136.6h0M46.7 45.8h0M137.7 200.9h0M165.1 125.9h0M26.1 113.6h0M143.6 198.6h0M54.5 72.8h0M104.5 113.5h0M218.2 225.7h0M70.0 183.6h0M126.5 180.4h0M25.2 55.8h0M144.7 72.9h0M30.1 70.7h0M149.9 246.5h0M125.2 210.6h0M52.8 174.0h0M58.2 86.5h0M132.8 162.1h0M138.3 96.8h0M30.2 203.7h0M138.1 212.2h0M195.0 133.7h0M47.8 227.3h0M101.4 124.4h0M70.2 81.5h0M188.3 148.0h0M118.5 78.6h0M121.1 251.3h0M130.0 228.9h0M110.5 155.3h0M118.5 235.5h0M29.7 144.8h0M98.5 53.0h0M239.3 229.2h0M145.1 130.6h0M189.5 192.0h0M87.6 216.5h0M66.2 109.8h0M50.8 166.4h0M102.5 107.9h0M98.2 104.2h0M228.1 198.5h0M168.7 145.1h0M239.3 250.6h0M28.2 45.8h0M202.0 117.6h0M40.8 128.5h0M48.2 228.4h0M56.3 179.3h0M169.7 87.6h0M173.8 108.1h0M137.5 252.8h0M84.7 39.7h0M105.2 235.5h0M168.0 184.9h0M113.6 79.4h0M162.8 246.8h0M51.2 25.9h0M92.7 145.9h0M80.8 111.2h0M32.8 149.6h0M187.4 139.5h0M91.1 70.6h0M225.2 152.3h0M241.0 180.6h0M71.3 41.2h0M174.9 152.4h0M75.4 198.8h0M78.4 167.5h0M34.5 184.8h0M163.1 95.6h0M68.5 206.5h0M36.4 24.8h0M152.0 86.4h0M186.9 246.5h0M75.3 210.8h0M49.3 63.6h0M46.9 173.7h0M119.6 157.8h0M45.8 83.8h0M119.7 252.8h0M148.6 227.4h0M87.3 146.5h0M230.1 171.4h0M189.1 188.1h0M103.0 199.1h0M72.4 241.2h0M153.9 117.0h0M52.0 245.5h0M181.7 96.5h0M143.7 82.8h0M210.9 237.6h0M87.2 185.8h0M25.0 158.3h0M117.7 100.8h0M58.9 161.6h0M42.3 146.6h0M102.2 169.4h0M31.2 119.8h0M145.3 112.2h0M76.5 241.4h0M70.3 201.3h0M193.1 230.6h0M103.1 212.3h0M183.8 211.8h0M181.1 87.2h0M134.9 100.9h0M235.1 242.4h0M229.2 213.4h0M171.6 201.9h0M34.8 93.1h0M112.0 213.5h0M136.0 203.8h0M98.3 52.8h0M35.2 186.2h0M78.0 168.0h0M77.9 45.2h0M224.6 224.4h0M100.2 224.3h0M138.9 65.4h0M84.1 58.3h0M129.7 200.9h0M111.1 192.3h0M132.8 169.0h0M204.2 242.8h0M90.9 242.9h0M42.7 126.2h0M66.1 68.7h0M144.8 74.5h0M205.1 158.3h0M132.6 142.4h0M161.4 165.8h0M182.9 109.6h0M81.2 129.3h0M209.5 183.7h0M55.5 76.4h0M97.0 93.9h0M158.2 85.0h0M181.5 235.0h0M81.6 85.5h0M176.7 225.1h0M53.9 132.5h0M143.9 103.1h0M94.1 133.1h0M188.0 219.3h0" stroke="#7A1F2B" stroke-width="3.4" stroke-linecap="round"></path><path d="M240.8 63.2h0M168.2 28.1h0M210.2 50.9h0M242.3 60.2h0M167.5 33.6h0M244.0 34.8h0M214.0 66.5h0M175.3 76.0h0M248.8 125.7h0M230.2 57.6h0M175.0 32.1h0M235.2 105.2h0M219.5 99.3h0M154.8 41.0h0M215.2 81.5h0M217.7 95.3h0M204.4 85.2h0M191.3 37.0h0M242.1 69.7h0M228.7 108.0h0M251.7 69.6h0M231.9 41.2h0M236.5 36.0h0M143.6 49.5h0M214.0 91.3h0M132.5 40.6h0M237.2 104.2h0M250.5 136.8h0M237.4 155.5h0M250.4 93.6h0M224.9 85.5h0M229.1 118.0h0M190.5 24.8h0M229.2 74.6h0M250.8 111.0h0M231.3 115.8h0M200.4 75.8h0M246.2 93.7h0M242.7 103.7h0M171.7 71.4h0M246.4 114.8h0M250.6 122.5h0M200.3 46.0h0M229.4 122.9h0M229.6 120.9h0M129.2 37.7h0M127.6 44.3h0M192.3 70.5h0M239.9 134.4h0M246.9 33.7h0M115.1 28.9h0M230.5 84.5h0M192.2 88.7h0M232.6 97.8h0M250.5 36.2h0M127.5 24.1h0M167.4 47.7h0M224.4 135.7h0M249.6 119.9h0M243.9 65.8h0M209.2 86.3h0M218.6 81.9h0M176.8 45.2h0M166.5 26.1h0M131.3 28.7h0M129.8 44.6h0M184.9 81.2h0M244.6 168.3h0M126.3 40.1h0M186.4 34.5h0M244.8 156.8h0M212.3 70.3h0M242.7 27.8h0M171.0 67.9h0M252.2 164.8h0M216.2 60.1h0M247.7 83.7h0M164.9 32.8h0M215.2 42.3h0M219.7 41.8h0M153.4 33.1h0M235.7 69.3h0M251.9 46.0h0M182.5 86.5h0M121.2 32.6h0M150.9 57.4h0M216.7 24.8h0M163.8 49.4h0M158.7 64.4h0M155.6 61.1h0M208.7 116.2h0M241.0 113.5h0M200.8 45.5h0M219.8 92.9h0M235.4 152.3h0M253.7 117.0h0M225.3 91.8h0M220.6 41.6h0M192.1 49.2h0M179.1 24.9h0M184.9 86.5h0M222.4 32.0h0M76.1 24.4h0M236.7 140.5h0M164.8 26.0h0M194.2 97.3h0M233.7 114.7h0M161.4 36.0h0M139.1 31.5h0M199.8 65.8h0M237.9 45.8h0M245.9 44.9h0M220.4 57.2h0M235.1 140.5h0M211.0 88.0h0M238.3 70.6h0M206.7 72.1h0M226.5 140.5h0M246.4 104.8h0M245.7 188.8h0M246.4 131.1h0M245.8 170.6h0M253.4 28.7h0M150.4 28.3h0M219.4 61.9h0M227.7 47.0h0M217.6 46.5h0M199.9 61.3h0M246.1 185.4h0M223.7 77.2h0M250.2 125.9h0M251.5 149.4h0M238.1 162.4h0M181.8 80.6h0M245.3 44.9h0M250.3 136.8h0M181.2 25.6h0M210.7 95.9h0M227.2 57.0h0M101.3 32.4h0M222.5 42.2h0M248.6 101.4h0M217.6 54.7h0M245.7 49.9h0M205.6 79.0h0M249.4 99.6h0M236.2 91.2h0M223.0 58.0h0M233.3 73.5h0M247.4 143.2h0M201.7 41.1h0M150.9 56.3h0M226.8 40.2h0M135.7 50.8h0M175.7 74.5h0M232.7 119.5h0M247.0 39.1h0M247.9 69.9h0M202.0 84.7h0M229.7 33.3h0M154.3 58.1h0M229.3 136.9h0M196.1 94.9h0M220.2 25.1h0M152.3 40.1h0M161.0 29.6h0M235.9 157.4h0M252.8 59.5h0M253.9 54.1h0M220.0 84.7h0M118.7 28.2h0M201.8 48.1h0M128.3 38.3h0M191.7 77.7h0M251.5 187.0h0M221.9 39.4h0M227.2 143.9h0M194.8 54.2h0M149.8 58.7h0M151.8 56.8h0M122.2 44.4h0M198.4 47.4h0M145.8 57.2h0M151.4 28.8h0M250.8 52.6h0M246.2 134.5h0M110.0 27.8h0M241.1 73.6h0M221.9 26.6h0M246.4 25.3h0M91.3 25.1h0M163.3 26.4h0M154.8 42.0h0M242.7 178.0h0M235.1 97.5h0M167.4 70.8h0M251.7 142.6h0M212.2 72.1h0M221.6 102.6h0M224.9 31.2h0M202.3 32.3h0M160.7 60.0h0M202.1 38.4h0M190.1 85.0h0M135.1 34.0h0M215.2 61.5h0M245.7 192.4h0M171.4 46.4h0" stroke="#C9A227" stroke-width="3.4" stroke-linecap="round"></path><path d="M24 24A230 230 0 0 1 254 254" fill="none" stroke="#2B2B2B" stroke-width="2"></path><path d="M318.7 188.4L318.8 170.5L318.9 155.6L319.0 143.0L319.0 132.2L319.1 122.8L319.2 155.6L319.3 146.0L319.3 137.4L319.4 129.7L319.5 122.8L319.6 147.8L319.6 140.7L319.7 134.2L319.8 128.3L319.9 122.8L319.9 143.0L320.0 137.4L320.1 132.2L320.1 149.9L320.2 166.5L320.3 182.1L320.4 176.1L320.4 170.5L320.5 165.2L320.6 160.3L320.7 173.8L320.7 168.9L320.8 164.2L320.9 159.8L321.0 155.6L321.0 151.6L321.1 147.8L321.2 144.2L321.3 155.6L321.3 152.0L321.4 162.7L321.5 159.1L321.6 169.3L321.6 179.0L321.7 188.4L321.8 184.5L321.8 180.8L321.9 177.3L322.0 173.8L322.1 170.5L322.1 167.3L322.2 164.2L322.3 161.3L322.4 158.4L322.4 155.6L322.5 152.9L322.6 150.3L322.7 147.8L322.7 155.6L322.8 153.1L322.9 150.6L323.0 148.3L323.0 155.6L323.1 162.7L323.2 160.3L323.3 157.9L323.3 155.6L323.4 153.4L323.5 151.2L323.6 149.0L323.6 147.0L323.7 145.0L323.8 151.4L323.8 149.4L323.9 147.4L324.1 143.6L324.2 140.0L324.4 136.5L324.5 133.2L324.7 137.4L324.8 134.2L325.0 131.2L325.1 128.3L325.3 125.5L325.4 122.8L325.5 120.2L325.7 117.8L325.8 115.4L326.0 113.1L326.1 116.8L326.3 114.6L326.4 112.4L326.6 116.0L326.7 113.9L326.9 117.3L327.1 114.3L327.3 111.3L327.5 108.6L327.8 105.9L328.0 108.2L328.2 110.4L328.4 112.6L328.7 114.6L328.9 112.1L329.1 109.7L329.3 111.7L329.5 113.5L329.8 115.4L330.0 113.1L330.3 110.2L330.6 111.2L330.9 112.2L331.2 113.2L331.5 114.1L331.8 111.5L332.1 109.0L332.4 106.6L332.7 114.2L332.9 111.8L333.3 108.9L333.7 106.1L334.1 103.5L334.4 100.9L334.8 101.4L335.2 104.7L335.5 105.1L335.9 105.5L336.4 108.0L336.8 107.8L337.2 112.7L337.7 117.4L338.1 119.4L338.6 119.0L339.0 121.0L339.5 117.8L340.1 117.1L340.6 120.6L341.1 119.9L341.6 117.0L342.1 116.4L342.7 117.3L343.3 120.1L343.9 119.1L344.5 119.9L345.1 118.9L345.8 115.8L346.4 118.0L347.1 115.1L347.7 117.3L348.5 115.8L349.2 117.5L350.0 116.1L350.7 114.8L351.5 113.2L352.3 116.0L353.1 114.5L354.0 115.8L354.9 116.7L355.7 115.1L356.6 117.3L357.6 119.1L358.6 119.7L359.5 121.4L360.6 120.5L361.6 118.6L362.6 118.9L363.7 119.0L364.8 121.1L366.0 122.2L367.1 123.0L368.3 123.8L369.6 123.4L370.8 124.8L372.1 126.2L373.4 128.2L374.8 127.6L376.2 127.6L377.6 126.9L379.1 125.2L380.5 125.1L382.1 125.7L383.6 126.9L385.3 126.6L386.9 126.2L388.6 125.7L390.3 127.2L392.0 128.0" fill="none" stroke="#7A1F2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="392.0" cy="128.0" r="5.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Random points in the square. The estimate jumps at first, and then it becomes calm. Every new rain gives another estimate.</figcaption>
+</figure>
+
+<h3>How fast does it get better?</h3>
+<div class="block">
+<div class="block-title">Theorem: the error of a Monte Carlo estimate</div>
+<div class="block-body">
+<p>If you take the mean of <span data-tex="n">n</span> independent random results with the standard deviation <span data-tex="\sigma">σ</span>, the standard error is</p>
+<div class="math-display" data-tex-display="\frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></div>
+<p><b>Why:</b> this is exactly the standard error of a sample mean from Lesson 12.2. A simulation is a random sample that you make yourself.</p>
+<p>So for <b>half</b> the error, you need <b>4 times</b> as many cases. For one more correct digit, you need <b>100 times</b> as many.</p>
+</div>
+</div>
+<p>This is slow. With 100 points, the standard error for <span data-tex="\pi">π</span> is about 0.16. With 10,000 points it is about 0.016, and with 1,000,000 points it is about 0.0016. Simpson’s rule gave you <span data-tex="\pi">π</span> with an error of 0.00002 from only five heights! So why should you ever use Monte Carlo? You see the answer after the next method.</p>
+
+<h3>An integral is an average height</h3>
+<p>An integral is an area, and an area is the width times the <b>average height</b>. You can estimate an average with a random sample.</p>
+<div class="block">
+<div class="block-title">Monte Carlo integration</div>
+<div class="block-body">
+<p>Choose <span data-tex="n">n</span> random points <span data-tex="u_1, \ldots, u_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>u</mi><mi>n</mi></msub></mrow></semantics></math></span>, uniform between <span data-tex="a">a</span> and <span data-tex="b">b</span>. Then</p>
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx \approx (b - a) \cdot \frac{f(u_1) + f(u_2) + \ldots + f(u_n)}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>…</mi><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac></mrow></semantics></math></div>
+<p><b>Why:</b> the uniform distribution has the density <span data-tex="\frac{1}{b - a}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></semantics></math></span> (Lesson 11.4). So the expected height is <span data-tex="E(f(U)) = \int_a^b f(x) \cdot \frac{1}{b - a}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>. Multiply by <span data-tex="b - a">b − a</span>, and you have the integral.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: four random heights</div>
+<div class="block-body">
+<p>Estimate <span data-tex="\int_0^2 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with the random points 0.3, 1.9, 1.1 and 0.8.</p>
+<p>The heights are 0.09, 3.61, 1.21 and 0.64. Their mean is <span data-tex="\frac{5.55}{4} = 1.3875"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>5.55</mn><mn>4</mn></mfrac><mo>=</mo><mn>1.3875</mn></mrow></semantics></math></span>. So the estimate is <span data-tex="2 \cdot 1.3875 = 2.775">2 · 1.3875 = 2.775</span>.</p>
+<p>The exact value is about 2.667. With only four points, this was good luck.</p>
+</div>
+</div>
+<figure class="ix" data-fig="mean-height">
+<div class="ix-static"><svg viewBox="0 0 480 308" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The curve x squared from 0 to 2 with random points on it, each with a thin vertical line. A dashed horizontal line shows the average height, and the shaded rectangle below it has about the same area as the region under the curve."><rect x="1" y="1" width="478" height="306" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-mean-height"><rect x="2" y="2" width="476" height="304" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-mean-height)"><g><path d="M40.0 10V298M240.0 10V298M440.0 10V298M10 268.0H470M10 208.0H470M10 148.0H470M10 88.0H470M10 28.0H470" stroke="#F1E8DA"></path><path d="M10 268.0H470M40.0 10V298" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"></g><text x="240.0" y="289.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><text x="440.0" y="289.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text></g><g class="ix-live"><path d="M40.0 268.0L40.0 177.3L440.0 177.3L440.0 268.0Z" fill="#C9A227" fill-opacity="0.24" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M380.4 268.0L380.4 94.2" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M243.5 268.0L243.5 205.9" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M293.8 268.0L293.8 171.4" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M256.5 268.0L256.5 197.7" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M380.8 268.0L380.8 93.8" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M236.8 268.0L236.8 209.9" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M405.7 268.0L405.7 67.4" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M217.3 268.0L217.3 220.9" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M63.0 268.0L63.0 267.2" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M323.8 268.0L323.8 147.2" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M372.7 268.0L372.7 102.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M172.3 268.0L172.3 241.7" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M176.6 268.0L176.6 240.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M422.7 268.0L422.7 48.3" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M202.5 268.0L202.5 228.4" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M125.1 268.0L125.1 257.1" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M145.2 268.0L145.2 251.4" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M325.3 268.0L325.3 145.9" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M363.8 268.0L363.8 110.7" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M164.0 268.0L164.0 244.9" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" opacity="0.850"></path><path d="M40.0 268.0L42.9 268.0L45.7 268.0L48.6 267.9L51.4 267.8L54.3 267.7L57.1 267.6L60.0 267.4L62.9 267.2L65.7 267.0L68.6 266.8L71.4 266.5L74.3 266.2L77.1 265.9L80.0 265.6L82.9 265.2L85.7 264.9L88.6 264.5L91.4 264.0L94.3 263.6L97.1 263.1L100.0 262.6L102.9 262.1L105.7 261.5L108.6 260.9L111.4 260.3L114.3 259.7L117.1 259.1L120.0 258.4L122.9 257.7L125.7 257.0L128.6 256.2L131.4 255.5L134.3 254.7L137.1 253.8L140.0 253.0L142.9 252.1L145.7 251.2L148.6 250.3L151.4 249.4L154.3 248.4L157.1 247.4L160.0 246.4L162.9 245.4L165.7 244.3L168.6 243.2L171.4 242.1L174.3 241.0L177.1 239.8L180.0 238.6L182.9 237.4L185.7 236.2L188.6 234.9L191.4 233.6L194.3 232.3L197.1 231.0L200.0 229.6L202.9 228.2L205.7 226.8L208.6 225.4L211.4 223.9L214.3 222.4L217.1 220.9L220.0 219.4L222.9 217.8L225.7 216.3L228.6 214.7L231.4 213.0L234.3 211.4L237.1 209.7L240.0 208.0L242.9 206.3L245.7 204.5L248.6 202.7L251.4 200.9L254.3 199.1L257.1 197.3L260.0 195.4L262.9 193.5L265.7 191.6L268.6 189.6L271.4 187.7L274.3 185.7L277.1 183.6L280.0 181.6L282.9 179.5L285.7 177.4L288.6 175.3L291.4 173.2L294.3 171.0L297.1 168.8L300.0 166.6L302.9 164.4L305.7 162.1L308.6 159.8L311.4 157.5L314.3 155.2L317.1 152.8L320.0 150.4L322.9 148.0L325.7 145.6L328.6 143.1L331.4 140.6L334.3 138.1L337.1 135.6L340.0 133.0L342.9 130.4L345.7 127.8L348.6 125.2L351.4 122.5L354.3 119.8L357.1 117.1L360.0 114.4L362.9 111.6L365.7 108.9L368.6 106.1L371.4 103.2L374.3 100.4L377.1 97.5L380.0 94.6L382.9 91.7L385.7 88.7L388.6 85.7L391.4 82.7L394.3 79.7L397.1 76.7L400.0 73.6L402.9 70.5L405.7 67.4L408.6 64.2L411.4 61.1L414.3 57.9L417.1 54.6L420.0 51.4L422.9 48.1L425.7 44.8L428.6 41.5L431.4 38.2L434.3 34.8L437.1 31.4L440.0 28.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="380.4" cy="94.2" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="243.5" cy="205.9" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="293.8" cy="171.4" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="256.5" cy="197.7" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="380.8" cy="93.8" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="236.8" cy="209.9" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="405.7" cy="67.4" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="217.3" cy="220.9" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="63.0" cy="267.2" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="323.8" cy="147.2" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="372.7" cy="102.0" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="172.3" cy="241.7" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="176.6" cy="240.0" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="422.7" cy="48.3" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="202.5" cy="228.4" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="125.1" cy="257.1" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="145.2" cy="251.4" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="325.3" cy="145.9" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="363.8" cy="110.7" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="164.0" cy="244.9" r="4.2" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><path d="M40.0 177.3L440.0 177.3" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"></path><text x="112.0" y="168.3" text-anchor="middle" font-size="13" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">average height</text></g></g></svg></div>
+<figcaption>Every random point gives one height. The dashed line is the average height, and the rectangle below it has about the same area as the curve.</figcaption>
+</figure>
+
+<h3>Where Monte Carlo wins</h3>
+<p>Now the answer to the question from above. Imagine a function with not one input, but ten. If you cut every input into only 10 strips, you need <span data-tex="10^{10}">10¹⁰</span> function values, so ten billion. With 20 inputs, you need more values than a computer can ever compute.</p>
+<p>Now look at the formula <span data-tex="\frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></span>. <b>The number of inputs does not appear in it.</b> 10,000 random points give a useful estimate, with one input or with a hundred, as long as <span data-tex="\sigma">σ</span> is not too large.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Inputs</th><th>Grid with 10 values each</th><th>Monte Carlo</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>10</td><td>for example 10,000</td></tr>
+<tr><td>3</td><td>1,000</td><td>for example 10,000</td></tr>
+<tr><td>10</td><td>10,000,000,000</td><td>for example 10,000</td></tr>
+</tbody>
+</table></div>
+
+<h3>Simulate a whole process</h3>
+<p>The most useful side of Monte Carlo is this: you do not even need a function. If you can <b>describe the steps</b> of a random process, you can simulate it.</p>
+<div class="block example">
+<div class="block-title">Worked example: the toy in the cereal box</div>
+<div class="block-body">
+<p>Each box of cereal contains one of 6 toys, and every toy has the same probability. How many boxes do you need for the whole collection?</p>
+<p>You can play this on a computer: open random boxes until you have all 6 toys, and write down the number of boxes. Repeat it 10,000 times. One run with the seed 15 gives:</p>
+<ul>
+<li>The mean is about 14.8 boxes.</li>
+<li>In about 16% of the games, even 20 boxes are not enough.</li>
+</ul>
+<p>For this problem, the mean also has a formula, so you can check the simulation. When you already have <span data-tex="k">k</span> toys, the next box has a new one with the probability <span data-tex="\frac{6 - k}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow><mn>6</mn></mfrac></semantics></math></span>. On average you need <span data-tex="\frac{6}{6 - k}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>6</mn><mrow><mn>6</mn><mo>−</mo><mi>k</mi></mrow></mfrac></semantics></math></span> boxes for it:</p>
+<div class="math-display" data-tex-display="\frac{6}{6} + \frac{6}{5} + \frac{6}{4} + \frac{6}{3} + \frac{6}{2} + \frac{6}{1} = 14.7"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>6</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>3</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>1</mn></mfrac><mo>=</mo><mn>14.7</mn></mrow></semantics></math></div>
+<p>But change the story a little: some toys are rare, or you trade with a friend. Then the formula becomes hard, and the simulation changes by only one line.</p>
+</div>
+</div>
+<figure class="ix" data-fig="toys">
+<div class="ix-static"><svg viewBox="0 0 500 268" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A bar chart of simulated games. The horizontal axis shows how many boxes a game needed, and the height of a bar shows the share of the games. The bars rise quickly and then have a long tail to the right. A dashed line marks the mean."><rect x="1" y="1" width="498" height="266" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-toys"><rect x="2" y="2" width="496" height="264" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-toys)"><g><path d="M40.0 214.0L484.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="84.5" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><text x="133.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="181.5" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><text x="230.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><text x="278.5" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">25</text><text x="327.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><text x="375.5" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">35</text><text x="424.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><text x="472.5" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">45</text><text x="262.0" y="257.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">boxes until the collection is complete</text></g><g class="ix-live"><rect x="90.2" y="194.4" width="8.3" height="19.6" fill="#C9A227"></rect><rect x="99.9" y="150.9" width="8.3" height="63.1" fill="#C9A227"></rect><rect x="109.6" y="111.8" width="8.3" height="102.2" fill="#C9A227"></rect><rect x="119.3" y="94.9" width="8.3" height="119.1" fill="#C9A227"></rect><rect x="129.0" y="62.9" width="8.3" height="151.1" fill="#C9A227"></rect><rect x="138.7" y="54.0" width="8.3" height="160.0" fill="#C9A227"></rect><rect x="148.4" y="66.4" width="8.3" height="147.6" fill="#C9A227"></rect><rect x="158.1" y="71.8" width="8.3" height="142.2" fill="#C9A227"></rect><rect x="167.8" y="112.7" width="8.3" height="101.3" fill="#C9A227"></rect><rect x="177.5" y="110.9" width="8.3" height="103.1" fill="#C9A227"></rect><rect x="187.2" y="123.3" width="8.3" height="90.7" fill="#C9A227"></rect><rect x="196.9" y="126.0" width="8.3" height="88.0" fill="#C9A227"></rect><rect x="206.6" y="142.0" width="8.3" height="72.0" fill="#C9A227"></rect><rect x="216.3" y="138.4" width="8.3" height="75.6" fill="#C9A227"></rect><rect x="226.0" y="162.4" width="8.3" height="51.6" fill="#C9A227"></rect><rect x="235.7" y="159.8" width="8.3" height="54.2" fill="#B4531C"></rect><rect x="245.4" y="179.3" width="8.3" height="34.7" fill="#B4531C"></rect><rect x="255.1" y="182.9" width="8.3" height="31.1" fill="#B4531C"></rect><rect x="264.8" y="182.0" width="8.3" height="32.0" fill="#B4531C"></rect><rect x="274.5" y="188.2" width="8.3" height="25.8" fill="#B4531C"></rect><rect x="284.2" y="203.3" width="8.3" height="10.7" fill="#B4531C"></rect><rect x="293.9" y="198.0" width="8.3" height="16.0" fill="#B4531C"></rect><rect x="303.6" y="199.8" width="8.3" height="14.2" fill="#B4531C"></rect><rect x="313.3" y="199.8" width="8.3" height="14.2" fill="#B4531C"></rect><rect x="323.0" y="206.0" width="8.3" height="8.0" fill="#B4531C"></rect><rect x="332.7" y="205.1" width="8.3" height="8.9" fill="#B4531C"></rect><rect x="342.4" y="206.0" width="8.3" height="8.0" fill="#B4531C"></rect><rect x="352.1" y="208.7" width="8.3" height="5.3" fill="#B4531C"></rect><rect x="361.8" y="206.0" width="8.3" height="8.0" fill="#B4531C"></rect><rect x="381.2" y="211.3" width="8.3" height="2.7" fill="#B4531C"></rect><rect x="390.9" y="210.4" width="8.3" height="3.6" fill="#B4531C"></rect><rect x="410.3" y="211.3" width="8.3" height="2.7" fill="#B4531C"></rect><rect x="420.0" y="213.1" width="8.3" height="0.9" fill="#B4531C"></rect><rect x="429.7" y="212.2" width="8.3" height="1.8" fill="#B4531C"></rect><rect x="439.4" y="212.2" width="8.3" height="1.8" fill="#B4531C"></rect><rect x="449.1" y="213.1" width="8.3" height="0.9" fill="#B4531C"></rect><rect x="458.8" y="212.2" width="8.3" height="1.8" fill="#B4531C"></rect><rect x="478.2" y="210.4" width="8.3" height="3.6" fill="#B4531C"></rect><path d="M181.2 214.0L181.2 34.0" stroke="#7A1F2B" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="181.2" y="27.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean</text><text x="420.0" y="95.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">more than 20 boxes</text></g></g></svg></div>
+<figcaption>Each game ends when the collection is complete. The bars show how many boxes the games needed. Most games are short, but some take very long.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">Use chance with care</div>
+<div class="block-body">
+<ul>
+<li><b>Always give the standard error.</b> “About 3.16” says little. “3.16 ± 0.10” says how much you know.</li>
+<li><b>Set the seed.</b> A computer makes its random numbers with a formula. With the same <b>seed</b>, such as <code>default_rng(15)</code>, you get the same numbers again, so others can check your result.</li>
+<li><b>Rare events need many cases.</b> If something happens once in a million times, then 10,000 cases will probably show you nothing at all.</li>
+<li><b>A wrong story gives a wrong answer.</b> More cases make the random error smaller. They do not repair a wrong description of the process.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">How often is the chatbot right?</div>
+<div class="block-body">
+<p>A language model does not have only one answer. It gives a probability to each possible next word, and then it picks one <b>at random</b>. So if you ask the same question twice, you can get two different answers.</p>
+<p>What is the probability that the answer is right? In theory, you would add the probabilities of all right answers. But the number of possible texts is enormous. So use Monte Carlo: ask the question 200 times and count.</p>
+<p><b>Example:</b> 164 of 200 answers are right. The estimate is <span data-tex="\frac{164}{200} = 0.82"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>164</mn><mn>200</mn></mfrac><mo>=</mo><mn>0.82</mn></mrow></semantics></math></span>, with the standard error</p>
+<div class="math-display" data-tex-display="\sqrt{\frac{0.82 \cdot 0.18}{200}} \approx 0.027"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mfrac><mrow><mn>0.82</mn><mo>⋅</mo><mn>0.18</mn></mrow><mn>200</mn></mfrac></msqrt><mo>≈</mo><mn>0.027</mn></mrow></semantics></math></div>
+<p>The 95% confidence interval is <span data-tex="0.82 \pm 0.053">0.82 ± 0.053</span>, so from about 77% to 87%. If this is not exact enough, ask four times as often, and the interval will be half as long.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="3.12" data-hint="Four times the share."
+         data-explain="$4 \cdot 0.78 = 3.12$.">
+      <div class="prompt"><b class="qn">1.</b> 780 of 1,000 random points are inside the quarter circle. What is your estimate for <span data-tex="\pi">π</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-hint="Width times average height."
+         data-explain="$(7 - 2) \cdot 3.2 = 16$.">
+      <div class="prompt"><b class="qn">2.</b> You take random points between 2 and 7. The average height of <span data-tex="f">f</span> at these points is 3.2. Estimate <span data-tex="\int_2^7 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>7</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.004" data-tol="1e-05" data-hint="The error behaves like $\frac{1}{\sqrt{n}}$."
+         data-explain="100 times as many cases make the error $\sqrt{100} = 10$ times smaller.">
+      <div class="prompt"><b class="qn">3.</b> With 100 cases, the standard error is 0.04. How large is it with 10,000 cases?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="9" data-hint="$\sqrt{?} = 3$"
+         data-explain="$\sqrt{9} = 3$.">
+      <div class="prompt"><b class="qn">4.</b> You want a standard error that is one third of the old one. How many times as many cases do you need?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="How many points does the grid have?"
+         data-explain="A trillion values is too many. With one input, a grid is better. With many inputs, Monte Carlo wins.">
+      <div class="prompt"><b class="qn">5.</b> You want the mean of a function with 12 inputs. Why is Monte Carlo better than a grid with 10 values for each input?</div>
+      <label class="opt"><input type="radio" value="a"> Random points are always more exact than a grid.</label>
+      <label class="opt"><input type="radio" value="b"> <span>The grid needs <span data-tex="10^{12}">10¹²</span> function values, but the Monte Carlo error does not depend on the number of inputs.</span></label>
+      <label class="opt"><input type="radio" value="c"> Monte Carlo has no error.</label>
+      <label class="opt"><input type="radio" value="d"> A grid works only for polynomials.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.0205" data-tol="0.0006" data-hint="$\sqrt{\frac{p(1 - p)}{n}}$ with $p = 0.3$"
+         data-explain="$\sqrt{\frac{0.3 \cdot 0.7}{500}} \approx 0.0205$.">
+      <div class="prompt"><b class="qn">6.</b> In 500 simulated games, 150 games end with a win. What is the standard error of the estimated probability? Use at least 3 decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What happens if you run the cell twice?"
+         data-explain="The same seed gives the same random numbers. The estimate is as exact as with any other seed.">
+      <div class="prompt"><b class="qn">7.</b> Why do you set a seed, for example <code>default_rng(15)</code>?</div>
+      <label class="opt"><input type="radio" value="a"> It makes the estimate more exact.</label>
+      <label class="opt"><input type="radio" value="b"> It makes the program faster.</label>
+      <label class="opt"><input type="radio" value="c"> You and others get the same random numbers again and can check the result.</label>
+      <label class="opt"><input type="radio" value="d"> It removes the standard error.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Random numbers are cheap for a computer. Let it rain, draw heights, open cereal boxes, and always look at the standard error.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Estimate π</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(15)
+for n in [100, 10_000, 1_000_000]:
+    x, y = rng.random(n), rng.random(n)
+    inside = x**2 + y**2 &lt;= 1
+    share = inside.mean()
+    estimate = 4 * share
+    se = 4 * np.sqrt(share * (1 - share) / n)
+    print(f"n = {n:&lt;9} estimate {estimate:.4f}   standard error {se:.4f}")</textarea></div>
+    <p><code>inside</code> contains <code>True</code> and <code>False</code>, and its mean is the share of <code>True</code>. In each row you have 100 times as many points, and the standard error is 10 times smaller.</p>
+    <h4>2. An integral as an average</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(15)
+a, b, n = 0, 2, 10_000
+u = rng.uniform(a, b, n)               # random points
+areas = (b - a) * u**2                 # width times height
+
+estimate = areas.mean()
+se = areas.std(ddof=1) / np.sqrt(n)
+print(f"estimate: {estimate:.4f}")
+print(f"95% interval: {estimate - 1.96 * se:.4f} to {estimate + 1.96 * se:.4f}")
+print(f"exact: {8 / 3:.4f}")</textarea></div>
+    <p>The confidence interval is the same as in Lesson 13.1. Here the exact value is just inside. Try other seeds. In about 1 of 20 runs, the interval does not contain the exact value.</p>
+    <h4>3. Watch it settle</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(15)
+n = np.arange(1, 5001)
+for color in ["#7A1F2B", "#B4531C", "#C9A227"]:
+    hits = rng.random(5000)**2 + rng.random(5000)**2 &lt;= 1
+    plt.plot(n, 4 * np.cumsum(hits) / n, color=color)
+
+sigma = 1.642                          # standard deviation of one result
+band = 1.96 * sigma / np.sqrt(n)
+plt.plot(n, np.pi + band, "k--", linewidth=1)
+plt.plot(n, np.pi - band, "k--", linewidth=1)
+plt.ylim(2.8, 3.5)
+plt.xlabel("number of points")
+plt.ylabel("estimate of pi")
+plt.show()
+print("half width of the band at n = 5000:", round(band[-1], 3))</textarea></div>
+    <p>Three runs with different random points. The dashed lines show the range for 95% of all runs. They become narrow quickly at first, and then more and more slowly.</p>
+    <h4>4. The toys in the cereal boxes</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(15)
+
+def boxes_needed(toys=6):
+    found = set()
+    boxes = 0
+    while len(found) &lt; toys:
+        found.add(int(rng.integers(toys)))   # open one box
+        boxes += 1
+    return boxes
+
+games = np.array([boxes_needed() for _ in range(10_000)])
+se = games.std(ddof=1) / np.sqrt(len(games))
+print(f"mean: {games.mean():.2f}, standard error {se:.2f}")
+print("formula:", round(6 * sum(1 / k for k in range(1, 7)), 2))
+print("more than 20 boxes:", (games &gt; 20).mean())
+print("longest game:", games.max(), "boxes")</textarea></div>
+    <p>A set keeps each toy only once. Now make toy 5 rare: write <code>rng.choice(6, p=[0.19] * 5 + [0.05])</code> in the place of <code>rng.integers(toys)</code>. What happens to the mean?</p>
+    <h4>5. Five inputs at once</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(15)
+n, inputs = 200_000, 5
+points = rng.random((n, inputs))                  # n points with 5 coordinates
+inside = (points**2).sum(axis=1) &lt;= 1             # distance from 0 is at most 1
+
+p = inside.mean()
+se = np.sqrt(p * (1 - p) / n)
+print(f"share inside: {p:.4f}, standard error {se:.4f}")
+print(f"exact:        {np.pi**2 / 60:.4f}")
+print("a grid with 50 values per input needs", 50**inputs, "points")</textarea></div>
+    <p>This is the rain game with 5 coordinates in the place of 2. The program is not longer, and the standard error is just as easy to compute.</p>
+    <h4>Your turn</h4>
+    <p>Estimate <span data-tex="\int_0^2 e^{-x^2}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> with 10,000 random points. Replace each <code>None</code>: the <code>heights</code> of the function at the points <code>u</code>, the <code>estimate</code> of the integral, the standard error <code>se</code> of this estimate, and the two ends <code>low</code> and <code>high</code> of the 95% confidence interval. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+rng = np.random.default_rng(4)
+a, b, n = 0, 2, 10_000
+u = rng.uniform(a, b, n)      # random points
+
+heights = None      # f(u), use np.exp
+estimate = None     # width times average height
+se = None           # width times heights.std(ddof=1) / sqrt(n)
+low = None          # estimate - 1.96 * se
+high = None         # estimate + 1.96 * se
+
+print("estimate:", estimate)
+print("se:      ", se)
+print("interval:", low, "to", high)
+print("true value: 0.882081")</textarea><script type="text/plain" class="check">
+def _check():
+    import numpy as np
+    near = lambda p, q: p is not None and np.ndim(p) == 0 and abs(p / q - 1) < 1e-3
+    H = np.exp(-u**2)
+    if heights is None or np.shape(heights) != np.shape(H) or not np.allclose(heights, H):
+        print("Hint: use np.exp(-u**2)")
+        return
+    if near(estimate, H.mean()):
+        print("Hint: this is the average height. Multiply it by the width (b - a).")
+        return
+    if not near(estimate, 2 * H.mean()):
+        print("Hint: heights is right. Use (b - a) * heights.mean()")
+        return
+    s = 2 * H.std(ddof=1) / 100
+    if near(se, s / 2):
+        print("Hint: the estimate has the factor (b - a), so its standard error needs it, too.")
+        return
+    if not near(se, s):
+        print("Hint: use (b - a) * heights.std(ddof=1) / np.sqrt(n)")
+        return
+    if not (near(low, 2 * H.mean() - 1.96 * s) and near(high, 2 * H.mean() + 1.96 * s)):
+        print("Hint: se is right. Use estimate - 1.96 * se and estimate + 1.96 * se")
+        return
+    print("\u2713 Correct. You estimated an integral that has no simple formula, and you can say how good the estimate is.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-15-3.html">15.3 Simpson’s rule</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
