@@ -295,18 +295,19 @@ Here, the missing part is less than 1 over n times n factorial. For n equal to 6
     ], section=secs[2], notes="""
 [6:35–7:35] Now round-off. Start with 0 and add 0.1 ten times. You should get 1, but you get 0.9999 and so on. Add it a million times, and the error is about 0.0000013. That still looks harmless. But it's billions of times larger than the error of a single 0.1.""")
 
-    d.frame("When small errors became dangerous", [
-        ("text", "Dhahran, Saudi Arabia, 1991: a missile defense system counted time in steps of 0.1 seconds.", 22),
+    d.frame("The stock index that lost half its value", [
+        ("text", "Vancouver, Canada, 1982: a new stock index starts at 1000. A computer updates it about 3,000 times a day.", 22),
         ("bullets", [
-            "The stored value of 0.1 was wrong by about 0.000000095.",
-            "After 100 hours there were 3,600,000 steps.",
+            "It keeps only three decimals and **drops** all other digits.",
+            "So each update loses about 0.0005 points on average.",
         ], 22),
-        ("eq", r"3{,}600{,}000 \cdot 0.000000095 \approx 0.34 \text{ seconds}", "≈ 0.34 seconds", 27),
-        ("text", "In this time, a missile flies more than 500 meters. The system looked in the wrong place, and 28 soldiers died.", 22),
+        ("eq", r"3000 \cdot 0.0005 = 1.5 \text{ points per day}", "1.5 points per day", 27),
+        ("table", ["November 1983", "Index"], [["on the screen", "524.811"], ["computed again, with rounding", "1098.892"]], [6, 4]),
     ], section=secs[2], notes="""
-[7:35–8:50] This is a true and sad story. In 1991, a Patriot missile defense system in Saudi Arabia failed to stop an incoming missile. Its clock counted tenths of a second. And you know that 0.1 can't be stored exactly. The error was only about one ten-millionth of a second.
-But the system had been running for 100 hours. That's 3.6 million steps. The clock was wrong by 0.34 seconds. In that time, the missile flew more than half a kilometer. The system looked at the wrong place in the sky. 28 people died.
-So small errors matter when there are many of them.""")
+[7:35–8:50] Here's a true story. In 1982, the stock exchange in Vancouver, Canada, started a new index. It began at 1000. A computer updated it about 3,000 times a day, and it kept three decimals. But it didn't round. It simply dropped the other digits. So the index was always a tiny bit too small, never too large.
+How much is that? About 0.0005 points each time. That's nothing! But 3,000 times a day, it's one and a half points per day. After almost two years, the index stood at about 525. It looked as if the market was doing badly.
+Then they computed it again, with proper rounding. The right value was almost 1,099. The companies were fine. Only the arithmetic was losing.
+So small errors matter when there are many of them, and when they all go in the same direction.""")
 
     d.frame("Subtracting almost equal numbers", [
         ("text", "Compute √40001 − √40000 with 6 significant digits:", 22),
