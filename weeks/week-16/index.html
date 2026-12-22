@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 16: Building Mathematical Models · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 16: Building Mathematical Models. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 16 · Mathematical Modeling</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 16 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 16 overview</a></li>
+    <li><a href="lesson-16-1.html">16.1 The modeling cycle</a></li>
+    <li><a href="lesson-16-2.html">16.2 Formulation</a></li>
+    <li><a href="lesson-16-3.html">16.3 Difference equations</a></li>
+    <li><a href="lesson-16-4.html">16.4 Markov chains</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 16 · Topic 8, part 1 of 2</span>
+    <h1>Mathematical Modeling: From a Question to a Model</h1>
+    <p class="lead">How long will I wait? Which price is the best? Where will it settle? This week you turn questions like these into mathematics, and you start your team project.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-16.svg"><img class="art" src="../../assets/img/week-16.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Describe the mathematical modeling cycle: formulation, solution, validation and interpretation. <em>(Lesson 16.1)</em></li>
+    <li>Translate a real-world problem into a mathematical formulation with variables, assumptions, objectives and constraints. <em>(Lesson 16.2)</em></li>
+    <li>Model simple random and changing systems using Markov chains and difference equations. <em>(Lessons 16.3 and 16.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO4</b>: formulating a simple real-world problem as a mathematical model, as part of a team, and evaluating its solution. Topic 8 continues in Week 17 with sensitivity analysis and the project report. You will need maximum problems from <a href="../week-07/lesson-7-4.html">Lesson 7.4</a>, matrix multiplication from <a href="../week-04/lesson-4-4.html">Lesson 4.4</a>, eigenvectors from <a href="../week-05/lesson-5-4.html">Lesson 5.4</a>, and conditional probability from <a href="../week-10/lesson-10-3.html">Lesson 10.3</a>.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-16-1.html"><span class="dot"><img src="../../assets/img/icons/cycle.svg" alt=""></span><span class="k">Lesson 16.1</span><h3>The modeling cycle</h3><p>Four steps from a question to an answer, and back again.</p></a>
+    <a class="card" href="lesson-16-2.html"><span class="dot"><img src="../../assets/img/icons/sheet.svg" alt=""></span><span class="k">Lesson 16.2</span><h3>From words to a formulation</h3><p>Variables, assumptions, one objective and the constraints.</p></a>
+    <a class="card" href="lesson-16-3.html"><span class="dot"><img src="../../assets/img/icons/steps.svg" alt=""></span><span class="k">Lesson 16.3</span><h3>Difference equations</h3><p>One rule for one step tells you where a system settles.</p></a>
+    <a class="card" href="lesson-16-4.html"><span class="dot"><img src="../../assets/img/icons/markov.svg" alt=""></span><span class="k">Lesson 16.4</span><h3>Markov chains</h3><p>A small matrix for systems that change at random.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 16 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 16.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 16.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 16.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 16.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 16.1 to 16.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 16 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Start your team project</h2>
+  <p>In Week 18, your team presents its own model of a small real-world problem. Start this week, so that you have time for a second round of the modeling cycle.</p>
+  <ol>
+    <li><b>Form a team</b> of 3 to 5 people.</li>
+    <li><b>Choose one question</b> from daily life that you can answer with numbers you can measure or look up. For example: How many jeepneys does the route to school need at 7 in the morning? How fast does a phone battery charge? Which price is the best for a school snack? How long does a rumor need to reach everybody?</li>
+    <li><b>Fill in the formulation sheet</b> from <a href="lesson-16-2.html">Lesson 16.2</a>: question, variables, parameters, assumptions, objective and constraints. One page is enough.</li>
+    <li><b>Make a first simple model</b> and compute one answer. It may be wrong. In Week 17, you test it and make it better.</li>
+  </ol>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week16-lesson16-1-the-modeling-cycle.pptx">Lesson 16.1</a> ·
+      <a href="slides/week16-lesson16-2-from-words-to-a-formulation.pptx">Lesson 16.2</a> ·
+      <a href="slides/week16-lesson16-3-difference-equations.pptx">Lesson 16.3</a> ·
+      <a href="slides/week16-lesson16-4-markov-chains.pptx">Lesson 16.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week16-mathematical-modeling.ipynb" download>week16-mathematical-modeling.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="x_n \quad x_{n+1} \quad x_0 \quad x^{\ast} \quad a^n \quad K \quad r \quad M \quad \mathbf{p}_n \quad M^n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>n</mi></msub><mspace width="1.0em"></mspace><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mspace width="1.0em"></mspace><msub><mi>x</mi><mn>0</mn></msub><mspace width="1.0em"></mspace><msup><mi>x</mi><mo>∗</mo></msup><mspace width="1.0em"></mspace><msup><mi>a</mi><mi>n</mi></msup><mspace width="1.0em"></mspace><mi>K</mi><mspace width="1.0em"></mspace><mi>r</mi><mspace width="1.0em"></mspace><mi>M</mi><mspace width="1.0em"></mspace><msub><mi>𝐩</mi><mi>n</mi></msub><mspace width="1.0em"></mspace><msup><mi>M</mi><mi>n</mi></msup></mrow></semantics></math></span></p>
+      <p>Each one is explained in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-15/quiz.html">Week 15 practice quiz</a><a class="btn" href="lesson-16-1.html">16.1 The modeling cycle</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
