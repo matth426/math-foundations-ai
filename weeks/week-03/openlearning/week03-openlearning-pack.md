@@ -18,7 +18,7 @@ Copy-ready material for entering Week 3 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 3 Overview | `index.html` | Text, checklist |
+| Week 3 Overview | `index.html` | Text |
 | 3.1 Equations and inequalities | `lesson-3-1.html` | Video (your recording), text with the number-line images, quiz widget for the check |
 | 3.2 Exponents, logarithms and summation | `lesson-3-2.html` | Video, text, quiz widget |
 | 3.3 Functions and their graphs | `lesson-3-3.html` | Video, text with the graph images, quiz widget, link to the lesson page or the `.ipynb` |

@@ -19,7 +19,7 @@ Copy-ready material for entering Week 1 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 1 Overview | `index.html` | Text, checklist |
+| Week 1 Overview | `index.html` | Text |
 | 1.1 Welcome and how this course works | `lesson-1-1.html` | Video (your recording), text, quiz widget for the check |
 | 1.2 Why mathematics matters in AI | `lesson-1-2.html` | Video, text, quiz widget, reflection post |
 | 1.3 Your first Python calculations | `lesson-1-3.html` | Video, text, quiz widget, link to the lesson page or the `.ipynb` |

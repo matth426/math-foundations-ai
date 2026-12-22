@@ -3,6 +3,7 @@
    2. Read / watch tabs and video placeholders
    3. Check-your-understanding items (.q) and self-scoring practice quizzes (form.quiz)
    4. In-page Python cells (.py-cell) running on Pyodide; Matplotlib figures show in the output
+   5. Week progress bar under the page tabs (.stepper), filled in automatically and saved in this browser
 */
 (function () {
   'use strict';
@@ -132,6 +133,7 @@
 
   function initChecks() {
     var n = 0;
+    var items = [].filter.call(document.querySelectorAll('.q'), function (q) { return !q.closest('form.quiz'); });
     document.querySelectorAll('.q').forEach(function (q) {
       n += 1;
       q.querySelectorAll('input[type="radio"]').forEach(function (r) { r.name = 'q' + n; });
@@ -147,6 +149,7 @@
         if (ok === null) { var fb = feedbackEl(q); fb.className = 'feedback show bad'; fb.textContent = 'Enter an answer first.'; return; }
         tries += 1;
         showFeedback(q, ok, tries >= 2);
+        if (ok || tries >= 2) progress.done('check', items.indexOf(q), items.length); // solved, or answer explained
       });
       q.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); btn.click(); } });
     });
@@ -169,6 +172,7 @@
           showFeedback(q, ok, true);
         });
         if (scoreEl) scoreEl.textContent = 'Score: ' + got + ' / ' + total + (blank ? ' (' + blank + ' left blank)' : '');
+        if (!blank) progress.done('quiz', 0, 1);
         var first = form.querySelector('.q.wrong');
         if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
@@ -266,10 +270,22 @@
           img.src = 'data:image/png;base64,' + b64;
           out.appendChild(img);
         });
+        if (ok && !checkEl && !document.querySelector('.py-cell script.check')) {
+          // No "Your turn" exercise on this page: the tutorial is done once every cell has run
+          var cells = [].slice.call(document.querySelectorAll('.py-cell'));
+          progress.done('py', cells.indexOf(cell), cells.length);
+        }
         if (ok && checkEl) {
+          var passed = 0, failed = 0;
           // Checker lines starting with a check mark show in green, anything else as a hint in red.
-          py.setStdout({ batched: function (s) { write(s + '\n', /^\s*\u2713/.test(s) ? 'pass' : 'err'); } });
-          return py.globals.get('_run_cell')(checkEl.textContent);
+          py.setStdout({ batched: function (s) {
+            var good = /^\s*\u2713/.test(s);
+            if (good) passed += 1; else if (s.trim()) failed += 1;
+            write(s + '\n', good ? 'pass' : 'err');
+          } });
+          return py.globals.get('_run_cell')(checkEl.textContent).then(function (ran) {
+            if (ran && passed && !failed) progress.done('py', 0, 1);
+          });
         }
       });
     }).catch(function (err) {
@@ -371,17 +387,131 @@
     });
   }
 
-  /* ---------- Overview checklist (remembered in this browser) ---------- */
-  function initChecklist() {
-    document.querySelectorAll('.checklist input[type="checkbox"][data-key]').forEach(function (box) {
-      var key = 'mfai:' + box.getAttribute('data-key');
-      try { box.checked = localStorage.getItem(key) === '1'; } catch (e) { /* storage blocked */ }
-      box.addEventListener('change', function () { try { localStorage.setItem(key, box.checked ? '1' : '0'); } catch (e) { /* ignore */ } });
-    });
-  }
+  /* ---------- 5. Week progress bar ---------- */
+  // Each lesson has three parts: read (end of the discussion reached), check (every question solved or
+  // explained) and py ("Your turn" passed). The quiz has one. A tab can list fewer: data-parts="read check".
+  // Saved per week as { "lesson-6-1": { check: { d: [finished items], n: total } } }.
+  var progress = (function () {
+    var LABELS = { read: 'Discussion', check: 'Check', py: 'Python', quiz: 'Quiz' };
+    var TARGETS = { read: 's1', check: 's2', py: 's3' };
+    var key = 'mfai:progress:' + ((location.pathname.match(/week-\d+/) || ['course'])[0]);
+    var data = {}, pages = [], current = null, ui = null;
+
+    function load() {
+      try { data = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { /* storage blocked: keep this visit's progress */ }
+    }
+    function fraction(page, part) {
+      var p = (data[page.id] || {})[part];
+      return p && p.n ? Math.min(1, p.d.length / p.n) : 0;
+    }
+    function pageFraction(page) {
+      return page.parts.reduce(function (sum, part) { return sum + fraction(page, part); }, 0) / page.parts.length;
+    }
+    function mark(el, f) {
+      el.className = 'mark' + (f >= 1 ? ' done' : f > 0 ? ' part' : '');
+      el.style.setProperty('--f', Math.round(f * 100) + '%');
+    }
+    function make(tag, cls, parent) {
+      var el = document.createElement(tag); if (cls) el.className = cls;
+      if (parent) parent.appendChild(el);
+      return el;
+    }
+    function state(f) { return f >= 1 ? ', finished' : f > 0 ? ', in progress' : ', not started'; }
+
+    function render() {
+      if (!ui) return;
+      var total = 0, got = 0;
+      pages.forEach(function (page) {
+        var f = pageFraction(page);
+        total += page.parts.length; got += f * page.parts.length;
+        mark(page.mark, f); page.sr.textContent = state(f);
+      });
+      var pct = Math.floor(got / total * 100 + 1e-6);
+      ui.fill.style.width = pct + '%';
+      ui.track.setAttribute('aria-valuenow', pct);
+      ui.pct.textContent = pct + '%';
+      ui.rest.textContent = pct === 100 ? ' \u00b7 ' + ui.week + ' complete' : ' of ' + ui.week;
+      ui.steps.forEach(function (s) {
+        var f = fraction(current, s.part), p = (data[current.id] || {})[s.part];
+        mark(s.mark, f); s.sr.textContent = state(f);
+        s.count.textContent = f > 0 && f < 1 ? ' ' + p.d.length + '/' + p.n : '';
+      });
+      if (ui.note && current) ui.note.textContent = fraction(current, 'quiz') ? 'Quiz finished' : 'Answer every item, then press Submit';
+    }
+
+    function done(part, item, n) {
+      if (!current || current.parts.indexOf(part) === -1) return;
+      load(); // another tab may have saved something since
+      var page = data[current.id] || (data[current.id] = {});
+      var p = page[part];
+      if (!p || p.n !== n) p = page[part] = { d: [], n: n };
+      if (p.d.indexOf(item) === -1) p.d.push(item);
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { /* ignore */ }
+      render();
+    }
+
+    // The discussion counts as finished when its end stays on screen for a second (a jump past it does not count)
+    function watchReading(nav) {
+      var notes = document.querySelector('.notes');
+      if (!notes || !window.IntersectionObserver) return;
+      var end = make('div', 'notes-end', notes), timer = null;
+      var seen = new IntersectionObserver(function (entries) {
+        clearTimeout(timer);
+        if (entries[entries.length - 1].isIntersecting) timer = setTimeout(function () { done('read', 0, 1); seen.disconnect(); }, 1000);
+      }, { rootMargin: '-' + (nav.offsetHeight + 16) + 'px 0px 0px 0px' });
+      seen.observe(end);
+    }
+
+    function init() {
+      var nav = document.querySelector('.stepper');
+      if (!nav) return;
+      nav.querySelectorAll('a').forEach(function (a) {
+        var id = a.getAttribute('href').replace(/\.html$/, '');
+        if (id === 'index') return;
+        var parts = a.getAttribute('data-parts') || (id === 'quiz' ? 'quiz' : 'read check py');
+        var page = { id: id, parts: parts.split(' '), mark: document.createElement('span') };
+        page.mark.setAttribute('aria-hidden', 'true');
+        a.insertBefore(page.mark, a.firstChild);
+        page.sr = make('span', 'sr', a);
+        pages.push(page);
+        if (a.getAttribute('aria-current') === 'page') current = page;
+      });
+      if (!pages.length) return;
+
+      var week = (nav.getAttribute('aria-label') || 'this week').replace(/ pages$/, '');
+      var box = make('div', 'progress', nav);
+      var track = make('div', 'track', box);
+      track.setAttribute('role', 'progressbar'); track.setAttribute('aria-label', week + ' progress');
+      track.setAttribute('aria-valuemin', '0'); track.setAttribute('aria-valuemax', '100');
+      ui = { week: week, track: track, fill: make('span', '', track), steps: [] };
+      var row = make('div', 'row', box), left = make('div', 'parts', row);
+      if (current && current.id !== 'quiz') {
+        current.parts.forEach(function (part) {
+          var a = make('a', '', left); a.href = '#' + TARGETS[part];
+          var s = { part: part, mark: make('span', '', a) };
+          s.mark.setAttribute('aria-hidden', 'true');
+          a.appendChild(document.createTextNode(LABELS[part]));
+          s.count = make('span', '', a); s.sr = make('span', 'sr', a);
+          ui.steps.push(s);
+        });
+      } else {
+        var note = make('span', '', left);
+        if (current) ui.note = note; else note.textContent = 'Fills as you work. Saved in this browser only.';
+      }
+      var sum = make('div', 'sum', row);
+      ui.pct = make('b', '', sum); ui.rest = make('span', '', sum);
+
+      load(); render();
+      document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 16) + 'px';
+      if (current && current.parts.indexOf('read') !== -1) watchReading(nav);
+      window.addEventListener('storage', function (e) { if (e.key === key) { load(); render(); } });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) { load(); render(); } }); // Back button
+    }
+    return { init: init, done: done };
+  })();
 
   document.addEventListener('DOMContentLoaded', function () {
-    initTabs(); initVideos(); initChecks(); initQuizzes(); initPython(); initChecklist();
+    initTabs(); initVideos(); initChecks(); initQuizzes(); initPython(); progress.init();
     // On narrow screens, bring the current page's tab into view
     var tab = document.querySelector('.stepper a[aria-current="page"]');
     if (tab) { var bar = tab.closest('ol'); bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2; }

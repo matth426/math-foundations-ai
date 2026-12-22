@@ -4,7 +4,7 @@ Topic 2, *Discrete and Algebraic Foundations*, runs over Weeks 2 and 3. Week 2 c
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-3-1.html` | Equations and inequalities |
 | `lesson-3-2.html` | Exponents, logarithms and summation |
 | `lesson-3-3.html` | Functions and their graphs |

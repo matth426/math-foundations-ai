@@ -2,7 +2,7 @@
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-1-1.html` | Welcome and how this course works |
 | `lesson-1-2.html` | Why mathematics matters in AI |
 | `lesson-1-3.html` | Your first Python calculations (lab, in-page Python) |

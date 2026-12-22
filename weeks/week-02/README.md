@@ -4,7 +4,7 @@ Topic 2, *Discrete and Algebraic Foundations*, runs over Weeks 2 and 3. Week 2 c
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-2-1.html` | Sets and subsets |
 | `lesson-2-2.html` | Set operations and Venn diagrams |
 | `lesson-2-3.html` | Propositions, connectives and truth tables |

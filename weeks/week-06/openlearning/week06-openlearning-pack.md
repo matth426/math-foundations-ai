@@ -18,7 +18,7 @@ Copy-ready material for entering Week 6 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 6 Overview | `index.html` | Text, checklist |
+| Week 6 Overview | `index.html` | Text |
 | 6.1 Limits | `lesson-6-1.html` | Video (your recording), text with the graphs, quiz widget for the check |
 | 6.2 The derivative as a rate of change | `lesson-6-2.html` | Video, text with the graphs, quiz widget |
 | 6.3 Differentiation rules | `lesson-6-3.html` | Video, text with the rectangle diagram, quiz widget |

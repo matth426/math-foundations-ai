@@ -18,7 +18,7 @@ Copy-ready material for entering Week 2 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 2 Overview | `index.html` | Text, checklist |
+| Week 2 Overview | `index.html` | Text |
 | 2.1 Sets and subsets | `lesson-2-1.html` | Video (your recording), text, quiz widget for the check, reflection post (Q6) |
 | 2.2 Set operations and Venn diagrams | `lesson-2-2.html` | Video, text with the Venn diagram images, quiz widget |
 | 2.3 Propositions, connectives and truth tables | `lesson-2-3.html` | Video, text, quiz widget, link to the lesson page or the `.ipynb` |
