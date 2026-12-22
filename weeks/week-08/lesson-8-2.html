@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.2: The definite integral · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 8.2: The definite integral. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-08.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 8 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 8 pages">
+  <ol>
+    <li><a href="index.html">Week 8 overview</a></li>
+    <li><a href="lesson-8-1.html">8.1 Area under a curve</a></li>
+    <li><a href="lesson-8-2.html" aria-current="page">8.2 The definite integral</a></li>
+    <li><a href="lesson-8-3.html">8.3 The fundamental theorem</a></li>
+    <li><a href="lesson-8-4.html">8.4 Using integrals</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 8 · Lesson 8.2</span>
+    <h1>The definite integral</h1>
+    <p class="lead">Give the limit of rectangle sums a name and a symbol, let it count area below the axis as negative, and learn its rules.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-8-2.svg"><img class="art" src="../../assets/img/lesson-8-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Read and interpret a definite integral as a signed area, and use its properties.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week08-lesson8-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 8.2 video: The definite integral">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>One symbol for the limit</h3>
+<p>In Lesson 8.1 the area was a limit of sums. That limit appears so often that it has its own symbol.</p>
+<div class="block">
+<div class="block-title">The definite integral</div>
+<div class="block-body">
+<p>For a function <span data-tex="f">f</span> on the interval from <span data-tex="a">a</span> to <span data-tex="b">b</span>, the <b>definite integral</b> is</p>
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msub><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></msub><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></div>
+<p>if this limit exists and is the same for every choice of points in the strips. Read it as “the integral of f from a to b”.</p>
+</div>
+</div>
+<p>Every part of the symbol comes from the sum:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Symbol</th><th>Name</th><th>In the sum</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\int"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>∫</mo></semantics></math></span></td><td>integral sign, a stretched S</td><td>“sum”</td></tr>
+<tr><td><span data-tex="a">a</span> and <span data-tex="b">b</span></td><td>limits of integration</td><td>where the strips begin and end</td></tr>
+<tr><td><span data-tex="f(x)">f(x)</span></td><td>integrand</td><td>the height of a rectangle</td></tr>
+<tr><td><span data-tex="dx">dx</span></td><td>tells you the variable</td><td>the width <span data-tex="\Delta x">Δ x</span>, made very thin</td></tr>
+</tbody>
+</table></div>
+<p>The result is a <b>number</b>. The letter inside does not matter: <span data-tex="\int_0^3 x^2\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> and <span data-tex="\int_0^3 t^2\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>t</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span> are both 9.</p>
+<div class="block">
+<div class="block-title">Theorem: continuous functions can be integrated</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous from <span data-tex="a">a</span> to <span data-tex="b">b</span>, then <span data-tex="\int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span> exists.</p>
+<p>A function with a few jumps works too, as long as its values stay bounded: integrate the pieces and add them.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: from words to an integral</div>
+<div class="block-body">
+<ul>
+<li>The area under <span data-tex="x^2">x²</span> from 0 to 3 is <span data-tex="\int_0^3 x^2\,dx = 9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>9</mn></mrow></semantics></math></span> (Lesson 8.1).</li>
+<li>A pump runs at <span data-tex="r(t)">r(t)</span> liters per minute. The water it moves from minute 2 to minute 10 is <span data-tex="\int_2^{10} r(t)\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>10</mn></msubsup><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span> liters.</li>
+<li>The limit <span data-tex="\lim_{n \to \infty} \sum_{i=1}^{n} \sqrt{x_i}\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></msub><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msqrt><msub><mi>x</mi><mi>i</mi></msub></msqrt><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span> on the interval from 1 to 4 is <span data-tex="\int_1^4 \sqrt{x}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>4</mn></msubsup><msqrt><mi>x</mi></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Integrals from geometry</h3>
+<p>If the graph makes a simple shape, you can find the integral without any limit.</p>
+<div class="block example">
+<div class="block-title">Worked example: rectangle, triangle, circle</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Integral</th><th>Shape</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\int_1^5 3\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>5</mn></msubsup><mn>3</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td>rectangle, 4 wide and 3 high</td><td><span data-tex="12">12</span></td></tr>
+<tr><td><span data-tex="\int_0^4 2x\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td>triangle, base 4 and height 8</td><td><span data-tex="16">16</span></td></tr>
+<tr><td><span data-tex="\int_0^3 \sqrt{9 - x^2}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msqrt><mrow><mn>9</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></td><td>quarter of a circle with radius 3</td><td><span data-tex="\frac{9\pi}{4} \approx 7.07">9π/4 ≈ 7.07</span></td></tr>
+</tbody>
+</table></div>
+<p>In the last one, <span data-tex="y = \sqrt{9 - x^2}">y = √(9 − x²)</span> means <span data-tex="x^2 + y^2 = 9">x² + y² = 9</span> with <span data-tex="y \ge 0">y ≥ 0</span>.</p>
+</div>
+</div>
+
+<h3>Below the axis, area counts as negative</h3>
+<p>If <span data-tex="f(x)">f(x)</span> is negative, the “height” <span data-tex="f(x_i)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span> in the sum is negative, and so is the product <span data-tex="f(x_i)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span>.</p>
+<div class="block">
+<div class="block-title">Theorem: the integral is a signed area</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\int_a^b f(x)\,dx = \text{(area above the axis)} - \text{(area below the axis)}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mtext mathvariant="normal">(area above the axis)</mtext><mo>−</mo><mtext mathvariant="normal">(area below the axis)</mtext></mrow></semantics></math></div>
+<p><b>Why:</b> rectangles above the axis add to the sum, and rectangles below it subtract from it.</p>
+</div>
+</div>
+<figure class="ix" data-fig="signed-area">
+<div class="ix-static"><svg viewBox="0 0 440 338" style="display:block;margin:auto;max-width:505.99999999999994px" role="img" aria-label="The falling line y = 4 minus x. The region between the line and the axis from a to b is shaded: gold above the axis, orange below it."><rect x="1" y="1" width="438" height="336" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-signed-area"><rect x="2" y="2" width="436" height="334" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-signed-area)"><g><path d="M49.1 10V328M97.9 10V328M146.7 10V328M195.6 10V328M244.4 10V328M293.3 10V328M342.1 10V328M390.9 10V328M10 295.5H430M10 259.3H430M10 223.2H430M10 187.1H430M10 150.9H430M10 114.8H430M10 78.6H430M10 42.5H430" stroke="#F1E8DA"></path><path d="M10 187.1H430M49.1 10V328" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="97.9" y="202.1" text-anchor="middle">1</text><text x="146.7" y="202.1" text-anchor="middle">2</text><text x="195.6" y="202.1" text-anchor="middle">3</text><text x="244.4" y="202.1" text-anchor="middle">4</text><text x="293.3" y="202.1" text-anchor="middle">5</text><text x="342.1" y="202.1" text-anchor="middle">6</text><text x="390.9" y="202.1" text-anchor="middle">7</text><text x="43.1" y="299.5" text-anchor="end">−3</text><text x="43.1" y="263.3" text-anchor="end">−2</text><text x="43.1" y="227.2" text-anchor="end">−1</text><text x="43.1" y="154.9" text-anchor="end">1</text><text x="43.1" y="118.8" text-anchor="end">2</text><text x="43.1" y="82.6" text-anchor="end">3</text><text x="43.1" y="46.5" text-anchor="end">4</text></g></g><g class="ix-live"><path d="M49.1 187.1L49.1 42.5L244.4 187.1L244.4 187.1Z" fill="#C9A227" fill-opacity="0.42" stroke="#C9A227" stroke-width="1.6" stroke-linejoin="round"></path><path d="M244.4 187.1L244.4 187.1L342.1 259.3L342.1 187.1Z" fill="#B4531C" fill-opacity="0.3" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M19.8 20.8L420.2 317.2" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><text x="111.6" y="148.7" text-anchor="middle" font-size="24" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">+</text><text x="310.8" y="215.2" text-anchor="middle" font-size="24" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−</text><circle cx="49.1" cy="187.1" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="342.1" cy="187.1" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="61.1" y="220.1" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">a</text><text x="342.1" y="174.1" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">b</text></g></g></svg></div>
+<figcaption>The integral of <span data-tex="f(x) = 4 - x">f(x) = 4 − x</span>. From 0 to 6, the area above the axis is 8 and the area below it is 2, so the integral is 6.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: two triangles</div>
+<div class="block-body">
+<p>Find <span data-tex="\int_0^6 (4 - x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>. The line crosses the axis at <span data-tex="x = 4">x = 4</span>.</p>
+<ul>
+<li>From 0 to 4 it is above the axis: a triangle with the area <span data-tex="\frac{1}{2} \cdot 4 \cdot 4 = 8">1/2 · 4 · 4 = 8</span>.</li>
+<li>From 4 to 6 it is below the axis: a triangle with the area <span data-tex="\frac{1}{2} \cdot 2 \cdot 2 = 2">1/2 · 2 · 2 = 2</span>.</li>
+</ul>
+<div class="math-display" data-tex-display="\int_0^6 (4 - x)\,dx = 8 - 2 = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Integral or total area?</div>
+<div class="block-body">
+<p>These are two different questions. In the last example the <b>integral</b> is <span data-tex="8 - 2 = 6">8 − 2 = 6</span>, and the <b>total area</b> between the graph and the axis is <span data-tex="8 + 2 = 10">8 + 2 = 10</span>. If the question asks for an area, split the interval where the graph crosses the axis.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: when everything cancels</div>
+<div class="block-body">
+<p>The graph of <span data-tex="x^3">x³</span> from <span data-tex="-2">−2</span> to 2 has the same shape on both sides of 0, once below the axis and once above it. The two parts cancel:</p>
+<div class="math-display" data-tex-display="\int_{-2}^{2} x^3\,dx = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>2</mn></mrow><mn>2</mn></msubsup><msup><mi>x</mi><mn>3</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>For <span data-tex="x^2">x²</span> the two sides are both above the axis, so nothing cancels: <span data-tex="\int_{-3}^{3} x^2\,dx = 2 \cdot 9 = 18"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>3</mn></mrow><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>9</mn><mo>=</mo><mn>18</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+
+<h3>Rules for integrals</h3>
+<div class="block">
+<div class="block-title">Theorem: sums and constant factors</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> and <span data-tex="g">g</span> are continuous and <span data-tex="c">c</span> is a number, then</p>
+<div class="math-display" data-tex-display="\int_a^b \big(f(x) + g(x)\big)\,dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\int_a^b c\,f(x)\,dx = c \int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>c</mi><mspace width="0.167em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mi>c</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p><b>Why:</b> both rules hold for every sum of rectangles (Lesson 3.2), so they also hold for the limit.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: build it from known parts</div>
+<div class="block-body">
+<p>You know that <span data-tex="\int_0^3 x^2\,dx = 9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>9</mn></mrow></semantics></math></span>. The triangle under <span data-tex="y = x">y = x</span> gives <span data-tex="\int_0^3 x\,dx = 4.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>4.5</mn></mrow></semantics></math></span>, and a rectangle gives <span data-tex="\int_0^3 1\,dx = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mn>1</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>3</mn></mrow></semantics></math></span>. So</p>
+<div class="math-display" data-tex-display="\int_0^3 (2x^2 - 4x + 1)\,dx = 2 \cdot 9 - 4 \cdot 4.5 + 3 = 18 - 18 + 3 = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>3</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>9</mn><mo>−</mo><mn>4</mn><mo>⋅</mo><mn>4.5</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>18</mn><mo>−</mo><mn>18</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>3</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: joining and reversing intervals</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous, then</p>
+<div class="math-display" data-tex-display="\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>c</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>+</mo><msubsup><mo>∫</mo><mi>c</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p>Two agreements make this work for any order of the numbers:</p>
+<div class="math-display" data-tex-display="\int_a^a f(x)\,dx = 0 \qquad \int_b^a f(x)\,dx = -\int_a^b f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>a</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mi>b</mi><mi>a</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>−</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p><b>Why:</b> two areas side by side add up to the whole. If you go from right to left, the width <span data-tex="\Delta x = \frac{a - b}{n}">Δ x = (a − b)/n</span> is negative, and so the sign changes.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a missing piece</div>
+<div class="block-body">
+<p>Suppose <span data-tex="\int_0^5 f(x)\,dx = 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>5</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>10</mn></mrow></semantics></math></span> and <span data-tex="\int_0^2 f(x)\,dx = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>4</mn></mrow></semantics></math></span>. Then</p>
+<div class="math-display" data-tex-display="\int_2^5 f(x)\,dx = 10 - 4 = 6 \qquad \int_5^2 f(x)\,dx = -6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>5</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>10</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>6</mn><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>5</mn><mn>2</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>−</mo><mn>6</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: split at the corner</div>
+<div class="block-body">
+<p>Find <span data-tex="\int_0^5 |x - 2|\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>5</mn></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>. The graph has a corner at <span data-tex="x = 2">x = 2</span>, so split there. Both parts are triangles:</p>
+<div class="math-display" data-tex-display="\int_0^5 |x - 2|\,dx = \frac{1}{2} \cdot 2 \cdot 2 + \frac{1}{2} \cdot 3 \cdot 3 = 2 + 4.5 = 6.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>5</mn></msubsup><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>3</mn><mo>=</mo><mn>2</mn><mo>+</mo><mn>4.5</mn><mo>=</mo><mn>6.5</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: an integral between two rectangles</div>
+<div class="block-body">
+<p>If <span data-tex="m \le f(x) \le M">m ≤ f(x) ≤ M</span> for all <span data-tex="x">x</span> from <span data-tex="a">a</span> to <span data-tex="b">b</span>, then</p>
+<div class="math-display" data-tex-display="m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why:</b> the graph is above a rectangle of height <span data-tex="m">m</span> and below a rectangle of height <span data-tex="M">M</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a quick check of size</div>
+<div class="block-body">
+<p>How large is <span data-tex="\int_0^2 \sqrt{1 + x^3}\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>? The function is increasing, from <span data-tex="f(0) = 1">f(0) = 1</span> to <span data-tex="f(2) = 3">f(2) = 3</span>. So the integral is between <span data-tex="1 \cdot 2 = 2">1 · 2 = 2</span> and <span data-tex="3 \cdot 2 = 6">3 · 2 = 6</span>. (A computer gives about 3.24.) If your answer to a problem is outside such a range, look for a mistake.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The error over all inputs</div>
+<div class="block-body">
+<p>In Lesson 7.3 you added the errors of a model over two examples. What if every input between 0 and 4 can occur? Then the sum becomes an integral.</p>
+<p>Suppose the right answer for the input <span data-tex="x">x</span> is <span data-tex="x">x</span> itself, but a very simple model always answers with the same number <span data-tex="c">c</span>. Its error at <span data-tex="x">x</span> is <span data-tex="|x - c|">|x − c|</span>, and the total error is an area made of two triangles:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Model</th><th><span data-tex="\int_0^4 \lvert x - c \rvert\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">|</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></th><th>Total error</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="c = 3">c = 3</span></td><td><span data-tex="\frac{1}{2} \cdot 3 \cdot 3 + \frac{1}{2} \cdot 1 \cdot 1">1/2 · 3 · 3 + 1/2 · 1 · 1</span></td><td><span data-tex="5">5</span></td></tr>
+<tr><td><span data-tex="c = 2">c = 2</span></td><td><span data-tex="\frac{1}{2} \cdot 2 \cdot 2 + \frac{1}{2} \cdot 2 \cdot 2">1/2 · 2 · 2 + 1/2 · 2 · 2</span></td><td><span data-tex="4">4</span></td></tr>
+</tbody>
+</table></div>
+<p>The answer in the middle is the better model. Many formulas in machine learning contain an integral for this reason: it is a sum over <b>every</b> possible input, not only over the examples you have.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="20" data-hint="A rectangle. How wide is it?"
+         data-explain="The rectangle is 5 wide and 4 high.">
+      <div class="prompt"><b class="qn">1.</b> What is <span data-tex="\int_2^7 4\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>7</mn></msubsup><mn>4</mn><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="18" data-hint="A triangle with base 6 and height 6."
+         data-explain="$\frac{1}{2} \cdot 6 \cdot 6 = 18$.">
+      <div class="prompt"><b class="qn">2.</b> What is <span data-tex="\int_0^6 x\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>6</mn></msubsup><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-2" data-hint="The part below the axis counts as negative."
+         data-explain="$5 - 7 = -2$. The total area would be 12.">
+      <div class="prompt"><b class="qn">3.</b> Between <span data-tex="a">a</span> and <span data-tex="b">b</span>, a graph has an area of 5 above the axis and an area of 7 below it. What is the integral from <span data-tex="a">a</span> to <span data-tex="b">b</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="The two pieces add up to the whole."
+         data-explain="$12 - 5 = 7$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="\int_1^8 f(x)\,dx = 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>8</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>12</mn></mrow></semantics></math></span> and <span data-tex="\int_1^3 f(x)\,dx = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>3</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>5</mn></mrow></semantics></math></span>. What is <span data-tex="\int_3^8 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>3</mn><mn>8</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Use the rules for sums, constant factors and reversed limits."
+         data-explain="$6 + (-1) = 5$, then $3 \cdot (-1) = -3$. Reversed limits change the sign, so $-6$. Equal limits give 0.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="\int_0^2 f(x)\,dx = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>6</mn></mrow></semantics></math></span> and <span data-tex="\int_0^2 g(x)\,dx = -1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow></semantics></math></span>. Match each integral with its value.</div>
+      <div class="match">
+        <span><span data-tex="\int_0^2 (f(x) + g(x))\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span>
+        <select data-answer="s" aria-label="Match for ∫₀² (f(x) + g(x)) dx"><option value="">Choose…</option><option value="r">−6</option><option value="c">−3</option><option value="z">0</option><option value="s">5</option></select>
+        <span><span data-tex="\int_0^2 3g(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mn>3</mn><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span>
+        <select data-answer="c" aria-label="Match for ∫₀² 3g(x) dx"><option value="">Choose…</option><option value="r">−6</option><option value="c">−3</option><option value="z">0</option><option value="s">5</option></select>
+        <span><span data-tex="\int_2^0 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>0</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span>
+        <select data-answer="r" aria-label="Match for ∫₂⁰ f(x) dx"><option value="">Choose…</option><option value="r">−6</option><option value="c">−3</option><option value="z">0</option><option value="s">5</option></select>
+        <span><span data-tex="\int_2^2 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>2</mn><mn>2</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span></span>
+        <select data-answer="z" aria-label="Match for ∫₂² f(x) dx"><option value="">Choose…</option><option value="r">−6</option><option value="c">−3</option><option value="z">0</option><option value="s">5</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Think of $x^3$ from $-2$ to 2."
+         data-explain="The integral is the area above minus the area below. (If $a = b$ or $f$ is 0, both areas are 0, which is a special case.)">
+      <div class="prompt"><b class="qn">6.</b> What does <span data-tex="\int_a^b f(x)\,dx = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span> tell you?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="f(x)">f(x)</span> is 0 everywhere.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="a = b">a = b</span>.</span></label>
+      <label class="opt"><input type="radio" value="c"> The areas above and below the axis are equal.</label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="f">f</span> has a critical point.</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Find the smallest and the largest possible value."
+         data-explain="The integral is between $2 \cdot 4 = 8$ and $5 \cdot 4 = 20$.">
+      <div class="prompt"><b class="qn">7.</b> For all <span data-tex="x">x</span> from 0 to 4, <span data-tex="2 \le f(x) \le 5">2 ≤ f(x) ≤ 5</span>. Which value is <b>not</b> possible for <span data-tex="\int_0^4 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> 8</label>
+      <label class="opt"><input type="radio" value="b"> 13</label>
+      <label class="opt"><input type="radio" value="c"> 20</label>
+      <label class="opt"><input type="radio" value="d"> 24</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A function that adds up many thin midpoint rectangles gives you the value of an integral to several decimals. Use it to check the integrals you find with geometry.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. An integral as a large sum</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+print("x^2 from 0 to 3:   ", round(integral(lambda x: x**2, 0, 3), 4))
+print("2x from 0 to 4:    ", round(integral(lambda x: 2*x, 0, 4), 4))
+print("quarter circle:    ", round(integral(lambda x: np.sqrt(9 - x**2), 0, 3), 4))
+print("9 pi / 4:          ", round(9 * np.pi / 4, 4))</textarea></div>
+    <p><code>lambda x: x**2</code> is a short way to write a function without giving it a name.</p>
+    <h4>2. Signed area and total area</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+def f(x):
+    return 4 - x
+
+print("integral:  ", round(integral(f, 0, 6), 4))
+print("total area:", round(integral(lambda x: abs(f(x)), 0, 6), 4))</textarea></div>
+    <p>The absolute value flips the part below the axis up, so nothing is subtracted.</p>
+    <h4>3. See the sign</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 200)
+y = x**3
+plt.plot(x, y, color="#7A1F2B", linewidth=2)
+plt.fill_between(x, y, where=y &gt;= 0, color="#C9A227", alpha=0.4, label="counts as +")
+plt.fill_between(x, y, where=y &lt;= 0, color="#D9692A", alpha=0.4, label="counts as -")
+plt.axhline(0, color="gray", linewidth=1)
+plt.legend()
+plt.show()</textarea></div>
+    <p>The two parts have the same size, so the integral of <span data-tex="x^3">x³</span> from <span data-tex="-2">−2</span> to 2 is 0.</p>
+    <h4>4. Checking the rules</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+f = lambda x: x**2
+g = lambda x: 2*x + 1
+
+print("sum:    ", round(integral(lambda x: f(x) + g(x), 0, 3), 4), "=", round(integral(f, 0, 3) + integral(g, 0, 3), 4))
+print("split:  ", round(integral(f, 0, 1) + integral(f, 1, 3), 4), "=", round(integral(f, 0, 3), 4))
+print("reverse:", round(integral(f, 3, 0), 4))</textarea></div>
+    <p>In the last line <code>dx</code> is negative, and that is where the minus sign comes from.</p>
+    <h4>5. The best constant answer</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def integral(f, a, b, n=10000):
+    dx = (b - a) / n
+    mid = a + dx * (np.arange(n) + 0.5)
+    return (f(mid) * dx).sum()
+
+for c in [0, 1, 1.5, 2, 2.5, 3]:
+    error = integral(lambda x: abs(x - c), 0, 4)
+    print("answer", c, " total error", round(error, 3))</textarea></div>
+    <p>The total error is smallest for the answer 2.</p>
+    <h4>Your turn</h4>
+    <p>Let <span data-tex="f(x) = 6 - 2x">f(x) = 6 − 2x</span> from 0 to 5. Sketch the graph, find the two triangles, and replace each <code>None</code> with a number: the area above the axis, the area below it, and the integral. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+above = None       # area above the axis
+below = None       # area below the axis (a positive number)
+value = None       # integral of 6 - 2x from 0 to 5
+
+n = 10000
+dx = 5 / n
+mid = dx * (np.arange(n) + 0.5)
+print("your integral:", value)
+print("rectangles:   ", round(((6 - 2*mid) * dx).sum(), 4))</textarea><script type="text/plain" class="check">
+def _check():
+    if above is None:
+        print("Hint: the line crosses the axis at x = 3. From 0 to 3 it makes a triangle with height 6.")
+        return
+    if abs(above - 9) > 1e-6:
+        print("Hint: above is not right yet. The triangle has base 3 and height 6.")
+        return
+    if below is None or abs(below - 4) > 1e-6:
+        print("Hint: above is right. The second triangle goes from 3 to 5, and f(5) = -4. Give its area as a positive number.")
+        return
+    if value is None or abs(value - 5) > 1e-6:
+        print("Hint: both areas are right. The part below the axis counts as negative.")
+        return
+    print("\u2713 Correct. The integral is 9 - 4 = 5. The total area would be 13.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-8-1.html">8.1 Area under a curve</a><a class="btn" href="lesson-8-3.html">8.3 The fundamental theorem</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

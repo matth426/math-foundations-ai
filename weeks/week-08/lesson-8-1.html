@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.1: Area under a curve · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 8.1: Area under a curve. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-08.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 8 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 8 pages">
+  <ol>
+    <li><a href="index.html">Week 8 overview</a></li>
+    <li><a href="lesson-8-1.html" aria-current="page">8.1 Area under a curve</a></li>
+    <li><a href="lesson-8-2.html">8.2 The definite integral</a></li>
+    <li><a href="lesson-8-3.html">8.3 The fundamental theorem</a></li>
+    <li><a href="lesson-8-4.html">8.4 Using integrals</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 8 · Lesson 8.1</span>
+    <h1>Area under a curve</h1>
+    <p class="lead">Fill the space under a graph with thin rectangles, add them up, and find a total that no single multiplication can give you.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-8-1.svg"><img class="art" src="../../assets/img/lesson-8-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Estimate the area under a curve with rectangles and explain how a limit makes it exact.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week08-lesson8-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 8.1 video: Area under a curve">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>A total is an area</h3>
+<p>A tricycle drives at a steady 5 meters per second for 8 seconds. It covers <span data-tex="5 \cdot 8 = 40">5 · 8 = 40</span> meters. Draw the graph of its speed: a level line at height 5. The product <span data-tex="5 \cdot 8">5 · 8</span> is the area of the rectangle under that line.</p>
+<p>So <b>distance is the area under the speed graph</b>. This still works when the speed changes, and that is the interesting case. The same is true for other totals:</p>
+<ul>
+<li>water flowing into a tank: the area under the graph of the flow rate;</li>
+<li>the energy a computer uses: the area under the graph of its power;</li>
+<li>the money earned in a day: the area under the graph of the income per hour.</li>
+</ul>
+<p>In Weeks 6 and 7 you went from a total to its rate of change. This week you go back, from the rate to the total.</p>
+<div class="block example">
+<div class="block-title">Worked example: areas you already know</div>
+<div class="block-body">
+<p>A tricycle speeds up evenly from 0 to 6 m/s in 2 seconds, holds that speed for 3 seconds, and slows down evenly to 0 in 3 more seconds. How far does it go? Cut the area under the speed graph into shapes:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Part</th><th>Shape</th><th>Area</th></tr></thead>
+<tbody>
+<tr><td>0 to 2 s</td><td>triangle</td><td><span data-tex="\frac{1}{2} \cdot 2 \cdot 6 = 6">1/2 · 2 · 6 = 6</span></td></tr>
+<tr><td>2 to 5 s</td><td>rectangle</td><td><span data-tex="3 \cdot 6 = 18">3 · 6 = 18</span></td></tr>
+<tr><td>5 to 8 s</td><td>triangle</td><td><span data-tex="\frac{1}{2} \cdot 3 \cdot 6 = 9">1/2 · 3 · 6 = 9</span></td></tr>
+</tbody>
+</table></div>
+<p>The total is <span data-tex="6 + 18 + 9 = 33">6 + 18 + 9 = 33</span> meters.</p>
+</div>
+</div>
+<figure class="ix" data-fig="trip">
+<div class="ix-static"><svg viewBox="0 0 500 262" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The speed of a tricycle against time: up to 6 meters per second in 2 seconds, level until 5 seconds, down to 0 at 8 seconds. The area under the graph is shaded up to the current time, and a tricycle moves along a road below."><rect x="1" y="1" width="498" height="260" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-trip"><rect x="2" y="2" width="496" height="258" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-trip)"><g><g font-size="12" fill="#6E675F"><path d="M46 34V172" stroke="#F1E8DA"></path><text x="46" y="188" text-anchor="middle">0</text><path d="M100 34V172" stroke="#F1E8DA"></path><text x="100" y="188" text-anchor="middle">1</text><path d="M154 34V172" stroke="#F1E8DA"></path><text x="154" y="188" text-anchor="middle">2</text><path d="M208 34V172" stroke="#F1E8DA"></path><text x="208" y="188" text-anchor="middle">3</text><path d="M262 34V172" stroke="#F1E8DA"></path><text x="262" y="188" text-anchor="middle">4</text><path d="M316 34V172" stroke="#F1E8DA"></path><text x="316" y="188" text-anchor="middle">5</text><path d="M370 34V172" stroke="#F1E8DA"></path><text x="370" y="188" text-anchor="middle">6</text><path d="M424 34V172" stroke="#F1E8DA"></path><text x="424" y="188" text-anchor="middle">7</text><path d="M478 34V172" stroke="#F1E8DA"></path><text x="478" y="188" text-anchor="middle">8</text><path d="M46 172H478" stroke="#F1E8DA"></path><path d="M46 126H478" stroke="#F1E8DA"></path><text x="39" y="130" text-anchor="end">2</text><path d="M46 80H478" stroke="#F1E8DA"></path><text x="39" y="84" text-anchor="end">4</text><path d="M46 34H478" stroke="#F1E8DA"></path><text x="39" y="38" text-anchor="end">6</text><path d="M46 240H478" stroke="#6E675F" stroke-width="3" stroke-linecap="round"></path><path d="M46 236v8" stroke="#6E675F" stroke-width="2"></path><text x="46" y="256" text-anchor="middle">0 m</text><path d="M182.4 236v8" stroke="#6E675F" stroke-width="2"></path><text x="182.4" y="256" text-anchor="middle">11 m</text><path d="M318.8 236v8" stroke="#6E675F" stroke-width="2"></path><text x="318.8" y="256" text-anchor="middle">22 m</text><path d="M455.2 236v8" stroke="#6E675F" stroke-width="2"></path><text x="455.2" y="256" text-anchor="middle">33 m</text></g><path d="M46 34V172H478" fill="none" stroke="#6E675F" stroke-width="1.5"></path><text x="84.0" y="23.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">speed (m/s)</text><text x="452.0" y="205.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">time (s)</text></g><g class="ix-live"><path d="M46.0 172.0L154.0 34.0L316.0 34.0L478.0 172.0L478.0 172.0L46.0 172.0Z" fill="#C9A227" fill-opacity="0.4"></path><path d="M46.0 172.0L154.0 34.0L316.0 34.0L478.0 172.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M478.0 172.0L478.0 172.0" fill="none" stroke="#B4531C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="478.0" cy="172.0" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><g transform="translate(455.2 238)"><path d="M-15 -8V-20H3L9 -8Z" fill="#B4531C"></path><path d="M-13 -20H4" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><g fill="#2B2B2B"><circle cx="-10" cy="-5" r="5"></circle><circle cx="7" cy="-5" r="5"></circle></g></g></g></g></svg></div>
+<figcaption>The speed of the tricycle and the distance it has covered. The distance is the shaded area under the speed graph, 33 meters at the end.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">The unit of the area</div>
+<div class="block-body">
+<p>The area under a graph is measured in the unit of the height <b>times</b> the unit of the width. Meters per second times seconds gives meters. Liters per minute times minutes gives liters. It is not a number of square meters, unless both axes are lengths.</p>
+</div>
+</div>
+
+<h3>When the top is curved</h3>
+<p>Take <span data-tex="f(x) = x^2">f(x) = x²</span> from <span data-tex="x = 0">x = 0</span> to <span data-tex="x = 3">x = 3</span>. No formula from geometry gives the area under this curve. So use shapes that you can handle: <b>rectangles</b>.</p>
+<p>Cut the interval into strips of equal width. In each strip, put a rectangle whose height is a value of the function. Add up the areas.</p>
+<div class="block">
+<div class="block-title">Rectangle sums</div>
+<div class="block-body">
+<p>To estimate the area under <span data-tex="f">f</span> from <span data-tex="a">a</span> to <span data-tex="b">b</span> with <span data-tex="n">n</span> rectangles, each one has the width</p>
+<div class="math-display" data-tex-display="\Delta x = \frac{b - a}{n}">Δ x = (b − a)/n</div>
+<p>The strips end at <span data-tex="x_i = a + i\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>i</mi><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span>. Take the height of each rectangle from one point of its strip:</p>
+<ul>
+<li><b>left sum</b> <span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span>: the height at the left end of each strip;</li>
+<li><b>right sum</b> <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span>: the height at the right end;</li>
+<li><b>midpoint sum</b> <span data-tex="M_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>n</mi></msub></semantics></math></span>: the height in the middle.</li>
+</ul>
+<p>For example, <span data-tex="R_n = \sum_{i=1}^{n} f(x_i)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></span>. Sums like these are called <b>Riemann sums</b>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three rectangles</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = x^2">f(x) = x²</span> on <span data-tex="0 \le x \le 3">0 ≤ x ≤ 3</span> with <span data-tex="n = 3">n = 3</span>, so <span data-tex="\Delta x = 1">Δ x = 1</span>.</p>
+<div class="math-display" data-tex-display="L_3 = 0^2 + 1^2 + 2^2 = 5">L₃ = 0² + 1² + 2² = 5</div>
+<div class="math-display" data-tex-display="R_3 = 1^2 + 2^2 + 3^2 = 14">R₃ = 1² + 2² + 3² = 14</div>
+<div class="math-display" data-tex-display="M_3 = 0.5^2 + 1.5^2 + 2.5^2 = 0.25 + 2.25 + 6.25 = 8.75">M₃ = 0.5² + 1.5² + 2.5² = 0.25 + 2.25 + 6.25 = 8.75</div>
+<p>The left rectangles stay under the curve, so 5 is too small. The right ones stick out above it, so 14 is too large. The midpoint sum is somewhere between.</p>
+</div>
+</div>
+<figure class="ix" data-fig="rectangles">
+<div class="ix-static"><svg viewBox="0 0 420 350" style="display:block;margin:auto;max-width:482.99999999999994px" role="img" aria-label="The parabola y = x squared from 0 to 3 with rectangles of equal width under it."><rect x="1" y="1" width="418" height="348" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-rectangles"><rect x="2" y="2" width="416" height="346" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-rectangles)"><g><path d="M60.0 10V340M160.0 10V340M260.0 10V340M360.0 10V340M10 337.0H410M10 307.0H410M10 277.0H410M10 247.0H410M10 217.0H410M10 187.0H410M10 157.0H410M10 127.0H410M10 97.0H410M10 67.0H410M10 37.0H410" stroke="#F1E8DA"></path><path d="M10 307.0H410M60.0 10V340" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="160.0" y="322.0" text-anchor="middle">1</text><text x="260.0" y="322.0" text-anchor="middle">2</text><text x="360.0" y="322.0" text-anchor="middle">3</text><text x="54.0" y="221.0" text-anchor="end">3</text><text x="54.0" y="131.0" text-anchor="end">6</text><text x="54.0" y="41.0" text-anchor="end">9</text></g></g><g class="ix-live"><path d="M60.0 307.0L60.0 306.5L85.0 306.5L85.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M85.0 307.0L85.0 302.8L110.0 302.8L110.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M110.0 307.0L110.0 295.3L135.0 295.3L135.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M135.0 307.0L135.0 284.0L160.0 284.0L160.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M160.0 307.0L160.0 269.0L185.0 269.0L185.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M185.0 307.0L185.0 250.3L210.0 250.3L210.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M210.0 307.0L210.0 227.8L235.0 227.8L235.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M235.0 307.0L235.0 201.5L260.0 201.5L260.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M260.0 307.0L260.0 171.5L285.0 171.5L285.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M285.0 307.0L285.0 137.8L310.0 137.8L310.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M310.0 307.0L310.0 100.3L335.0 100.3L335.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M335.0 307.0L335.0 59.0L360.0 59.0L360.0 307.0Z" fill="#B4531C" fill-opacity="0.24" stroke="#B4531C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M60.0 307.0L62.1 307.0L64.3 306.9L66.4 306.9L68.6 306.8L70.7 306.7L72.9 306.5L75.0 306.3L77.1 306.1L79.3 305.9L81.4 305.6L83.6 305.3L85.7 305.0L87.9 304.7L90.0 304.3L92.1 303.9L94.3 303.5L96.4 303.0L98.6 302.5L100.7 302.0L102.9 301.5L105.0 300.9L107.1 300.3L109.3 299.7L111.4 299.1L113.6 298.4L115.7 297.7L117.9 297.0L120.0 296.2L122.1 295.4L124.3 294.6L126.4 293.8L128.6 292.9L130.7 292.0L132.9 291.1L135.0 290.1L137.1 289.1L139.3 288.1L141.4 287.1L143.6 286.0L145.7 285.0L147.9 283.8L150.0 282.7L152.1 281.5L154.3 280.3L156.4 279.1L158.6 277.9L160.7 276.6L162.9 275.3L165.0 273.9L167.1 272.6L169.3 271.2L171.4 269.8L173.6 268.3L175.7 266.8L177.9 265.3L180.0 263.8L182.1 262.2L184.3 260.7L186.4 259.0L188.6 257.4L190.7 255.7L192.9 254.0L195.0 252.3L197.1 250.6L199.3 248.8L201.4 247.0L203.6 245.2L205.7 243.3L207.9 241.4L210.0 239.5L212.1 237.6L214.3 235.6L216.4 233.6L218.6 231.6L220.7 229.5L222.9 227.4L225.0 225.3L227.1 223.2L229.3 221.0L231.4 218.8L233.6 216.6L235.7 214.4L237.9 212.1L240.0 209.8L242.1 207.5L244.3 205.1L246.4 202.7L248.6 200.3L250.7 197.9L252.9 195.4L255.0 192.9L257.1 190.4L259.3 187.9L261.4 185.3L263.6 182.7L265.7 180.0L267.9 177.4L270.0 174.7L272.1 172.0L274.3 169.2L276.4 166.5L278.6 163.7L280.7 160.9L282.9 158.0L285.0 155.1L287.1 152.2L289.3 149.3L291.4 146.3L293.6 143.3L295.7 140.3L297.9 137.3L300.0 134.2L302.1 131.1L304.3 128.0L306.4 124.8L308.6 121.6L310.7 118.4L312.9 115.2L315.0 111.9L317.1 108.6L319.3 105.3L321.4 102.0L323.6 98.6L325.7 95.2L327.9 91.8L330.0 88.3L332.1 84.8L334.3 81.3L336.4 77.8L338.6 74.2L340.7 70.6L342.9 67.0L345.0 63.3L347.1 59.6L349.3 55.9L351.4 52.2L353.6 48.4L355.7 44.7L357.9 40.8L360.0 37.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="72.5" cy="306.5" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="97.5" cy="302.8" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="122.5" cy="295.3" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="147.5" cy="284.0" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="172.5" cy="269.0" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="197.5" cy="250.3" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="222.5" cy="227.8" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="247.5" cy="201.5" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="272.5" cy="171.5" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="297.5" cy="137.8" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="322.5" cy="100.3" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="347.5" cy="59.0" r="3.6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Rectangles under <span data-tex="f(x) = x^2">f(x) = x²</span> from 0 to 3. As <span data-tex="n">n</span> grows, the gaps shrink and every sum gets close to 9.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: six rectangles</div>
+<div class="block-body">
+<p>Now take <span data-tex="n = 6">n = 6</span>, so <span data-tex="\Delta x = 0.5">Δ x = 0.5</span>. The values of <span data-tex="x^2">x²</span> at 0, 0.5, 1, 1.5, 2, 2.5 and 3 are 0, 0.25, 1, 2.25, 4, 6.25 and 9.</p>
+<div class="math-display" data-tex-display="L_6 = 0.5(0 + 0.25 + 1 + 2.25 + 4 + 6.25) = 6.875">L₆ = 0.5(0 + 0.25 + 1 + 2.25 + 4 + 6.25) = 6.875</div>
+<div class="math-display" data-tex-display="R_6 = 0.5(0.25 + 1 + 2.25 + 4 + 6.25 + 9) = 11.375">R₆ = 0.5(0.25 + 1 + 2.25 + 4 + 6.25 + 9) = 11.375</div>
+<p>The area is between 6.875 and 11.375. With three rectangles you only knew that it is between 5 and 14.</p>
+</div>
+</div>
+
+<h3>Trap the area</h3>
+<div class="block">
+<div class="block-title">Theorem: the area is between the two sums</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is positive and <b>increasing</b> from <span data-tex="a">a</span> to <span data-tex="b">b</span>, then</p>
+<div class="math-display" data-tex-display="L_n \le \text{area} \le R_n \qquad \text{and} \qquad R_n - L_n = \big(f(b) - f(a)\big)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>n</mi></msub><mo>≤</mo><mtext mathvariant="normal">area</mtext><mo>≤</mo><msub><mi>R</mi><mi>n</mi></msub><mspace width="2.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>n</mi></msub><mo>−</mo><msub><mi>L</mi><mi>n</mi></msub><mo>=</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></div>
+<p>If <span data-tex="f">f</span> is <b>decreasing</b>, the left sum is the larger one.</p>
+<p><b>Why:</b> in each strip an increasing function is lowest at the left end and highest at the right end. The two sums use the same heights, except that <span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> starts with <span data-tex="f(a)">f(a)</span> and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> ends with <span data-tex="f(b)">f(b)</span>. Subtract, and everything else cancels.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: how many rectangles?</div>
+<div class="block-body">
+<p>For <span data-tex="x^2">x²</span> from 0 to 3, the gap between the two sums is</p>
+<div class="math-display" data-tex-display="R_n - L_n = (9 - 0) \cdot \frac{3}{n} = \frac{27}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>−</mo><msub><mi>L</mi><mi>n</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo>−</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mn>3</mn><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>27</mn><mi>n</mi></mfrac></mrow></semantics></math></div>
+<p>To get a gap of at most 0.01 you need <span data-tex="\frac{27}{n} \le 0.01">27/n ≤ 0.01</span>, so <span data-tex="n \ge 2700">n ≥ 2700</span>. That is a job for a computer. It also shows that you can make the gap <b>as small as you like</b>.</p>
+</div>
+</div>
+<p>The table shows how both sums close in on one number:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="n">n</span></th><th><span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span></th><th><span data-tex="M_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>n</mi></msub></semantics></math></span></th><th><span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="3">3</span></td><td><span data-tex="5">5</span></td><td><span data-tex="8.75">8.75</span></td><td><span data-tex="14">14</span></td></tr>
+<tr><td><span data-tex="6">6</span></td><td><span data-tex="6.875">6.875</span></td><td><span data-tex="8.9375">8.9375</span></td><td><span data-tex="11.375">11.375</span></td></tr>
+<tr><td><span data-tex="30">30</span></td><td><span data-tex="8.555">8.555</span></td><td><span data-tex="8.9975">8.9975</span></td><td><span data-tex="9.455">9.455</span></td></tr>
+<tr><td><span data-tex="300">300</span></td><td><span data-tex="8.95505">8.95505</span></td><td><span data-tex="8.999975">8.999975</span></td><td><span data-tex="9.04505">9.04505</span></td></tr>
+</tbody>
+</table></div>
+
+<h3>The exact area is a limit</h3>
+<div class="block">
+<div class="block-title">Definition: the area under a curve</div>
+<div class="block-body">
+<p>For a continuous function <span data-tex="f">f</span> with <span data-tex="f(x) \ge 0">f(x) ≥ 0</span> from <span data-tex="a">a</span> to <span data-tex="b">b</span>, the <b>area under the curve</b> is the limit of the rectangle sums:</p>
+<div class="math-display" data-tex-display="A = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i)\,\Delta x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msub><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></msub><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>Δ</mi><mi>x</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: every choice gives the same limit</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is continuous from <span data-tex="a">a</span> to <span data-tex="b">b</span>, this limit exists. Left ends, right ends, midpoints or any other points of the strips all lead to the <b>same</b> number.</p>
+<p><b>The idea:</b> in a very thin strip a continuous function hardly changes. So it does not matter where in the strip you read the height.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: check it on a triangle</div>
+<div class="block-body">
+<p>Under <span data-tex="f(x) = 2x">f(x) = 2x</span> from 0 to 4 there is a triangle with the area <span data-tex="\frac{1}{2} \cdot 4 \cdot 8 = 16">1/2 · 4 · 8 = 16</span>. Do rectangles agree? Here <span data-tex="\Delta x = \frac{4}{n}">Δ x = 4/n</span> and <span data-tex="x_i = \frac{4i}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mi>i</mi></mrow><mi>n</mi></mfrac></mrow></semantics></math></span>. The sum of the numbers from 1 to <span data-tex="n">n</span> is <span data-tex="\frac{n(n + 1)}{2}">(n(n + 1))/2</span>, so</p>
+<div class="math-display" data-tex-display="R_n = \sum_{i=1}^{n} \frac{8i}{n} \cdot \frac{4}{n} = \frac{32}{n^2} \cdot \frac{n(n + 1)}{2} = 16\left(1 + \frac{1}{n}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mfrac><mrow><mn>8</mn><mi>i</mi></mrow><mi>n</mi></mfrac><mo>⋅</mo><mfrac><mn>4</mn><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>32</mn><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>⋅</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mo>=</mo><mn>16</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>As <span data-tex="n \to \infty">n → ∞</span>, the fraction <span data-tex="\frac{1}{n}">1/n</span> goes to 0, and <span data-tex="R_n \to 16"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>→</mo><mn>16</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the exact area under a parabola</div>
+<div class="block-body">
+<p>For <span data-tex="f(x) = x^2">f(x) = x²</span> from 0 to 3, use <span data-tex="\Delta x = \frac{3}{n}">Δ x = 3/n</span> and <span data-tex="x_i = \frac{3i}{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>3</mn><mi>i</mi></mrow><mi>n</mi></mfrac></mrow></semantics></math></span>. You need one more formula, for a sum of squares:</p>
+<div class="math-display" data-tex-display="1^2 + 2^2 + \dots + n^2 = \frac{n(n + 1)(2n + 1)}{6}">1² + 2² + … + n² = (n(n + 1)(2n + 1))/6</div>
+<p>(Check it for <span data-tex="n = 3">n = 3</span>: <span data-tex="\frac{3 \cdot 4 \cdot 7}{6} = 14">(3 · 4 · 7)/6 = 14</span>, and <span data-tex="1 + 4 + 9 = 14">1 + 4 + 9 = 14</span>.) Then</p>
+<div class="math-display" data-tex-display="R_n = \sum_{i=1}^{n} \frac{9i^2}{n^2} \cdot \frac{3}{n} = \frac{27}{n^3} \cdot \frac{n(n + 1)(2n + 1)}{6} = \frac{9}{2}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mfrac><mrow><mn>9</mn><msup><mi>i</mi><mn>2</mn></msup></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>⋅</mo><mfrac><mn>3</mn><mi>n</mi></mfrac><mo>=</mo><mfrac><mn>27</mn><msup><mi>n</mi><mn>3</mn></msup></mfrac><mo>⋅</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>As <span data-tex="n \to \infty">n → ∞</span> this goes to <span data-tex="\frac{9}{2} \cdot 1 \cdot 2 = 9">9/2 · 1 · 2 = 9</span>. The area is <b>exactly 9</b>. Lesson 8.3 gives you a much shorter way to the same number.</p>
+</div>
+</div>
+
+<h3>When you only have measurements</h3>
+<div class="block example">
+<div class="block-title">Worked example: a leaking tank</div>
+<div class="block-body">
+<p>Water leaks from a tank. Every 2 minutes, someone writes down the rate:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Time (min)</th><th><span data-tex="0">0</span></th><th><span data-tex="2">2</span></th><th><span data-tex="4">4</span></th><th><span data-tex="6">6</span></th><th><span data-tex="8">8</span></th></tr></thead>
+<tbody>
+<tr><td>Rate (L/min)</td><td><span data-tex="12">12</span></td><td><span data-tex="9">9</span></td><td><span data-tex="7">7</span></td><td><span data-tex="4">4</span></td><td><span data-tex="3">3</span></td></tr>
+</tbody>
+</table></div>
+<p>How much water is lost in 8 minutes? There is no formula, but there are rectangles with <span data-tex="\Delta x = 2">Δ x = 2</span>:</p>
+<div class="math-display" data-tex-display="L_4 = 2(12 + 9 + 7 + 4) = 64 \qquad R_4 = 2(9 + 7 + 4 + 3) = 46">L₄ = 2(12 + 9 + 7 + 4) = 64 R₄ = 2(9 + 7 + 4 + 3) = 46</div>
+<p>If the rate falls the whole time, the loss is between 46 and 64 liters. Here the <b>left</b> sum is the larger one, because the rate is decreasing.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The energy of a training run</div>
+<div class="block-body">
+<p>Training a model takes electrical power, and the power changes from hour to hour. Energy is the area under the power graph: kilowatts times hours gives kilowatt-hours (kWh).</p>
+<p>A computer trains a small model for 4 hours. In the middle of each hour, a meter shows 0.3, 0.6, 0.7 and 0.4 kW. The midpoint sum is</p>
+<div class="math-display" data-tex-display="M_4 = 1 \cdot (0.3 + 0.6 + 0.7 + 0.4) = 2 \text{ kWh}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.3</mn><mo>+</mo><mn>0.6</mn><mo>+</mo><mn>0.7</mn><mo>+</mo><mn>0.4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> kWh</mtext></mrow></mrow></semantics></math></div>
+<p>At ₱12 per kWh, the run costs about ₱24. The energy use of large models is estimated in the same way, only with many more readings.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="90" data-hint="The graph is a level line, so the area is a rectangle."
+         data-explain="$15 \cdot 6 = 90$, and the unit is liters.">
+      <div class="prompt"><b class="qn">1.</b> A pump moves 15 liters per minute for 6 minutes. What is the area under the graph of its rate?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-hint="$\Delta x = \frac{b - a}{n}$."
+         data-explain="$\frac{10 - 2}{16} = \frac{8}{16} = 0.5$.">
+      <div class="prompt"><b class="qn">2.</b> You cut the interval from 2 to 10 into 16 strips. What is <span data-tex="\Delta x">Δ x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="$\Delta x = 1$, and the right ends are 1 and 2."
+         data-explain="$f(1) + f(2) = 2 + 5 = 7$, times the width 1.">
+      <div class="prompt"><b class="qn">3.</b> <span data-tex="f(x) = x^2 + 1">f(x) = x² + 1</span> from 0 to 2 with <span data-tex="n = 2">n = 2</span> rectangles. What is the <b>right</b> sum <span data-tex="R_2">R₂</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4.5" data-hint="The midpoints are 0.5 and 1.5."
+         data-explain="$f(0.5) + f(1.5) = 1.25 + 3.25 = 4.5$.">
+      <div class="prompt"><b class="qn">4.</b> The same function, interval and <span data-tex="n = 2">n = 2</span>. What is the <b>midpoint</b> sum <span data-tex="M_2">M₂</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Where in each strip is a decreasing function lowest?"
+         data-explain="The right end of each strip is its lowest point, so every rectangle stays under the curve.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="f">f</span> is positive and <b>decreasing</b>. What do you know about the right sum?</div>
+      <label class="opt"><input type="radio" value="a"> It is too large.</label>
+      <label class="opt"><input type="radio" value="b"> It is too small.</label>
+      <label class="opt"><input type="radio" value="c"> It is exact.</label>
+      <label class="opt"><input type="radio" value="d"> <span>It depends on <span data-tex="n">n</span>.</span></label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Multiply the units of the two axes."
+         data-explain="Multiply the unit of the height by the unit of the width: m/s times s is m, kW times h is kWh, and pesos per day times days is pesos.">
+      <div class="prompt"><b class="qn">6.</b> Match each graph with the meaning of the area under it.</div>
+      <div class="match">
+        <span>speed (m/s) against time (s)</span>
+        <select data-answer="d" aria-label="Match for speed (m/s) against time (s)"><option value="">Choose…</option><option value="p">money in pesos</option><option value="d">distance in meters</option><option value="e">energy in kWh</option></select>
+        <span>power (kW) against time (h)</span>
+        <select data-answer="e" aria-label="Match for power (kW) against time (h)"><option value="">Choose…</option><option value="p">money in pesos</option><option value="d">distance in meters</option><option value="e">energy in kWh</option></select>
+        <span>income (pesos per day) against time (days)</span>
+        <select data-answer="p" aria-label="Match for income (pesos per day) against time (days)"><option value="">Choose…</option><option value="p">money in pesos</option><option value="d">distance in meters</option><option value="e">energy in kWh</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What happens to the gaps as the strips get thinner?"
+         data-explain="The area is the limit of the sums as $n \to \infty$. Every choice of points gives the same limit.">
+      <div class="prompt"><b class="qn">7.</b> What turns the estimate with rectangles into the exact area?</div>
+      <label class="opt"><input type="radio" value="a"> using the midpoint of each strip</label>
+      <label class="opt"><input type="radio" value="b"> <span>taking the average of <span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> letting the number of rectangles go to infinity</label>
+      <label class="opt"><input type="radio" value="d"> <span>using a rectangle of height <span data-tex="f(b)">f(b)</span></span></label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Adding up a thousand rectangles is no fun by hand. With NumPy it takes one line: compute all the heights, add them, and multiply by the width.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Left, right and midpoint sums</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(x):
+    return x**2
+
+a, b, n = 0, 3, 3
+dx = (b - a) / n
+left = a + dx * np.arange(n)      # left end of each strip
+print("left ends:", left)
+
+print("L =", f(left).sum() * dx)
+print("R =", f(left + dx).sum() * dx)
+print("M =", f(left + dx / 2).sum() * dx)</textarea></div>
+    <p>These are the sums 5, 14 and 8.75 of the first worked example. Change <code>n</code> to 6 and compare with the second one.</p>
+    <h4>2. More and more rectangles</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(x):
+    return x**2
+
+a, b = 0, 3
+print("     n         L         M         R")
+for n in [3, 6, 30, 300, 3000]:
+    dx = (b - a) / n
+    left = a + dx * np.arange(n)
+    L = f(left).sum() * dx
+    M = f(left + dx / 2).sum() * dx
+    R = f(left + dx).sum() * dx
+    print(f"{n:6d} {L:9.4f} {M:9.4f} {R:9.4f}")</textarea></div>
+    <p>All three columns go to 9. The midpoint sum gets there first.</p>
+    <h4>3. Draw the rectangles</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x):
+    return x**2
+
+a, b, n = 0, 3, 12
+dx = (b - a) / n
+left = a + dx * np.arange(n)
+
+plt.bar(left, f(left + dx / 2), width=dx, align="edge", color="#F0B086", edgecolor="#B4531C")
+x = np.linspace(a, b, 200)
+plt.plot(x, f(x), color="#7A1F2B", linewidth=2)
+plt.title(f"{n} midpoint rectangles")
+plt.show()</textarea></div>
+    <p>Change <code>n</code>, or replace <code>dx / 2</code> by <code>0</code> or <code>dx</code> to see the left and right rectangles.</p>
+    <h4>4. A total from measurements</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rate = np.array([12, 9, 7, 4, 3])    # liters per minute
+dx = 2                               # minutes between readings
+
+print("left sum: ", rate[:-1].sum() * dx)    # all but the last
+print("right sum:", rate[1:].sum() * dx)     # all but the first</textarea></div>
+    <p>No formula is needed. The rate falls, so the lost water is between the two sums.</p>
+    <h4>5. The distance grows with time</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 8, 801)
+v = np.interp(t, [0, 2, 5, 8], [0, 6, 6, 0])    # speed of the tricycle
+dt = t[1] - t[0]
+distance = np.cumsum(v) * dt                    # sum of all rectangles so far
+print("after 8 seconds:", round(distance[-1], 2), "meters")
+
+plt.plot(t, v, color="#D9692A", label="speed (m/s)")
+plt.plot(t, distance, color="#7A1F2B", label="distance (m)")
+plt.xlabel("time (s)")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p><code>cumsum</code> gives the running total. The distance grows fastest where the speed is highest. Lesson 8.3 explains this link.</p>
+    <h4>Your turn</h4>
+    <p>Estimate the area under <span data-tex="f(x) = 4x - x^2">f(x) = 4x − x²</span> from 0 to 4 with <span data-tex="n = 8">n = 8</span> rectangles. Replace each <code>None</code>: the width <code>dx</code>, the midpoints <code>mid</code> (use <code>np.arange(n)</code>) and the midpoint sum <code>M</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def f(x):
+    return 4*x - x**2
+
+a, b, n = 0, 4, 8
+
+dx = None     # width of one strip
+mid = None    # array with the n midpoints
+M = None      # midpoint sum
+
+print("width:", dx)
+print("midpoints:", mid)
+print("area is about", M)</textarea><script type="text/plain" class="check">
+def _check():
+    if dx is None or abs(dx - 0.5) > 1e-9:
+        print("Hint: the width is (b - a) / n.")
+        return
+    if mid is None:
+        print("Hint: dx is right. The left ends are a + dx * np.arange(n). Add half a width to get the midpoints.")
+        return
+    if np.shape(mid) != (8,) or not np.allclose(mid, 0.25 + 0.5*np.arange(8)):
+        print("Hint: mid is not right yet. It should start with 0.25, 0.75, 1.25 and have 8 entries.")
+        return
+    if M is None or abs(M - 10.75) > 1e-6:
+        print("Hint: the midpoints are right. Add all the heights and multiply by the width: f(mid).sum() * dx")
+        return
+    print("\u2713 Correct. The midpoint sum is 10.75. The exact area is 32/3, about 10.67.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 8 overview</a><a class="btn" href="lesson-8-2.html">8.2 The definite integral</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

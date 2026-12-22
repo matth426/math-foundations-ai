@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.jet{animation:jt .7s linear infinite}@keyframes jt{to{stroke-dashoffset:-28}}
+.lvl{animation:lv 8s ease-in-out infinite}@keyframes lv{0%{transform:translateY(72px)}70%,88%{transform:translateY(-14px)}100%{transform:translateY(72px)}}
+.nd{transform-origin:330px 152px;transform:rotate(30deg);animation:nd 8s ease-in-out infinite}@keyframes nd{0%,100%{transform:rotate(-70deg)}30%{transform:rotate(62deg)}70%,88%{transform:rotate(-40deg)}}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<rect x="24" y="266" width="372" height="9" rx="4.5" fill="#2E0910" fill-opacity="0.28"/><path d="M60 74H150Q184 74 184 104V112H152V106H60Z" fill="url(#gGold)"/><rect x="50" y="64" width="18" height="52" rx="6" fill="#4A111A"/><path d="M112 74V54M92 50H132" stroke="#B8404B" stroke-width="10" stroke-linecap="round"/>
+<path class="jet" d="M168 114V236" stroke="#F5B37A" stroke-width="13" stroke-linecap="round" stroke-dasharray="16 12"/>
+<clipPath id="tank"><path d="M94 134H258V250Q258 262 246 262H106Q94 262 94 250Z"/></clipPath><path d="M94 134H258V250Q258 262 246 262H106Q94 262 94 250Z" fill="#FFFDF8" fill-opacity=".9"/>
+<path d="M168 134V236" stroke="#F5B37A" stroke-width="11"/><g clip-path="url(#tank)"><g class="lvl"><rect x="80" y="172" width="192" height="180" fill="#E0702A"/><path d="M80 173Q104 163 128 173T176 173T224 173T272 173V184H80Z" fill="#B4531C" fill-opacity=".55"/></g></g><path d="M236 236h13" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path d="M236 210h20" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path d="M236 184h13" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path d="M236 158h20" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/><path d="M236 132h13" stroke="#B4531C" stroke-width="4" stroke-linecap="round"/>
+<path d="M90 130V250Q90 266 106 266H246Q262 266 262 250V130" stroke="#4A111A" stroke-width="8" stroke-linecap="round"/>
+<circle cx="330" cy="150" r="50" fill="#4A111A"/><circle cx="330" cy="150" r="42" fill="#FFFDF8"/><path d="M302 162A30 30 0 1 1 358 162" stroke="#F5B37A" stroke-width="8" stroke-linecap="round"/><path class="nd" d="M330 152V124" stroke="#7A1F2B" stroke-width="6" stroke-linecap="round"/><circle cx="330" cy="152" r="7" fill="#4A111A"/>
+<path d="M330 200V262M304 262H356" stroke="#4A111A" stroke-width="9" stroke-linecap="round"/>
+</svg>

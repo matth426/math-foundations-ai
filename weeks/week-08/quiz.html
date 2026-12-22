@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 8 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 8 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 8 pages">
+  <ol>
+    <li><a href="index.html">Week 8 overview</a></li>
+    <li><a href="lesson-8-1.html">8.1 Area under a curve</a></li>
+    <li><a href="lesson-8-2.html">8.2 The definite integral</a></li>
+    <li><a href="lesson-8-3.html">8.3 The fundamental theorem</a></li>
+    <li><a href="lesson-8-4.html">8.4 Using integrals</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 8 · Practice</span>
+    <h1>Week 8 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="9" data-points="1"
+         data-explain="$\Delta x = 1$, and $f(0) + f(1) + f(2) = 1 + 3 + 5 = 9$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x) = 2x + 1">f(x) = 2x + 1</span> from 0 to 3 with <span data-tex="n = 3">n = 3</span> rectangles. What is the <b>left</b> sum <span data-tex="L_3">L₃</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="In each strip the function is lowest at the left end and highest at the right end.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="f">f</span> is positive and increasing from 0 to 10. Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> is too large and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> is too small.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub></semantics></math></span> is too small and <span data-tex="R_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub></semantics></math></span> is too large.</span></label>
+      <label class="opt"><input type="radio" value="c"> Both are too small.</label>
+      <label class="opt"><input type="radio" value="d"> Both are exact.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.3" data-tol="0.0001" data-points="1"
+         data-explain="The gap is $(f(b) - f(a))\,\Delta x = 6 \cdot 0.05 = 0.3$.">
+      <div class="prompt"><b class="qn">3.</b> <span data-tex="f">f</span> is increasing with <span data-tex="f(0) = 2">f(0) = 2</span> and <span data-tex="f(5) = 8">f(5) = 8</span>. You use <span data-tex="n = 100">n = 100</span> rectangles from 0 to 5. What is <span data-tex="R_n - L_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>n</mi></msub><mo>−</mo><msub><mi>L</mi><mi>n</mi></msub></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-points="1"
+         data-explain="Above the axis: $\frac{1}{2} \cdot 6 \cdot 6 = 18$. Below it: $\frac{1}{2} \cdot 2 \cdot 2 = 2$. The integral is $18 - 2 = 16$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\int_0^8 (6 - x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>8</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="26" data-points="1"
+         data-explain="$2 \cdot 7 + 3 \cdot 4 = 14 + 12 = 26$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="\int_0^4 f(x)\,dx = 7"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>7</mn></mrow></semantics></math></span>. What is <span data-tex="\int_0^4 (2f(x) + 3)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>4</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="$9 - 11 = -2$. An integral is negative when more area is below the axis than above it.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="\int_1^6 f(x)\,dx = 9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>6</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>9</mn></mrow></semantics></math></span> and <span data-tex="\int_4^6 f(x)\,dx = 11"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>4</mn><mn>6</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>11</mn></mrow></semantics></math></span>. What is <span data-tex="\int_1^4 f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>4</mn></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> 20</label>
+      <label class="opt"><input type="radio" value="b"> 2</label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="-2">−2</span></label>
+      <label class="opt"><input type="radio" value="d"> impossible, because an integral cannot be negative</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="Raise the power by 1 and divide by 5. The antiderivative of $\frac{1}{x}$ is $\ln x$. The second option is the derivative.">
+      <div class="prompt"><b class="qn">7.</b> What is <span data-tex="\int \left(x^4 + \frac{2}{x}\right)dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∫</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mfrac><mn>2</mn><mi>x</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mi>x</mi></mrow></semantics></math></span> for <span data-tex="x &gt; 0">x &gt; 0</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\frac{x^5}{5} + 2\ln x + C">x⁵/5 + 2ln x + C</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="4x^3 - \frac{2}{x^2} + C">4x³ − 2/x² + C</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\frac{x^5}{5} + \frac{2}{x^2} + C">x⁵/5 + 2/x² + C</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="x^5 + 2\ln x + C">x⁵ + 2ln x + C</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="11" data-points="1"
+         data-explain="$\left[ 2x^3 - x^2 \right]_1^2 = (16 - 4) - (2 - 1) = 11$.">
+      <div class="prompt"><b class="qn">8.</b> What is <span data-tex="\int_1^2 (6x^2 - 2x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="By part 1 of the fundamental theorem, the area grows at the rate given by the height, $f(x)$.">
+      <div class="prompt"><b class="qn">9.</b> <span data-tex="A(x) = \int_0^x \frac{1}{1 + t^2}\,dt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow></semantics></math></span>. What is <span data-tex="A^{\prime}(x)">A&#x27;(x)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\frac{1}{1 + x^2}">1/(1 + x²)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\frac{1}{1 + x^2} - 1">1/(1 + x²) − 1</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="\frac{-2x}{(1 + x^2)^2}">−2x/((1 + x²)²)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="0">0</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-points="1"
+         data-explain="The loss is $\left[ 3t + t^2 \right]_0^4 = 12 + 16 = 28$, and $40 - 28 = 12$.">
+      <div class="prompt"><b class="qn">10.</b> A battery holds 40 units of charge. It is drained at the rate <span data-tex="3 + 2t">3 + 2t</span> units per hour. How many units are left after 4 hours?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4.5" data-points="1"
+         data-explain="They meet at $x = 0$ and $x = 3$, and the line is on top: $\int_0^3 (3x - x^2)\,dx = 13.5 - 9 = 4.5$.">
+      <div class="prompt"><b class="qn">11.</b> What is the area between <span data-tex="y = x^2">y = x²</span> and <span data-tex="y = 3x">y = 3x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="8" data-points="1"
+         data-explain="$\frac{1}{2} \int_0^2 6x^2\,dx = \frac{1}{2}\left[ 2x^3 \right]_0^2 = \frac{16}{2} = 8$.">
+      <div class="prompt"><b class="qn">12.</b> At the input <span data-tex="x">x</span>, a model has the squared error <span data-tex="E(x) = 6x^2">E(x) = 6x²</span>. What is its average error for inputs from 0 to 2?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-8-4.html">8.4 Using integrals</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
