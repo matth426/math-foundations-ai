@@ -27,7 +27,8 @@
     <li><a href="index.html">Week 4 overview</a></li>
     <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
     <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
-    <li><a href="lesson-4-3.html">4.3 Matrices</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
     <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
   </ol>
 </nav>
@@ -38,7 +39,7 @@
     <div class="copy">
     <span class="eyebrow">Week 4 · Practice</span>
     <h1>Week 4 practice quiz</h1>
-    <p class="lead">Ten questions across all three lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
     </div>
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
   </div>
@@ -94,15 +95,21 @@
       <input type="text" inputmode="decimal" aria-label="Answer">
     </div>
 
+    <div class="q" data-kind="num" data-answer="-7" data-points="1"
+         data-explain="$3(-1) - 2(2) = -7$. The whole answer is $\begin{bmatrix} 4 &amp; -8 \\ -7 &amp; 13 \end{bmatrix}$.">
+      <div class="prompt"><b class="qn">8.</b> Let <span data-tex="A = \begin{bmatrix} 2 &amp; 0 \\ -1 &amp; 3 \end{bmatrix}">A = [2 0; −1 3]</span> and <span data-tex="B = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; -2 \end{bmatrix}">B = [1 4; 2 −2]</span>. What is the entry in row 2, column 1 of <span data-tex="3A - 2B">3A − 2B</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
     <div class="q" data-kind="num" data-answer="27" data-points="1"
          data-explain="The second row gives $(4)(3) + (3)(5) = 27$. The whole answer is $(1, 27)$.">
-      <div class="prompt"><b class="qn">8.</b> Compute <span data-tex="\begin{bmatrix} 2 &amp; -1 \\ 4 &amp; 3 \end{bmatrix} \begin{bmatrix} 3 \\ 5 \end{bmatrix}">[2 −1; 4 3] [3; 5]</span>. What is the <b>second</b> component of the answer?</div>
+      <div class="prompt"><b class="qn">9.</b> Compute <span data-tex="\begin{bmatrix} 2 &amp; -1 \\ 4 &amp; 3 \end{bmatrix} \begin{bmatrix} 3 \\ 5 \end{bmatrix}">[2 −1; 4 3] [3; 5]</span>. What is the <b>second</b> component of the answer?</div>
       <input type="text" inputmode="decimal" aria-label="Answer">
     </div>
 
     <div class="q" data-kind="mc" data-answer="c" data-points="1"
          data-explain="The columns are the places where $(1, 0)$ and $(0, 1)$ land: first column $(0, 1)$, second column $(-1, 0)$. It rotates every vector a quarter turn counterclockwise.">
-      <div class="prompt"><b class="qn">9.</b> A matrix sends <span data-tex="(1, 0)">(1, 0)</span> to <span data-tex="(0, 1)">(0, 1)</span> and <span data-tex="(0, 1)">(0, 1)</span> to <span data-tex="(-1, 0)">(−1, 0)</span>. Which matrix is it?</div>
+      <div class="prompt"><b class="qn">10.</b> A matrix sends <span data-tex="(1, 0)">(1, 0)</span> to <span data-tex="(0, 1)">(0, 1)</span> and <span data-tex="(0, 1)">(0, 1)</span> to <span data-tex="(-1, 0)">(−1, 0)</span>. Which matrix is it?</div>
       <label class="opt"><input type="radio" value="a"> <span data-tex="\begin{bmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}">[0 1; −1 0]</span></label>
       <label class="opt"><input type="radio" value="b"> <span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}">[1 0; 0 −1]</span></label>
       <label class="opt"><input type="radio" value="c"> <span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}">[0 −1; 1 0]</span></label>
@@ -111,20 +118,29 @@
 
     <div class="q" data-kind="mc" data-answer="a" data-points="1"
          data-explain="Rows with columns: $(1)(3) + (2)(1) = 5$, $(1)(0) + (2)(2) = 4$, then 1 and 2. The second option is the product in the other order.">
-      <div class="prompt"><b class="qn">10.</b> What is <span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 3 &amp; 0 \\ 1 &amp; 2 \end{bmatrix}">[1 2; 0 1] [3 0; 1 2]</span>?</div>
+      <div class="prompt"><b class="qn">11.</b> What is <span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 3 &amp; 0 \\ 1 &amp; 2 \end{bmatrix}">[1 2; 0 1] [3 0; 1 2]</span>?</div>
       <label class="opt"><input type="radio" value="a"> <span data-tex="\begin{bmatrix} 5 &amp; 4 \\ 1 &amp; 2 \end{bmatrix}">[5 4; 1 2]</span></label>
       <label class="opt"><input type="radio" value="b"> <span data-tex="\begin{bmatrix} 3 &amp; 6 \\ 1 &amp; 4 \end{bmatrix}">[3 6; 1 4]</span></label>
       <label class="opt"><input type="radio" value="c"> <span data-tex="\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}">[3 0; 0 2]</span></label>
       <label class="opt"><input type="radio" value="d"> <span data-tex="\begin{bmatrix} 4 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}">[4 2; 1 3]</span></label>
     </div>
 
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="The transpose reverses the order: $(AB)^T = B^T A^T$. The other three are theorems.">
+      <div class="prompt"><b class="qn">12.</b> The sizes of <span data-tex="A">A</span>, <span data-tex="B">B</span> and <span data-tex="C">C</span> allow all the products below. Which statement is <b>not</b> true in general?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(AB)C = A(BC)">(AB)C = A(BC)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="A(B + C) = AB + AC">A(B + C) = AB + AC</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(AB)^T = A^T B^T">(AB)ᵀ = Aᵀ Bᵀ</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(3A)B = 3(AB)">(3A)B = 3(AB)</span></label>
+    </div>
+
     <div class="scorebox">
-      <span class="score" aria-live="polite">Score: – / 10</span>
+      <span class="score" aria-live="polite">Score: – / 12</span>
       <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
     </div>
   </form>
 </div>
-<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-3.html">4.3 Matrices</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-4.html">4.4 Matrix multiplication</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
 </main>
 <footer class="site">
   <div class="wrap">

@@ -27,7 +27,8 @@
     <li><a href="index.html">Week 4 overview</a></li>
     <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
     <li><a href="lesson-4-2.html" aria-current="page">4.2 Dot products</a></li>
-    <li><a href="lesson-4-3.html">4.3 Matrices</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
     <li><a href="quiz.html">Practice quiz</a></li>
   </ol>
 </nav>
@@ -41,7 +42,7 @@
     <p class="lead">Multiply two vectors to get one number, and use that number to find the angle between them.</p>
     </div>
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-2.svg"><img class="art" src="../../assets/img/lesson-4-2.svg" width="420" height="300" alt=""></picture>
-    <div class="meta"><span><b>Outcome:</b> Compute dot products and vector lengths (norms) and interpret them geometrically.</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+    <div class="meta"><span><b>Outcome:</b> Compute dot products and vector lengths (norms) and interpret them geometrically.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
   </div>
 </section>
 
@@ -69,19 +70,39 @@
 <div class="math-display" data-tex-display="\mathbf{a} \cdot \mathbf{b} = (2)(4) + (3)(0) + (-1)(5) = 8 + 0 - 5 = 3">a · b = (2)(4) + (3)(0) + (−1)(5) = 8 + 0 − 5 = 3</div>
 </div>
 </div>
+<div class="block example">
+<div class="block-title">Worked example: four components</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="(1, -2, 0, 3) \cdot (4, 1, 7, 2) = 4 - 2 + 0 + 6 = 8">(1, −2, 0, 3) · (4, 1, 7, 2) = 4 − 2 + 0 + 6 = 8</div>
+<p>The 7 has no effect, because it is multiplied by 0.</p>
+</div>
+</div>
 <p>A dot product is a <b>weighted sum</b>. Suppose quizzes count 30%, activities 20% and the exam 50%, and a student scores 80, 90 and 70. The final grade is</p>
 <div class="math-display" data-tex-display="(0.3, 0.2, 0.5) \cdot (80, 90, 70) = 24 + 18 + 35 = 77">(0.3, 0.2, 0.5) · (80, 90, 70) = 24 + 18 + 35 = 77</div>
-<p>These rules are useful. They hold for any vectors of the same dimension and any scalar <span data-tex="c">c</span>.</p>
+<div class="block">
+<div class="block-title">Theorem: properties of the dot product</div>
+<div class="block-body">
+<p>For all vectors <span data-tex="\mathbf{a}">a</span>, <span data-tex="\mathbf{b}">b</span>, <span data-tex="\mathbf{c}">c</span> of the same dimension and every scalar <span data-tex="k">k</span>:</p>
 <div class="tbl-wrap"><table>
-<thead><tr><th>Rule</th><th>In words</th></tr></thead>
+<thead><tr><th>Property</th><th>In words</th></tr></thead>
 <tbody>
 <tr><td><span data-tex="\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}">a · b = b · a</span></td><td>the order does not matter</td></tr>
 <tr><td><span data-tex="\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}">a · (b + c) = a · b + a · c</span></td><td>it distributes over a sum</td></tr>
-<tr><td><span data-tex="(c\,\mathbf{a}) \cdot \mathbf{b} = c\,(\mathbf{a} \cdot \mathbf{b})">(c a) · b = c (a · b)</span></td><td>a scalar can move outside</td></tr>
+<tr><td><span data-tex="(k\,\mathbf{a}) \cdot \mathbf{b} = k\,(\mathbf{a} \cdot \mathbf{b})">(k a) · b = k (a · b)</span></td><td>a scalar can move outside</td></tr>
 <tr><td><span data-tex="\mathbf{a} \cdot \mathbf{a} = \lVert \mathbf{a} \rVert^2">a · a = ‖ a ‖²</span></td><td>a vector dotted with itself gives its length squared</td></tr>
 </tbody>
 </table></div>
-<p>The last rule links this lesson to the one before it. For <span data-tex="\mathbf{a} = (3, 4)">a = (3, 4)</span>, <span data-tex="\mathbf{a} \cdot \mathbf{a} = 9 + 16 = 25">a · a = 9 + 16 = 25</span>, which is <span data-tex="5^2">5²</span>.</p>
+</div>
+</div>
+<p>The last property links this lesson to the one before it. For <span data-tex="\mathbf{a} = (3, 4)">a = (3, 4)</span>, <span data-tex="\mathbf{a} \cdot \mathbf{a} = 9 + 16 = 25">a · a = 9 + 16 = 25</span>, which is <span data-tex="5^2">5²</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: using the properties</div>
+<div class="block-body">
+<p>Suppose <span data-tex="\lVert \mathbf{a} \rVert = 5">‖ a ‖ = 5</span>, <span data-tex="\lVert \mathbf{b} \rVert = 4">‖ b ‖ = 4</span> and <span data-tex="\mathbf{a} \cdot \mathbf{b} = 4">a · b = 4</span>. You do not know the components, but you can still find <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert">‖ a + b ‖</span>:</p>
+<div class="math-display" data-tex-display="\lVert \mathbf{a} + \mathbf{b} \rVert^2 = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) = \lVert \mathbf{a} \rVert^2 + 2(\mathbf{a} \cdot \mathbf{b}) + \lVert \mathbf{b} \rVert^2">‖ a + b ‖² = (a + b) · (a + b) = ‖ a ‖² + 2(a · b) + ‖ b ‖²</div>
+<div class="math-display" data-tex-display="= 25 + 8 + 16 = 49 \quad\Rightarrow\quad \lVert \mathbf{a} + \mathbf{b} \rVert = 7">= 25 + 8 + 16 = 49 ⇒ ‖ a + b ‖ = 7</div>
+</div>
+</div>
 
 <h3>The angle between two vectors</h3>
 <p>The dot product also has a geometric meaning. If <span data-tex="\theta">θ</span> is the angle between two nonzero vectors, from <span data-tex="0^\circ">0°</span> to <span data-tex="180^\circ">180°</span>, then</p>
@@ -102,6 +123,29 @@
 <li>Cosine: <span data-tex="\cos\theta = \frac{24}{(5)(5)} = 0.96">cosθ = 24/(5)(5) = 0.96</span>.</li>
 <li>Use the inverse cosine on a calculator: <span data-tex="\theta \approx 16.3^\circ">θ ≈ 16.3°</span>.</li>
 </ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three components</div>
+<div class="block-body">
+<p>For <span data-tex="\mathbf{a} = (1, 2, 2)">a = (1, 2, 2)</span> and <span data-tex="\mathbf{b} = (2, -1, 2)">b = (2, −1, 2)</span>, the dot product is <span data-tex="2 - 2 + 4 = 4">2 − 2 + 4 = 4</span> and both norms are 3. So <span data-tex="\cos\theta = \frac{4}{9} \approx 0.44">cosθ = 4/9 ≈ 0.44</span> and <span data-tex="\theta \approx 63.6^\circ">θ ≈ 63.6°</span>. The formula works even when the angle is hard to draw.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: Cauchy–Schwarz inequality</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="|\mathbf{a} \cdot \mathbf{b}| \le \lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert">|a · b| ≤ ‖ a ‖ ‖ b ‖</div>
+<p>The two sides are equal only when one vector is a multiple of the other.</p>
+<p><b>Why it matters here:</b> it guarantees that <span data-tex="\frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}">(a · b)/(‖ a ‖ ‖ b ‖)</span> is always between <span data-tex="-1">−1</span> and 1, so it is always the cosine of some angle, in any dimension.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: checking the inequality</div>
+<div class="block-body">
+<ul>
+<li>For <span data-tex="(1, 2, 2)">(1, 2, 2)</span> and <span data-tex="(2, -1, 2)">(2, −1, 2)</span>: <span data-tex="|4| = 4">|4| = 4</span> and <span data-tex="(3)(3) = 9">(3)(3) = 9</span>, and <span data-tex="4 \le 9">4 ≤ 9</span>.</li>
+<li>For <span data-tex="(1, 2)">(1, 2)</span> and <span data-tex="(-3, -6)">(−3, −6)</span>, where the second is <span data-tex="-3">−3</span> times the first: <span data-tex="|-3 - 12| = 15">|−3 − 12| = 15</span> and <span data-tex="\sqrt{5}\sqrt{45} = \sqrt{225} = 15">√5√(45) = √(225) = 15</span>. The two sides are equal.</li>
+</ul>
 </div>
 </div>
 
@@ -132,6 +176,15 @@
 <div class="block-body">
 <p>For which <span data-tex="k">k</span> is <span data-tex="(2, k)">(2, k)</span> perpendicular to <span data-tex="(3, -4)">(3, −4)</span>? The dot product must be 0:</p>
 <div class="math-display" data-tex-display="(2)(3) + (k)(-4) = 0 \quad\Rightarrow\quad 6 - 4k = 0 \quad\Rightarrow\quad k = 1.5">(2)(3) + (k)(−4) = 0 ⇒ 6 − 4k = 0 ⇒ k = 1.5</div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Pythagorean theorem for vectors</div>
+<div class="block-body">
+<p><span data-tex="\mathbf{a}">a</span> and <span data-tex="\mathbf{b}">b</span> are perpendicular exactly when</p>
+<div class="math-display" data-tex-display="\lVert \mathbf{a} + \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 + \lVert \mathbf{b} \rVert^2">‖ a + b ‖² = ‖ a ‖² + ‖ b ‖²</div>
+<p><b>Why:</b> you saw that <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert^2 = \lVert \mathbf{a} \rVert^2 + 2(\mathbf{a} \cdot \mathbf{b}) + \lVert \mathbf{b} \rVert^2">‖ a + b ‖² = ‖ a ‖² + 2(a · b) + ‖ b ‖²</span>. The middle term disappears exactly when <span data-tex="\mathbf{a} \cdot \mathbf{b} = 0">a · b = 0</span>.</p>
+<p><b>Example:</b> <span data-tex="(2, 1)">(2, 1)</span> and <span data-tex="(-1, 2)">(−1, 2)</span> are perpendicular. Their sum is <span data-tex="(1, 3)">(1, 3)</span>, and <span data-tex="\lVert (1, 3) \rVert^2 = 10 = 5 + 5">‖ (1, 3) ‖² = 10 = 5 + 5</span>.</p>
 </div>
 </div>
 <div class="block alert">
@@ -319,7 +372,7 @@ _check()
 </script></div>
   </section>
 </div>
-<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-1.html">4.1 Vectors and norms</a><a class="btn" href="lesson-4-3.html">4.3 Matrices</a></nav></div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-1.html">4.1 Vectors and norms</a><a class="btn" href="lesson-4-3.html">4.3 Matrix operations</a></nav></div>
 </main>
 <footer class="site">
   <div class="wrap">

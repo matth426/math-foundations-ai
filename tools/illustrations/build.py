@@ -70,6 +70,7 @@ def books(x, y, s=1):
 
 
 SIGMA = "M13 -13V-17H-13L3 0L-13 17H13V13"
+PIPS = {1: ((0, 0),), 2: ((-6, -6), (6, 6)), 3: ((-7, -7), (0, 0), (7, 7)), 4: ((-6, -6), (6, -6), (-6, 6), (6, 6))}  # dots on a tile
 PI = "M-16 -10Q-14 -14 -8 -14H16M-6 -14Q-6 6 -11 14M7 -14V8Q7 15 14 13"
 ROOT = "M-17 2H-11L-4 15L4 -14H18"
 INTEGRAL = "M10 -16Q2 -22 0 -8V8Q-2 22 -10 16"
@@ -372,9 +373,20 @@ def scenes():
           """.swing{transform-origin:210px 222px;transform:rotate(-60deg);animation:sw 9s ease-in-out infinite}
 @keyframes sw{0%,100%{transform:rotate(-30deg)}30%,42%{transform:rotate(-90deg)}65%,78%{transform:rotate(-140deg)}}""")
 
-    # 4.3: a matrix sends a square through to a slanted shape
+    # 4.3: two grids of numbers slide together and add up, entry by entry
+    tiles = lambda x, vals, fill, ink: "".join(f'<rect x="{x + c*34}" y="{124 + r*34}" width="30" height="30" rx="6" fill="{fill}"/><g fill="{ink}">'
+                                              + "".join(f'<circle cx="{x + 15 + c*34 + dx}" cy="{139 + r*34 + dy}" r="3.2"/>' for dx, dy in PIPS[vals[r][c]]) + "</g>" for r in range(2) for c in range(2))
+    brackets = lambda x: f'<path d="M{x-2} 114H{x-10}V202H{x-2}M{x+66} 114H{x+74}V202H{x+66}" stroke="{MAROON}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    scene("lesson-4-3", f"""<rect x="40" y="76" width="340" height="164" rx="18" fill="{CREAM}"/>
+<g>{brackets(64)}{tiles(64, ((1, 2), (3, 1)), GOLD_L, DEEP)}</g><path d="M155 148V168M145 158H165" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>
+<g>{brackets(182)}{tiles(182, ((2, 1), (1, 3)), PEACH, DEEP)}</g><path d="M263 152H281M263 164H281" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>
+<g class="sumd">{brackets(298)}{tiles(298, ((3, 3), (4, 4)), ROSE, "#fff")}</g>
+<path d="M176 240h68l10 28h-88Z" fill="{DEEP}"/>""",
+          """.sumd{transform-origin:329px 158px;animation:su 6s ease-in-out infinite}@keyframes su{0%,16%{opacity:0;transform:scale(.7)}32%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}""")
+
+    # 4.4: a matrix sends a square through to a slanted shape
     dots = "".join(f'<circle class="en" style="animation-delay:{i*.3:.1f}s" cx="{x}" cy="{y}" r="9" fill="{c}"/>' for i, (x, y, c) in enumerate(((110, 128, MAROON), (150, 128, ORANGE), (110, 178, GOLD), (150, 178, ROSE))))
-    scene("lesson-4-3", f"""<rect x="58" y="72" width="306" height="194" rx="18" fill="{CREAM}"/>
+    scene("lesson-4-4", f"""<rect x="58" y="72" width="306" height="194" rx="18" fill="{CREAM}"/>
 <path d="M92 98H78V208H92M168 98H182V208H168" stroke="{MAROON}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>{dots}
 <path d="M212 92V246M240 92V246M268 92V246M296 92V246M324 92V246M200 120H350M200 148H350M200 176H350M200 204H350" stroke="#F3E3D0" stroke-width="2"/><path d="M212 90V246M200 232H352" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
 <rect x="212" y="176" width="56" height="56" stroke="{MAROON}" stroke-width="3" stroke-dasharray="6 6"/>
@@ -426,6 +438,7 @@ ICONS = {
     "function": "M4 3v17h17M5 17.500C12 17 16 13 18 4",
     "angle": "M4 19L18 5M12.500 5H18V10.500M4 19H21M17.500 15.500L21 19l-3.500 3.500M11 19a7 7 0 0 0-2-5",
     "matrix": "M7 4H4v16h3M17 4h3v16h-3M9 9v.01M15 9v.01M9 15v.01M15 15v.01M12 12v.01",
+    "transform": "M3 14h7v7H3zM12 21l3-9h7l-3 9zM8 9.500C8 5 11 3.500 15 4.500M12.700 2.500L15.300 4.600L13 7",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

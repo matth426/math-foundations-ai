@@ -27,7 +27,8 @@
     <li><a href="index.html">Week 4 overview</a></li>
     <li><a href="lesson-4-1.html" aria-current="page">4.1 Vectors and norms</a></li>
     <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
-    <li><a href="lesson-4-3.html">4.3 Matrices</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
     <li><a href="quiz.html">Practice quiz</a></li>
   </ol>
 </nav>
@@ -41,7 +42,7 @@
     <p class="lead">Store data as vectors, add and scale them, and measure their length and the distance between them.</p>
     </div>
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-1.svg"><img class="art" src="../../assets/img/lesson-4-1.svg" width="420" height="300" alt=""></picture>
-    <div class="meta"><span><b>Outcome:</b> Represent data as vectors, perform basic operations, and compute vector lengths (norms).</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+    <div class="meta"><span><b>Outcome:</b> Represent data as vectors, perform basic operations, and compute vector lengths (norms).</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
   </div>
 </section>
 
@@ -78,6 +79,17 @@
 <p>To combine operations, scale first and then add: <span data-tex="2\mathbf{a} - 3\mathbf{b} = (6, 2) - (3, 6) = (3, -4)">2a − 3b = (6, 2) − (3, 6) = (3, −4)</span>.</p>
 </div>
 </div>
+<div class="block example">
+<div class="block-title">Worked example: sales data</div>
+<div class="block-body">
+<p>A shop records how many notebooks, pens and folders it sells. Week 1 is <span data-tex="\mathbf{p} = (12, 5, 8)">p = (12, 5, 8)</span> and Week 2 is <span data-tex="\mathbf{q} = (10, 7, 14)">q = (10, 7, 14)</span>.</p>
+<ul>
+<li><b>Total:</b> <span data-tex="\mathbf{p} + \mathbf{q} = (22, 12, 22)">p + q = (22, 12, 22)</span>.</li>
+<li><b>Change:</b> <span data-tex="\mathbf{q} - \mathbf{p} = (-2, 2, 6)">q − p = (−2, 2, 6)</span>. Notebooks went down by 2, pens went up by 2 and folders went up by 6.</li>
+<li><b>Average:</b> <span data-tex="\frac{1}{2}(\mathbf{p} + \mathbf{q}) = (11, 6, 11)">1/2(p + q) = (11, 6, 11)</span>.</li>
+</ul>
+</div>
+</div>
 <p>Each operation has a picture. To add, place the second arrow at the tip of the first. To scale, stretch or shrink the arrow; a negative scalar also turns it around.</p>
 <figure>
 <svg viewBox="0 0 420 315" role="img" aria-label="Tip-to-tail addition: a from the origin to (3, 1), b from there to (4, 3), and a plus b straight from the origin to (4, 3)" style="display:block;max-width:420px;margin:auto"><rect x="1" y="1" width="418" height="313" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V305M71.5 10V305M133.1 10V305M194.6 10V305M256.2 10V305M317.7 10V305M379.2 10V305M10 305.0H410M10 243.5H410M10 181.9H410M10 120.4H410M10 58.8H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 243.5H410M71.5 10V305" stroke="#6E675F" stroke-width="1.5"/><text x="133.1" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="194.6" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="256.2" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="317.7" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="379.2" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="65.5" y="185.9" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="65.5" y="124.4" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="65.5" y="62.8" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><path d="M71.5 243.5L247.0 185.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M256.2 181.9L246.7 191.4L242.9 180.0Z" fill="#7A1F2B"/><path d="M256.2 181.9L313.4 67.4" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M317.7 58.8L317.7 72.3L307.0 66.9Z" fill="#B4531C"/><path d="M71.5 243.5L310.0 64.6" stroke="#8F6F10" stroke-width="3.2" fill="none"/><path d="M317.7 58.8L311.7 70.8L304.5 61.2Z" fill="#8F6F10"/><text x="176.2" y="236.2" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="308.5" y="140.8" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="173.1" y="140.8" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" paint-order="stroke">a + b</text></svg>
@@ -93,7 +105,36 @@
 <p>You can add or subtract two vectors only when they have the same dimension. <span data-tex="(1, 2) + (3, 4, 5)">(1, 2) + (3, 4, 5)</span> is <b>not defined</b>.</p>
 </div>
 </div>
-<p>The vector whose components are all 0 is the <b>zero vector</b>, <span data-tex="\mathbf{0}">0</span>. Adding it changes nothing: <span data-tex="\mathbf{v} + \mathbf{0} = \mathbf{v}">v + 0 = v</span>.</p>
+<p>The vector whose components are all 0 is the <b>zero vector</b>, <span data-tex="\mathbf{0}">0</span>. Adding it changes nothing. This is one of several rules that always hold. They look familiar because each component is an ordinary number.</p>
+<div class="block">
+<div class="block-title">Theorem: properties of vector operations</div>
+<div class="block-body">
+<p>For all vectors <span data-tex="\mathbf{u}">u</span>, <span data-tex="\mathbf{v}">v</span>, <span data-tex="\mathbf{w}">w</span> of the same dimension and all scalars <span data-tex="c">c</span>, <span data-tex="d">d</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Property</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}">u + v = v + u</span></td><td>commutative</td></tr>
+<tr><td><span data-tex="(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})">(u + v) + w = u + (v + w)</span></td><td>associative</td></tr>
+<tr><td><span data-tex="\mathbf{v} + \mathbf{0} = \mathbf{v}">v + 0 = v</span> and <span data-tex="\mathbf{v} + (-\mathbf{v}) = \mathbf{0}">v + (−v) = 0</span></td><td>zero and opposite</td></tr>
+<tr><td><span data-tex="c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}">c(u + v) = cu + cv</span></td><td>distributive over vectors</td></tr>
+<tr><td><span data-tex="(c + d)\mathbf{v} = c\mathbf{v} + d\mathbf{v}">(c + d)v = cv + dv</span></td><td>distributive over scalars</td></tr>
+</tbody>
+</table></div>
+<p><b>Why the first one is true:</b> component <span data-tex="i">i</span> of <span data-tex="\mathbf{u} + \mathbf{v}">u + v</span> is <span data-tex="u_i + v_i">uᵢ + vᵢ</span>, and <span data-tex="u_i + v_i = v_i + u_i">uᵢ + vᵢ = vᵢ + uᵢ</span> for ordinary numbers. The other proofs work the same way.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: solving for a vector</div>
+<div class="block-body">
+<p>Find <span data-tex="\mathbf{x}">x</span> if <span data-tex="2\mathbf{x} + (1, -3) = (7, 5)">2x + (1, −3) = (7, 5)</span>. The properties let you solve it like an ordinary equation.</p>
+<ol>
+<li>Subtract <span data-tex="(1, -3)">(1, −3)</span> from both sides: <span data-tex="2\mathbf{x} = (6, 8)">2x = (6, 8)</span>.</li>
+<li>Multiply both sides by <span data-tex="\frac{1}{2}">1/2</span>: <span data-tex="\mathbf{x} = (3, 4)">x = (3, 4)</span>.</li>
+</ol>
+<p><b>Check:</b> <span data-tex="2(3, 4) + (1, -3) = (6, 8) + (1, -3) = (7, 5)">2(3, 4) + (1, −3) = (6, 8) + (1, −3) = (7, 5)</span>.</p>
+</div>
+</div>
+<p></p>
 
 <h3>The length of a vector: the norm</h3>
 <p>The arrow for <span data-tex="(3, 4)">(3, 4)</span> is the longest side of a right triangle with legs 3 and 4. By the Pythagorean theorem its length is <span data-tex="\sqrt{3^2 + 4^2} = \sqrt{25} = 5">√(3² + 4²) = √(25) = 5</span>. The same formula works in every dimension.</p>
@@ -110,11 +151,31 @@
 <div class="math-display" data-tex-display="\lVert (2, -1, 2) \rVert = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{4 + 1 + 4} = \sqrt{9} = 3">‖ (2, −1, 2) ‖ = √(2² + (−1)² + 2²) = √(4 + 1 + 4) = √9 = 3</div>
 </div>
 </div>
-<p>A norm is never negative, and only the zero vector has norm 0. Scaling a vector scales its length: <span data-tex="\lVert c\mathbf{v} \rVert = |c| \, \lVert \mathbf{v} \rVert">‖ cv ‖ = |c| ‖ v ‖</span>. So <span data-tex="\lVert -2(3, 4) \rVert = 2 \cdot 5 = 10">‖ −2(3, 4) ‖ = 2 · 5 = 10</span>.</p>
+<div class="block">
+<div class="block-title">Theorem: properties of the norm</div>
+<div class="block-body">
+<p>For all vectors <span data-tex="\mathbf{a}">a</span>, <span data-tex="\mathbf{b}">b</span> of the same dimension and every scalar <span data-tex="c">c</span>:</p>
+<ol>
+<li><span data-tex="\lVert \mathbf{a} \rVert \ge 0">‖ a ‖ ≥ 0</span>, and <span data-tex="\lVert \mathbf{a} \rVert = 0">‖ a ‖ = 0</span> only when <span data-tex="\mathbf{a} = \mathbf{0}">a = 0</span>.</li>
+<li><span data-tex="\lVert c\,\mathbf{a} \rVert = |c| \, \lVert \mathbf{a} \rVert">‖ c a ‖ = |c| ‖ a ‖</span>.</li>
+<li><span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert \le \lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert">‖ a + b ‖ ≤ ‖ a ‖ + ‖ b ‖</span>. This is the <b>triangle inequality</b>.</li>
+</ol>
+</div>
+</div>
+<p>By property 2, <span data-tex="\lVert -2(3, 4) \rVert = 2 \cdot 5 = 10">‖ −2(3, 4) ‖ = 2 · 5 = 10</span>. Property 3 says that going straight is never longer than taking two steps: in the tip-to-tail picture, one side of a triangle cannot be longer than the other two together.</p>
+<div class="block example">
+<div class="block-title">Worked example: the triangle inequality</div>
+<div class="block-body">
+<ul>
+<li><b>Different directions:</b> for <span data-tex="\mathbf{a} = (3, 0)">a = (3, 0)</span> and <span data-tex="\mathbf{b} = (0, 4)">b = (0, 4)</span>, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert = \lVert (3, 4) \rVert = 5">‖ a + b ‖ = ‖ (3, 4) ‖ = 5</span>, but <span data-tex="\lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert = 3 + 4 = 7">‖ a ‖ + ‖ b ‖ = 3 + 4 = 7</span>. The sum is shorter.</li>
+<li><b>Same direction:</b> for <span data-tex="\mathbf{a} = (3, 4)">a = (3, 4)</span> and <span data-tex="\mathbf{b} = (6, 8)">b = (6, 8)</span>, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert = \lVert (9, 12) \rVert = 15">‖ a + b ‖ = ‖ (9, 12) ‖ = 15</span>, and <span data-tex="5 + 10 = 15">5 + 10 = 15</span>. The two sides are equal.</li>
+</ul>
+</div>
+</div>
 <div class="block alert">
 <div class="block-title">Norms do not simply add</div>
 <div class="block-body">
-<p><span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert">‖ a + b ‖</span> is usually <b>not</b> <span data-tex="\lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert">‖ a ‖ + ‖ b ‖</span>. For <span data-tex="\mathbf{a} = (3, 0)">a = (3, 0)</span> and <span data-tex="\mathbf{b} = (0, 4)">b = (0, 4)</span>, the sum <span data-tex="(3, 4)">(3, 4)</span> has length 5, but the two lengths add to 7.</p>
+<p>In general, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert">‖ a + b ‖</span> is <b>not</b> equal to <span data-tex="\lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert">‖ a ‖ + ‖ b ‖</span>. They are equal only when the two vectors point the same way, or when one of them is <span data-tex="\mathbf{0}">0</span>.</p>
 </div>
 </div>
 
@@ -122,6 +183,14 @@
 <p>A <b>unit vector</b> has length 1. Dividing a nonzero vector by its own norm keeps the direction and makes the length 1. This is called <b>normalizing</b>.</p>
 <div class="math-display" data-tex-display="\frac{\mathbf{v}}{\lVert \mathbf{v} \rVert} = \frac{1}{5}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 0.6 \\ 0.8 \end{bmatrix}">v/(‖ v ‖) = 1/5[3; 4] = [0.6; 0.8]</div>
 <p>Check: <span data-tex="\sqrt{0.6^2 + 0.8^2} = \sqrt{0.36 + 0.64} = 1">√(0.6² + 0.8²) = √(0.36 + 0.64) = 1</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: any length you like</div>
+<div class="block-body">
+<p>Find the vector of length 10 in the direction of <span data-tex="(3, 4)">(3, 4)</span>. Take the unit vector and multiply it by 10:</p>
+<div class="math-display" data-tex-display="10 \begin{bmatrix} 0.6 \\ 0.8 \end{bmatrix} = \begin{bmatrix} 6 \\ 8 \end{bmatrix}">10 [0.6; 0.8] = [6; 8]</div>
+<p>With three components, <span data-tex="(2, -1, 2)">(2, −1, 2)</span> has norm 3, so its unit vector is <span data-tex="(\frac{2}{3}, -\frac{1}{3}, \frac{2}{3})">(2/3, −1/3, 2/3)</span>.</p>
+</div>
+</div>
 
 <h3>The distance between two vectors</h3>
 <p>The difference <span data-tex="\mathbf{b} - \mathbf{a}">b − a</span> is the arrow from the tip of <span data-tex="\mathbf{a}">a</span> to the tip of <span data-tex="\mathbf{b}">b</span>. Its length is the <b>distance</b> between them, <span data-tex="\lVert \mathbf{b} - \mathbf{a} \rVert">‖ b − a ‖</span>. The order does not matter, because <span data-tex="\mathbf{a} - \mathbf{b}">a − b</span> has the same length.</p>
@@ -129,6 +198,13 @@
 <svg viewBox="0 0 360 409" role="img" aria-label="Vectors a = (1, 2) and b = (4, 6), and the arrow b minus a from the tip of a to the tip of b" style="display:block;max-width:360px;margin:auto"><rect x="1" y="1" width="358" height="407" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V399M58.6 10V399M107.1 10V399M155.7 10V399M204.3 10V399M252.9 10V399M301.4 10V399M350.0 10V399M10 399.0H350M10 350.4H350M10 301.9H350M10 253.3H350M10 204.7H350M10 156.1H350M10 107.6H350M10 59.0H350M10 10.4H350" stroke="#F1E8DA" stroke-width="1"/><path d="M10 350.4H350M58.6 10V399" stroke="#6E675F" stroke-width="1.5"/><text x="107.1" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="155.7" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="204.3" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="252.9" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="301.4" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="52.6" y="305.9" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="52.6" y="257.3" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="52.6" y="208.7" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="52.6" y="160.1" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><text x="52.6" y="111.6" text-anchor="end" font-size="11.5" fill="#6E675F">5</text><text x="52.6" y="63.0" text-anchor="end" font-size="11.5" fill="#6E675F">6</text><path d="M58.6 350.4L102.8 261.9" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M107.1 253.3L107.1 266.7L96.4 261.3Z" fill="#7A1F2B"/><path d="M58.6 350.4L247.5 67.0" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M252.9 59.0L251.2 72.3L241.2 65.7Z" fill="#B4531C"/><path d="M107.1 253.3L247.1 66.7" stroke="#8F6F10" stroke-width="3.2" fill="none"/><path d="M252.9 59.0L250.5 72.2L240.9 65.0Z" fill="#8F6F10"/><text x="68.3" y="289.9" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="209.1" y="175.7" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="143.6" y="146.6" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" paint-order="stroke">b − a</text></svg>
 <figcaption>For <span data-tex="\mathbf{a} = (1, 2)">a = (1, 2)</span> and <span data-tex="\mathbf{b} = (4, 6)">b = (4, 6)</span>, <span data-tex="\mathbf{b} - \mathbf{a} = (3, 4)">b − a = (3, 4)</span>, so the distance is 5.</figcaption>
 </figure>
+<div class="block example">
+<div class="block-title">Worked example: distance with three components</div>
+<div class="block-body">
+<p>The distance between <span data-tex="(1, 0, 4)">(1, 0, 4)</span> and <span data-tex="(3, 3, -2)">(3, 3, −2)</span> is</p>
+<div class="math-display" data-tex-display="\lVert (2, 3, -6) \rVert = \sqrt{4 + 9 + 36} = \sqrt{49} = 7">‖ (2, 3, −6) ‖ = √(4 + 9 + 36) = √(49) = 7</div>
+</div>
+</div>
 <div class="block ai">
 <div class="block-title">Finding the closest match</div>
 <div class="block-body">

@@ -6,7 +6,8 @@ Each lesson page opens its discussion with the video, shown as a placeholder unt
 |---|---|---|
 | 4.1 Vectors and norms | `week04-lesson4-1-vectors-and-norms.pptx` | `../lesson-4-1.html` |
 | 4.2 Dot products and angles | `week04-lesson4-2-dot-products-and-angles.pptx` | `../lesson-4-2.html` |
-| 4.3 Matrices and matrix multiplication | `week04-lesson4-3-matrices-and-matrix-multiplication.pptx` | `../lesson-4-3.html` |
+| 4.3 Matrices and matrix operations | `week04-lesson4-3-matrices-and-matrix-operations.pptx` | `../lesson-4-3.html` |
+| 4.4 Matrix multiplication | `week04-lesson4-4-matrix-multiplication.pptx` | `../lesson-4-4.html` |
 
 ## Adding a video
 

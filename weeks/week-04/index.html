@@ -27,7 +27,8 @@
     <li><a href="index.html" aria-current="page">Week 4 overview</a></li>
     <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
     <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
-    <li><a href="lesson-4-3.html">4.3 Matrices</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
     <li><a href="quiz.html">Practice quiz</a></li>
   </ol>
 </nav>
@@ -41,7 +42,7 @@
     <p class="lead">Start Topic 3, Linear Algebra, with the way AI stores its data: as vectors and matrices that you can add, compare and multiply.</p>
     </div>
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-04.svg"><img class="art" src="../../assets/img/week-04.svg" width="420" height="300" alt=""></picture>
-    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 3</span><span><b>Practice quiz:</b> 10 items</span></div>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
   </div>
 </section>
 
@@ -51,7 +52,7 @@
   <ol>
     <li>Represent data as vectors and matrices and perform basic operations. <em>(Lessons 4.1 and 4.3)</em></li>
     <li>Compute dot products and vector lengths (norms) and interpret them geometrically. <em>(Lessons 4.1 and 4.2)</em></li>
-    <li>Multiply matrices and explain what a matrix does to a vector. <em>(Lesson 4.3)</em></li>
+    <li>Multiply matrices and explain what a matrix does to a vector. <em>(Lesson 4.4)</em></li>
   </ol>
   <p>This week supports <b>CLO2</b>: applying basic concepts of linear algebra that underlie AI algorithms. It opens Topic 3, which continues in Week 5 with systems of linear equations, determinants and inverses, and eigenvalues and eigenvectors. You will use summation notation from <a href="../week-03/lesson-3-2.html">Lesson 3.2</a> and the idea of a function from <a href="../week-03/lesson-3-3.html">Lesson 3.3</a>.</p>
 
@@ -59,18 +60,20 @@
   <div class="cards">
     <a class="card" href="lesson-4-1.html"><span class="dot"><img src="../../assets/img/icons/vector.svg" alt=""></span><span class="k">Lesson 4.1</span><h3>Vectors and norms</h3><p>Data as vectors, adding and scaling them, and measuring length and distance.</p></a>
     <a class="card" href="lesson-4-2.html"><span class="dot"><img src="../../assets/img/icons/angle.svg" alt=""></span><span class="k">Lesson 4.2</span><h3>Dot products and angles</h3><p>One number that compares two vectors, and the angle hidden inside it.</p></a>
-    <a class="card" href="lesson-4-3.html"><span class="dot"><img src="../../assets/img/icons/matrix.svg" alt=""></span><span class="k">Lesson 4.3</span><h3>Matrices and matrix multiplication</h3><p>Data in rows and columns, matrix products, and what a matrix does to a vector.</p></a>
-    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 4 practice quiz</h3><p>Ten self-scoring questions across all three lessons. Retake it as often as you like.</p></a>
+    <a class="card" href="lesson-4-3.html"><span class="dot"><img src="../../assets/img/icons/matrix.svg" alt=""></span><span class="k">Lesson 4.3</span><h3>Matrices and matrix operations</h3><p>Data in rows and columns, adding, scaling and transposing, and the rules they follow.</p></a>
+    <a class="card" href="lesson-4-4.html"><span class="dot"><img src="../../assets/img/icons/transform.svg" alt=""></span><span class="k">Lesson 4.4</span><h3>Matrix multiplication</h3><p>Matrix products, what a matrix does to a vector, and the theorems that hold.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 4 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
   </div>
 
   <h2>Suggested time guide</h2>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
     <tbody>
-      <tr><td>Lecture</td><td>Lesson 4.1: discussion or video, then the check</td><td>40 min</td></tr>
-      <tr><td>Lecture</td><td>Lesson 4.2: discussion or video, then the check</td><td>40 min</td></tr>
-      <tr><td>Lecture</td><td>Lesson 4.3: discussion or video, then the check</td><td>40 min</td></tr>
-      <tr><td>Guided lab</td><td>Python tutorials of Lessons 4.1 to 4.3, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 4.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 4.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 4.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 4.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 4.1 to 4.4, with each “Your turn” exercise</td><td>45 min</td></tr>
       <tr><td>Guided lab</td><td>Week 4 practice quiz</td><td>15 min</td></tr>
     </tbody>
   </table></div>
@@ -80,8 +83,9 @@
     <li><input type="checkbox" id="c1" data-key="w4-l1"><label for="c1">Watch Lesson 4.1 and complete its check.</label></li>
     <li><input type="checkbox" id="c2" data-key="w4-l2"><label for="c2">Watch Lesson 4.2 and complete its check.</label></li>
     <li><input type="checkbox" id="c3" data-key="w4-l3"><label for="c3">Watch Lesson 4.3 and complete its check.</label></li>
-    <li><input type="checkbox" id="c4" data-key="w4-yt"><label for="c4">Run the Python tutorial in each lesson and pass all three “Your turn” exercises.</label></li>
-    <li><input type="checkbox" id="c5" data-key="w4-quiz"><label for="c5">Take the practice quiz and review any item you missed.</label></li>
+    <li><input type="checkbox" id="c4" data-key="w4-l4"><label for="c4">Watch Lesson 4.4 and complete its check.</label></li>
+    <li><input type="checkbox" id="c5" data-key="w4-yt"><label for="c5">Run the Python tutorial in each lesson and pass all four “Your turn” exercises.</label></li>
+    <li><input type="checkbox" id="c6" data-key="w4-quiz"><label for="c6">Take the practice quiz and review any item you missed.</label></li>
   </ul>
   <p style="font-size:.92rem;color:var(--muted)">Your ticks are saved in this browser only.</p>
 
@@ -90,8 +94,9 @@
     <li><b>Lesson slides (PowerPoint):</b>
       <a href="slides/week04-lesson4-1-vectors-and-norms.pptx">Lesson 4.1</a> ·
       <a href="slides/week04-lesson4-2-dot-products-and-angles.pptx">Lesson 4.2</a> ·
-      <a href="slides/week04-lesson4-3-matrices-and-matrix-multiplication.pptx">Lesson 4.3</a></li>
-    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week04-vectors-and-matrices.ipynb" download>week04-vectors-and-matrices.ipynb</a>, all three Python tutorials in one file.</li>
+      <a href="slides/week04-lesson4-3-matrices-and-matrix-operations.pptx">Lesson 4.3</a> ·
+      <a href="slides/week04-lesson4-4-matrix-multiplication.pptx">Lesson 4.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week04-vectors-and-matrices.ipynb" download>week04-vectors-and-matrices.ipynb</a>, all four Python tutorials in one file.</li>
   </ul>
   <div class="block">
     <div class="block-title">Symbols you will use this week</div>
