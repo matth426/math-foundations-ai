@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13.2: Intervals for real data · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 13.2: Intervals for real data. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-13.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 13 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 13 pages">
+  <ol>
+    <li><a href="index.html">Week 13 overview</a></li>
+    <li><a href="lesson-13-1.html">13.1 Confidence intervals</a></li>
+    <li><a href="lesson-13-2.html" aria-current="page">13.2 Intervals for real data</a></li>
+    <li><a href="lesson-13-3.html">13.3 Hypothesis tests</a></li>
+    <li><a href="lesson-13-4.html">13.4 Errors and power</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 13 · Lesson 13.2</span>
+    <h1>Intervals for real data</h1>
+    <p class="lead">In real life you do not know σ, and often you count successes instead of measuring. The idea stays the same, and the formula needs only small changes.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-13-2.svg"><img class="art" src="../../assets/img/lesson-13-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Construct confidence intervals for a mean with unknown σ, for a proportion and for a difference, and check when the formulas are allowed.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week13-lesson13-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 13.2 video: Intervals for real data">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>You do not know σ</h3>
+<p>In Lesson 13.1 we said “<span data-tex="\sigma">σ</span> is known”. That is rare. If you do not know the mean of a population, you usually do not know its standard deviation either. So take <span data-tex="s">s</span>, the standard deviation of your sample.</p>
+<p>Every interval in this lesson has the same form:</p>
+<div class="math-display" data-tex-display="\text{estimate} \pm z^{\ast} \cdot \text{standard error}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">estimate</mtext><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mtext mathvariant="normal">standard error</mtext></mrow></semantics></math></div>
+<div class="block">
+<div class="block-title">Mean, large sample</div>
+<div class="block-body">
+<p>If <span data-tex="n \ge 30">n ≥ 30</span> and the population is not extremely skewed, an approximate confidence interval for <span data-tex="\mu">μ</span> is</p>
+<div class="math-display" data-tex-display="\bar{x} \pm z^{\ast} \cdot \frac{s}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: time in an app</div>
+<div class="block-body">
+<p>You look at 144 random users. They spend <span data-tex="\bar{x} = 35"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>35</mn></mrow></semantics></math></span> minutes per day in an app, with <span data-tex="s = 18">s = 18</span> minutes.</p>
+<div class="math-display" data-tex-display="\text{SE} \approx \frac{18}{\sqrt{144}} = 1.5 \qquad E = 1.96 \cdot 1.5 = 2.94"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>≈</mo><mfrac><mn>18</mn><msqrt><mn>144</mn></msqrt></mfrac><mo>=</mo><mn>1.5</mn><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><mn>1.96</mn><mo>⋅</mo><mn>1.5</mn><mo>=</mo><mn>2.94</mn></mrow></semantics></math></div>
+<p>You are 95% confident that the mean of all users is between 32.1 and 37.9 minutes.</p>
+</div>
+</div>
+
+<h3>Small samples need more care</h3>
+<p>With 5 values, <span data-tex="s">s</span> itself is a rough guess. Sometimes it is much too small, and then your interval is too narrow. If you still use 1.96, a “95%” interval contains <span data-tex="\mu">μ</span> in only about 88% of all samples.</p>
+<p>The solution is a slightly larger number in the place of <span data-tex="z^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>z</mi><mo>∗</mo></msup></semantics></math></span>. It is called <span data-tex="t^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>∗</mo></msup></semantics></math></span>, and it depends on <span data-tex="n">n</span>.</p>
+<div class="block">
+<div class="block-title">Mean, small sample</div>
+<div class="block-body">
+<p>If the population is approximately <b>Normal</b>, the interval</p>
+<div class="math-display" data-tex-display="\bar{x} \pm t^{\ast} \cdot \frac{s}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>±</mo><msup><mi>t</mi><mo>∗</mo></msup><mo>⋅</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></div>
+<p>is right for every <span data-tex="n \ge 2">n ≥ 2</span>. For the level 95%:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="n">n</span></th><th><span data-tex="5">5</span></th><th><span data-tex="10">10</span></th><th><span data-tex="20">20</span></th><th><span data-tex="30">30</span></th><th><span data-tex="100">100</span></th><th>very large</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="t^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>∗</mo></msup></semantics></math></span></td><td><span data-tex="2.776">2.776</span></td><td><span data-tex="2.262">2.262</span></td><td><span data-tex="2.093">2.093</span></td><td><span data-tex="2.045">2.045</span></td><td><span data-tex="1.984">1.984</span></td><td><span data-tex="1.96">1.96</span></td></tr>
+</tbody>
+</table></div>
+<p>The numbers come from the <b>t-distribution</b> with <span data-tex="n - 1">n − 1</span> “degrees of freedom”. It looks like the standard Normal bell, but it has thicker tails. When <span data-tex="n">n</span> grows, it becomes the Normal bell. That is why 1.96 is good enough for large samples.</p>
+</div>
+</div>
+<figure class="ix" data-fig="t-bell">
+<div class="ix-static"><svg viewBox="0 0 500 250" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The density of the t-distribution as a solid curve and the standard Normal density as a dashed curve. The t curve has thicker tails. The tails outside of minus 1.96 and 1.96 are dark."><rect x="1" y="1" width="498" height="248" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-t-bell"><rect x="2" y="2" width="496" height="246" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-t-bell)"><g></g><g class="ix-live"><path d="M17.8 200.0L17.8 199.2L19.6 199.2L21.5 199.1L23.3 199.1L25.2 199.1L27.0 199.0L28.9 199.0L30.7 199.0L32.6 198.9L34.4 198.9L36.3 198.9L38.1 198.8L40.0 198.8L41.8 198.7L43.7 198.7L45.5 198.6L47.4 198.6L49.2 198.5L51.1 198.4L52.9 198.4L54.8 198.3L56.6 198.3L58.5 198.2L60.3 198.1L62.2 198.0L64.0 197.9L65.9 197.9L67.7 197.8L69.6 197.7L71.4 197.6L73.3 197.5L75.1 197.4L77.0 197.2L78.8 197.1L80.7 197.0L82.5 196.9L84.4 196.7L86.2 196.6L88.1 196.4L89.9 196.3L91.8 196.1L93.6 195.9L95.5 195.7L97.3 195.5L99.2 195.3L101.0 195.1L102.9 194.8L104.7 194.6L106.6 194.3L108.4 194.1L110.3 193.8L112.1 193.5L113.9 193.1L115.8 192.8L117.6 192.4L119.5 192.1L121.3 191.7L123.2 191.2L125.0 190.8L126.9 190.3L128.7 189.8L130.6 189.3L132.4 188.7L134.3 188.1L136.1 187.5L138.0 186.8L139.8 186.1L141.7 185.4L143.5 184.6L145.4 183.7L147.2 182.9L149.1 181.9L150.9 180.9L152.8 179.9L154.6 178.8L156.5 177.6L158.3 176.4L160.2 175.1L162.0 173.7L163.9 172.3L165.7 170.7L165.7 200.0Z" fill="#7A1F2B"></path><path d="M334.3 200.0L334.3 170.7L336.1 172.3L338.0 173.7L339.8 175.1L341.7 176.4L343.5 177.6L345.4 178.8L347.2 179.9L349.1 180.9L350.9 181.9L352.8 182.9L354.6 183.7L356.5 184.6L358.3 185.4L360.2 186.1L362.0 186.8L363.9 187.5L365.7 188.1L367.6 188.7L369.4 189.3L371.3 189.8L373.1 190.3L375.0 190.8L376.8 191.2L378.7 191.7L380.5 192.1L382.4 192.4L384.2 192.8L386.1 193.1L387.9 193.5L389.8 193.8L391.6 194.1L393.4 194.3L395.3 194.6L397.1 194.8L399.0 195.1L400.8 195.3L402.7 195.5L404.5 195.7L406.4 195.9L408.2 196.1L410.1 196.3L411.9 196.4L413.8 196.6L415.6 196.7L417.5 196.9L419.3 197.0L421.2 197.1L423.0 197.2L424.9 197.4L426.7 197.5L428.6 197.6L430.4 197.7L432.3 197.8L434.1 197.9L436.0 197.9L437.8 198.0L439.7 198.1L441.5 198.2L443.4 198.3L445.2 198.3L447.1 198.4L448.9 198.4L450.8 198.5L452.6 198.6L454.5 198.6L456.3 198.7L458.2 198.7L460.0 198.8L461.9 198.8L463.7 198.9L465.6 198.9L467.4 198.9L469.3 199.0L471.1 199.0L473.0 199.0L474.8 199.1L476.7 199.1L478.5 199.1L480.4 199.2L482.2 199.2L482.2 200.0Z" fill="#7A1F2B"></path><path d="M27.0 200.0L473.0 200.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M35.0 200.0L35.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="35.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−5</text><path d="M78.0 200.0L78.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="78.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−4</text><path d="M121.0 200.0L121.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="121.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−3</text><path d="M164.0 200.0L164.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="164.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−2</text><path d="M207.0 200.0L207.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="207.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−1</text><path d="M250.0 200.0L250.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M293.0 200.0L293.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="293.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M336.0 200.0L336.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="336.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M379.0 200.0L379.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="379.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M422.0 200.0L422.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="422.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><path d="M465.0 200.0L465.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="465.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><path d="M17.8 200.0L20.7 200.0L23.6 200.0L26.5 200.0L29.4 200.0L32.3 200.0L35.2 200.0L38.1 200.0L41.0 200.0L43.9 200.0L46.8 200.0L49.7 200.0L52.6 200.0L55.5 200.0L58.4 200.0L61.3 200.0L64.2 200.0L67.1 200.0L70.0 200.0L72.9 200.0L75.8 200.0L78.8 199.9L81.7 199.9L84.6 199.9L87.5 199.9L90.4 199.8L93.3 199.8L96.2 199.7L99.1 199.6L102.0 199.6L104.9 199.4L107.8 199.3L110.7 199.1L113.6 198.9L116.5 198.6L119.4 198.3L122.3 198.0L125.2 197.5L128.1 197.0L131.0 196.4L133.9 195.6L136.8 194.8L139.7 193.8L142.6 192.6L145.5 191.3L148.4 189.7L151.3 188.0L154.2 186.0L157.1 183.7L160.0 181.2L162.9 178.4L165.8 175.3L168.7 171.9L171.6 168.2L174.5 164.1L177.4 159.7L180.3 154.9L183.2 149.8L186.1 144.4L189.0 138.6L192.0 132.6L194.9 126.4L197.8 119.9L200.7 113.3L203.6 106.5L206.5 99.6L209.4 92.8L212.3 86.0L215.2 79.3L218.1 72.8L221.0 66.6L223.9 60.7L226.8 55.2L229.7 50.1L232.6 45.6L235.5 41.7L238.4 38.4L241.3 35.8L244.2 34.0L247.1 32.8L250.0 32.4L252.9 32.8L255.8 34.0L258.7 35.8L261.6 38.4L264.5 41.7L267.4 45.6L270.3 50.1L273.2 55.2L276.1 60.7L279.0 66.6L281.9 72.8L284.8 79.3L287.7 86.0L290.6 92.8L293.5 99.6L296.4 106.5L299.3 113.3L302.2 119.9L305.1 126.4L308.0 132.6L311.0 138.6L313.9 144.4L316.8 149.8L319.7 154.9L322.6 159.7L325.5 164.1L328.4 168.2L331.3 171.9L334.2 175.3L337.1 178.4L340.0 181.2L342.9 183.7L345.8 186.0L348.7 188.0L351.6 189.7L354.5 191.3L357.4 192.6L360.3 193.8L363.2 194.8L366.1 195.6L369.0 196.4L371.9 197.0L374.8 197.5L377.7 198.0L380.6 198.3L383.5 198.6L386.4 198.9L389.3 199.1L392.2 199.3L395.1 199.4L398.0 199.6L400.9 199.6L403.8 199.7L406.7 199.8L409.6 199.8L412.5 199.9L415.4 199.9L418.3 199.9L421.2 199.9L424.2 200.0L427.1 200.0L430.0 200.0L432.9 200.0L435.8 200.0L438.7 200.0L441.6 200.0L444.5 200.0L447.4 200.0L450.3 200.0L453.2 200.0L456.1 200.0L459.0 200.0L461.9 200.0L464.8 200.0L467.7 200.0L470.6 200.0L473.5 200.0L476.4 200.0L479.3 200.0L482.2 200.0" fill="none" stroke="#8F6F10" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5"></path><path d="M17.8 199.2L20.7 199.2L23.6 199.1L26.5 199.1L29.4 199.0L32.3 198.9L35.2 198.9L38.1 198.8L41.0 198.7L43.9 198.7L46.8 198.6L49.7 198.5L52.6 198.4L55.5 198.3L58.4 198.2L61.3 198.1L64.2 197.9L67.1 197.8L70.0 197.7L72.9 197.5L75.8 197.3L78.8 197.1L81.7 196.9L84.6 196.7L87.5 196.5L90.4 196.2L93.3 195.9L96.2 195.6L99.1 195.3L102.0 195.0L104.9 194.6L107.8 194.2L110.7 193.7L113.6 193.2L116.5 192.7L119.4 192.1L122.3 191.4L125.2 190.7L128.1 190.0L131.0 189.1L133.9 188.2L136.8 187.2L139.7 186.2L142.6 185.0L145.5 183.7L148.4 182.3L151.3 180.7L154.2 179.0L157.1 177.2L160.0 175.2L162.9 173.0L165.8 170.6L168.7 168.1L171.6 165.3L174.5 162.2L177.4 158.9L180.3 155.4L183.2 151.6L186.1 147.5L189.0 143.1L192.0 138.4L194.9 133.4L197.8 128.2L200.7 122.7L203.6 116.9L206.5 111.0L209.4 104.8L212.3 98.6L215.2 92.3L218.1 86.0L221.0 79.7L223.9 73.7L226.8 67.9L229.7 62.5L232.6 57.6L235.5 53.2L238.4 49.5L241.3 46.5L244.2 44.3L247.1 42.9L250.0 42.5L252.9 42.9L255.8 44.3L258.7 46.5L261.6 49.5L264.5 53.2L267.4 57.6L270.3 62.5L273.2 67.9L276.1 73.7L279.0 79.7L281.9 86.0L284.8 92.3L287.7 98.6L290.6 104.8L293.5 111.0L296.4 116.9L299.3 122.7L302.2 128.2L305.1 133.4L308.0 138.4L311.0 143.1L313.9 147.5L316.8 151.6L319.7 155.4L322.6 158.9L325.5 162.2L328.4 165.3L331.3 168.1L334.2 170.6L337.1 173.0L340.0 175.2L342.9 177.2L345.8 179.0L348.7 180.7L351.6 182.3L354.5 183.7L357.4 185.0L360.3 186.2L363.2 187.2L366.1 188.2L369.0 189.1L371.9 190.0L374.8 190.7L377.7 191.4L380.6 192.1L383.5 192.7L386.4 193.2L389.3 193.7L392.2 194.2L395.1 194.6L398.0 195.0L400.9 195.3L403.8 195.6L406.7 195.9L409.6 196.2L412.5 196.5L415.4 196.7L418.3 196.9L421.2 197.1L424.2 197.3L427.1 197.5L430.0 197.7L432.9 197.8L435.8 197.9L438.7 198.1L441.6 198.2L444.5 198.3L447.4 198.4L450.3 198.5L453.2 198.6L456.1 198.7L459.0 198.7L461.9 198.8L464.8 198.9L467.7 198.9L470.6 199.0L473.5 199.1L476.4 199.1L479.3 199.2L482.2 199.2" fill="none" stroke="#7A1F2B" stroke-width="2.8" stroke-linejoin="round"></path><path d="M130.6 200.0L130.6 128.0" stroke="#B4531C" stroke-width="2.2" stroke-linecap="round"></path><text x="130.6" y="123.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">−t<em></text><path d="M369.4 200.0L369.4 128.0" stroke="#B4531C" stroke-width="2.2" stroke-linecap="round"></path><text x="369.4" y="123.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">t</em></text><text x="362.0" y="45.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">t-distribution</text><text x="362.0" y="65.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Normal (dashed)</text><text x="250.0" y="243.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">distance from the center in estimated standard errors</text></g></g></svg></div>
+<figcaption>The solid curve is the t-distribution for your <span data-tex="n">n</span>, and the dashed curve is the Normal bell. For small <span data-tex="n">n</span>, more than 5% of the area is outside of <span data-tex="\pm 1.96">± 1.96</span>.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: five delivery times</div>
+<div class="block-body">
+<p>In Lesson 12.1, five deliveries took 4, 7, 5, 8 and 6 days. You found <span data-tex="\bar{x} = 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>6</mn></mrow></semantics></math></span> and <span data-tex="s = \sqrt{2.5} \approx 1.58">s = √(2.5) ≈ 1.58</span>. We assume that delivery times are approximately Normal.</p>
+<div class="math-display" data-tex-display="\text{SE} \approx \frac{1.58}{\sqrt{5}} \approx 0.707 \qquad E = 2.776 \cdot 0.707 \approx 1.96"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>≈</mo><mfrac><mn>1.58</mn><msqrt><mn>5</mn></msqrt></mfrac><mo>≈</mo><mn>0.707</mn><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><mn>2.776</mn><mo>⋅</mo><mn>0.707</mn><mo>≈</mo><mn>1.96</mn></mrow></semantics></math></div>
+<p>The 95% interval goes from about 4.0 to 8.0 days. With the wrong number 1.96 instead of 2.776, you would get 4.6 to 7.4 days. That looks better, but it promises too much.</p>
+</div>
+</div>
+
+<h3>Proportions</h3>
+<p>A proportion is a mean of zeros and ones. You know its standard error from Lesson 12.2.</p>
+<div class="block">
+<div class="block-title">Confidence interval for a proportion</div>
+<div class="block-body">
+<p>If your sample has at least 10 successes and at least 10 failures, an approximate confidence interval for <span data-tex="p">p</span> is</p>
+<div class="math-display" data-tex-display="\hat{p} \pm z^{\ast} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><msqrt><mfrac><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac></msqrt></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the accuracy of a model</div>
+<div class="block-body">
+<p>A model answers 360 of 400 random test questions right. So <span data-tex="\hat{p} = \frac{360}{400} = 0.9"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>360</mn><mn>400</mn></mfrac><mo>=</mo><mn>0.9</mn></mrow></semantics></math></span>, with 360 successes and 40 failures.</p>
+<div class="math-display" data-tex-display="\text{SE} \approx \sqrt{\frac{0.9 \cdot 0.1}{400}} = 0.015 \qquad E = 1.96 \cdot 0.015 \approx 0.029"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>≈</mo><msqrt><mfrac><mrow><mn>0.9</mn><mo>⋅</mo><mn>0.1</mn></mrow><mn>400</mn></mfrac></msqrt><mo>=</mo><mn>0.015</mn><mspace width="2.0em"></mspace><mi>E</mi><mo>=</mo><mn>1.96</mn><mo>⋅</mo><mn>0.015</mn><mo>≈</mo><mn>0.029</mn></mrow></semantics></math></div>
+<p>The accuracy on all future questions is between about 87.1% and 92.9%, with 95% confidence. This is the question that was still open at the end of Lesson 12.4.</p>
+</div>
+</div>
+<figure class="ix" data-fig="score-ci">
+<div class="ix-static"><svg viewBox="0 0 500 150" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A scale from 0 to 100 percent. A point shows the score of a model, and a dark bar shows its 95 percent interval."><rect x="1" y="1" width="498" height="148" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-score-ci"><rect x="2" y="2" width="496" height="146" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-score-ci)"><g><rect x="40.0" y="52.0" width="420.0" height="34.0" fill="#FBF6EC" rx="6" stroke="#E7DED0"></rect><path d="M32.0 98.0L468.0 98.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 98.0L40.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M82.0 98.0L82.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="82.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><path d="M124.0 98.0L124.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="124.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M166.0 98.0L166.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="166.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><path d="M208.0 98.0L208.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="208.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><path d="M250.0 98.0L250.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">50</text><path d="M292.0 98.0L292.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="292.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">60</text><path d="M334.0 98.0L334.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="334.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">70</text><path d="M376.0 98.0L376.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="376.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">80</text><path d="M418.0 98.0L418.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="418.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">90</text><path d="M460.0 98.0L460.0 102.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">100</text><text x="250.0" y="143.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">score in percent</text></g><g class="ix-live"><rect x="405.7" y="52.0" width="24.7" height="34.0" fill="#F0B086"></rect><path d="M405.7 46.0L405.7 92.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><path d="M430.3 46.0L430.3 92.0" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round"></path><circle cx="418.0" cy="69.0" r="7" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="418.0" y="33.0" text-anchor="middle" font-size="17" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">90%</text></g></g></svg></div>
+<figcaption>A score and its 95% interval. Move the sliders: the interval is widest near 50%, and it shrinks when the test gets longer.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: the largest possible margin</div>
+<div class="block-body">
+<p>For every <span data-tex="p">p</span> between 0 and 1,</p>
+<div class="math-display" data-tex-display="p(1 - p) \le \frac{1}{4}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></semantics></math></div>
+<p>So at the 95% level, the margin of error of a proportion is <b>never</b> more than about <span data-tex="\frac{1}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></span>.</p>
+<p><b>Why:</b> the function <span data-tex="f(p) = p - p^2">f(p) = p − p²</span> has the derivative <span data-tex="f&#x27;(p) = 1 - 2p">f&#x27;(p) = 1 − 2p</span>. It is 0 at <span data-tex="p = \frac{1}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></semantics></math></span>, and there the function has its maximum <span data-tex="\frac{1}{4}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>4</mn></mfrac></semantics></math></span> (Lesson 7.3). So <span data-tex="E \le 1.96 \cdot \sqrt{\frac{1}{4n}} = \frac{0.98}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≤</mo><mn>1.96</mn><mo>⋅</mo><msqrt><mfrac><mn>1</mn><mrow><mn>4</mn><mi>n</mi></mrow></mfrac></msqrt><mo>=</mo><mfrac><mn>0.98</mn><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>, which is a little less than <span data-tex="\frac{1}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></span>.</p>
+</div>
+</div>
+<p>This gives you a quick check for every survey and every test score, without a calculator:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Sample size <span data-tex="n">n</span></th><th><span data-tex="100">100</span></th><th><span data-tex="400">400</span></th><th><span data-tex="2500">2500</span></th><th>10,000</th></tr></thead>
+<tbody>
+<tr><td>margin of at most <span data-tex="\frac{1}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></span></td><td><span data-tex="0.1">0.1</span></td><td><span data-tex="0.05">0.05</span></td><td><span data-tex="0.02">0.02</span></td><td><span data-tex="0.01">0.01</span></td></tr>
+</tbody>
+</table></div>
+<div class="block example">
+<div class="block-title">Worked example: how many people for 3 points?</div>
+<div class="block-body">
+<p>Before an election, you want to know the share of a candidate with a margin of 3 percentage points. You do not know <span data-tex="p">p</span>, so use the worst case <span data-tex="p = 0.5">p = 0.5</span>:</p>
+<div class="math-display" data-tex-display="n \ge \left(\frac{1.96}{0.03}\right)^2 \cdot \frac{1}{4} \approx 1067.1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>1.96</mn><mn>0.03</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>⋅</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>≈</mo><mn>1067.1</mn></mrow></semantics></math></div>
+<p>You need 1,068 people. This is why so many surveys ask about 1,000 people, in small countries and in large ones.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">When the formula fails</div>
+<div class="block-body">
+<p>A model answers 20 of 20 questions right. The formula gives <span data-tex="\hat{p} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>1</mn></mrow></semantics></math></span> and <span data-tex="\text{SE} = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>0</mn></mrow></semantics></math></span>, so the interval goes from 100% to 100%. That is nonsense. There are no failures, so the condition is broken.</p>
+<p>What can you say? If the true accuracy were 86%, the probability of 20 right answers would be <span data-tex="0.86^{20} \approx 0.049">0.86²⁰ ≈ 0.049</span>. That is rare, but possible. So with 20 of 20, even an accuracy of about 86% fits the data. A perfect score on a short test proves very little.</p>
+</div>
+</div>
+
+<h3>Compare two groups</h3>
+<p>Often you do not want one number, but a comparison: is B better than A? Then build an interval for the <b>difference</b>.</p>
+<div class="block">
+<div class="block-title">Confidence interval for a difference of two proportions</div>
+<div class="block-body">
+<p>Two <b>independent</b> samples give <span data-tex="\hat{p}_A"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub></semantics></math></span> with <span data-tex="\text{SE}_A"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">SE</mtext><mi>A</mi></msub></semantics></math></span> and <span data-tex="\hat{p}_B"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub></semantics></math></span> with <span data-tex="\text{SE}_B"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mtext mathvariant="normal">SE</mtext><mi>B</mi></msub></semantics></math></span>. The variances add up (Lesson 11.2), so</p>
+<div class="math-display" data-tex-display="(\hat{p}_B - \hat{p}_A) \pm z^{\ast} \cdot \sqrt{\text{SE}_A^2 + \text{SE}_B^2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>±</mo><msup><mi>z</mi><mo>∗</mo></msup><mo>⋅</mo><msqrt><mrow><msubsup><mtext mathvariant="normal">SE</mtext><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mtext mathvariant="normal">SE</mtext><mi>B</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></semantics></math></div>
+<p>If the interval contains 0, then “no difference” fits the data. For two means, the formula is the same with <span data-tex="\bar{x}_B - \bar{x}_A"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Is model B better than model A?</div>
+<div class="block-body">
+<p>In Lesson 12.2, model A got 85% and model B got 87%, each on 200 questions of its own. The standard error of the difference is</p>
+<div class="math-display" data-tex-display="\sqrt{\frac{0.85 \cdot 0.15}{200} + \frac{0.87 \cdot 0.13}{200}} \approx 0.035"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mfrac><mrow><mn>0.85</mn><mo>⋅</mo><mn>0.15</mn></mrow><mn>200</mn></mfrac><mo>+</mo><mfrac><mrow><mn>0.87</mn><mo>⋅</mo><mn>0.13</mn></mrow><mn>200</mn></mfrac></mrow></msqrt><mo>≈</mo><mn>0.035</mn></mrow></semantics></math></div>
+<p>The 95% interval for the difference is <span data-tex="0.02 \pm 0.068">0.02 ± 0.068</span>, so it goes from <span data-tex="-0.048">−0.048</span> to <span data-tex="0.088">0.088</span>. B can be almost 9 points better, or almost 5 points <b>worse</b>. The data do not decide.</p>
+<p>With 20,000 questions for each model and the same scores, the interval goes from 0.013 to 0.027. Now 0 is outside, and B is better. When you see a ranking of AI models, look for these intervals. If they are missing, compute them yourself.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="0.392" data-tol="0.004" data-hint="$1.96 \cdot \frac{s}{\sqrt{n}}$"
+         data-explain="$\text{SE} \approx \frac{2}{10} = 0.2$, and $1.96 \cdot 0.2 = 0.392$.">
+      <div class="prompt"><b class="qn">1.</b> 100 random files have a mean size of 8 MB with <span data-tex="s = 2">s = 2</span> MB. What is the margin of error of the 95% interval, in MB?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Look at the table for small samples."
+         data-explain="With an unknown $\sigma$ and only 10 values, use $t^{*} = 2.262$. The number 1.96 would make the interval too narrow.">
+      <div class="prompt"><b class="qn">2.</b> You have 10 values from a Normal population, and you do not know <span data-tex="\sigma">σ</span>. Which number do you use for a 95% interval?</div>
+      <label class="opt"><input type="radio" value="a"> 1.645</label>
+      <label class="opt"><input type="radio" value="b"> 1.96</label>
+      <label class="opt"><input type="radio" value="c"> 2.262</label>
+      <label class="opt"><input type="radio" value="d"> 10</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.598" data-tol="0.003" data-hint="$\text{SE} = \sqrt{\frac{0.5 \cdot 0.5}{100}}$"
+         data-explain="$\text{SE} = 0.05$ and $E = 1.96 \cdot 0.05 = 0.098$. So the interval goes from 0.402 to 0.598.">
+      <div class="prompt"><b class="qn">3.</b> In a sample of 100 users, 50 use the dark mode. What is the <b>upper</b> end of the 95% interval for <span data-tex="p">p</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.025" data-tol="0.0005" data-hint="$\sqrt{1600} = 40$"
+         data-explain="$\frac{1}{40} = 0.025$, so 2.5 percentage points.">
+      <div class="prompt"><b class="qn">4.</b> A survey asks 1,600 random people. By the quick check <span data-tex="\frac{1}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><msqrt><mi>n</mi></msqrt></mfrac></semantics></math></span>, what is the largest possible margin of error for a proportion?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Count the successes **and** the failures."
+         data-explain="380 of 400 has 380 successes and 20 failures. The others have 0 failures, 5 failures and 3 successes.">
+      <div class="prompt"><b class="qn">5.</b> For which result is the formula for a proportion allowed?</div>
+      <label class="opt"><input type="radio" value="a"> 30 of 30 right</label>
+      <label class="opt"><input type="radio" value="b"> 45 of 50 right</label>
+      <label class="opt"><input type="radio" value="c"> 380 of 400 right</label>
+      <label class="opt"><input type="radio" value="d"> 3 of 200 right</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Is 0 inside?"
+         data-explain="0 is inside the interval, so “no difference” fits the data. But a difference of up to 0.05 fits as well, so you have not proved that they are equal.">
+      <div class="prompt"><b class="qn">6.</b> The 95% interval for the difference “B minus A” goes from <span data-tex="-0.01">−0.01</span> to <span data-tex="0.05">0.05</span>. What do you conclude?</div>
+      <label class="opt"><input type="radio" value="a"> B is better than A.</label>
+      <label class="opt"><input type="radio" value="b"> A is better than B.</label>
+      <label class="opt"><input type="radio" value="c"> A and B are exactly equal.</label>
+      <label class="opt"><input type="radio" value="d"> The data do not show clearly which one is better.</label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Is it a mean or a proportion? Is $n$ small?"
+         data-explain="For a mean with a large sample, use $z^{*}$ and $s$. For a mean with a small sample from a Normal population, use $t^{*}$. If you count successes, use the formula for a proportion.">
+      <div class="prompt"><b class="qn">7.</b> Which interval fits the situation?</div>
+      <div class="match">
+        <span>8 measured weights from a Normal population</span>
+        <select data-answer="t" aria-label="Match for 8 measured weights from a Normal population"><option value="">Choose…</option><option value="z">x̄ ± z* · s/√n</option><option value="t">x̄ ± t* · s/√n</option><option value="p">p̂ ± z* · √(p̂(1 − p̂)/n)</option></select>
+        <span>the mean waiting time of 200 calls</span>
+        <select data-answer="z" aria-label="Match for the mean waiting time of 200 calls"><option value="">Choose…</option><option value="z">x̄ ± z* · s/√n</option><option value="t">x̄ ± t* · s/√n</option><option value="p">p̂ ± z* · √(p̂(1 − p̂)/n)</option></select>
+        <span>212 of 500 people say yes</span>
+        <select data-answer="p" aria-label="Match for 212 of 500 people say yes"><option value="">Choose…</option><option value="z">x̄ ± z* · s/√n</option><option value="t">x̄ ± t* · s/√n</option><option value="p">p̂ ± z* · √(p̂(1 − p̂)/n)</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Now build intervals from raw data, and test with a simulation when the formulas work and when they do not.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. From raw data to an interval</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(3)
+x = rng.gamma(4, 9, size=144)       # 144 users: minutes per day, a bit skewed
+
+n = len(x)
+xbar = x.mean()
+se = x.std(ddof=1) / np.sqrt(n)
+print("x bar:", round(xbar, 1), "  s:", round(x.std(ddof=1), 1), "  SE:", round(se, 2))
+print("95% interval:", round(xbar - 1.96 * se, 1), "to", round(xbar + 1.96 * se, 1))
+print("true mean:   ", 4 * 9)</textarea></div>
+    <p>Here the computer knows the true mean, 36 minutes. With real data, the last line does not exist.</p>
+    <h4>2. Is 1.96 good enough?</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(8)
+for n, t in [(5, 2.776), (10, 2.262), (30, 2.045), (100, 1.984)]:
+    x = rng.normal(50, 10, size=(40000, n))
+    distance = np.abs(x.mean(axis=1) - 50)
+    se = x.std(axis=1, ddof=1) / np.sqrt(n)
+    print(f"n = {n:3d}   with 1.96: {np.mean(distance &lt;= 1.96 * se):.3f}   with t* = {t}: {np.mean(distance &lt;= t * se):.3f}")</textarea></div>
+    <p>For <span data-tex="n = 5">n = 5</span>, an interval with 1.96 keeps its promise in only about 88% of the samples. With <span data-tex="t^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>∗</mo></msup></semantics></math></span> it is 95% for every <span data-tex="n">n</span>.</p>
+    <h4>3. The interval of a score</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def interval(right, n, z=1.96):
+    p = right / n
+    E = z * np.sqrt(p * (1 - p) / n)
+    return p - E, p + E
+
+for right, n in [(36, 40), (360, 400), (3600, 4000)]:
+    low, high = interval(right, n)
+    print(f"{right} of {n}: {low:.3f} to {high:.3f}", "" if n - right &gt;= 10 else "  (fewer than 10 failures!)")</textarea></div>
+    <p>All three scores are 90%, but they do not tell you the same. The first line breaks the condition, so do not trust its ends.</p>
+    <h4>4. Test the formula for proportions</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(1)
+p = 0.9
+for n in [20, 50, 400, 2000]:
+    p_hat = rng.binomial(n, p, size=100000) / n
+    E = 1.96 * np.sqrt(p_hat * (1 - p_hat) / n)
+    print(f"n = {n:4d}   expected failures: {n * (1 - p):5.0f}   contains p: {np.mean(np.abs(p_hat - p) &lt;= E + 1e-9):.3f}")</textarea></div>
+    <p>With 20 questions you expect only 2 failures, and the “95%” interval is right in less than 90% of the cases. With 400 questions it works well.</p>
+    <h4>5. Compare two models</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def difference(pA, pB, n):
+    se = np.sqrt(pA * (1 - pA) / n + pB * (1 - pB) / n)
+    d = pB - pA
+    return d - 1.96 * se, d + 1.96 * se
+
+for n in [200, 2000, 20000]:
+    low, high = difference(0.85, 0.87, n)
+    print(f"{n:5d} questions each: {low:+.3f} to {high:+.3f}", "-&gt; 0 is inside" if low &lt;= 0 &lt;= high else "-&gt; B is better")</textarea></div>
+    <p>Two points of difference can mean nothing, or a lot. It depends on the length of the test.</p>
+    <h4>Your turn</h4>
+    <p>In a random sample of 600 users, 240 have turned on notifications. Replace each <code>None</code>: the proportion <code>p_hat</code>, its standard error <code>se</code>, and the two ends <code>low</code> and <code>high</code> of the 95% interval (use 1.96). Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import sqrt
+
+n = 600
+yes = 240
+
+p_hat = None     # sample proportion
+se = None        # standard error
+low = None       # lower end of the 95% interval
+high = None      # upper end
+
+print("p hat:   ", p_hat)
+print("SE:      ", se)
+print("interval:", low, "to", high)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-4
+    if not near(p_hat, 0.4):
+        print("Hint: divide the number of successes by n.")
+        return
+    if not near(se, 0.02):
+        print("Hint: p_hat is right. Use sqrt(p_hat * (1 - p_hat) / n)")
+        return
+    if not (near(low, 0.3608) and near(high, 0.4392)):
+        print("Hint: both are right so far. Go 1.96 * se to the left and to the right of p_hat.")
+        return
+    print("\u2713 Correct. Between about 36% and 44% of all users have turned on notifications, with 95% confidence.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-13-1.html">13.1 Confidence intervals</a><a class="btn" href="lesson-13-3.html">13.3 Hypothesis tests</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

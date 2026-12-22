@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 13 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 13 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 13 pages">
+  <ol>
+    <li><a href="index.html">Week 13 overview</a></li>
+    <li><a href="lesson-13-1.html">13.1 Confidence intervals</a></li>
+    <li><a href="lesson-13-2.html">13.2 Intervals for real data</a></li>
+    <li><a href="lesson-13-3.html">13.3 Hypothesis tests</a></li>
+    <li><a href="lesson-13-4.html">13.4 Errors and power</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 13 · Practice</span>
+    <h1>Week 13 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="81.96" data-tol="0.01" data-points="1"
+         data-explain="$\text{SE} = \frac{12}{12} = 1$, so $E = 1.96$ and the interval goes from 78.04 to 81.96.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="\bar{x} = 80"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>80</mn></mrow></semantics></math></span>, <span data-tex="\sigma = 12">σ = 12</span> and <span data-tex="n = 144">n = 144</span>. What is the <b>upper</b> end of the 95% confidence interval for <span data-tex="\mu">μ</span>? Use <span data-tex="z^{\ast} = 1.96"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mo>∗</mo></msup><mo>=</mo><mn>1.96</mn></mrow></semantics></math></span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="The confidence level belongs to the method. In the long run, about 95% of all such intervals contain the parameter.">
+      <div class="prompt"><b class="qn">2.</b> What does “95% confidence” mean?</div>
+      <label class="opt"><input type="radio" value="a"> 95% of the values in the population lie in the interval.</label>
+      <label class="opt"><input type="radio" value="b"> The interval contains 95% of the sample.</label>
+      <label class="opt"><input type="radio" value="c"> About 95% of the intervals that are made in this way contain the true parameter.</label>
+      <label class="opt"><input type="radio" value="d"> The sample mean is right with a probability of 95%.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="97" data-points="1"
+         data-explain="$\left(\frac{1.96 \cdot 25}{5}\right)^2 = 9.8^2 = 96.04$. Round up to 97.">
+      <div class="prompt"><b class="qn">3.</b> <span data-tex="\sigma = 25">σ = 25</span>, and you want a 95% interval with a margin of error of 5. How many values do you need?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.0392" data-tol="0.001" data-points="1"
+         data-explain="$\hat{p} = 0.8$ and $\text{SE} = \sqrt{\frac{0.8 \cdot 0.2}{400}} = 0.02$. So $E = 1.96 \cdot 0.02 = 0.0392$.">
+      <div class="prompt"><b class="qn">4.</b> A model answers 320 of 400 random questions right. What is the margin of error of the 95% interval for its accuracy?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="With few values, $s$ is often too small. The larger number $t^{*}$ makes up for this.">
+      <div class="prompt"><b class="qn">5.</b> You have 6 values from a Normal population, and <span data-tex="\sigma">σ</span> is unknown. Why do you use <span data-tex="t^{\ast}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mo>∗</mo></msup></semantics></math></span> and not 1.96?</div>
+      <label class="opt"><input type="radio" value="a"> <span>because <span data-tex="\bar{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>x</mi><mo accent="true">‾</mo></mover></semantics></math></span> is biased for small samples</span></label>
+      <label class="opt"><input type="radio" value="b"> <span>because <span data-tex="s">s</span> is only a rough estimate of <span data-tex="\sigma">σ</span>, so the interval must be wider</span></label>
+      <label class="opt"><input type="radio" value="c"> because the interval should be narrower</label>
+      <label class="opt"><input type="radio" value="d"> because 6 values are never Normal</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="0 is not in the interval, so “no difference” does not fit the data. The true difference is probably somewhere between 1 and 5 points.">
+      <div class="prompt"><b class="qn">6.</b> The 95% interval for the difference between two models goes from 0.01 to 0.05. What fits?</div>
+      <label class="opt"><input type="radio" value="a"> 0 is outside, so there is evidence for a real difference.</label>
+      <label class="opt"><input type="radio" value="b"> 0 is outside, so the models are equal.</label>
+      <label class="opt"><input type="radio" value="c"> The difference is exactly 0.03.</label>
+      <label class="opt"><input type="radio" value="d"> The data show no difference.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="$\text{SE} = \frac{15}{5} = 3$, so $z = \frac{106 - 100}{3} = 2$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="H_0\text{: } \mu = 100"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mrow><mtext mathvariant="normal">: </mtext><mspace width="0.333em"></mspace></mrow><mi>μ</mi><mo>=</mo><mn>100</mn></mrow></semantics></math></span>, <span data-tex="\sigma = 15">σ = 15</span>, <span data-tex="n = 25">n = 25</span> and <span data-tex="\bar{x} = 106"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>106</mn></mrow></semantics></math></span>. What is <span data-tex="z">z</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.0456" data-tol="0.001" data-points="1"
+         data-explain="$2 \cdot (1 - 0.9772) = 0.0456$. The sign does not matter in a two-sided test.">
+      <div class="prompt"><b class="qn">8.</b> What is the two-sided p-value for <span data-tex="z = -2">z = −2</span>? Use <span data-tex="\Phi(2) = 0.9772">Φ(2) = 0.9772</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="A large p-value means that the data fit $H_0$. They may fit other values as well, so nothing is proved.">
+      <div class="prompt"><b class="qn">9.</b> A test gives a p-value of 0.40. What is the right conclusion?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="H_0">H₀</span> is proved.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="H_0">H₀</span> is true with a probability of 40%.</span></label>
+      <label class="opt"><input type="radio" value="c"> <span>The data do not give enough evidence against <span data-tex="H_0">H₀</span>.</span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="H_1">H₁</span> is proved.</span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="Type I error: $H_0$ is true, but it is rejected. The mail is good, and the filter treats it as spam.">
+      <div class="prompt"><b class="qn">10.</b> A spam filter tests <span data-tex="H_0">H₀</span>: “this is a good mail”. What is a type I error?</div>
+      <label class="opt"><input type="radio" value="a"> A spam mail lands in the inbox.</label>
+      <label class="opt"><input type="radio" value="b"> A good mail lands in the spam folder.</label>
+      <label class="opt"><input type="radio" value="c"> A good mail lands in the inbox.</label>
+      <label class="opt"><input type="radio" value="d"> A spam mail lands in the spam folder.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.8413" data-tol="0.003" data-points="1"
+         data-explain="$z = \frac{6 - 6.5}{0.5} = -1$, so $\beta = \Phi(-1) = 0.1587$ and the power is $1 - 0.1587 = 0.8413$.">
+      <div class="prompt"><b class="qn">11.</b> <span data-tex="H_0\text{: } \mu = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mrow><mtext mathvariant="normal">: </mtext><mspace width="0.333em"></mspace></mrow><mi>μ</mi><mo>=</mo><mn>5</mn></mrow></semantics></math></span> and <span data-tex="\text{SE} = 0.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>0.5</mn></mrow></semantics></math></span>. You reject if <span data-tex="\bar{x} &gt; 6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>6</mn></mrow></semantics></math></span>. The true mean is 6.5. What is the power? Use <span data-tex="\Phi(1) = 0.8413">Φ(1) = 0.8413</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="If no idea works, you expect $100 \cdot 0.05 = 5$ false alarms. So these results need a new test, or a stricter limit.">
+      <div class="prompt"><b class="qn">12.</b> A team tests 100 ideas with <span data-tex="\alpha = 0.05">α = 0.05</span> and finds 5 significant results. What should you think?</div>
+      <label class="opt"><input type="radio" value="a"> Exactly 5 ideas work.</label>
+      <label class="opt"><input type="radio" value="b"> All 5 can be false alarms, because about 5 are expected by chance alone.</label>
+      <label class="opt"><input type="radio" value="c"> 95 ideas are proved useless.</label>
+      <label class="opt"><input type="radio" value="d"> <span>The team should use a larger <span data-tex="\alpha">α</span>.</span></label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-13-4.html">13.4 Errors and power</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

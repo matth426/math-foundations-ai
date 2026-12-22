@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13.4: Errors and power · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 13.4: Errors and power. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-13.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 13 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 13 pages">
+  <ol>
+    <li><a href="index.html">Week 13 overview</a></li>
+    <li><a href="lesson-13-1.html">13.1 Confidence intervals</a></li>
+    <li><a href="lesson-13-2.html">13.2 Intervals for real data</a></li>
+    <li><a href="lesson-13-3.html">13.3 Hypothesis tests</a></li>
+    <li><a href="lesson-13-4.html" aria-current="page">13.4 Errors and power</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 13 · Lesson 13.4</span>
+    <h1>Errors and power</h1>
+    <p class="lead">A test can be wrong in two ways. Learn to tell them apart, to compute how often they happen, and to plan a test that finds what you are looking for.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-13-4.svg"><img class="art" src="../../assets/img/lesson-13-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Distinguish type I and type II errors, compute the power of a test, and explain why many tests produce false discoveries.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week13-lesson13-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 13.4 video: Errors and power">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Two ways to be wrong</h3>
+<p>Think of a smoke alarm. It can ring when there is no fire, for example because of burnt toast. And it can stay silent when there is a fire. Both are mistakes, but they are very different.</p>
+<p>A hypothesis test is an alarm, too. “Reject <span data-tex="H_0">H₀</span>” means that it rings.</p>
+<div class="block">
+<div class="block-title">Type I and type II errors</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th><span data-tex="H_0">H₀</span> is true (no fire)</th><th><span data-tex="H_0">H₀</span> is false (fire)</th></tr></thead>
+<tbody>
+<tr><td><b>reject <span data-tex="H_0">H₀</span></b> (alarm)</td><td><b>type I error:</b> false alarm</td><td>right</td></tr>
+<tr><td><b>do not reject <span data-tex="H_0">H₀</span></b> (silent)</td><td>right</td><td><b>type II error:</b> missed</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The probability of a type I error, if <span data-tex="H_0">H₀</span> is true, is the significance level <span data-tex="\alpha">α</span>.</li>
+<li>The probability of a type II error, if <span data-tex="H_0">H₀</span> is false, is called <span data-tex="\beta">β</span>.</li>
+<li>The <b>power</b> of a test is <span data-tex="1 - \beta">1 − β</span>. It is the probability to notice a real effect.</li>
+</ul>
+<p>You never know if you have made an error. You only know how often the method makes one.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the false alarm rate is α</div>
+<div class="block-body">
+<p>If <span data-tex="H_0">H₀</span> is true and you reject whenever the p-value is at most <span data-tex="\alpha">α</span>, then you make a type I error with the probability <span data-tex="\alpha">α</span>.</p>
+<p><b>Why:</b> take a right-sided test. The p-value is at most <span data-tex="\alpha">α</span> exactly when <span data-tex="z">z</span> lies in the right tail with the area <span data-tex="\alpha">α</span>. Under <span data-tex="H_0">H₀</span>, <span data-tex="Z">Z</span> falls into this tail with the probability <span data-tex="\alpha">α</span>. For the other tests, the argument is the same.</p>
+<p>So <b>you choose</b> how many false alarms you accept. With <span data-tex="\alpha = 0.05">α = 0.05</span>, it is 1 in 20.</p>
+</div>
+</div>
+
+<h3>Compute both errors</h3>
+<p>To find <span data-tex="\beta">β</span>, you must say how large the real effect is. A big fire is easy to notice, and a small one is not.</p>
+<div class="block example">
+<div class="block-title">Worked example: the alarm of the chatbot</div>
+<div class="block-body">
+<p>A healthy chatbot needs <span data-tex="\mu = 2">μ = 2</span> seconds per answer, with <span data-tex="\sigma = 1.5">σ = 1.5</span>. You measure <span data-tex="n = 100">n = 100</span> answers, so <span data-tex="\text{SE} = 0.15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>0.15</mn></mrow></semantics></math></span>. The alarm rings if the mean is above <b>2.3</b> seconds.</p>
+<p><b>Type I error:</b> the chatbot is healthy, but the alarm rings.</p>
+<div class="math-display" data-tex-display="z = \frac{2.3 - 2}{0.15} = 2 \qquad \alpha = 1 - \Phi(2) \approx 0.023"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>2.3</mn><mo>−</mo><mn>2</mn></mrow><mn>0.15</mn></mfrac><mo>=</mo><mn>2</mn><mspace width="2.0em"></mspace><mi>α</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.023</mn></mrow></semantics></math></div>
+<p><b>Type II error:</b> a problem has raised the mean to 2.45 seconds, but the alarm stays silent.</p>
+<div class="math-display" data-tex-display="z = \frac{2.3 - 2.45}{0.15} = -1 \qquad \beta = \Phi(-1) \approx 0.159"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>2.3</mn><mo>−</mo><mn>2.45</mn></mrow><mn>0.15</mn></mfrac><mo>=</mo><mo>−</mo><mn>1</mn><mspace width="2.0em"></mspace><mi>β</mi><mo>=</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.159</mn></mrow></semantics></math></div>
+<p>The power is <span data-tex="1 - 0.159 = 0.841">1 − 0.159 = 0.841</span>. So the alarm notices this problem in about 84% of the cases.</p>
+</div>
+</div>
+<figure class="ix" data-fig="two-bells">
+<div class="ix-static"><svg viewBox="0 0 500 266" style="display:block;margin:auto;max-width:640px" role="img" aria-label="Two bells on a time axis. The left one shows the sample mean of a healthy chatbot around 2 seconds, the right one the sample mean when there is a problem. A line marks the limit of the alarm. The area of the left bell beyond the limit is the false alarm rate, and the area of the right bell before the limit is the miss rate."><rect x="1" y="1" width="498" height="264" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-two-bells"><rect x="2" y="2" width="496" height="262" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-two-bells)"><g></g><g class="ix-live"><path d="M40.0 214.0L40.0 214.0L42.8 214.0L45.6 214.0L48.4 214.0L51.2 214.0L54.0 214.0L56.8 214.0L59.6 214.0L62.4 214.0L65.2 214.0L68.0 214.0L70.8 214.0L73.6 214.0L76.4 214.0L79.2 214.0L82.0 214.0L84.8 214.0L87.6 214.0L90.4 214.0L93.2 214.0L96.0 214.0L98.8 214.0L101.6 214.0L104.4 214.0L107.2 214.0L110.0 214.0L112.8 214.0L115.6 214.0L118.4 214.0L121.2 214.0L124.0 214.0L126.8 214.0L129.6 214.0L132.4 214.0L135.2 214.0L138.0 213.9L140.8 213.9L143.6 213.9L146.4 213.9L149.2 213.9L152.0 213.8L154.8 213.8L157.6 213.7L160.4 213.6L163.2 213.5L166.0 213.4L168.8 213.3L171.6 213.1L174.4 212.9L177.2 212.6L180.0 212.3L182.8 212.0L185.6 211.5L188.4 211.0L191.2 210.4L194.0 209.7L196.8 208.9L199.6 207.9L202.4 206.8L205.2 205.6L208.0 204.1L210.8 202.5L213.6 200.7L216.4 198.6L219.2 196.3L222.0 193.7L224.8 190.9L227.6 187.7L230.4 184.3L233.2 180.6L236.0 176.6L238.8 172.3L241.6 167.7L244.4 162.8L247.2 157.7L250.0 152.3L252.8 146.8L255.6 141.0L258.4 135.1L261.2 129.1L264.0 123.0L264.0 214.0Z" fill="#C9A227" fill-opacity=".85"></path><path d="M264.0 214.0L264.0 193.7L266.4 196.0L268.9 198.0L271.3 199.9L273.8 201.6L276.3 203.1L278.7 204.5L281.1 205.7L283.6 206.8L286.0 207.8L288.5 208.7L290.9 209.4L293.4 210.1L295.8 210.7L298.3 211.2L300.8 211.6L303.2 212.0L305.6 212.3L308.1 212.6L310.6 212.8L313.0 213.0L315.4 213.2L317.9 213.3L320.3 213.4L322.8 213.5L325.2 213.6L327.7 213.7L330.1 213.7L332.6 213.8L335.1 213.8L337.5 213.9L339.9 213.9L342.4 213.9L344.9 213.9L347.3 213.9L349.7 214.0L352.2 214.0L354.6 214.0L357.1 214.0L359.5 214.0L362.0 214.0L364.4 214.0L366.9 214.0L369.4 214.0L371.8 214.0L374.3 214.0L376.7 214.0L379.1 214.0L381.6 214.0L384.0 214.0L386.5 214.0L388.9 214.0L391.4 214.0L393.8 214.0L396.3 214.0L398.8 214.0L401.2 214.0L403.7 214.0L406.1 214.0L408.6 214.0L411.0 214.0L413.4 214.0L415.9 214.0L418.3 214.0L420.8 214.0L423.3 214.0L425.7 214.0L428.1 214.0L430.6 214.0L433.1 214.0L435.5 214.0L437.9 214.0L440.4 214.0L442.8 214.0L445.3 214.0L447.7 214.0L450.2 214.0L452.6 214.0L455.1 214.0L457.6 214.0L460.0 214.0L460.0 214.0Z" fill="#7A1F2B"></path><path d="M40.0 213.4L42.6 213.3L45.3 213.1L47.9 212.9L50.5 212.7L53.1 212.4L55.7 212.1L58.4 211.7L61.0 211.3L63.6 210.8L66.3 210.2L68.9 209.5L71.5 208.7L74.1 207.7L76.8 206.7L79.4 205.5L82.0 204.1L84.6 202.6L87.2 200.9L89.9 199.0L92.5 196.9L95.1 194.5L97.8 192.0L100.4 189.1L103.0 186.1L105.6 182.7L108.2 179.1L110.9 175.3L113.5 171.2L116.1 166.8L118.8 162.2L121.4 157.4L124.0 152.3L126.6 147.1L129.3 141.7L131.9 136.2L134.5 130.6L137.1 124.9L139.8 119.2L142.4 113.6L145.0 108.0L147.6 102.6L150.3 97.3L152.9 92.2L155.5 87.5L158.1 83.0L160.7 79.0L163.4 75.3L166.0 72.1L168.6 69.4L171.3 67.2L173.9 65.6L176.5 64.5L179.1 64.0L181.8 64.1L184.4 64.8L187.0 66.1L189.6 67.9L192.3 70.2L194.9 73.1L197.5 76.5L200.1 80.3L202.7 84.5L205.4 89.0L208.0 93.9L210.6 99.0L213.2 104.4L215.9 109.8L218.5 115.5L221.1 121.1L223.8 126.8L226.4 132.5L229.0 138.0L231.6 143.5L234.3 148.9L236.9 154.0L239.5 159.0L242.1 163.8L244.8 168.3L247.4 172.6L250.0 176.6L252.6 180.4L255.2 183.9L257.9 187.1L260.5 190.1L263.1 192.8L265.8 195.3L268.4 197.6L271.0 199.7L273.6 201.5L276.3 203.1L278.9 204.6L281.5 205.9L284.1 207.1L286.8 208.1L289.4 208.9L292.0 209.7L294.6 210.4L297.3 211.0L299.9 211.4L302.5 211.9L305.1 212.2L307.7 212.5L310.4 212.8L313.0 213.0L315.6 213.2L318.3 213.3L320.9 213.5L323.5 213.6L326.1 213.6L328.8 213.7L331.4 213.8L334.0 213.8L336.6 213.9L339.3 213.9L341.9 213.9L344.5 213.9L347.1 213.9L349.8 214.0L352.4 214.0L355.0 214.0L357.6 214.0L360.2 214.0L362.9 214.0L365.5 214.0L368.1 214.0L370.8 214.0L373.4 214.0L376.0 214.0L378.6 214.0L381.3 214.0L383.9 214.0L386.5 214.0L389.1 214.0L391.8 214.0L394.4 214.0L397.0 214.0L399.6 214.0L402.3 214.0L404.9 214.0L407.5 214.0L410.1 214.0L412.7 214.0L415.4 214.0L418.0 214.0L420.6 214.0L423.3 214.0L425.9 214.0L428.5 214.0L431.1 214.0L433.8 214.0L436.4 214.0L439.0 214.0L441.6 214.0L444.3 214.0L446.9 214.0L449.5 214.0L452.1 214.0L454.8 214.0L457.4 214.0L460.0 214.0" fill="none" stroke="#7A1F2B" stroke-width="2.8" stroke-linejoin="round"></path><path d="M40.0 214.0L42.6 214.0L45.3 214.0L47.9 214.0L50.5 214.0L53.1 214.0L55.7 214.0L58.4 214.0L61.0 214.0L63.6 214.0L66.3 214.0L68.9 214.0L71.5 214.0L74.1 214.0L76.8 214.0L79.4 214.0L82.0 214.0L84.6 214.0L87.2 214.0L89.9 214.0L92.5 214.0L95.1 214.0L97.8 214.0L100.4 214.0L103.0 214.0L105.6 214.0L108.2 214.0L110.9 214.0L113.5 214.0L116.1 214.0L118.8 214.0L121.4 214.0L124.0 214.0L126.6 214.0L129.3 214.0L131.9 214.0L134.5 214.0L137.1 214.0L139.8 213.9L142.4 213.9L145.0 213.9L147.6 213.9L150.3 213.8L152.9 213.8L155.5 213.8L158.1 213.7L160.7 213.6L163.4 213.5L166.0 213.4L168.6 213.3L171.3 213.1L173.9 212.9L176.5 212.7L179.1 212.4L181.8 212.1L184.4 211.7L187.0 211.3L189.6 210.8L192.3 210.2L194.9 209.5L197.5 208.7L200.1 207.7L202.7 206.7L205.4 205.5L208.0 204.1L210.6 202.6L213.2 200.9L215.9 199.0L218.5 196.9L221.1 194.5L223.8 192.0L226.4 189.1L229.0 186.1L231.6 182.7L234.3 179.1L236.9 175.3L239.5 171.2L242.1 166.8L244.8 162.2L247.4 157.4L250.0 152.3L252.6 147.1L255.2 141.7L257.9 136.2L260.5 130.6L263.1 124.9L265.8 119.2L268.4 113.6L271.0 108.0L273.6 102.6L276.3 97.3L278.9 92.2L281.5 87.5L284.1 83.0L286.8 79.0L289.4 75.3L292.0 72.1L294.6 69.4L297.3 67.2L299.9 65.6L302.5 64.5L305.1 64.0L307.7 64.1L310.4 64.8L313.0 66.1L315.6 67.9L318.3 70.2L320.9 73.1L323.5 76.5L326.1 80.3L328.8 84.5L331.4 89.0L334.0 93.9L336.6 99.0L339.3 104.4L341.9 109.8L344.5 115.5L347.1 121.1L349.8 126.8L352.4 132.5L355.0 138.0L357.6 143.5L360.2 148.9L362.9 154.0L365.5 159.0L368.1 163.8L370.8 168.3L373.4 172.6L376.0 176.6L378.6 180.4L381.3 183.9L383.9 187.1L386.5 190.1L389.1 192.8L391.8 195.3L394.4 197.6L397.0 199.7L399.6 201.5L402.3 203.1L404.9 204.6L407.5 205.9L410.1 207.1L412.7 208.1L415.4 208.9L418.0 209.7L420.6 210.4L423.3 211.0L425.9 211.4L428.5 211.9L431.1 212.2L433.8 212.5L436.4 212.8L439.0 213.0L441.6 213.2L444.3 213.3L446.9 213.5L449.5 213.6L452.1 213.6L454.8 213.7L457.4 213.8L460.0 213.8" fill="none" stroke="#8F6F10" stroke-width="2.8" stroke-linejoin="round"></path><path d="M32.0 214.0L468.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 214.0L40.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1.5</text><path d="M110.0 214.0L110.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="110.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1.75</text><path d="M180.0 214.0L180.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="180.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M250.0 214.0L250.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2.25</text><path d="M320.0 214.0L320.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="320.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2.5</text><path d="M390.0 214.0L390.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="390.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2.75</text><path d="M460.0 214.0L460.0 218.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M264.0 30.0L264.0 214.0" stroke="#2B2B2B" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="264.0" y="23.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">limit</text><text x="158.0" y="55.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">H₀</text><text x="340.0" y="55.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">problem</text><text x="250.0" y="255.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean answer time in seconds</text></g></g></svg></div>
+<figcaption>The left bell is the world of <span data-tex="H_0">H₀</span>, and the right bell is the world with a real effect. The limit cuts both. Dark: false alarms. Gold: missed effects.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">You cannot make both errors small for free</div>
+<div class="block-body">
+<p>In Lesson 12.4 the limit was 2.45 seconds, at 3 standard errors. Then false alarms are very rare: <span data-tex="\alpha = 1 - \Phi(3) \approx 0.001">α = 1 − Φ(3) ≈ 0.001</span>. But for a real mean of 2.45, <span data-tex="z = 0">z = 0</span> and <span data-tex="\beta = \Phi(0) = 0.5">β = Φ(0) = 0.5</span>. The alarm misses every second problem of this size.</p>
+<p>If you move the limit to the right, <span data-tex="\alpha">α</span> falls and <span data-tex="\beta">β</span> grows. If you move it to the left, <span data-tex="\alpha">α</span> grows and <span data-tex="\beta">β</span> falls.</p>
+</div>
+</div>
+
+<h3>How to get more power</h3>
+<p>There is a way to make <b>both</b> errors smaller: more data. With <span data-tex="n = 400">n = 400</span> answers, <span data-tex="\text{SE} = 0.075"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>0.075</mn></mrow></semantics></math></span>. Put the limit at 2.15, which is again 2 standard errors above 2. Then <span data-tex="\alpha">α</span> is still 0.023. For the real mean 2.45, <span data-tex="z = \frac{2.15 - 2.45}{0.075} = -4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>2.15</mn><mo>−</mo><mn>2.45</mn></mrow><mn>0.075</mn></mfrac><mo>=</mo><mo>−</mo><mn>4</mn></mrow></semantics></math></span>, and <span data-tex="\beta = \Phi(-4) \approx 0.00003">β = Φ(−4) ≈ 0.00003</span>. The alarm now misses almost nothing.</p>
+<div class="block">
+<div class="block-title">What makes the power larger?</div>
+<div class="block-body">
+<ul>
+<li><b>More data:</b> the standard error gets smaller, and the two bells separate.</li>
+<li><b>A larger effect:</b> the bells are farther apart.</li>
+<li><b>Less spread</b> in the population: a smaller <span data-tex="\sigma">σ</span> also makes the bells narrower.</li>
+<li><b>A larger <span data-tex="\alpha">α</span>:</b> more power, but also more false alarms.</li>
+</ul>
+</div>
+</div>
+<figure class="ix" data-fig="power-curve">
+<div class="ix-static"><svg viewBox="0 0 500 282" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The power of a test for sample sizes up to 500, for an adjustable effect size. A dashed line marks 80 percent power, and a point shows where the curve reaches it."><rect x="1" y="1" width="498" height="280" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-power-curve"><rect x="2" y="2" width="496" height="278" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-power-curve)"><g><path d="M56.0 226.0L466.0 226.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0%</text><path d="M56.0 188.0L466.0 188.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="192.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20%</text><path d="M56.0 150.0L466.0 150.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="154.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40%</text><path d="M56.0 112.0L466.0 112.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="116.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">60%</text><path d="M56.0 74.0L466.0 74.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="78.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">80%</text><path d="M56.0 36.0L466.0 36.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="40.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">100%</text><path d="M48.0 226.0L474.0 226.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M56.0 226.0L56.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="56.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M138.0 226.0L138.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="138.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">100</text><path d="M220.0 226.0L220.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="220.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">200</text><path d="M302.0 226.0L302.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="302.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">300</text><path d="M384.0 226.0L384.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="384.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">400</text><path d="M466.0 226.0L466.0 230.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="466.0" y="244.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">500</text><path d="M56.0 30.0L56.0 226.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M56.0 74.0L466.0 74.0" stroke="#8F6F10" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><text x="88.0" y="21.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">power</text><text x="262.0" y="267.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sample size n</text></g><g class="ix-live"><path d="M56.4 213.4L59.0 206.4L61.5 201.3L64.1 196.6L66.6 192.2L69.2 188.0L71.8 184.0L74.3 180.0L76.9 176.1L79.4 172.3L82.0 168.6L84.6 165.0L87.1 161.4L89.7 157.9L92.2 154.5L94.8 151.2L97.4 147.9L99.9 144.7L102.5 141.5L105.0 138.4L107.6 135.4L110.2 132.5L112.7 129.6L115.3 126.8L117.8 124.0L120.4 121.4L123.0 118.7L125.5 116.2L128.1 113.7L130.6 111.3L133.2 108.9L135.8 106.6L138.3 104.4L140.9 102.2L143.4 100.1L146.0 98.0L148.6 96.0L151.1 94.0L153.7 92.1L156.2 90.3L158.8 88.5L161.4 86.7L163.9 85.0L166.5 83.4L169.0 81.8L171.6 80.2L174.2 78.7L176.7 77.3L179.3 75.8L181.8 74.5L184.4 73.1L187.0 71.9L189.5 70.6L192.1 69.4L194.6 68.2L197.2 67.1L199.8 66.0L202.3 64.9L204.9 63.9L207.4 62.9L210.0 61.9L212.6 61.0L215.1 60.1L217.7 59.2L220.2 58.4L222.8 57.6L225.4 56.8L227.9 56.0L230.5 55.3L233.0 54.6L235.6 53.9L238.2 53.2L240.7 52.6L243.3 52.0L245.8 51.4L248.4 50.8L251.0 50.3L253.5 49.7L256.1 49.2L258.6 48.7L261.2 48.2L263.8 47.8L266.3 47.3L268.9 46.9L271.4 46.5L274.0 46.1L276.6 45.7L279.1 45.3L281.7 45.0L284.2 44.6L286.8 44.3L289.4 44.0L291.9 43.7L294.5 43.4L297.0 43.1L299.6 42.8L302.2 42.5L304.7 42.3L307.3 42.0L309.8 41.8L312.4 41.6L315.0 41.3L317.5 41.1L320.1 40.9L322.6 40.7L325.2 40.5L327.8 40.4L330.3 40.2L332.9 40.0L335.4 39.9L338.0 39.7L340.6 39.6L343.1 39.4L345.7 39.3L348.2 39.1L350.8 39.0L353.4 38.9L355.9 38.8L358.5 38.7L361.0 38.6L363.6 38.5L366.2 38.4L368.7 38.3L371.3 38.2L373.8 38.1L376.4 38.0L379.0 37.9L381.5 37.8L384.1 37.8L386.6 37.7L389.2 37.6L391.8 37.5L394.3 37.5L396.9 37.4L399.4 37.4L402.0 37.3L404.6 37.3L407.1 37.2L409.7 37.2L412.2 37.1L414.8 37.1L417.4 37.0L419.9 37.0L422.5 36.9L425.0 36.9L427.6 36.9L430.2 36.8L432.7 36.8L435.3 36.8L437.8 36.7L440.4 36.7L443.0 36.7L445.5 36.6L448.1 36.6L450.6 36.6L453.2 36.6L455.8 36.5L458.3 36.5L460.9 36.5L463.4 36.5L466.0 36.4" fill="none" stroke="#7A1F2B" stroke-width="3.2" stroke-linejoin="round"></path><path d="M183.1 73.8L183.1 226.0" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"></path><circle cx="183.1" cy="73.8" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="223.1" y="96.8" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">n = 155</text></g></g></svg></div>
+<figcaption>The power of a right-sided test with <span data-tex="\sigma = 1.5">σ = 1.5</span>. Small effects need much more data.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: how much data do you need?</div>
+<div class="block-body">
+<p>For a right-sided test with the level <span data-tex="\alpha">α</span> that should notice an effect of size <span data-tex="\delta">δ</span> with the power <span data-tex="1 - \beta">1 − β</span>, take</p>
+<div class="math-display" data-tex-display="n \ge \left(\frac{(z_{\alpha} + z_{\beta}) \cdot \sigma}{\delta}\right)^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>α</mi></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>σ</mi></mrow><mi>δ</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></semantics></math></div>
+<p>Here <span data-tex="z_{\alpha}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>α</mi></msub></semantics></math></span> and <span data-tex="z_{\beta}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>β</mi></msub></semantics></math></span> cut off right tails with the areas <span data-tex="\alpha">α</span> and <span data-tex="\beta">β</span>. For <span data-tex="\alpha = 0.05">α = 0.05</span>, <span data-tex="z_{\alpha} = 1.645"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>α</mi></msub><mo>=</mo><mn>1.645</mn></mrow></semantics></math></span>. For a power of 80%, <span data-tex="z_{\beta} = 0.842"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>β</mi></msub><mo>=</mo><mn>0.842</mn></mrow></semantics></math></span>.</p>
+<p><b>Why:</b> the limit must be <span data-tex="z_{\alpha}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>α</mi></msub></semantics></math></span> standard errors above <span data-tex="\mu_0">μ₀</span> and <span data-tex="z_{\beta}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>β</mi></msub></semantics></math></span> standard errors below <span data-tex="\mu_0 + \delta">μ₀ + δ</span>. So <span data-tex="\delta = (z_{\alpha} + z_{\beta}) \cdot \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>α</mi></msub><mo>+</mo><msub><mi>z</mi><mi>β</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>. Solve for <span data-tex="n">n</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: plan the test</div>
+<div class="block-body">
+<p>You want to notice if the chatbot becomes 0.3 seconds slower. Take <span data-tex="\alpha = 0.05">α = 0.05</span>, a power of 80%, and <span data-tex="\sigma = 1.5">σ = 1.5</span>:</p>
+<div class="math-display" data-tex-display="n \ge \left(\frac{(1.645 + 0.842) \cdot 1.5}{0.3}\right)^2 \approx 12.435^2 \approx 154.6"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.645</mn><mo>+</mo><mn>0.842</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mn>1.5</mn></mrow><mn>0.3</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≈</mo><msup><mn>12.435</mn><mn>2</mn></msup><mo>≈</mo><mn>154.6</mn></mrow></semantics></math></div>
+<p>Measure 155 answers. To notice half the effect, 0.15 seconds, you would need about 4 times as many: 619.</p>
+<p>Do this <b>before</b> you collect data. A test with too little power often finds nothing, even if there is something to find.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Which error is worse?</div>
+<div class="block-body">
+<p>It depends on what happens next.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Test</th><th>Type I error</th><th>Type II error</th><th>Which is worse?</th></tr></thead>
+<tbody>
+<tr><td>Is there a fire?</td><td>alarm without a fire</td><td>fire without an alarm</td><td>type II</td></tr>
+<tr><td>Is this mail spam? (<span data-tex="H_0">H₀</span>: it is a good mail)</td><td>a good mail is thrown away</td><td>spam in your inbox</td><td>type I</td></tr>
+<tr><td>Is the new model better?</td><td>you switch for nothing</td><td>you keep the weaker model</td><td>depends on the cost</td></tr>
+</tbody>
+</table></div>
+<p>If a false alarm is expensive, choose a smaller <span data-tex="\alpha">α</span>. If a missed effect is dangerous, choose a larger <span data-tex="\alpha">α</span> or collect more data.</p>
+</div>
+</div>
+
+<h3>Many tests, many false alarms</h3>
+<p>One test with <span data-tex="\alpha = 0.05">α = 0.05</span> gives a false alarm in 1 of 20 cases. What if you do 20 tests?</p>
+<div class="block example">
+<div class="block-title">Worked example: 20 useless ideas</div>
+<div class="block-body">
+<p>You test 20 ideas to improve an app. None of them has any effect, and the tests are independent. The probability that <b>no</b> test gives a false alarm is <span data-tex="0.95^{20} \approx 0.358">0.95²⁰ ≈ 0.358</span> (Lesson 10.3). So</p>
+<div class="math-display" data-tex-display="P(\text{at least one false alarm}) = 1 - 0.95^{20} \approx 0.64"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">at least one false alarm</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mn>0.95</mn><mn>20</mn></msup><mo>≈</mo><mn>0.64</mn></mrow></semantics></math></div>
+<p>You will probably find a “significant” idea, although all of them are useless.</p>
+</div>
+</div>
+<figure class="ix" data-fig="many-tests">
+<div class="ix-static"><svg viewBox="0 0 500 236" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Twenty boxes with the p-values of twenty tests. In all of them the null hypothesis is true. Boxes at or below the limit are dark: they are false alarms."><rect x="1" y="1" width="498" height="234" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-many-tests"><rect x="2" y="2" width="496" height="232" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-many-tests)"><g></g><g class="ix-live"><rect x="20.0" y="16.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="64.0" y="35.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 1</text><text x="64.0" y="53.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.731</text><rect x="113.0" y="16.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="157.0" y="35.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 2</text><text x="157.0" y="53.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.286</text><rect x="206.0" y="16.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="250.0" y="35.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 3</text><text x="250.0" y="53.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.499</text><rect x="299.0" y="16.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="343.0" y="35.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 4</text><text x="343.0" y="53.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.082</text><rect x="392.0" y="16.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="436.0" y="35.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 5</text><text x="436.0" y="53.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.775</text><rect x="20.0" y="68.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="64.0" y="87.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 6</text><text x="64.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.164</text><rect x="113.0" y="68.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="157.0" y="87.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 7</text><text x="157.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.646</text><rect x="206.0" y="68.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="250.0" y="87.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 8</text><text x="250.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.599</text><rect x="299.0" y="68.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="343.0" y="87.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 9</text><text x="343.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.540</text><rect x="392.0" y="68.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="436.0" y="87.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 10</text><text x="436.0" y="105.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.431</text><rect x="20.0" y="120.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="64.0" y="139.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 11</text><text x="64.0" y="157.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.392</text><rect x="113.0" y="120.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="157.0" y="139.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 12</text><text x="157.0" y="157.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.724</text><rect x="206.0" y="120.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="250.0" y="139.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 13</text><text x="250.0" y="157.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.838</text><rect x="299.0" y="120.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="343.0" y="139.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 14</text><text x="343.0" y="157.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.291</text><rect x="392.0" y="120.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="436.0" y="139.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 15</text><text x="436.0" y="157.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.301</text><rect x="20.0" y="172.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="64.0" y="191.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 16</text><text x="64.0" y="209.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.869</text><rect x="113.0" y="172.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="157.0" y="191.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 17</text><text x="157.0" y="209.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.167</text><rect x="206.0" y="172.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="250.0" y="191.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 18</text><text x="250.0" y="209.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.581</text><rect x="299.0" y="172.0" width="88.0" height="46.0" fill="#7A1F2B" rx="8" stroke="#7A1F2B"></rect><text x="343.0" y="191.0" text-anchor="middle" font-size="11" font-weight="600" fill="#F3E7C0">idea 19</text><text x="343.0" y="209.0" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">0.045</text><rect x="392.0" y="172.0" width="88.0" height="46.0" fill="#FBF6EC" rx="8" stroke="#E7DED0"></rect><text x="436.0" y="191.0" text-anchor="middle" font-size="11" font-weight="600" fill="#6E675F">idea 20</text><text x="436.0" y="209.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0.058</text></g></g></svg></div>
+<figcaption>Twenty tests of ideas that have no effect at all. Each box shows a p-value. The dark ones are false alarms at the 5% level.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: divide α by the number of tests</div>
+<div class="block-body">
+<p>If you do <span data-tex="m">m</span> tests, reject only when the p-value is at most <span data-tex="\frac{\alpha}{m}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>α</mi><mi>m</mi></mfrac></semantics></math></span>. If all null hypotheses are true, the probability of at least one false alarm is then at most <span data-tex="\alpha">α</span>.</p>
+<p><b>Why:</b> the probability that at least one of several events happens is at most the sum of their probabilities. This follows from the addition rule (Lesson 10.2). Here the sum is <span data-tex="m \cdot \frac{\alpha}{m} = \alpha"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>⋅</mo><mfrac><mi>α</mi><mi>m</mi></mfrac><mo>=</mo><mi>α</mi></mrow></semantics></math></span>.</p>
+<p>This is called the <b>Bonferroni correction</b>. For 20 tests, use <span data-tex="\frac{0.05}{20} = 0.0025"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.05</mn><mn>20</mn></mfrac><mo>=</mo><mn>0.0025</mn></mrow></semantics></math></span>. The price is less power.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Rules for honest tests</div>
+<div class="block-body">
+<ul>
+<li>Write down <span data-tex="H_0">H₀</span>, <span data-tex="H_1">H₁</span>, <span data-tex="\alpha">α</span> and <span data-tex="n">n</span> <b>before</b> you look at the data.</li>
+<li>Do not stop as soon as the p-value falls below 0.05. If you look again and again, you give chance many opportunities.</li>
+<li>Report <b>all</b> tests that you did, not only the significant ones.</li>
+<li>Add a confidence interval, so that the reader sees the size of the effect.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The best of 20 models</div>
+<div class="block-body">
+<p>A team trains 20 versions of a model and tests all of them on the same kind of test: 400 questions. In truth, every version has the accuracy 0.80. The standard error of a score is <span data-tex="\sqrt{\frac{0.8 \cdot 0.2}{400}} = 0.02"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mfrac><mrow><mn>0.8</mn><mo>⋅</mo><mn>0.2</mn></mrow><mn>400</mn></mfrac></msqrt><mo>=</mo><mn>0.02</mn></mrow></semantics></math></span>.</p>
+<p>The team reports only the best version. By chance alone, the best of 20 scores is about 0.837 on average. It looks almost 4 points better than it is.</p>
+<p>What can you do? Choose the best version with one set of questions, and then measure it again on <b>new</b> questions that nobody has used before. The second score is honest, because this version is no longer the winner of a lottery.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Type I: $H_0$ is true, but you reject it."
+         data-explain="“Sick” means that $H_0$ is rejected. If the patient is healthy, this is a false alarm (type I). If a sick patient is not found, it is a type II error.">
+      <div class="prompt"><b class="qn">1.</b> A test checks if a patient has a disease. <span data-tex="H_0">H₀</span>: the patient is healthy. What is each result?</div>
+      <div class="match">
+        <span>The patient is healthy, and the test says “sick”.</span>
+        <select data-answer="1" aria-label="Match for The patient is healthy, and the test says “sick”."><option value="">Choose…</option><option value="r">right decision</option><option value="1">type I error</option><option value="2">type II error</option></select>
+        <span>The patient is sick, and the test says “healthy”.</span>
+        <select data-answer="2" aria-label="Match for The patient is sick, and the test says “healthy”."><option value="">Choose…</option><option value="r">right decision</option><option value="1">type I error</option><option value="2">type II error</option></select>
+        <span>The patient is sick, and the test says “sick”.</span>
+        <select data-answer="r" aria-label="Match for The patient is sick, and the test says “sick”."><option value="">Choose…</option><option value="r">right decision</option><option value="1">type I error</option><option value="2">type II error</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.7" data-hint="$1 - \beta$"
+         data-explain="$1 - 0.3 = 0.7$. It notices this effect in 70% of the cases.">
+      <div class="prompt"><b class="qn">2.</b> A test has <span data-tex="\beta = 0.3">β = 0.3</span> for a certain effect. What is its power?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="20" data-hint="$400 \cdot \alpha$"
+         data-explain="$400 \cdot 0.05 = 20$.">
+      <div class="prompt"><b class="qn">3.</b> You do 400 tests with <span data-tex="\alpha = 0.05">α = 0.05</span>, and all null hypotheses are true. How many false alarms do you expect?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Move the limit in the figure with the two bells."
+         data-explain="The limit moves away from $\mu_0$. So false alarms become rarer, but more real effects are missed.">
+      <div class="prompt"><b class="qn">4.</b> You change <span data-tex="\alpha">α</span> from 0.05 to 0.01 and keep the same data size. What happens?</div>
+      <label class="opt"><input type="radio" value="a"> fewer false alarms and less power</label>
+      <label class="opt"><input type="radio" value="b"> fewer false alarms and more power</label>
+      <label class="opt"><input type="radio" value="c"> more false alarms and more power</label>
+      <label class="opt"><input type="radio" value="d"> Nothing changes.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.1587" data-tol="0.003" data-hint="$\beta$ is the area below 12 in the bell around 13."
+         data-explain="$z = \frac{12 - 13}{1} = -1$, and $\Phi(-1) = 1 - 0.8413 = 0.1587$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="H_0\text{: } \mu = 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mrow><mtext mathvariant="normal">: </mtext><mspace width="0.333em"></mspace></mrow><mi>μ</mi><mo>=</mo><mn>10</mn></mrow></semantics></math></span> and <span data-tex="\text{SE} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mn>1</mn></mrow></semantics></math></span>. You reject if <span data-tex="\bar{x} &gt; 12"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>12</mn></mrow></semantics></math></span>. The true mean is 13. What is <span data-tex="\beta">β</span>? Use <span data-tex="\Phi(1) = 0.8413">Φ(1) = 0.8413</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What makes the bells narrower?"
+         data-explain="A larger sample makes the standard error smaller. The bells separate, so you can choose a limit with a small $\alpha$ and a small $\beta$.">
+      <div class="prompt"><b class="qn">6.</b> What makes both kinds of errors less likely at the same time?</div>
+      <label class="opt"><input type="radio" value="a"> <span>a smaller <span data-tex="\alpha">α</span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span>a larger <span data-tex="\alpha">α</span></span></label>
+      <label class="opt"><input type="radio" value="c"> a larger sample</label>
+      <label class="opt"><input type="radio" value="d"> more tests</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.005" data-hint="$\frac{\alpha}{m}$"
+         data-explain="$\frac{0.05}{10} = 0.005$.">
+      <div class="prompt"><b class="qn">7.</b> You plan 10 tests and want at most a 5% chance of any false alarm. Which limit does the Bonferroni correction give for each p-value?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>In a simulation you know the truth, so you can count how often a test is wrong.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Count the false alarms</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(4)
+mu0, sigma, n = 2, 1.5, 100
+se = sigma / np.sqrt(n)
+
+for alpha, z_limit in [(0.10, 1.282), (0.05, 1.645), (0.01, 2.326)]:
+    means = rng.normal(mu0, se, size=100000)          # H0 is true every time
+    print(f"alpha = {alpha:.2f}   false alarms: {np.mean((means - mu0) / se &gt; z_limit):.3f}")</textarea></div>
+    <p>The computer draws the sample means directly from their Normal distribution. The share of false alarms is <span data-tex="\alpha">α</span>, as the theorem says.</p>
+    <h4>2. Both errors of the alarm</h4>
+    <div class="py-cell"><textarea>from math import sqrt
+from statistics import NormalDist
+
+def errors(limit, n, mu0=2, mu1=2.45, sigma=1.5):
+    se = sigma / sqrt(n)
+    alpha = 1 - NormalDist(mu0, se).cdf(limit)      # healthy, but alarm
+    beta = NormalDist(mu1, se).cdf(limit)           # problem, but silent
+    print(f"n = {n}, limit {limit:.2f}:  alpha = {alpha:.4f}   beta = {beta:.4f}   power = {1 - beta:.4f}")
+
+errors(2.30, 100)
+errors(2.45, 100)
+errors(2.15, 400)</textarea></div>
+    <p>The first two lines trade one error for the other. Only the third line, with more data, is good in both columns.</p>
+    <h4>3. The power curve</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+from statistics import NormalDist
+
+sigma, z_limit = 1.5, 1.645                 # right-sided test, alpha = 0.05
+n = np.arange(5, 501)
+for effect, color in [(0.6, "#C9A227"), (0.3, "#B4531C"), (0.15, "#7A1F2B")]:
+    power = [1 - NormalDist().cdf(z_limit - effect / (sigma / np.sqrt(k))) for k in n]
+    plt.plot(n, power, color=color, label=f"effect {effect}")
+    enough = [k for k, w in zip(n, power) if w &gt;= 0.8]
+    print(f"effect {effect}: 80% power needs", f"n = {enough[0]}" if enough else "more than 500 values")
+plt.axhline(0.8, color="black", linestyle="--")
+plt.xlabel("n")
+plt.ylabel("power")
+plt.legend()
+plt.show()</textarea></div>
+    <p>Half the effect needs about 4 times the data. That is the square root law of Lesson 12.2 again.</p>
+    <h4>4. Twenty useless ideas</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from statistics import NormalDist
+
+rng = np.random.default_rng(20)
+z = np.abs(rng.normal(size=(10000, 20)))              # 10,000 teams, 20 tests each, no real effect
+limit = NormalDist().inv_cdf(1 - 0.05 / 2)            # two-sided, alpha = 0.05
+strict = NormalDist().inv_cdf(1 - 0.05 / 20 / 2)      # Bonferroni: alpha / 20
+
+print("teams with at least one false alarm:", np.mean((z &gt; limit).any(axis=1)))
+print("formula 1 - 0.95**20:               ", round(1 - 0.95**20, 3))
+print("with Bonferroni:                    ", np.mean((z &gt; strict).any(axis=1)))</textarea></div>
+    <p>Without a correction, almost two of three teams “discover” something that is not there.</p>
+    <h4>5. The best of 20 models</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(6)
+p, n = 0.8, 400                                  # all 20 versions are equally good
+scores = rng.binomial(n, p, size=(10000, 20)) / n
+best = scores.max(axis=1)
+again = rng.binomial(n, p, size=10000) / n       # test the winner on new questions
+
+print("one team, all scores:", np.sort(scores[0]))
+print("best score, average: ", round(best.mean(), 3))
+print("same model, new test:", round(again.mean(), 3))</textarea></div>
+    <p>The best score is too good on average. The new test brings it back to the truth.</p>
+    <h4>Your turn</h4>
+    <p>A website loads in 3 seconds on average, with <span data-tex="\sigma = 0.8">σ = 0.8</span>. An alarm rings if the mean of <span data-tex="n = 64">n = 64</span> random visits is above 3.2 seconds. Replace each <code>None</code>: the probability <code>alpha</code> of a false alarm, the probability <code>beta</code> that the alarm misses a true mean of 3.3 seconds, and the <code>power</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import sqrt
+from statistics import NormalDist
+
+mu0, mu1, sigma, n = 3, 3.3, 0.8, 64
+limit = 3.2
+se = sigma / sqrt(n)
+
+alpha = None     # alarm, although the mean is mu0
+beta = None      # no alarm, although the mean is mu1
+power = None     # probability to notice the problem
+
+print("alpha:", alpha)
+print("beta: ", beta)
+print("power:", power)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-4
+    N = NormalDist()
+    if not near(alpha, 1 - N.cdf(2)):
+        print("Hint: use 1 - NormalDist(mu0, se).cdf(limit)")
+        return
+    if near(beta, 1 - N.cdf(-1)):
+        print("Hint: this is the probability that the alarm rings. For beta, take the area below the limit.")
+        return
+    if not near(beta, N.cdf(-1)):
+        print("Hint: alpha is right. Use NormalDist(mu1, se).cdf(limit)")
+        return
+    if not near(power, N.cdf(1)):
+        print("Hint: both are right so far. The power is 1 - beta.")
+        return
+    print("\u2713 Correct. The alarm is false in about 2% of the cases, and it notices the problem in about 84% of the cases.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-13-3.html">13.3 Hypothesis tests</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
