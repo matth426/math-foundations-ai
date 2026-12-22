@@ -1,6 +1,6 @@
 # Mathematical Foundations for AI
 
-Open courseware for **Mathematical Foundations for Artificial Intelligence**, designed to run over one semester (about 5 months). It is a standalone course that can also be adapted to a learning platform such as OpenLearning.
+Open courseware for **Mathematical Foundations for AI**, designed to run over one semester (about 5 months). It is a standalone course that can also be adapted to a learning platform such as OpenLearning.
 
 The course gives students the mathematical language behind AI and machine learning: how intelligent systems represent information, recognize patterns, learn from data and make predictions. It stresses intuition, worked examples, visuals and short guided Python exercises over programming proficiency.
 
