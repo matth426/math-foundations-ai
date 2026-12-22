@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11: Random Variables and Distributions · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 11: Random Variables and Distributions. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 11 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 11 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 11 overview</a></li>
+    <li><a href="lesson-11-1.html">11.1 Random variables</a></li>
+    <li><a href="lesson-11-2.html">11.2 Expected value and variance</a></li>
+    <li><a href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></li>
+    <li><a href="lesson-11-4.html">11.4 Normal and others</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 11 · Topic 5, part 2 of 2</span>
+    <h1>Probability: Random Variables and Distributions</h1>
+    <p class="lead">Chance gets numbers. This week you turn outcomes into values, find their average and their spread, and meet the distributions that appear again and again in AI.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-11.svg"><img class="art" src="../../assets/img/week-11.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Describe discrete and continuous random variables. <em>(Lesson 11.1)</em></li>
+    <li>Compute the expected value and variance. <em>(Lesson 11.2)</em></li>
+    <li>Recognize the Bernoulli, Binomial, Normal and other significant distributions and where they appear in AI. <em>(Lessons 11.3 and 11.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO3</b>: using probability and statistical inference to reason about uncertainty. It is the second of two weeks on Topic 5. You will need counting and independence from <a href="../week-10/lesson-10-1.html">Lessons 10.1</a> and <a href="../week-10/lesson-10-3.html">10.3</a>, and areas under a curve from <a href="../week-08/index.html">Week 8</a>. The next topic, statistical inference, uses these distributions to learn from data.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-11-1.html"><span class="dot"><img src="../../assets/img/icons/tonumber.svg" alt=""></span><span class="k">Lesson 11.1</span><h3>Random variables</h3><p>Turn outcomes into numbers, and describe how likely each number is with a table or a curve.</p></a>
+    <a class="card" href="lesson-11-2.html"><span class="dot"><img src="../../assets/img/icons/balance.svg" alt=""></span><span class="k">Lesson 11.2</span><h3>Expected value and variance</h3><p>Two numbers that describe a distribution: its center and its spread.</p></a>
+    <a class="card" href="lesson-11-3.html"><span class="dot"><img src="../../assets/img/icons/tries.svg" alt=""></span><span class="k">Lesson 11.3</span><h3>Bernoulli and Binomial</h3><p>One yes-or-no try, and the number of successes in many.</p></a>
+    <a class="card" href="lesson-11-4.html"><span class="dot"><img src="../../assets/img/icons/bell.svg" alt=""></span><span class="k">Lesson 11.4</span><h3>The Normal and other distributions</h3><p>The bell curve, z-scores, and how to choose the distribution that fits.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 11 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 11.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 11.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 11.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 11.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 11.1 to 11.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 11 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week11-lesson11-1-random-variables.pptx">Lesson 11.1</a> ·
+      <a href="slides/week11-lesson11-2-expected-value-and-variance.pptx">Lesson 11.2</a> ·
+      <a href="slides/week11-lesson11-3-bernoulli-and-binomial.pptx">Lesson 11.3</a> ·
+      <a href="slides/week11-lesson11-4-normal-and-other-distributions.pptx">Lesson 11.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week11-random-variables.ipynb" download>week11-random-variables.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="X \quad p(x) \quad F(x) \quad f(x) \quad E(X) \quad \mu \quad \text{Var}(X) \quad \sigma \quad z \quad \Phi(z) \quad \lambda \quad N(\mu, \sigma^2)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mspace width="1.0em"></mspace><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>μ</mi><mspace width="1.0em"></mspace><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>σ</mi><mspace width="1.0em"></mspace><mi>z</mi><mspace width="1.0em"></mspace><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mi>λ</mi><mspace width="1.0em"></mspace><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span></p>
+      <p>Each one is introduced in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-10/quiz.html">Week 10 practice quiz</a><a class="btn" href="lesson-11-1.html">11.1 Random variables</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
