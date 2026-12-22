@@ -6,14 +6,21 @@ example), an outline slide that shades the other sections, and native
 PowerPoint equations (OMML) converted from LaTeX with pandoc.
 
 Usage: see build_week01.py. Requires python-pptx, lxml and pandoc on PATH.
+Set KATEX_DIR (an unpacked katex npm package) and have Node with Playwright to add
+a typeset picture of each equation for viewers that cannot show PowerPoint equations.
 """
+import base64
 import copy
 import functools
 import io
+import json
 import math
+import os
 import re
 import subprocess
+import sys
 import zipfile
+from pathlib import Path
 
 from lxml import etree
 from pptx import Presentation
@@ -113,7 +120,8 @@ def _omml_for_pptx(latex, size_pt, color):
 
 
 def add_equation(slide, latex, fallback, left, top, width, height, size=26, color=INK):
-    """Native, editable PowerPoint equation. Older viewers show the plain-text fallback."""
+    """Native, editable PowerPoint equation. Other viewers show the fallback:
+    plain text here, replaced by a typeset picture in add_equation_pictures()."""
     tb = slide.shapes.add_textbox(left, top, width, height)
     tf = tb.text_frame
     tf.word_wrap = True
@@ -139,7 +147,31 @@ def add_equation(slide, latex, fallback, left, top, width, height, size=26, colo
     sp.addprevious(ac)
     choice.append(sp)  # moves sp out of spTree into the Choice
     fb.append(fallback_sp)
-    return ac
+    return fb, slide, latex, size, color
+
+
+def add_equation_pictures(pending):
+    """Swap each plain-text fallback for a picture of the typeset equation."""
+    katex = os.environ.get("KATEX_DIR")
+    if not pending:
+        return
+    if not katex:
+        print("KATEX_DIR is not set: equations keep a plain-text fallback", file=sys.stderr)
+        return
+    items = [{"tex": latex, "size": size, "color": _hex(color)} for _, _, latex, size, color in pending]
+    out = subprocess.run(["node", str(Path(__file__).with_name("render_equations.js"))],
+                         input=json.dumps({"katex": os.path.abspath(katex), "items": items}).encode(),
+                         stdout=subprocess.PIPE, check=True).stdout
+    for (fb, slide, latex, _, _), img in zip(pending, json.loads(out), strict=True):
+        xfrm = fb[0].spPr.xfrm  # read now: frames move their content after it is placed
+        left, top, width, height = xfrm.off.x, xfrm.off.y, xfrm.ext.cx, xfrm.ext.cy
+        w, h = Pt(img["w"]), Pt(img["h"])
+        k = min(1, width / w, height / h)
+        w, h = int(w * k), int(h * k)
+        pic = slide.shapes.add_picture(io.BytesIO(base64.b64decode(img["png"])),
+                                       int(left + (width - w) / 2), int(top + (height - h) / 2), w, h)
+        pic._element.nvPicPr.cNvPr.set("descr", latex)
+        fb[:] = [pic._element]
 
 
 # ---------------------------------------------------------------- helpers
@@ -224,6 +256,7 @@ class Deck:
         self.short_title = short_title
         self.lesson_label = lesson_label
         self.slides = []  # (slide, needs_footer)
+        self.equations = []  # waiting for a picture, see add_equation_pictures()
 
     # -- chrome
     def _bg(self, slide):
@@ -389,7 +422,7 @@ class Deck:
             size = it[3] if len(it) > 3 else 28
             tall = 1.3 * (it[1].count(r"\\") // max(1, it[1].count(r"\begin")) - 1) if "matrix" in it[1] else 0  # rows after 2
             h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
-            add_equation(s, it[1], it[2], x, y, w, int(h), size=size)
+            self.equations.append(add_equation(s, it[1], it[2], x, y, w, int(h), size=size))
             return y + int(h)
         if kind == "block":
             return self._block(s, it[1], it[2], it[3], x, y, w, it[4] if len(it) > 4 else 20)
@@ -450,7 +483,7 @@ class Deck:
                 cy += lh
             else:  # ("eq", latex, fallback)
                 eh = eq_h(l)
-                add_equation(s, l[1], l[2], x + Inches(0.1), cy, w - Inches(0.2), eh, size=24)
+                self.equations.append(add_equation(s, l[1], l[2], x + Inches(0.1), cy, w - Inches(0.2), eh, size=24))
                 cy += eh
         return y + head_h + body_h
 
@@ -733,6 +766,7 @@ class Deck:
         return y + h
 
     def save(self, path):
+        add_equation_pictures(self.equations)
         total = len(self.slides)
         for i, (s, footer) in enumerate(self.slides, 1):
             if footer:
