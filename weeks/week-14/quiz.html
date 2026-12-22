@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 14 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 14 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 14 pages">
+  <ol>
+    <li><a href="index.html">Week 14 overview</a></li>
+    <li><a href="lesson-14-1.html">14.1 Floating-point numbers</a></li>
+    <li><a href="lesson-14-2.html">14.2 Round-off and truncation</a></li>
+    <li><a href="lesson-14-3.html">14.3 Bisection</a></li>
+    <li><a href="lesson-14-4.html">14.4 Newton–Raphson</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 14 · Practice</span>
+    <h1>Week 14 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="0.625" data-points="1"
+         data-explain="$\frac{1}{2} + \frac{0}{4} + \frac{1}{8} = 0.625$.">
+      <div class="prompt"><b class="qn">1.</b> Write <span data-tex="0.101_2">0.101₂</span> as a decimal number.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The denominators 10 and 5 are not powers of 2. So both numbers are stored with a tiny rounding error, and you see it in the sum.">
+      <div class="prompt"><b class="qn">2.</b> Why is <code>0.1 + 0.2</code> not exactly 0.3 in Python?</div>
+      <label class="opt"><input type="radio" value="a"> Python has a bug.</label>
+      <label class="opt"><input type="radio" value="b"> The numbers 0.1 and 0.2 have no binary expansion that ends, so they are rounded.</label>
+      <label class="opt"><input type="radio" value="c"> Python uses only 3 decimals.</label>
+      <label class="opt"><input type="radio" value="d"> Addition is a truncated method.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-50" data-points="1"
+         data-explain="$4 = 2^2$, so the gap is $2^{2-52} = 2^{-50}$.">
+      <div class="prompt"><b class="qn">3.</b> Between 4 and 8, the gap between two float64 numbers is <span data-tex="2^k">2ᵏ</span>. What is <span data-tex="k">k</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.005" data-tol="0.0001" data-points="1"
+         data-explain="$\frac{\lvert 199 - 200 \rvert}{200} = 0.005$, so 0.5%.">
+      <div class="prompt"><b class="qn">4.</b> The true value is 200, and your approximation is 199. What is the relative error, as a decimal number?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The truncation error comes from the method, because you stop an infinite sum. A perfect computer would only remove the round-off error.">
+      <div class="prompt"><b class="qn">5.</b> You approximate <span data-tex="e">e</span> with the first 8 terms of its sum. Which error would be there even on a perfect computer?</div>
+      <label class="opt"><input type="radio" value="a"> the round-off error</label>
+      <label class="opt"><input type="radio" value="b"> the truncation error</label>
+      <label class="opt"><input type="radio" value="c"> no error</label>
+      <label class="opt"><input type="radio" value="d"> an overflow</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="Both formulas are equal on paper. But in the difference, the equal digits cancel, and only rounded digits are left.">
+      <div class="prompt"><b class="qn">6.</b> Why is <span data-tex="\frac{1}{\sqrt{x+1} + \sqrt{x}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></semantics></math></span> better on a computer than <span data-tex="\sqrt{x+1} - \sqrt{x}">√(x+1) − √x</span> when <span data-tex="x">x</span> is large?</div>
+      <label class="opt"><input type="radio" value="a"> It has a different value.</label>
+      <label class="opt"><input type="radio" value="b"> It needs no square root.</label>
+      <label class="opt"><input type="radio" value="c"> It does not subtract two almost equal numbers.</label>
+      <label class="opt"><input type="radio" value="d"> It has no truncation error.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="1.25" data-points="1"
+         data-explain="$f(1) = -2$ is negative and $f(1.5)$ is positive. So keep the interval from 1 to 1.5, with the midpoint 1.25.">
+      <div class="prompt"><b class="qn">7.</b> Use bisection for <span data-tex="f(x) = x^3 - 3">f(x) = x³ − 3</span> between 1 and 2. The first midpoint is 1.5, with <span data-tex="f(1.5) = 0.375">f(1.5) = 0.375</span>. What is the second midpoint?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="9" data-points="1"
+         data-explain="You need $2^n &gt; \frac{4}{0.01} = 400$. $2^8 = 256$ is too small, and $2^9 = 512$ is enough.">
+      <div class="prompt"><b class="qn">8.</b> An interval has the length 4. How many bisection steps do you need until it is shorter than 0.01?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="Without a change of sign, the theorem says nothing. The curve could go down below the axis and come back, or it could stay above.">
+      <div class="prompt"><b class="qn">9.</b> A continuous function has <span data-tex="f(1) = 3">f(1) = 3</span> and <span data-tex="f(4) = 5">f(4) = 5</span>. What do you know?</div>
+      <label class="opt"><input type="radio" value="a"> There is no root between 1 and 4.</label>
+      <label class="opt"><input type="radio" value="b"> There is exactly one root between 1 and 4.</label>
+      <label class="opt"><input type="radio" value="c"> There may be roots, but you cannot start bisection with this interval.</label>
+      <label class="opt"><input type="radio" value="d"> The root is at 2.5.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3.1667" data-tol="0.0011" data-points="1"
+         data-explain="$3 - \frac{9 - 10}{6} = 3 + \frac{1}{6} \approx 3.1667$. The true value is about 3.1623.">
+      <div class="prompt"><b class="qn">10.</b> <span data-tex="f(x) = x^2 - 10">f(x) = x² − 10</span> and <span data-tex="x_0 = 3">x₀ = 3</span>. What is <span data-tex="x_1">x₁</span> in the Newton–Raphson method? Use at least 3 decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="You divide by a number close to 0, so the step is very large. An almost flat tangent line meets the x-axis far away.">
+      <div class="prompt"><b class="qn">11.</b> At your guess <span data-tex="x_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>n</mi></msub></semantics></math></span>, the slope <span data-tex="f^{\prime}(x_n)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mi>′</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span> is almost 0. What will probably happen?</div>
+      <label class="opt"><input type="radio" value="a"> The next guess is very far away.</label>
+      <label class="opt"><input type="radio" value="b"> The next guess is almost the same.</label>
+      <label class="opt"><input type="radio" value="c"> You have found the root.</label>
+      <label class="opt"><input type="radio" value="d"> The method changes to bisection.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="Bisection needs only the values of $f$ and a change of sign, and then it cannot fail.">
+      <div class="prompt"><b class="qn">12.</b> You can compute <span data-tex="f">f</span>, but you do not know its derivative. <span data-tex="f">f</span> is continuous and changes its sign between 0 and 1. You need a result that you can trust. What do you use?</div>
+      <label class="opt"><input type="radio" value="a"> Newton–Raphson from 0</label>
+      <label class="opt"><input type="radio" value="b"> bisection</label>
+      <label class="opt"><input type="radio" value="c"> a random guess</label>
+      <label class="opt"><input type="radio" value="d"> the quadratic formula</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-14-4.html">14.4 Newton–Raphson</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

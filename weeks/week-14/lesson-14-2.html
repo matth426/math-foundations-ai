@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14.2: Round-off and truncation errors · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 14.2: Round-off and truncation errors. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-14.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 14 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 14 pages">
+  <ol>
+    <li><a href="index.html">Week 14 overview</a></li>
+    <li><a href="lesson-14-1.html">14.1 Floating-point numbers</a></li>
+    <li><a href="lesson-14-2.html" aria-current="page">14.2 Round-off and truncation</a></li>
+    <li><a href="lesson-14-3.html">14.3 Bisection</a></li>
+    <li><a href="lesson-14-4.html">14.4 Newton–Raphson</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 14 · Lesson 14.2</span>
+    <h1>Round-off and truncation errors</h1>
+    <p class="lead">Every numerical answer has an error. Learn to measure it, to say where it comes from, and to keep it small.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-14-2.svg"><img class="art" src="../../assets/img/lesson-14-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute absolute and relative errors, tell round-off from truncation, and recognize calculations that lose digits.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week14-lesson14-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 14.2 video: Round-off and truncation errors">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>How wrong is it?</h3>
+<p>In mathematics class, “error” sounds like a mistake. In numerical methods it is something normal: the distance between your answer and the true value. Nobody did anything wrong. You only need to know how large it is.</p>
+<div class="block">
+<div class="block-title">Two ways to measure an error</div>
+<div class="block-body">
+<p>Let <span data-tex="x">x</span> be the true value and <span data-tex="a">a</span> the approximation.</p>
+<div class="math-display" data-tex-display="\text{absolute error} = \lvert a - x \rvert \qquad \text{relative error} = \frac{\lvert a - x \rvert}{\lvert x \rvert}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">absolute error</mtext><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">relative error</mtext><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo></mrow><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo></mrow></mfrac></mrow></semantics></math></div>
+<p>The relative error compares the error with the size of the number. It has no unit, and you can write it in percent. It exists only if <span data-tex="x \ne 0">x ≠ 0</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: one meter</div>
+<div class="block-body">
+<p>Two people measure a distance, and both are wrong by 1 meter.</p>
+<ul>
+<li>A swimming pool of 50 m: the relative error is <span data-tex="\frac{1}{50} = 0.02"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>50</mn></mfrac><mo>=</mo><mn>0.02</mn></mrow></semantics></math></span>, so 2%.</li>
+<li>A road of 400 km: the relative error is <span data-tex="\frac{1}{400{,}000} = 0.0000025"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>400</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>=</mo><mn>0.0000025</mn></mrow></semantics></math></span>, so 0.00025%.</li>
+</ul>
+<p>The absolute error is the same, but the second result is much better.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: an old value for π</div>
+<div class="block-body">
+<p>Many people use <span data-tex="\frac{22}{7}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>22</mn><mn>7</mn></mfrac></semantics></math></span> for <span data-tex="\pi">π</span>. The absolute error is</p>
+<div class="math-display" data-tex-display="\left\lvert \frac{22}{7} - \pi \right\rvert \approx \lvert 3.142857 - 3.141593 \rvert = 0.001264"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mn>22</mn><mn>7</mn></mfrac><mo>−</mo><mi>π</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≈</mo><mo stretchy="false" form="prefix">|</mo><mn>3.142857</mn><mo>−</mo><mn>3.141593</mn><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mn>0.001264</mn></mrow></semantics></math></div>
+<p>The relative error is <span data-tex="\frac{0.001264}{3.141593} \approx 0.0004"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>0.001264</mn><mn>3.141593</mn></mfrac><mo>≈</mo><mn>0.0004</mn></mrow></semantics></math></span>, so about 0.04%. As a rule of thumb, a relative error of about <span data-tex="10^{-k}">10⁻ᵏ</span> means about <span data-tex="k">k</span> correct significant digits. Here you have three: 3.14.</p>
+</div>
+</div>
+
+<h3>Two sources of error</h3>
+<p>In a calculation without mistakes, two kinds of error remain.</p>
+<div class="block">
+<div class="block-title">Round-off and truncation</div>
+<div class="block-body">
+<ul>
+<li><b>Round-off error:</b> the number does not fit into the computer, so it is rounded. You know it from Lesson 14.1.</li>
+<li><b>Truncation error:</b> the exact method would need infinitely many steps, and you stop early. “To truncate” means “to cut off”.</li>
+</ul>
+<p>Round-off comes from the <b>computer</b>. Truncation comes from the <b>method</b>. It would be there even with perfect numbers.</p>
+</div>
+</div>
+
+<h3>Truncation: stop an infinite sum</h3>
+<p>The number <span data-tex="e">e</span> from Lesson 3.2 can be written as a sum that never ends. The factorials are from Lesson 10.1:</p>
+<div class="math-display" data-tex-display="e = 1 + \frac{1}{1!} + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \ldots"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>!</mi></mrow></mfrac><mo>+</mo><mi>…</mi></mrow></semantics></math></div>
+<p>Nobody can add infinitely many terms. So you stop, and what you leave out is the truncation error.</p>
+<div class="block example">
+<div class="block-title">Worked example: how fast does it get better?</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Last term</th><th>Sum</th><th>Truncation error</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\frac{1}{2!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>2</mn><mi>!</mi></mrow></mfrac></semantics></math></span></td><td><span data-tex="2.5">2.5</span></td><td><span data-tex="0.218">0.218</span></td></tr>
+<tr><td><span data-tex="\frac{1}{3!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></semantics></math></span></td><td><span data-tex="2.666667">2.666667</span></td><td><span data-tex="0.0516">0.0516</span></td></tr>
+<tr><td><span data-tex="\frac{1}{4!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>4</mn><mi>!</mi></mrow></mfrac></semantics></math></span></td><td><span data-tex="2.708333">2.708333</span></td><td><span data-tex="0.00995">0.00995</span></td></tr>
+<tr><td><span data-tex="\frac{1}{5!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>5</mn><mi>!</mi></mrow></mfrac></semantics></math></span></td><td><span data-tex="2.716667">2.716667</span></td><td><span data-tex="0.00162">0.00162</span></td></tr>
+<tr><td><span data-tex="\frac{1}{6!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>6</mn><mi>!</mi></mrow></mfrac></semantics></math></span></td><td><span data-tex="2.718056">2.718056</span></td><td><span data-tex="0.000226">0.000226</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<figure class="ix" data-fig="truncate">
+<div class="ix-static"><svg viewBox="0 0 500 236" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A bar made of blocks with the lengths 1, 1, one half, one sixth and so on. It grows towards a dashed line at e. Below, a scale of powers of ten shows the size of the missing part and the limit from the theorem."><rect x="1" y="1" width="498" height="234" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-truncate"><rect x="2" y="2" width="496" height="232" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-truncate)"><g><rect x="30.0" y="40.0" width="407.7" height="44.0" fill="#FBE9D8" rx="4"></rect><path d="M437.7 28.0L437.7 96.0" stroke="#B4531C" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"></path><text x="437.7" y="21.0" text-anchor="middle" font-size="17" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">e</text><path d="M30.0 84.0L30.0 90.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="30.0" y="105.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M180.0 84.0L180.0 90.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="180.0" y="105.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M330.0 84.0L330.0 90.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="330.0" y="105.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M40.0 176.0L460.0 176.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M460.0 172.0L460.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="460.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">0</tspan></text><path d="M390.0 172.0L390.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="390.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−1</tspan></text><path d="M320.0 172.0L320.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="320.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−2</tspan></text><path d="M250.0 172.0L250.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="250.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−3</tspan></text><path d="M180.0 172.0L180.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="180.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−4</tspan></text><path d="M110.0 172.0L110.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="110.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−5</tspan></text><path d="M40.0 172.0L40.0 180.0" stroke="#6E675F" stroke-width="1.4" stroke-linecap="round"></path><text x="40.0" y="198.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−6</tspan></text><text x="250.0" y="227.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">size of the missing part</text></g><g class="ix-live"><rect x="30.0" y="40.0" width="150.0" height="44.0" fill="#7A1F2B" stroke="#fff" stroke-width="1.5"></rect><text x="105.0" y="68.0" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">1</text><rect x="180.0" y="40.0" width="150.0" height="44.0" fill="#B4531C" stroke="#fff" stroke-width="1.5"></rect><text x="255.0" y="68.0" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">1</text><rect x="330.0" y="40.0" width="75.0" height="44.0" fill="#C9A227" stroke="#fff" stroke-width="1.5"></rect><text x="367.5" y="68.0" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">1/2</text><rect x="405.0" y="40.0" width="25.0" height="44.0" fill="#7A1F2B" stroke="#fff" stroke-width="1.5"></rect><rect x="430.0" y="40.0" width="6.3" height="44.0" fill="#B4531C" stroke="#fff" stroke-width="1.5"></rect><rect x="436.2" y="40.0" width="1.3" height="44.0" fill="#C9A227"></rect><rect x="437.5" y="40.0" width="0.2" height="44.0" fill="#7A1F2B"></rect><path d="M205.5 160.0L205.5 176.0" stroke="#8F6F10" stroke-width="3" stroke-linecap="round"></path><text x="221.5" y="139.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">limit</text><circle cx="204.8" cy="176.0" r="6.5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The sum grows step by step towards <span data-tex="e">e</span>. The light part is what is still missing.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: how much is missing?</div>
+<div class="block-body">
+<p>If you stop after the term <span data-tex="\frac{1}{n!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mi>n</mi><mi>!</mi></mrow></mfrac></semantics></math></span> with <span data-tex="n \ge 1">n ≥ 1</span>, the truncation error is <b>less than</b></p>
+<div class="math-display" data-tex-display="\frac{1}{n \cdot n!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mi>n</mi><mo>⋅</mo><mi>n</mi><mi>!</mi></mrow></mfrac></semantics></math></div>
+<p><b>Why:</b> the first missing term is <span data-tex="\frac{1}{(n+1)!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac></semantics></math></span>, and each later term is at most <span data-tex="q = \frac{1}{n+1}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math></span> times the term before. So the missing part is less than <span data-tex="\frac{1}{(n+1)!}(1 + q + q^2 + \ldots) = \frac{1}{(n+1)!} \cdot \frac{1}{1 - q}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>q</mi><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>…</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>!</mi></mrow></mfrac><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac></mrow></semantics></math></span>, and this is exactly <span data-tex="\frac{1}{n \cdot n!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mi>n</mi><mo>⋅</mo><mi>n</mi><mi>!</mi></mrow></mfrac></semantics></math></span>.</p>
+</div>
+</div>
+<p>This is typical for good numerical methods. You do not know the exact answer, but you know a <b>limit</b> for the error. For <span data-tex="n = 6">n = 6</span> the limit is <span data-tex="\frac{1}{6 \cdot 720} \approx 0.00023"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>6</mn><mo>⋅</mo><mn>720</mn></mrow></mfrac><mo>≈</mo><mn>0.00023</mn></mrow></semantics></math></span>. So without knowing <span data-tex="e">e</span>, you can say that it lies between 2.71805 and 2.71829.</p>
+
+<h3>Round-off: small errors add up</h3>
+<p>One rounding error is tiny. But a program can make a billion of them.</p>
+<div class="block example">
+<div class="block-title">Worked example: adding 0.1</div>
+<div class="block-body">
+<p>In Python, start with 0 and add 0.1 again and again.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Number of additions</th><th>Exact</th><th>Computer</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>1</td><td>0.9999999999999999</td></tr>
+<tr><td>100,000</td><td>10,000</td><td>10000.000000018848</td></tr>
+<tr><td>1,000,000</td><td>100,000</td><td>100000.00000133288</td></tr>
+</tbody>
+</table></div>
+<p>After a million steps, the error is billions of times larger than the error of a single 0.1. Here it is still harmless.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">The stock index that lost half its value</div>
+<div class="block-body">
+<p>In January 1982, the stock exchange in Vancouver, Canada, started a new index with the value 1000. A computer updated it about 3,000 times a day and kept only three decimals. It did not even round: it simply dropped all other digits. So every update made the index a little too small, by about 0.0005 points on average:</p>
+<div class="math-display" data-tex-display="3000 \cdot 0.0005 = 1.5 \text{ points per day}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3000</mn><mo>⋅</mo><mn>0.0005</mn><mo>=</mo><mn>1.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> points per day</mtext></mrow></mrow></semantics></math></div>
+<p>This went on for almost two years. In November 1983 the index stood at 524.811. Then the exchange computed it again, with proper rounding. The right value was 1098.892. The companies were doing fine. Only the arithmetic was losing.</p>
+</div>
+</div>
+<figure class="ix" data-fig="drift">
+<div class="ix-static"><svg viewBox="0 0 500 286" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A graph of the error of a clock against the number of ticks. The error is a straight line that starts at 0. With fewer stored decimals the line is steeper."><rect x="1" y="1" width="498" height="284" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-drift"><rect x="2" y="2" width="496" height="282" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-drift)"><g><path d="M60.0 226.0L470.0 226.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="42.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M60.0 166.0L470.0 166.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="42.0" y="170.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><path d="M60.0 106.0L470.0 106.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="42.0" y="110.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><path d="M60.0 46.0L470.0 46.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="42.0" y="50.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><text x="60.0" y="245.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="162.5" y="245.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2,500</text><text x="265.0" y="245.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5,000</text><text x="367.5" y="245.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">7,500</text><text x="470.0" y="245.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10,000</text><path d="M60.0 226.0L470.0 226.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M60.0 226.0L60.0 20.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="128.0" y="25.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">error in seconds</text><text x="265.0" y="275.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">number of ticks</text></g><g class="ix-live"><path d="M60.0 226.0L470.0 26.0" stroke="#E7DED0" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 226.0L470.0 206.0" stroke="#E7DED0" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 226.0L470.0 224.0" stroke="#E7DED0" stroke-width="2" stroke-linecap="round"></path><path d="M60.0 226.0L429.0 46.0" stroke="#7A1F2B" stroke-width="3.4" stroke-linecap="round"></path><path d="M429.0 46.0L429.0 226.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"></path><circle cx="429.0" cy="46.0" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="395.0" y="37.0" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">30 s</text></g></g></svg></div>
+<figcaption>A clock that ticks every <span data-tex="\frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac></semantics></math></span> second, but stores only a few decimals of <span data-tex="\frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac></semantics></math></span>. The error grows with every tick.</figcaption>
+</figure>
+
+<h3>Cancellation: how digits disappear</h3>
+<p>The most dangerous operation looks harmless on paper: <b>subtract two numbers that are almost equal</b>.</p>
+<div class="block example">
+<div class="block-title">Worked example: a difference of square roots</div>
+<div class="block-body">
+<p>Compute <span data-tex="\sqrt{40001} - \sqrt{40000}">√(40001) − √(40000)</span> with 6 significant digits.</p>
+<div class="math-display" data-tex-display="200.002 - 200.000 = 0.002">200.002 − 200.000 = 0.002</div>
+<p>The true value is <span data-tex="0.0024999844">0.0024999844</span>. So the relative error is about <b>20%</b>, although both square roots were right to 6 digits. The equal digits at the front cancel, and only the last, rounded digit is left.</p>
+<p>The solution is another formula. Multiply and divide by the sum of the two roots:</p>
+<div class="math-display" data-tex-display="\sqrt{x+1} - \sqrt{x} = \frac{1}{\sqrt{x+1} + \sqrt{x}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msqrt><mo>−</mo><msqrt><mi>x</mi></msqrt><mo>=</mo><mfrac><mn>1</mn><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></msqrt><mo>+</mo><msqrt><mi>x</mi></msqrt></mrow></mfrac></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="\frac{1}{200.002 + 200.000} = \frac{1}{400.002} \approx 0.00249999"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mrow><mn>200.002</mn><mo>+</mo><mn>200.000</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>400.002</mn></mfrac><mo>≈</mo><mn>0.00249999</mn></mrow></semantics></math></div>
+<p>The same 6 digits, and now the relative error is less than 0.001%. There is no subtraction left.</p>
+</div>
+</div>
+<figure class="ix" data-fig="cancel">
+<div class="ix-static"><svg viewBox="0 0 500 196" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Two rows of digits: the square root of x plus 1 and the square root of x, each with 6 significant digits. Equal digits at the front are gray, because they cancel. The other digits are dark."><rect x="1" y="1" width="498" height="194" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-cancel"><rect x="2" y="2" width="496" height="192" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-cancel)"><g><text x="62.0" y="63.0" text-anchor="middle" font-size="17" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">√(x + 1)</text><text x="62.0" y="121.0" text-anchor="middle" font-size="17" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">√x</text></g><g class="ix-live"><rect x="128.0" y="38.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="148.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">3</text><rect x="128.0" y="96.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="148.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">3</text><rect x="174.0" y="38.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="194.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">1</text><rect x="174.0" y="96.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="194.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">1</text><rect x="220.0" y="38.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="240.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">6</text><rect x="220.0" y="96.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="240.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">6</text><text x="271.0" y="74.0" text-anchor="middle" font-size="26" font-weight="600" fill="#2B2B2B">.</text><text x="271.0" y="132.0" text-anchor="middle" font-size="26" font-weight="600" fill="#2B2B2B">.</text><rect x="280.0" y="38.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="300.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">2</text><rect x="280.0" y="96.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="300.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">2</text><rect x="326.0" y="38.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="346.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">2</text><rect x="326.0" y="96.0" width="40.0" height="46.0" fill="#F3EDE2" rx="7"></rect><text x="346.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#A89E90">2</text><rect x="372.0" y="38.0" width="40.0" height="46.0" fill="#7A1F2B" rx="7"></rect><text x="392.0" y="69.0" text-anchor="middle" font-size="23" font-weight="600" fill="#fff">9</text><rect x="372.0" y="96.0" width="40.0" height="46.0" fill="#7A1F2B" rx="7"></rect><text x="392.0" y="127.0" text-anchor="middle" font-size="23" font-weight="600" fill="#fff">8</text><text x="250.0" y="179.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">5 digits cancel, 1 is left</text></g></g></svg></div>
+<figcaption>Both formulas are equal on paper. With 6 significant digits, the first one loses more and more digits when <span data-tex="x">x</span> grows.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">How to keep errors small</div>
+<div class="block-body">
+<ol>
+<li>Use a formula <b>without a difference of almost equal numbers</b>, if there is one.</li>
+<li>When you add many numbers, add the <b>small ones first</b>, so that they do not get lost next to a large one. Or use <code>math.fsum</code>.</li>
+<li>Do not round in the middle of a calculation. Round only the final answer.</li>
+<li>Against truncation, take more steps. But stop when the truncation error is smaller than the round-off error. More steps do not help then.</li>
+</ol>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Why language models add logarithms</div>
+<div class="block-body">
+<p>The probability of a text is a <b>product</b>: the probability of the first word, times the probability of the second word, and so on. Take 200 words with a probability of 0.01 each:</p>
+<div class="math-display" data-tex-display="0.01^{200} = 10^{-400}">0.01²⁰⁰ = 10⁻⁴⁰⁰</div>
+<p>This is smaller than the smallest float, so the computer stores 0. Every long text would get the probability 0, and you could not compare two texts.</p>
+<p>The solution comes from Lesson 3.2. The logarithm of a product is the sum of the logarithms:</p>
+<div class="math-display" data-tex-display="\ln\left(0.01^{200}\right) = 200 \cdot \ln 0.01 \approx -921"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ln</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>0.01</mn><mn>200</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>200</mn><mo>⋅</mo><mo>ln</mo><mn>0.01</mn><mo>≈</mo><mo>−</mo><mn>921</mn></mrow></semantics></math></div>
+<p>This is an ordinary number. That is why AI programs work with <b>log-probabilities</b>. The text with the larger sum is the more probable one.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="1.5" data-hint="$\lvert a - x \rvert$"
+         data-explain="$\lvert 48.5 - 50 \rvert = 1.5$.">
+      <div class="prompt"><b class="qn">1.</b> A parcel weighs 50 kg. Your scale shows 48.5 kg. What is the absolute error in kg?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.03" data-tol="0.0005" data-hint="Divide by the true value."
+         data-explain="$\frac{1.5}{50} = 0.03$, so 3%.">
+      <div class="prompt"><b class="qn">2.</b> What is the relative error of this scale, as a decimal number?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Does the error come from the computer or from the method?"
+         data-explain="A number that does not fit is a round-off error. A method that stops early, or that uses a small step in the place of a limit, has a truncation error.">
+      <div class="prompt"><b class="qn">3.</b> Round-off or truncation?</div>
+      <div class="match">
+        <span>0.1 is stored as a float.</span>
+        <select data-answer="r" aria-label="Match for 0.1 is stored as a float."><option value="">Choose…</option><option value="r">round-off error</option><option value="t">truncation error</option></select>
+        <span>You stop an infinite sum after 10 terms.</span>
+        <select data-answer="t" aria-label="Match for You stop an infinite sum after 10 terms."><option value="">Choose…</option><option value="r">round-off error</option><option value="t">truncation error</option></select>
+        <span>1e16 + 1 gives 1e16.</span>
+        <select data-answer="r" aria-label="Match for 1e16 + 1 gives 1e16."><option value="">Choose…</option><option value="r">round-off error</option><option value="t">truncation error</option></select>
+        <span>You take the slope of a short secant line for the slope of the tangent line.</span>
+        <select data-answer="t" aria-label="Match for You take the slope of a short secant line for the slope of the tangent line."><option value="">Choose…</option><option value="r">round-off error</option><option value="t">truncation error</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2.6667" data-tol="0.0011" data-hint="$1 + 1 + \frac{1}{2} + \frac{1}{6}$"
+         data-explain="$1 + 1 + 0.5 + 0.166667 = 2.666667$. The truncation error is about 0.052.">
+      <div class="prompt"><b class="qn">4.</b> Approximate <span data-tex="e">e</span> with the terms up to <span data-tex="\frac{1}{3!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>3</mn><mi>!</mi></mrow></mfrac></semantics></math></span>. What do you get? Use at least 3 decimals.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Which two numbers are almost equal?"
+         data-explain="The first five digits of 123.456 and 123.455 cancel. Only one digit is left, and it is a rounded one.">
+      <div class="prompt"><b class="qn">5.</b> All numbers are rounded to 6 significant digits. Which subtraction loses the most digits?</div>
+      <label class="opt"><input type="radio" value="a"> 5.00000 − 1.00000</label>
+      <label class="opt"><input type="radio" value="b"> 123.456 − 123.455</label>
+      <label class="opt"><input type="radio" value="c"> 1000.00 − 1.00000</label>
+      <label class="opt"><input type="radio" value="d"> 0.500000 − 0.250000</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3.6" data-tol="0.01" data-hint="The errors add up."
+         data-explain="$36{,}000 \cdot 0.0001 = 3.6$ seconds.">
+      <div class="prompt"><b class="qn">6.</b> A clock is wrong by 0.0001 seconds at every tick, always in the same direction. How large is the error after 36,000 ticks, in seconds?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What happens to a product of many small numbers?"
+         data-explain="The product is smaller than the smallest float (underflow). The sum of the logarithms has an ordinary size.">
+      <div class="prompt"><b class="qn">7.</b> A program multiplies 1,000 probabilities and gets exactly 0, although none of them is 0. What should it do?</div>
+      <label class="opt"><input type="radio" value="a"> Use fewer decimals.</label>
+      <label class="opt"><input type="radio" value="b"> Round each probability first.</label>
+      <label class="opt"><input type="radio" value="c"> Add the logarithms of the probabilities.</label>
+      <label class="opt"><input type="radio" value="d"> Nothing, because 0 is the right answer.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>See both kinds of error on your own screen, and find the point where they meet.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Absolute and relative error</h4>
+    <div class="py-cell"><textarea>from math import pi
+
+def errors(a, x):
+    absolute = abs(a - x)
+    return absolute, absolute / abs(x)
+
+for name, a in [("22/7", 22 / 7), ("355/113", 355 / 113), ("3.14", 3.14)]:
+    absolute, relative = errors(a, pi)
+    print(f"{name:8} absolute {absolute:.2e}   relative {relative:.2e}")</textarea></div>
+    <p><code>1.26e-03</code> means <span data-tex="1.26 \times 10^{-3}">1.26 × 10⁻³</span>. The fraction 355/113 is amazingly good: its relative error is about <span data-tex="10^{-7}">10⁻⁷</span>, so 7 digits are right.</p>
+    <h4>2. Truncation meets round-off</h4>
+    <div class="py-cell"><textarea>from math import e
+import matplotlib.pyplot as plt
+
+term, total = 1.0, 1.0
+steps, errs = [], []
+for n in range(1, 26):
+    term = term / n              # 1/n!
+    total = total + term
+    steps.append(n)
+    errs.append(abs(total - e))
+    if n in (2, 5, 10, 15, 17, 20, 25):
+        print(f"n = {n:2d}   sum = {total:.16f}   error = {errs[-1]:.1e}")
+
+plt.semilogy(steps, [max(v, 1e-17) for v in errs], "o-", color="#7A1F2B")
+plt.xlabel("last term n")
+plt.ylabel("error")
+plt.show()</textarea></div>
+    <p>First the error falls quickly: this is the truncation error. From about <span data-tex="n = 17">n = 17</span> on, nothing changes anymore, because the new terms are smaller than the gap between two floats. Only the round-off error is left.</p>
+    <h4>3. A million small errors</h4>
+    <div class="py-cell"><textarea>from math import fsum
+
+for n in [10, 1000, 100000, 1000000]:
+    total = 0.0
+    for _ in range(n):
+        total = total + 0.1
+    print(f"{n:8d} additions: {total}   error {abs(total - n / 10):.1e}")
+
+print("with fsum:", fsum([0.1] * 1000000))</textarea></div>
+    <p><code>fsum</code> keeps track of the small errors and repairs them at the end.</p>
+    <h4>4. Lost digits</h4>
+    <div class="py-cell"><textarea>from math import sqrt
+
+for x in [1e4, 1e8, 1e12, 1e16]:
+    bad = sqrt(x + 1) - sqrt(x)
+    good = 1 / (sqrt(x + 1) + sqrt(x))
+    print(f"x = {x:.0e}   difference: {bad:.10e}   without subtraction: {good:.10e}")</textarea></div>
+    <p>Now with all 16 digits of Python. At <span data-tex="10^{12}">10¹²</span> only the first few digits of the difference are right, and at <span data-tex="10^{16}">10¹⁶</span> the result is 0. The second formula stays right.</p>
+    <h4>5. A long text</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(14)
+text_a = rng.uniform(0.005, 0.05, size=300)      # probabilities of 300 words
+text_b = rng.uniform(0.005, 0.06, size=300)
+
+print("products:", np.prod(text_a), np.prod(text_b))
+log_a, log_b = np.sum(np.log(text_a)), np.sum(np.log(text_b))
+print("sums of logs:", round(log_a, 1), round(log_b, 1))
+print("more probable:", "A" if log_a &gt; log_b else "B")</textarea></div>
+    <p>Both products are 0, so you cannot compare them. The sums of the logarithms give a clear answer.</p>
+    <h4>Your turn</h4>
+    <p>Approximate <span data-tex="e">e</span> with the terms up to <span data-tex="\frac{1}{6!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>6</mn><mi>!</mi></mrow></mfrac></semantics></math></span>. Replace each <code>None</code>: the sum <code>approx</code>, its absolute error <code>abs_err</code>, its relative error <code>rel_err</code>, and the <code>limit</code> <span data-tex="\frac{1}{n \cdot n!}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mi>n</mi><mo>⋅</mo><mi>n</mi><mi>!</mi></mrow></mfrac></semantics></math></span> from the theorem for <span data-tex="n = 6">n = 6</span>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import e, factorial
+
+n = 6
+
+approx = None    # 1 + 1/1! + 1/2! + ... + 1/6!
+abs_err = None   # absolute error
+rel_err = None   # relative error
+limit = None     # 1 / (n * n!)
+
+print("approx: ", approx)
+print("abs_err:", abs_err)
+print("rel_err:", rel_err)
+print("limit:  ", limit)</textarea><script type="text/plain" class="check">
+def _check():
+    from math import e as E, factorial as f
+    near = lambda u, v: u is not None and abs(u / v - 1) < 1e-6
+    s = sum(1 / f(k) for k in range(7))
+    if near(approx, s - 1):
+        print("Hint: do not forget the first 1 of the sum.")
+        return
+    if not near(approx, s):
+        print("Hint: use sum(1 / factorial(k) for k in range(n + 1))")
+        return
+    if not near(abs_err, E - s):
+        print("Hint: approx is right. Use abs(approx - e)")
+        return
+    if not near(rel_err, (E - s) / E):
+        print("Hint: divide the absolute error by the true value e.")
+        return
+    if not near(limit, 1 / (6 * f(6))):
+        print("Hint: the errors are right. Use 1 / (n * factorial(n))")
+        return
+    print("\u2713 Correct. The error is about 0.000226, and the theorem promised less than 0.000232.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-14-1.html">14.1 Floating-point numbers</a><a class="btn" href="lesson-14-3.html">14.3 Bisection</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

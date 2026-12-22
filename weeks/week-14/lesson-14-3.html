@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14.3: The bisection method · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 14.3: The bisection method. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-14.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 14 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 14 pages">
+  <ol>
+    <li><a href="index.html">Week 14 overview</a></li>
+    <li><a href="lesson-14-1.html">14.1 Floating-point numbers</a></li>
+    <li><a href="lesson-14-2.html">14.2 Round-off and truncation</a></li>
+    <li><a href="lesson-14-3.html" aria-current="page">14.3 Bisection</a></li>
+    <li><a href="lesson-14-4.html">14.4 Newton–Raphson</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 14 · Lesson 14.3</span>
+    <h1>The bisection method</h1>
+    <p class="lead">Many equations have no formula for the solution. Cut an interval in half again and again, and you still find it, with as many digits as you like.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-14-3.svg"><img class="art" src="../../assets/img/lesson-14-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Solve an equation with the bisection method, say how many steps you need, and recognize when the method cannot be used.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week14-lesson14-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 14.3 video: The bisection method">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>An equation without a formula</h3>
+<p>In Lesson 3.1 you solved linear and quadratic equations with a formula. But look at this one:</p>
+<div class="math-display" data-tex-display="x^3 = x + 2">x³ = x + 2</div>
+<p>There is no simple formula that you can use here. And for most equations in real life there is no formula at all. So we ask for less: not the exact solution, but a number that is as close to it as we want.</p>
+<div class="block">
+<div class="block-title">First step: write it as f(x) = 0</div>
+<div class="block-body">
+<p>Bring everything to one side. The solutions of <span data-tex="x^3 = x + 2">x³ = x + 2</span> are the zeros of</p>
+<div class="math-display" data-tex-display="f(x) = x^3 - x - 2">f(x) = x³ − x − 2</div>
+<p>A number <span data-tex="r">r</span> with <span data-tex="f(r) = 0">f(r) = 0</span> is called a <b>root</b> of <span data-tex="f">f</span>. On the graph, it is a point where the curve crosses or touches the x-axis.</p>
+</div>
+</div>
+
+<h3>Trap the root</h3>
+<p>Try two numbers: <span data-tex="f(1) = -2">f(1) = −2</span> is negative and <span data-tex="f(2) = 4">f(2) = 4</span> is positive. The curve starts below the x-axis and ends above it. You can draw this curve without lifting your pen, so it must cross the axis somewhere between 1 and 2.</p>
+<div class="block">
+<div class="block-title">Theorem: a change of sign traps a root</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> is <b>continuous</b> on the interval from <span data-tex="a">a</span> to <span data-tex="b">b</span>, and <span data-tex="f(a)">f(a)</span> and <span data-tex="f(b)">f(b)</span> have <b>opposite signs</b>, then <span data-tex="f">f</span> has at least one root between <span data-tex="a">a</span> and <span data-tex="b">b</span>.</p>
+<p>This is a case of the <b>intermediate value theorem</b>: a continuous function cannot jump over a value. (For “continuous”, see Lesson 6.1.)</p>
+</div>
+</div>
+
+<h3>Cut it in half</h3>
+<p>Do you know the game “guess my number between 1 and 100”? The best first guess is 50. Then you know which half is right, and you forget the other half. The bisection method plays this game with a root. “To bisect” means “to cut into two equal parts”.</p>
+<div class="block">
+<div class="block-title">The bisection method</div>
+<div class="block-body">
+<p>Start with <span data-tex="a">a</span> and <span data-tex="b">b</span>, where <span data-tex="f(a)">f(a)</span> and <span data-tex="f(b)">f(b)</span> have opposite signs.</p>
+<ol>
+<li>Compute the midpoint <span data-tex="m = \frac{a + b}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></mfrac></mrow></semantics></math></span> and the value <span data-tex="f(m)">f(m)</span>.</li>
+<li>If <span data-tex="f(m) = 0">f(m) = 0</span>, you are done: <span data-tex="m">m</span> is the root.</li>
+<li>If <span data-tex="f(a)">f(a)</span> and <span data-tex="f(m)">f(m)</span> have opposite signs, the root is in the left half. Put <span data-tex="b = m">b = m</span>.</li>
+<li>If not, the root is in the right half. Put <span data-tex="a = m">a = m</span>.</li>
+<li>Repeat until the interval is short enough.</li>
+</ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: four steps</div>
+<div class="block-body">
+<p>Solve <span data-tex="x^3 - x - 2 = 0">x³ − x − 2 = 0</span> between 1 and 2. Here <span data-tex="f(a)">f(a)</span> is always negative and <span data-tex="f(b)">f(b)</span> is always positive.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Step</th><th><span data-tex="a">a</span></th><th><span data-tex="b">b</span></th><th><span data-tex="m">m</span></th><th><span data-tex="f(m)">f(m)</span></th><th>Keep</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span data-tex="1">1</span></td><td><span data-tex="2">2</span></td><td><span data-tex="1.5">1.5</span></td><td><span data-tex="-0.125">−0.125</span></td><td>right half</td></tr>
+<tr><td>2</td><td><span data-tex="1.5">1.5</span></td><td><span data-tex="2">2</span></td><td><span data-tex="1.75">1.75</span></td><td><span data-tex="1.609">1.609</span></td><td>left half</td></tr>
+<tr><td>3</td><td><span data-tex="1.5">1.5</span></td><td><span data-tex="1.75">1.75</span></td><td><span data-tex="1.625">1.625</span></td><td><span data-tex="0.666">0.666</span></td><td>left half</td></tr>
+<tr><td>4</td><td><span data-tex="1.5">1.5</span></td><td><span data-tex="1.625">1.625</span></td><td><span data-tex="1.5625">1.5625</span></td><td><span data-tex="0.252">0.252</span></td><td>left half</td></tr>
+</tbody>
+</table></div>
+<p>After four steps, the root is between 1.5 and 1.5625. The true value is <span data-tex="1.52137970\ldots">1.52137970…</span></p>
+</div>
+</div>
+<figure class="ix" data-fig="bisect">
+<div class="ix-static"><svg viewBox="0 0 480 298" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The graph of a function that crosses the x-axis between 1 and 2. A light band shows the current interval, and a dashed line its midpoint. With every step the band becomes half as wide."><rect x="1" y="1" width="478" height="296" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-bisect"><rect x="2" y="2" width="476" height="294" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-bisect)"><g><path d="M96.3 10V288M383.8 10V288M10 274.8H470M10 241.7H470M10 208.6H470M10 175.6H470M10 142.5H470M10 109.5H470M10 76.4H470M10 43.3H470M10 10.3H470" stroke="#F1E8DA"></path><path d="M10 175.6H470M-191.3 10V288" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"></g><text x="96.3" y="196.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text><text x="240.0" y="196.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1.5</text><text x="383.8" y="196.6" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text></g><g class="ix-live"><rect x="240.0" y="11.0" width="35.9" height="276.0" fill="#C9A227" fill-opacity=".28"></rect><path d="M240.0 281.4L240.0 13.6" stroke="#B4531C" stroke-width="1.6" stroke-linecap="round"></path><path d="M275.9 281.4L275.9 13.6" stroke="#B4531C" stroke-width="1.6" stroke-linecap="round"></path><path d="M258.0 281.4L258.0 13.6" stroke="#2B2B2B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M10.0 253.5L13.3 253.3L16.6 253.1L19.9 252.9L23.1 252.7L26.4 252.4L29.7 252.1L33.0 251.8L36.3 251.5L39.6 251.1L42.9 250.8L46.1 250.4L49.4 250.0L52.7 249.6L56.0 249.1L59.3 248.6L62.6 248.2L65.9 247.6L69.1 247.1L72.4 246.5L75.7 245.9L79.0 245.3L82.3 244.7L85.6 244.0L88.9 243.3L92.1 242.6L95.4 241.9L98.7 241.1L102.0 240.4L105.3 239.5L108.6 238.7L111.9 237.8L115.1 236.9L118.4 236.0L121.7 235.1L125.0 234.1L128.3 233.1L131.6 232.0L134.9 231.0L138.1 229.9L141.4 228.7L144.7 227.6L148.0 226.4L151.3 225.2L154.6 223.9L157.9 222.7L161.1 221.4L164.4 220.0L167.7 218.6L171.0 217.2L174.3 215.8L177.6 214.3L180.9 212.8L184.1 211.3L187.4 209.7L190.7 208.1L194.0 206.5L197.3 204.8L200.6 203.1L203.9 201.3L207.1 199.6L210.4 197.7L213.7 195.9L217.0 194.0L220.3 192.1L223.6 190.1L226.9 188.1L230.1 186.1L233.4 184.0L236.7 181.9L240.0 179.7L243.3 177.5L246.6 175.3L249.9 173.0L253.1 170.7L256.4 168.4L259.7 166.0L263.0 163.5L266.3 161.1L269.6 158.6L272.9 156.0L276.1 153.4L279.4 150.8L282.7 148.1L286.0 145.4L289.3 142.6L292.6 139.8L295.9 136.9L299.1 134.0L302.4 131.1L305.7 128.1L309.0 125.1L312.3 122.0L315.6 118.9L318.9 115.7L322.1 112.5L325.4 109.2L328.7 105.9L332.0 102.6L335.3 99.2L338.6 95.7L341.9 92.2L345.1 88.7L348.4 85.1L351.7 81.4L355.0 77.8L358.3 74.0L361.6 70.2L364.9 66.4L368.1 62.5L371.4 58.6L374.7 54.6L378.0 50.5L381.3 46.4L384.6 42.3L387.9 38.1L391.1 33.9L394.4 29.6L397.7 25.2L401.0 20.8L404.3 16.3L407.6 11.8L410.9 7.3L414.1 2.6L417.4 -2.0L420.7 -6.8L424.0 -11.6L427.3 -16.4L430.6 -21.3L433.9 -26.2L437.1 -31.3L440.4 -36.3L443.7 -41.4L447.0 -46.6L450.3 -51.9L453.6 -57.2L456.9 -62.5L460.1 -67.9L463.4 -73.4L466.7 -78.9L470.0 -84.5" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="240.0" cy="179.7" r="5" fill="#7A1F2B" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="275.9" cy="153.6" r="5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><circle cx="258.0" cy="167.2" r="4" fill="#fff" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="228.0" y="276.5" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">a</text><text x="287.9" y="276.5" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">b</text></g></g></svg></div>
+<figcaption>Each step keeps the half with the change of sign. The root of <span data-tex="f(x) = x^3 - x - 2">f(x) = x³ − x − 2</span> has no way out.</figcaption>
+</figure>
+
+<h3>How many steps?</h3>
+<p>This is the best part of the method. You know the number of steps <b>before</b> you start.</p>
+<div class="block">
+<div class="block-title">Theorem: the length after n steps</div>
+<div class="block-body">
+<p>After <span data-tex="n">n</span> steps, the interval has the length</p>
+<div class="math-display" data-tex-display="\frac{b - a}{2^n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><msup><mn>2</mn><mi>n</mi></msup></mfrac></semantics></math></div>
+<p>It is shorter than <span data-tex="E">E</span> as soon as</p>
+<div class="math-display" data-tex-display="n &gt; \log_2 \frac{b - a}{E}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><msub><mo>log</mo><mn>2</mn></msub><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mi>E</mi></mfrac></mrow></semantics></math></div>
+<p><b>Why:</b> every step divides the length by 2. Solve <span data-tex="\frac{b - a}{2^n} &lt; E"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><msup><mn>2</mn><mi>n</mi></msup></mfrac><mo>&lt;</mo><mi>E</mi></mrow></semantics></math></span> for <span data-tex="n">n</span> with a logarithm (Lesson 3.2). The root is inside the interval, so each end is less than <span data-tex="E">E</span> away from it.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three decimals</div>
+<div class="block-body">
+<p>Start with an interval of length 1. How many steps do you need for a length below 0.001?</p>
+<div class="math-display" data-tex-display="n &gt; \log_2 1000 = \frac{\ln 1000}{\ln 2} \approx 9.97"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><msub><mo>log</mo><mn>2</mn></msub><mn>1000</mn><mo>=</mo><mfrac><mrow><mo>ln</mo><mn>1000</mn></mrow><mrow><mo>ln</mo><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>9.97</mn></mrow></semantics></math></div>
+<p>So 10 steps are enough. Check: <span data-tex="\frac{1}{2^{10}} = \frac{1}{1024} \approx 0.00098"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><msup><mn>2</mn><mn>10</mn></msup></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>1024</mn></mfrac><mo>≈</mo><mn>0.00098</mn></mrow></semantics></math></span>.</p>
+<p>For six decimals, you need 20 steps. For every new decimal digit, you pay about 3.3 steps.</p>
+</div>
+</div>
+<figure class="ix" data-fig="halving">
+<div class="ix-static"><svg viewBox="0 0 500 220" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A graph with the step on the horizontal axis and the length of the interval on a scale of powers of ten. The points fall along a straight line. A dashed line marks the length that you want."><rect x="1" y="1" width="498" height="218" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-halving"><rect x="2" y="2" width="496" height="216" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-halving)"><g><path d="M64.0 26.0L474.0 26.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="31.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">0</tspan></text><path d="M64.0 50.0L474.0 50.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="55.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−2</tspan></text><path d="M64.0 74.0L474.0 74.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="79.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−4</tspan></text><path d="M64.0 98.0L474.0 98.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="103.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−6</tspan></text><path d="M64.0 122.0L474.0 122.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="127.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−8</tspan></text><path d="M64.0 146.0L474.0 146.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="151.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−10</tspan></text><path d="M64.0 170.0L474.0 170.0" stroke="#F1E8DA" stroke-width="1.2" stroke-linecap="round"></path><text x="38.0" y="175.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10<tspan font-size="75%" dy="-5">−12</tspan></text><text x="64.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><text x="114.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><text x="164.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><text x="214.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">15</text><text x="264.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><text x="314.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">25</text><text x="364.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><text x="414.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">35</text><text x="464.0" y="188.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">40</text><path d="M64.0 170.0L474.0 170.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="269.0" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">step</text></g><g class="ix-live"><path d="M64.0 62.0L474.0 62.0" stroke="#8F6F10" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"></path><circle cx="64" cy="26.0" r="3.4" fill="#7A1F2B"></circle><circle cx="74" cy="29.6" r="3.4" fill="#7A1F2B"></circle><circle cx="84" cy="33.2" r="3.4" fill="#7A1F2B"></circle><circle cx="94" cy="36.8" r="3.4" fill="#7A1F2B"></circle><circle cx="104" cy="40.4" r="3.4" fill="#7A1F2B"></circle><circle cx="114" cy="44.1" r="3.4" fill="#7A1F2B"></circle><circle cx="124" cy="47.7" r="3.4" fill="#7A1F2B"></circle><circle cx="134" cy="51.3" r="3.4" fill="#7A1F2B"></circle><circle cx="144" cy="54.9" r="3.4" fill="#7A1F2B"></circle><circle cx="154" cy="58.5" r="3.4" fill="#7A1F2B"></circle><circle cx="164" cy="62.1" r="3.4" fill="#7A1F2B"></circle><circle cx="174" cy="65.7" r="3.4" fill="#E7DED0"></circle><circle cx="184" cy="69.3" r="3.4" fill="#E7DED0"></circle><circle cx="194" cy="73.0" r="3.4" fill="#E7DED0"></circle><circle cx="204" cy="76.6" r="3.4" fill="#E7DED0"></circle><circle cx="214" cy="80.2" r="3.4" fill="#E7DED0"></circle><circle cx="224" cy="83.8" r="3.4" fill="#E7DED0"></circle><circle cx="234" cy="87.4" r="3.4" fill="#E7DED0"></circle><circle cx="244" cy="91.0" r="3.4" fill="#E7DED0"></circle><circle cx="254" cy="94.6" r="3.4" fill="#E7DED0"></circle><circle cx="264" cy="98.2" r="3.4" fill="#E7DED0"></circle><circle cx="274" cy="101.9" r="3.4" fill="#E7DED0"></circle><circle cx="284" cy="105.5" r="3.4" fill="#E7DED0"></circle><circle cx="294" cy="109.1" r="3.4" fill="#E7DED0"></circle><circle cx="304" cy="112.7" r="3.4" fill="#E7DED0"></circle><circle cx="314" cy="116.3" r="3.4" fill="#E7DED0"></circle><circle cx="324" cy="119.9" r="3.4" fill="#E7DED0"></circle><circle cx="334" cy="123.5" r="3.4" fill="#E7DED0"></circle><circle cx="344" cy="127.1" r="3.4" fill="#E7DED0"></circle><circle cx="354" cy="130.8" r="3.4" fill="#E7DED0"></circle><circle cx="364" cy="134.4" r="3.4" fill="#E7DED0"></circle><circle cx="374" cy="138.0" r="3.4" fill="#E7DED0"></circle><circle cx="384" cy="141.6" r="3.4" fill="#E7DED0"></circle><circle cx="394" cy="145.2" r="3.4" fill="#E7DED0"></circle><circle cx="404" cy="148.8" r="3.4" fill="#E7DED0"></circle><circle cx="414" cy="152.4" r="3.4" fill="#E7DED0"></circle><circle cx="424" cy="156.0" r="3.4" fill="#E7DED0"></circle><circle cx="434" cy="159.7" r="3.4" fill="#E7DED0"></circle><circle cx="444" cy="163.3" r="3.4" fill="#E7DED0"></circle><circle cx="454" cy="166.9" r="3.4" fill="#E7DED0"></circle><path d="M164.0 62.1L164.0 170.0" stroke="#B4531C" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4"></path><circle cx="164.0" cy="62.1" r="6.5" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle><text x="206.0" y="57.1" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10 steps</text></g></g></svg></div>
+<figcaption>The length of the interval after each step, starting with 1. Each line is 100 times smaller than the one above.</figcaption>
+</figure>
+<p>Notice what is <b>not</b> in the formula: the function <span data-tex="f">f</span>. A simple function and a terrible one need the same number of steps.</p>
+
+<h3>When it does not work</h3>
+<div class="block alert">
+<div class="block-title">Check the conditions first</div>
+<div class="block-body">
+<ul>
+<li><b>No change of sign.</b> <span data-tex="f(x) = x^2">f(x) = x²</span> touches the axis at 0, but it is never negative. The root is there, and bisection cannot see it.</li>
+<li><b>A jump.</b> <span data-tex="f(x) = \frac{1}{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></semantics></math></span> is negative at <span data-tex="-1">−1</span> and positive at <span data-tex="1">1</span>. But it has no root. It is not continuous at 0, and bisection walks straight into the hole.</li>
+<li><b>Several roots.</b> Between <span data-tex="a">a</span> and <span data-tex="b">b</span> there can be three roots or five. Bisection finds <b>one</b> of them. Draw the graph first.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">When to stop</div>
+<div class="block-body">
+<p>Stop when <span data-tex="b - a">b − a</span> is smaller than the precision you need, or after a fixed number of steps. Do <b>not</b> wait for <span data-tex="f(m) = 0">f(m) = 0</span>. With floats, that may never happen (Lesson 14.1). And do not ask for more digits than a float has: near 1.5, the smallest possible gap is <span data-tex="2^{-52}">2⁻⁵²</span>, so after 52 steps there is nothing left to cut.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Find the limit of an alarm</div>
+<div class="block-body">
+<p>In Lesson 13.4 you built an alarm for a slow chatbot. The mean answer time of a healthy chatbot is Normal with the center 2 and the standard error 0.15. You want exactly 1% false alarms. Which limit <span data-tex="c">c</span> do you need?</p>
+<div class="math-display" data-tex-display="1 - \Phi\left(\frac{c - 2}{0.15}\right) = 0.01"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>c</mi><mo>−</mo><mn>2</mn></mrow><mn>0.15</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.01</mn></mrow></semantics></math></div>
+<p>You can compute the left side for every <span data-tex="c">c</span>. So define <span data-tex="f(c) = 1 - \Phi\left(\frac{c - 2}{0.15}\right) - 0.01"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>c</mi><mo>−</mo><mn>2</mn></mrow><mn>0.15</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>0.01</mn></mrow></semantics></math></span> and bisect between 2 and 3:</p>
+<ul>
+<li><span data-tex="f(2) = 0.5 - 0.01 = 0.49">f(2) = 0.5 − 0.01 = 0.49</span>, positive</li>
+<li><span data-tex="f(3) \approx 0 - 0.01 = -0.01">f(3) ≈ 0 − 0.01 = −0.01</span>, negative</li>
+</ul>
+<p>After 20 steps you get <span data-tex="c \approx 2.349">c ≈ 2.349</span> seconds.</p>
+<p>This works for many settings in AI: “how strict must the spam filter be, so that it stops only 1 of 1,000 good mails?” You need no formula for the answer. You only need to <b>test</b> a value, and to know if it is too high or too low.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="2.5" data-hint="$\frac{a + b}{2}$"
+         data-explain="$\frac{2 + 3}{2} = 2.5$.">
+      <div class="prompt"><b class="qn">1.</b> You look for a root of <span data-tex="f(x) = x^2 - 5">f(x) = x² − 5</span> between 2 and 3. What is the first midpoint?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Where is the change of sign?"
+         data-explain="$f(2)$ is negative and $f(2.5)$ is positive, so a root lies between 2 and 2.5.">
+      <div class="prompt"><b class="qn">2.</b> Here <span data-tex="f(2) = -1">f(2) = −1</span> and <span data-tex="f(2.5) = 1.25">f(2.5) = 1.25</span>. Which interval do you keep?</div>
+      <label class="opt"><input type="radio" value="a"> from 2 to 2.5</label>
+      <label class="opt"><input type="radio" value="b"> from 2.5 to 3</label>
+      <label class="opt"><input type="radio" value="c"> both</label>
+      <label class="opt"><input type="radio" value="d"> none</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2.125" data-hint="$f(2) = -1$. Which half has the change of sign?"
+         data-explain="$f(2.25)$ is positive, so keep the interval from 2 to 2.25. Its midpoint is 2.125.">
+      <div class="prompt"><b class="qn">3.</b> In the next step <span data-tex="m = 2.25">m = 2.25</span> and <span data-tex="f(2.25) = 0.0625">f(2.25) = 0.0625</span>. What is the midpoint after that?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.25" data-hint="$\frac{8}{2^5}$"
+         data-explain="$\frac{8}{32} = 0.25$.">
+      <div class="prompt"><b class="qn">4.</b> An interval has the length 8. How long is it after 5 bisection steps?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="Find the smallest $n$ with $2^n &gt; 100$."
+         data-explain="$2^6 = 64$ is not enough, and $2^7 = 128$ is. So the length is $\frac{1}{128} \approx 0.0078$.">
+      <div class="prompt"><b class="qn">5.</b> An interval has the length 1. How many steps do you need until it is shorter than 0.01?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Compute $f$ at both ends and compare the signs."
+         data-explain="$f(2) = -2$ and $f(3) = 17$ have opposite signs. In the other intervals, both ends have the same sign.">
+      <div class="prompt"><b class="qn">6.</b> Which interval is a good start for <span data-tex="f(x) = x^3 - 10">f(x) = x³ − 10</span>?</div>
+      <label class="opt"><input type="radio" value="a"> from 0 to 1</label>
+      <label class="opt"><input type="radio" value="b"> from 1 to 2</label>
+      <label class="opt"><input type="radio" value="c"> from 2 to 3</label>
+      <label class="opt"><input type="radio" value="d"> from 3 to 4</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Can you draw the graph without lifting your pen?"
+         data-explain="The theorem needs a continuous function. This one jumps from minus infinity to plus infinity and never takes the value 0.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="f(x) = \frac{1}{x}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>x</mi></mfrac></mrow></semantics></math></span> is negative at <span data-tex="-1">−1</span> and positive at <span data-tex="1">1</span>. Why does bisection not find a root?</div>
+      <label class="opt"><input type="radio" value="a"> The interval is too long.</label>
+      <label class="opt"><input type="radio" value="b"> You need more steps.</label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="f">f</span> is not continuous at 0, and it has no root.</span></label>
+      <label class="opt"><input type="radio" value="d"> The signs are equal.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>The whole method is a short loop. Write it once, and you can solve almost any equation with one unknown.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Look for a change of sign</h4>
+    <div class="py-cell"><textarea>def f(x):
+    return x**3 - x - 2
+
+for x in [-2, -1, 0, 1, 2, 3]:
+    print(f"f({x:2d}) = {f(x):4d}", "negative" if f(x) &lt; 0 else "positive")</textarea></div>
+    <p>The sign changes between 1 and 2. There you can start.</p>
+    <h4>2. The method, step by step</h4>
+    <div class="py-cell"><textarea>def f(x):
+    return x**3 - x - 2
+
+a, b = 1, 2
+for step in range(1, 11):
+    m = (a + b) / 2
+    print(f"{step:2d}   a = {a:.6f}   b = {b:.6f}   m = {m:.6f}   f(m) = {f(m):+.6f}")
+    if f(a) * f(m) &lt; 0:      # opposite signs: the root is on the left
+        b = m
+    else:
+        a = m
+print("length of the last interval:", b - a)</textarea></div>
+    <p>Two numbers have opposite signs exactly when their product is negative. That is why the test is so short.</p>
+    <h4>3. A function for every equation</h4>
+    <div class="py-cell"><textarea>from math import log2, ceil, exp, sqrt
+
+def bisect(f, a, b, tol=1e-10):
+    if f(a) * f(b) &gt; 0:
+        raise ValueError("f(a) and f(b) need opposite signs")
+    steps = 0
+    while b - a &gt; tol and steps &lt; 200:
+        m = (a + b) / 2
+        if f(a) * f(m) &lt;= 0:
+            b = m
+        else:
+            a = m
+        steps += 1
+    return (a + b) / 2, steps
+
+print("x^3 = x + 2: ", bisect(lambda x: x**3 - x - 2, 1, 2))
+print("x^2 = 2:     ", bisect(lambda x: x**2 - 2, 1, 2), " sqrt(2) =", sqrt(2))
+print("e^x = 3 - x: ", bisect(lambda x: exp(x) - 3 + x, 0, 1))
+print("steps from the theorem:", ceil(log2(1 / 1e-10)))</textarea></div>
+    <p>Three very different equations, and always 34 steps. The limit of 200 steps protects you from an endless loop if you ask for too many digits.</p>
+    <h4>4. See the intervals</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+f = lambda x: x**3 - x - 2
+x = np.linspace(0.8, 2.1, 200)
+plt.plot(x, f(x), color="#7A1F2B")
+plt.axhline(0, color="black", linewidth=1)
+
+a, b = 1, 2
+for step in range(7):
+    plt.plot([a, b], [-0.6 - 0.35 * step] * 2, color="#B4531C", linewidth=4)
+    m = (a + b) / 2
+    if f(a) * f(m) &lt; 0:
+        b = m
+    else:
+        a = m
+plt.xlabel("x")
+plt.show()
+print("after 7 steps:", a, "to", b)</textarea></div>
+    <p>The orange bars are the intervals, from top to bottom. Each one is half as long as the one above.</p>
+    <h4>5. The limit of the alarm</h4>
+    <div class="py-cell"><textarea>from statistics import NormalDist
+
+healthy = NormalDist(2, 0.15)
+
+def f(c):
+    return 1 - healthy.cdf(c) - 0.01      # false alarm rate minus 1%
+
+a, b = 2, 3
+for _ in range(20):
+    m = (a + b) / 2
+    if f(a) * f(m) &lt; 0:
+        b = m
+    else:
+        a = m
+print("limit:", round(m, 4))
+print("false alarm rate:", round(1 - healthy.cdf(m), 5))</textarea></div>
+    <p>Here <span data-tex="f">f</span> falls from positive to negative. The method does not care, because it only looks for a change of sign. Try 0.001 in the place of 0.01.</p>
+    <h4>Your turn</h4>
+    <p>Solve <span data-tex="x^3 + x - 5 = 0">x³ + x − 5 = 0</span> between 1 and 2. Replace each <code>None</code>: the first midpoint <code>m</code>, the value <code>fm</code> of <span data-tex="f">f</span> at this point, the ends <code>new_a</code> and <code>new_b</code> of the interval that you keep, and the number <code>n</code> of steps until the length is below 0.0001. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import log2, ceil
+
+def f(x):
+    return x**3 + x - 5
+
+a, b = 1, 2
+print("f(a) =", f(a), "  f(b) =", f(b))
+
+m = None         # first midpoint
+fm = None        # value of f at the midpoint
+new_a = None     # the half that you keep
+new_b = None
+n = None         # steps until the length is below 0.0001
+
+print("m =", m, "  f(m) =", fm)
+print("keep:", new_a, "to", new_b)
+print("steps:", n)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-9
+    if not near(m, 1.5):
+        print("Hint: the midpoint is (a + b) / 2.")
+        return
+    if not near(fm, -0.125):
+        print("Hint: m is right. Now use f(m).")
+        return
+    if near(new_a, 1) and near(new_b, 1.5):
+        print("Hint: f(1) and f(1.5) are both negative. Look at the other half.")
+        return
+    if not (near(new_a, 1.5) and near(new_b, 2)):
+        print("Hint: keep the half where the signs are different.")
+        return
+    if n is not None and abs(n - 13.2877) < 0.01:
+        print("Hint: there is no step number 13.29. Round up with ceil.")
+        return
+    if not near(n, 14):
+        print("Hint: the interval is right. Use ceil(log2((b - a) / 0.0001))")
+        return
+    print("\u2713 Correct. The root is between 1.5 and 2, and 14 steps give you a length below 0.0001. (The root is about 1.51598.)")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-14-2.html">14.2 Round-off and truncation</a><a class="btn" href="lesson-14-4.html">14.4 Newton–Raphson</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

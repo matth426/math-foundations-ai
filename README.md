@@ -61,6 +61,7 @@ Content is added week by week.
 | 11 | [Probability: Random Variables and Distributions](weeks/week-11/) (Topic 5, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 12 | [Statistical Inference: Samples and the Laws of Averages](weeks/week-12/) (Topic 6, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 13 | [Statistical Inference: Confidence Intervals and Hypothesis Tests](weeks/week-13/) (Topic 6, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 14 | [Numerical Methods: Errors and Root Finding](weeks/week-14/) (Topic 7, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 
 ## Repository layout
 

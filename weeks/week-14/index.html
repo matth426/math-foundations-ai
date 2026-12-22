@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 14: Numerical Errors and Root Finding · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 14: Numerical Errors and Root Finding. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 14 · Numerical Methods</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 14 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 14 overview</a></li>
+    <li><a href="lesson-14-1.html">14.1 Floating-point numbers</a></li>
+    <li><a href="lesson-14-2.html">14.2 Round-off and truncation</a></li>
+    <li><a href="lesson-14-3.html">14.3 Bisection</a></li>
+    <li><a href="lesson-14-4.html">14.4 Newton–Raphson</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 14 · Topic 7, part 1 of 2</span>
+    <h1>Numerical Methods: Errors and Root Finding</h1>
+    <p class="lead">A computer has a limited number of digits and a limited amount of time. This week you learn what that does to your results, and how to solve equations anyway.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-14.svg"><img class="art" src="../../assets/img/week-14.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Identify sources of computational error (round-off and truncation) and explain floating-point behavior. <em>(Lessons 14.1 and 14.2)</em></li>
+    <li>Solve equations numerically using the bisection and Newton–Raphson methods. <em>(Lessons 14.3 and 14.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO2</b>: applying the mathematics, including numerical methods, that underlies AI algorithms. It is the first of two weeks on Topic 7. You will need powers and logarithms from <a href="../week-03/lesson-3-2.html">Lesson 3.2</a>, continuous functions from <a href="../week-06/lesson-6-1.html">Lesson 6.1</a>, and derivatives from <a href="../week-06/lesson-6-3.html">Lesson 6.3</a>.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-14-1.html"><span class="dot"><img src="../../assets/img/icons/binary.svg" alt=""></span><span class="k">Lesson 14.1</span><h3>Floating-point numbers</h3><p>What a computer really stores, and why 0.1 + 0.2 is not exactly 0.3.</p></a>
+    <a class="card" href="lesson-14-2.html"><span class="dot"><img src="../../assets/img/icons/cutoff.svg" alt=""></span><span class="k">Lesson 14.2</span><h3>Round-off and truncation errors</h3><p>Measure an error, find its source, and keep it small.</p></a>
+    <a class="card" href="lesson-14-3.html"><span class="dot"><img src="../../assets/img/icons/halve.svg" alt=""></span><span class="k">Lesson 14.3</span><h3>The bisection method</h3><p>Cut an interval in half again and again until the solution is trapped.</p></a>
+    <a class="card" href="lesson-14-4.html"><span class="dot"><img src="../../assets/img/icons/newton.svg" alt=""></span><span class="k">Lesson 14.4</span><h3>The Newton–Raphson method</h3><p>Follow the tangent line and double the correct digits in each step.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 14 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 14.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 14.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 14.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 14.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 14.1 to 14.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 14 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week14-lesson14-1-floating-point-numbers.pptx">Lesson 14.1</a> ·
+      <a href="slides/week14-lesson14-2-round-off-and-truncation.pptx">Lesson 14.2</a> ·
+      <a href="slides/week14-lesson14-3-bisection-method.pptx">Lesson 14.3</a> ·
+      <a href="slides/week14-lesson14-4-newton-raphson-method.pptx">Lesson 14.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week14-errors-and-root-finding.ipynb" download>week14-errors-and-root-finding.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="0.101_2 \quad 2^{e-52} \quad \lvert a - x \rvert \quad n! \quad \log_2 \quad x_n \quad x_{n+1} \quad f&#x27;(x_n)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>0.101</mn><mn>2</mn></msub><mspace width="1.0em"></mspace><msup><mn>2</mn><mrow><mi>e</mi><mo>−</mo><mn>52</mn></mrow></msup><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">|</mo><mi>a</mi><mo>−</mo><mi>x</mi><mo stretchy="false" form="postfix">|</mo><mspace width="1.0em"></mspace><mi>n</mi><mi>!</mi><mspace width="1.0em"></mspace><msub><mo>log</mo><mn>2</mn></msub><mspace width="1.0em"></mspace><msub><mi>x</mi><mi>n</mi></msub><mspace width="1.0em"></mspace><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mspace width="1.0em"></mspace><mi>f</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span></p>
+      <p>Each one is explained in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-13/quiz.html">Week 13 practice quiz</a><a class="btn" href="lesson-14-1.html">14.1 Floating-point numbers</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
