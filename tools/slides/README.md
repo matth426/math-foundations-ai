@@ -10,11 +10,12 @@ pip install python-pptx lxml      # and install pandoc (converts LaTeX to PowerP
 python tools/slides/build_week01.py
 python tools/slides/build_week02.py
 python tools/slides/build_week03.py
+python tools/slides/build_week04.py
 ```
 
 - `beamer_theme.py`: the reusable theme (`Deck`, frame elements, LaTeX to PowerPoint equations).
-- `build_week01.py`, `build_week02.py`, `build_week03.py`: each week's content and speaker notes. Copy one for each new week.
-- Frame elements include bullets, text, equations, blocks, code, tables, columns, flow boxes and `venn` (a two-set Venn diagram drawn with native, editable shapes, with any region shaded), `plot` (function graphs on axes) and `numline` (solution sets on a number line), all drawn with native, editable shapes.
+- `build_week01.py`, `build_week02.py`, `build_week03.py`, `build_week04.py`: each week's content and speaker notes. Copy one for each new week.
+- Frame elements include bullets, text, equations, blocks, code, tables, columns, flow boxes and `venn` (a two-set Venn diagram drawn with native, editable shapes, with any region shaded), `plot` (function graphs, vectors and shaded shapes on axes) and `numline` (solution sets on a number line), all drawn with native, editable shapes.
 
 Fonts: headings use **Newsreader** and body text **Source Serif 4** (free from Google Fonts).
 Install both before opening the decks, or PowerPoint will substitute another font. Equations use Cambria Math.

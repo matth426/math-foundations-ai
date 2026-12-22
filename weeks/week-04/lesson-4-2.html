@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.2: Dot products and angles · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 4.2: Dot products and angles. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 4 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 4 pages">
+  <ol>
+    <li><a href="index.html">Week 4 overview</a></li>
+    <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
+    <li><a href="lesson-4-2.html" aria-current="page">4.2 Dot products</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrices</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 4 · Lesson 4.2</span>
+    <h1>Dot products and angles</h1>
+    <p class="lead">Multiply two vectors to get one number, and use that number to find the angle between them.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-2.svg"><img class="art" src="../../assets/img/lesson-4-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute dot products and vector lengths (norms) and interpret them geometrically.</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week04-lesson4-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 4.2 video: Dot products and angles">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>The dot product</h3>
+<p>The <b>dot product</b> of two vectors with the same dimension multiplies the matching components and adds the results. The answer is <b>one number</b>, not a vector.</p>
+<div class="block">
+<div class="block-title">Dot product</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\mathbf{a} \cdot \mathbf{b} = a_1 b_1 + a_2 b_2 + \cdots + a_n b_n = \sum_{i=1}^{n} a_i b_i">a · b = a₁ b₁ + a₂ b₂ + ⋯ + aₙ bₙ = Σᵢ₌₁ⁿ aᵢ bᵢ</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Let <span data-tex="\mathbf{a} = (2, 3, -1)">a = (2, 3, −1)</span> and <span data-tex="\mathbf{b} = (4, 0, 5)">b = (4, 0, 5)</span>.</p>
+<div class="math-display" data-tex-display="\mathbf{a} \cdot \mathbf{b} = (2)(4) + (3)(0) + (-1)(5) = 8 + 0 - 5 = 3">a · b = (2)(4) + (3)(0) + (−1)(5) = 8 + 0 − 5 = 3</div>
+</div>
+</div>
+<p>A dot product is a <b>weighted sum</b>. Suppose quizzes count 30%, activities 20% and the exam 50%, and a student scores 80, 90 and 70. The final grade is</p>
+<div class="math-display" data-tex-display="(0.3, 0.2, 0.5) \cdot (80, 90, 70) = 24 + 18 + 35 = 77">(0.3, 0.2, 0.5) · (80, 90, 70) = 24 + 18 + 35 = 77</div>
+<p>These rules are useful. They hold for any vectors of the same dimension and any scalar <span data-tex="c">c</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Rule</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\mathbf{a} \cdot \mathbf{b} = \mathbf{b} \cdot \mathbf{a}">a · b = b · a</span></td><td>the order does not matter</td></tr>
+<tr><td><span data-tex="\mathbf{a} \cdot (\mathbf{b} + \mathbf{c}) = \mathbf{a} \cdot \mathbf{b} + \mathbf{a} \cdot \mathbf{c}">a · (b + c) = a · b + a · c</span></td><td>it distributes over a sum</td></tr>
+<tr><td><span data-tex="(c\,\mathbf{a}) \cdot \mathbf{b} = c\,(\mathbf{a} \cdot \mathbf{b})">(c a) · b = c (a · b)</span></td><td>a scalar can move outside</td></tr>
+<tr><td><span data-tex="\mathbf{a} \cdot \mathbf{a} = \lVert \mathbf{a} \rVert^2">a · a = ‖ a ‖²</span></td><td>a vector dotted with itself gives its length squared</td></tr>
+</tbody>
+</table></div>
+<p>The last rule links this lesson to the one before it. For <span data-tex="\mathbf{a} = (3, 4)">a = (3, 4)</span>, <span data-tex="\mathbf{a} \cdot \mathbf{a} = 9 + 16 = 25">a · a = 9 + 16 = 25</span>, which is <span data-tex="5^2">5²</span>.</p>
+
+<h3>The angle between two vectors</h3>
+<p>The dot product also has a geometric meaning. If <span data-tex="\theta">θ</span> is the angle between two nonzero vectors, from <span data-tex="0^\circ">0°</span> to <span data-tex="180^\circ">180°</span>, then</p>
+<div class="block">
+<div class="block-title">Dot product and angle</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\mathbf{a} \cdot \mathbf{b} = \lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert \cos\theta \qquad\Rightarrow\qquad \cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert}">a · b = ‖ a ‖ ‖ b ‖ cosθ ⇒ cosθ = (a · b)/(‖ a ‖ ‖ b ‖)</div>
+<p>Remember three values of the cosine: <span data-tex="\cos 0^\circ = 1">cos 0° = 1</span>, <span data-tex="\cos 90^\circ = 0">cos 90° = 0</span> and <span data-tex="\cos 180^\circ = -1">cos 180° = −1</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: finding an angle</div>
+<div class="block-body">
+<p>Find the angle between <span data-tex="\mathbf{a} = (4, 3)">a = (4, 3)</span> and <span data-tex="\mathbf{b} = (3, 4)">b = (3, 4)</span>.</p>
+<ol>
+<li>Dot product: <span data-tex="(4)(3) + (3)(4) = 24">(4)(3) + (3)(4) = 24</span>.</li>
+<li>Norms: <span data-tex="\lVert \mathbf{a} \rVert = 5">‖ a ‖ = 5</span> and <span data-tex="\lVert \mathbf{b} \rVert = 5">‖ b ‖ = 5</span>.</li>
+<li>Cosine: <span data-tex="\cos\theta = \frac{24}{(5)(5)} = 0.96">cosθ = 24/(5)(5) = 0.96</span>.</li>
+<li>Use the inverse cosine on a calculator: <span data-tex="\theta \approx 16.3^\circ">θ ≈ 16.3°</span>.</li>
+</ol>
+</div>
+</div>
+
+<h3>What the sign tells you</h3>
+<p>Norms are never negative, so the sign of <span data-tex="\mathbf{a} \cdot \mathbf{b}">a · b</span> is the sign of <span data-tex="\cos\theta">cosθ</span>. You can compare directions without finding the angle.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Dot product</th><th>Angle</th><th>The vectors</th></tr></thead>
+<tbody>
+<tr><td>positive</td><td>less than <span data-tex="90^\circ">90°</span></td><td>point in broadly the same direction</td></tr>
+<tr><td>zero</td><td>exactly <span data-tex="90^\circ">90°</span></td><td>are <b>perpendicular</b>, also called <b>orthogonal</b></td></tr>
+<tr><td>negative</td><td>more than <span data-tex="90^\circ">90°</span></td><td>point in broadly opposite directions</td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 300 188" role="img" aria-label="Two arrows with a small angle between them" style="display:block;max-width:300px;margin:auto"><rect x="1" y="1" width="298" height="186" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V178M50.0 10V178M90.0 10V178M130.0 10V178M170.0 10V178M210.0 10V178M250.0 10V178M290.0 10V178M10 178.0H290M10 138.0H290M10 98.0H290M10 58.0H290M10 18.0H290" stroke="#F1E8DA" stroke-width="1"/><path d="M10 138.0H290M130.0 10V178" stroke="#6E675F" stroke-width="1.5"/><path d="M158.5 128.5L158.1 127.6L157.8 126.7L157.4 125.8L157.0 124.9L156.5 124.0L156.1 123.1L155.6 122.3L155.0 121.5L154.5 120.7L153.9 119.9L153.3 119.1L152.7 118.3L152.0 117.6L151.3 116.9L150.6 116.2L149.9 115.6L149.2 114.9L148.4 114.3L147.6 113.7L146.8 113.1L146.0 112.6L145.1 112.1L144.3 111.6L143.4 111.2" fill="none" stroke="#2B2B2B" stroke-width="1.8"/><path d="M130.0 138.0L240.9 101.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M250.0 98.0L240.5 107.5L236.7 96.1Z" fill="#7A1F2B"/><path d="M130.0 138.0L165.7 66.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M170.0 58.0L170.0 71.4L159.3 66.0Z" fill="#B4531C"/><text x="204.4" y="136.2" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="137.2" y="85.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text></svg>
+<figcaption><span data-tex="(3, 1) \cdot (1, 2) = 3 + 2 = 5">(3, 1) · (1, 2) = 3 + 2 = 5</span>. Positive: the angle is <span data-tex="45^\circ">45°</span>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 188" role="img" aria-label="Two perpendicular arrows" style="display:block;max-width:300px;margin:auto"><rect x="1" y="1" width="298" height="186" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V178M50.0 10V178M90.0 10V178M130.0 10V178M170.0 10V178M210.0 10V178M250.0 10V178M290.0 10V178M10 178.0H290M10 138.0H290M10 98.0H290M10 58.0H290M10 18.0H290" stroke="#F1E8DA" stroke-width="1"/><path d="M10 138.0H290M130.0 10V178" stroke="#6E675F" stroke-width="1.5"/><path d="M156.8 124.6L155.9 122.9L154.9 121.2L153.7 119.6L152.4 118.1L151.1 116.7L149.7 115.3L148.1 114.1L146.5 113.0L144.9 111.9L143.1 111.0L141.3 110.2L139.5 109.5L137.6 109.0L135.7 108.5L133.8 108.2L131.8 108.1L129.8 108.0L127.9 108.1L125.9 108.3L124.0 108.6L122.1 109.1L120.2 109.6L118.4 110.3L116.6 111.2" fill="none" stroke="#2B2B2B" stroke-width="1.8"/><path d="M130.0 138.0L201.4 102.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M210.0 98.0L202.0 108.7L196.6 98.0Z" fill="#7A1F2B"/><path d="M130.0 138.0L94.3 66.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M90.0 58.0L100.7 66.0L90.0 71.4Z" fill="#B4531C"/><text x="179.6" y="136.2" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="89.2" y="85.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text></svg>
+<figcaption><span data-tex="(2, 1) \cdot (-1, 2) = -2 + 2 = 0">(2, 1) · (−1, 2) = −2 + 2 = 0</span>. Zero: the angle is exactly <span data-tex="90^\circ">90°</span>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 300 188" role="img" aria-label="Two arrows with a wide angle between them" style="display:block;max-width:300px;margin:auto"><rect x="1" y="1" width="298" height="186" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V178M50.0 10V178M90.0 10V178M130.0 10V178M170.0 10V178M210.0 10V178M250.0 10V178M290.0 10V178M10 178.0H290M10 138.0H290M10 98.0H290M10 58.0H290M10 18.0H290" stroke="#F1E8DA" stroke-width="1"/><path d="M10 138.0H290M130.0 10V178" stroke="#6E675F" stroke-width="1.5"/><path d="M158.5 128.5L157.4 125.8L156.1 123.1L154.5 120.7L152.7 118.3L150.6 116.2L148.4 114.3L146.0 112.6L143.4 111.2L140.7 110.0L137.9 109.1L135.0 108.4L132.1 108.1L129.2 108.0L126.2 108.2L123.3 108.7L120.5 109.5L117.8 110.6L115.1 111.9L112.7 113.5L110.3 115.3L108.2 117.4L106.3 119.6L104.6 122.0L103.2 124.6" fill="none" stroke="#2B2B2B" stroke-width="1.8"/><path d="M130.0 138.0L240.9 101.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M250.0 98.0L240.5 107.5L236.7 96.1Z" fill="#7A1F2B"/><path d="M130.0 138.0L58.6 102.3" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M50.0 98.0L63.4 98.0L58.0 108.7Z" fill="#B4531C"/><text x="204.4" y="136.2" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="88.0" y="101.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text></svg>
+<figcaption><span data-tex="(3, 1) \cdot (-2, 1) = -6 + 1 = -5">(3, 1) · (−2, 1) = −6 + 1 = −5</span>. Negative: the angle is <span data-tex="135^\circ">135°</span>.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: making vectors perpendicular</div>
+<div class="block-body">
+<p>For which <span data-tex="k">k</span> is <span data-tex="(2, k)">(2, k)</span> perpendicular to <span data-tex="(3, -4)">(3, −4)</span>? The dot product must be 0:</p>
+<div class="math-display" data-tex-display="(2)(3) + (k)(-4) = 0 \quad\Rightarrow\quad 6 - 4k = 0 \quad\Rightarrow\quad k = 1.5">(2)(3) + (k)(−4) = 0 ⇒ 6 − 4k = 0 ⇒ k = 1.5</div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">A big dot product does not mean a small angle</div>
+<div class="block-body">
+<p>The dot product depends on the lengths too. <span data-tex="(4, 3) \cdot (3, 4) = 24">(4, 3) · (3, 4) = 24</span>, and doubling the first vector gives <span data-tex="(8, 6) \cdot (3, 4) = 48">(8, 6) · (3, 4) = 48</span>. The angle has not changed. To compare directions only, use <span data-tex="\cos\theta">cosθ</span>, which divides the lengths out.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Comparing texts</div>
+<div class="block-body">
+<p>A simple way to turn a text into a vector is to count words. Take the words <em>goal</em>, <em>team</em> and <em>vote</em>, and three short articles:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Article</th><th>(goal, team, vote)</th></tr></thead>
+<tbody>
+<tr><td>P: a long sports report</td><td><span data-tex="(4, 2, 0)">(4, 2, 0)</span></td></tr>
+<tr><td>Q: a short sports report</td><td><span data-tex="(2, 1, 0)">(2, 1, 0)</span></td></tr>
+<tr><td>R: an election report</td><td><span data-tex="(0, 1, 3)">(0, 1, 3)</span></td></tr>
+</tbody>
+</table></div>
+<p>AI systems often compare such vectors with <span data-tex="\cos\theta">cosθ</span>, which is then called the <b>cosine similarity</b>.</p>
+<ul>
+<li><b>P and Q:</b> <span data-tex="\frac{10}{\sqrt{20}\sqrt{5}} = \frac{10}{10} = 1">10/√(20)√5 = 10/10 = 1</span>. Same direction, same topic, even though P is twice as long.</li>
+<li><b>P and R:</b> <span data-tex="\frac{2}{\sqrt{20}\sqrt{10}} \approx 0.14">2/√(20)√(10) ≈ 0.14</span>. Nearly perpendicular, so the topics have little in common.</li>
+</ul>
+<p>Search engines and recommendation systems use the same idea with much longer vectors.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="12" data-hint="Multiply matching components, then add the three results."
+         data-explain="$4 - 10 + 18 = 12$.">
+      <div class="prompt"><b class="qn">1.</b> What is <span data-tex="(1, 2, 3) \cdot (4, -5, 6)">(1, 2, 3) · (4, −5, 6)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="160" data-hint="Quantity times price for each item, then add."
+         data-explain="$(2)(50) + (3)(20) = 100 + 60 = 160$.">
+      <div class="prompt"><b class="qn">2.</b> A shop sells 2 notebooks at ₱50 and 3 pens at ₱20. Write the total as <span data-tex="(2, 3) \cdot (50, 20)">(2, 3) · (50, 20)</span>. What is it, in pesos?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Find the dot product and look at its sign."
+         data-explain="$(2)(6) + (-3)(4) = 12 - 12 = 0$, so the vectors are perpendicular.">
+      <div class="prompt"><b class="qn">3.</b> What is the angle between <span data-tex="(2, -3)">(2, −3)</span> and <span data-tex="(6, 4)">(6, 4)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span>less than <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span>exactly <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span>more than <span data-tex="90^\circ">90°</span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="0^\circ">0°</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="Use $\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert \cos\theta$."
+         data-explain="$(4)(5)(0.5) = 10$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="\lVert \mathbf{a} \rVert = 4">‖ a ‖ = 4</span>, <span data-tex="\lVert \mathbf{b} \rVert = 5">‖ b ‖ = 5</span> and the angle between them is <span data-tex="60^\circ">60°</span>. What is <span data-tex="\mathbf{a} \cdot \mathbf{b}">a · b</span>? (Use <span data-tex="\cos 60^\circ = 0.5">cos 60° = 0.5</span>.)</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.6" data-hint="Divide the dot product by the product of the two norms."
+         data-explain="The dot product is 3 and the norms are 1 and 5, so $\cos\theta = \frac{3}{5} = 0.6$.">
+      <div class="prompt"><b class="qn">5.</b> What is <span data-tex="\cos\theta">cosθ</span> for the angle between <span data-tex="(1, 0)">(1, 0)</span> and <span data-tex="(3, 4)">(3, 4)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="Set the dot product equal to 0 and solve for $k$."
+         data-explain="$3k - 12 = 0$, so $k = 4$.">
+      <div class="prompt"><b class="qn">6.</b> For which <span data-tex="k">k</span> is <span data-tex="(k, 2)">(k, 2)</span> perpendicular to <span data-tex="(3, -6)">(3, −6)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Norms are never negative, so where does the minus sign come from?"
+         data-explain="The norms are positive, so $\cos\theta$ is negative, and that happens only for angles of more than $90^\circ$.">
+      <div class="prompt"><b class="qn">7.</b> You know only that <span data-tex="\mathbf{a} \cdot \mathbf{b} = -7">a · b = −7</span>. What must be true?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\mathbf{a}">a</span> is shorter than <span data-tex="\mathbf{b}">b</span>.</span></label>
+      <label class="opt"><input type="radio" value="b"> One of the norms is negative.</label>
+      <label class="opt"><input type="radio" value="c"> The vectors are perpendicular.</label>
+      <label class="opt"><input type="radio" value="d"> <span>The angle between them is more than <span data-tex="90^\circ">90°</span>.</span></label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python can add up a dot product step by step, or in one symbol. Here you do both, then turn dot products into angles and similarities.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The dot product, three ways</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+a = np.array([2, 3, -1])
+b = np.array([4, 0, 5])
+
+total = 0
+for i in range(len(a)):
+    total = total + a[i] * b[i]
+print(total)
+
+print(np.sum(a * b))    # multiply matching components, then add
+print(a @ b)            # @ is the dot product</textarea></div>
+    <p>All three give 3. Note the difference: <code>a * b</code> is still a vector of products, and <code>a @ b</code> is one number.</p>
+    <h4>2. A weighted sum</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+weights = np.array([0.3, 0.2, 0.5])
+scores = np.array([80, 90, 70])
+print(weights @ scores)</textarea></div>
+    <p>This is the final grade of 77 from the notes. Change the scores and run it again.</p>
+    <h4>3. Finding an angle</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def angle(a, b):
+    """Angle between two nonzero vectors, in degrees."""
+    cos = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+    cos = np.clip(cos, -1, 1)    # guard against tiny rounding errors
+    return np.degrees(np.arccos(cos))
+
+print(angle(np.array([4, 3]), np.array([3, 4])))
+print(angle(np.array([3, 1]), np.array([1, 2])))</textarea></div>
+    <p><code>np.arccos</code> is the inverse cosine. It answers in radians, so <code>np.degrees</code> converts the answer to degrees.</p>
+    <h4>4. The sign of the dot product</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+a = np.array([3, 1])
+for b in [np.array([1, 2]), np.array([-1, 3]), np.array([-2, 1])]:
+    d = a @ b
+    if d &gt; 0:
+        print(b, d, "less than 90 degrees")
+    elif d == 0:
+        print(b, d, "perpendicular")
+    else:
+        print(b, d, "more than 90 degrees")</textarea></div>
+    <p>You know which case you are in before you compute any angle.</p>
+    <h4>5. Cosine similarity of texts</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def cosine_similarity(a, b):
+    return (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+P = np.array([4, 2, 0])    # counts of: goal, team, vote
+Q = np.array([2, 1, 0])
+R = np.array([0, 1, 3])
+print("P and Q:", round(cosine_similarity(P, Q), 2))
+print("P and R:", round(cosine_similarity(P, R), 2))
+print("Q and R:", round(cosine_similarity(Q, R), 2))</textarea></div>
+    <p>P and Q give 1. Both have the same low value with R, because the length of a report does not change its direction.</p>
+    <h4>Your turn</h4>
+    <p>You, Ana and Ben each rated three movies from 1 to 5. Replace each <code>None</code>: make <code>cosine_similarity</code> return <span data-tex="\cos\theta">cosθ</span>, use it to compare your ratings with each friend, then set <code>most_similar</code> to <code>&quot;Ana&quot;</code> or <code>&quot;Ben&quot;</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+you = np.array([5, 1, 4])
+ana = np.array([1, 5, 2])
+ben = np.array([4, 1, 5])
+
+def cosine_similarity(a, b):
+    return None    # dot product divided by the product of the norms
+
+sim_ana = None
+sim_ben = None
+most_similar = None    # "Ana" or "Ben"
+
+print("You and Ana:", sim_ana)
+print("You and Ben:", sim_ben)
+print("Most similar:", most_similar)</textarea><script type="text/plain" class="check">
+def _check():
+    got = cosine_similarity(np.array([4, 3]), np.array([3, 4]))
+    if got is None:
+        print("Hint: cosine_similarity still returns None. Return (a @ b) / (norm of a * norm of b).")
+        return
+    if abs(got - 0.96) > 1e-9:
+        print("Hint: for (4, 3) and (3, 4) your function should give 0.96. Check the brackets around the two norms.")
+        return
+    if sim_ana is None or sim_ben is None:
+        print("Hint: call your function, for example cosine_similarity(you, ana).")
+        return
+    if abs(sim_ana - cosine_similarity(you, ana)) > 1e-9 or abs(sim_ben - cosine_similarity(you, ben)) > 1e-9:
+        print("Hint: compare you with ana for sim_ana, and you with ben for sim_ben.")
+        return
+    if most_similar is None or str(most_similar).strip().lower() != "ben":
+        print("Hint: the larger cosine similarity means the more similar taste.")
+        return
+    print("\u2713 Correct. Ben scores about 0.98 and Ana about 0.51, so a movie Ben liked is a good suggestion for you.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-1.html">4.1 Vectors and norms</a><a class="btn" href="lesson-4-3.html">4.3 Matrices</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

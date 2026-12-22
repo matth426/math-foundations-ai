@@ -387,7 +387,8 @@ class Deck:
             return y + h
         if kind == "eq":
             size = it[3] if len(it) > 3 else 28
-            h = Inches(0.4) + Pt(size) * (2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
+            tall = 1.3 * (it[1].count(r"\\") // max(1, it[1].count(r"\begin")) - 1) if "matrix" in it[1] else 0  # rows after 2
+            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
             add_equation(s, it[1], it[2], x, y, w, int(h), size=size)
             return y + int(h)
         if kind == "block":
@@ -428,7 +429,7 @@ class Deck:
         tfill, tcol, bfill = BLOCK_COLORS[kind]
         head_h = Inches(0.5)
         body_lines = sum(est_lines(l, w - Inches(0.5), size) for l in lines if isinstance(l, str))
-        eq_h = lambda l: int(Pt(28) * (2.4 if "sum_" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
+        eq_h = lambda l: int(Pt(28) * (2.4 if "sum_" in l[1] or "matrix" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
         eq_extra = sum(eq_h(l) for l in lines if not isinstance(l, str))
         body_h = int(body_lines * Pt(size) * 1.35 + body_lines * Inches(0.05) + eq_extra) + Inches(0.25)
         _rect(s, x, y, w, head_h + body_h, bfill, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)
@@ -647,7 +648,9 @@ class Deck:
         o: x=(lo, hi), y=(lo, hi), curves=[(fn, lo, hi, color)],
            points=[(px, py, text, "left"|"right"|"above"|"below")],
            dashes=[((x1, y1), (x2, y2))], labels=[(px, py, text, color)],
-           tick=spacing of the axis numbers (default 1), aspect=width/height (default 1.4)."""
+           arrows=[((x1, y1), (x2, y2), color)] for vectors, polys=[([(x, y), ...], fill)] for shaded shapes,
+           arcs=[(from_deg, to_deg, radius)] for angles at the origin,
+           tick=spacing of the axis numbers (default 1; 0 hides them), aspect=width/height (default 1.4)."""
         h = Inches(height_in)
         pw = min(int(h * o.get("aspect", 1.4)), int(w))
         px, (x0, x1), (y0, y1) = x + (w - pw) // 2, o["x"], o["y"]
@@ -656,14 +659,22 @@ class Deck:
         frame = _rect(s, px, y, pw, h, WHITE)
         frame.line.color.rgb = RGBColor(0xD8, 0xCC, 0xB8)
         frame.line.width = Pt(1)
+        for pts, fill in o.get("polys", []):
+            ff = s.shapes.build_freeform(int(X(pts[0][0])), int(Y(pts[0][1])), scale=1.0)
+            ff.add_line_segments([(int(X(a)), int(Y(b))) for a, b in pts[1:]], close=True)
+            shp = ff.convert_to_shape()
+            shp.fill.solid()
+            shp.fill.fore_color.rgb = fill
+            shp.line.fill.background()
+            shp.shadow.inherit = False
         self._stroke(s, [(px, Y(0)), (px + pw, Y(0))], MUTED, 1.25)
         self._stroke(s, [(X(0), y), (X(0), y + h)], MUTED, 1.25)
         t = o.get("tick", 1)
-        for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1):
+        for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1) if t else ():
             if k and x0 < k * t < x1:
                 self._stroke(s, [(X(k * t), Y(0) - Pt(3)), (X(k * t), Y(0) + Pt(3))], MUTED, 1)
                 self._label(s, str(k * t).replace("-", "\u2212"), X(k * t), Y(0) + Pt(12), 12, MUTED, width_in=0.4)
-        for k in range(math.ceil(y0 / t), math.floor(y1 / t) + 1):
+        for k in range(math.ceil(y0 / t), math.floor(y1 / t) + 1) if t else ():
             if k and y0 < k * t < y1:
                 self._stroke(s, [(X(0) - Pt(3), Y(k * t)), (X(0) + Pt(3), Y(k * t))], MUTED, 1)
                 self._label(s, str(k * t).replace("-", "\u2212"), X(0) - Pt(6), Y(k * t), 12, MUTED,
@@ -676,6 +687,12 @@ class Deck:
             pts = [(X(a), Y(b)) for a, b in pts if y0 <= b <= y1]  # keep the curve inside the frame
             if len(pts) > 1:
                 self._stroke(s, pts, color, 3)
+        for d0, d1, rad in o.get("arcs", []):
+            turn = [math.radians(d0 + (d1 - d0) * i / 24) for i in range(25)]
+            self._stroke(s, [(X(rad * math.cos(v)), Y(rad * math.sin(v))) for v in turn], INK, 1.5)
+        for a, b, color in o.get("arrows", []):
+            line = self._stroke(s, [(X(a[0]), Y(a[1])), (X(b[0]), Y(b[1]))], color, 3)
+            etree.SubElement(line.line._get_or_add_ln(), qn("a:tailEnd"), type="triangle", w="med", len="med")
         for qx, qy, text, side in o.get("points", []):
             r = Pt(5)
             dot = _rect(s, int(X(qx) - r), int(Y(qy) - r), 2 * r, 2 * r, GOLD, MSO_SHAPE.OVAL)

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.3: Matrices and matrix multiplication · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 4.3: Matrices and matrix multiplication. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 4 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 4 pages">
+  <ol>
+    <li><a href="index.html">Week 4 overview</a></li>
+    <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
+    <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
+    <li><a href="lesson-4-3.html" aria-current="page">4.3 Matrices</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 4 · Lesson 4.3</span>
+    <h1>Matrices and matrix multiplication</h1>
+    <p class="lead">Organize data in matrices, multiply them, and see what a matrix does to a vector.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-3.svg"><img class="art" src="../../assets/img/lesson-4-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Represent data as matrices, multiply matrices, and explain what a matrix does to a vector.</span><span><b>Time:</b> about 40 minutes of discussion + 15 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week04-lesson4-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 4.3 video: Matrices and matrix multiplication">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Data as a matrix</h3>
+<p>A <b>matrix</b> is a rectangle of numbers arranged in rows and columns. A data table becomes a matrix when each <b>row</b> is one example and each <b>column</b> is one measurement. Here are three students, with hours of study and hours of sleep:</p>
+<div class="math-display" data-tex-display="X = \begin{bmatrix} 2 &amp; 8 \\ 5 &amp; 6 \\ 4 &amp; 7 \end{bmatrix}">X = [2 8; 5 6; 4 7]</div>
+<p>The <b>size</b> of a matrix is <em>rows × columns</em>, always in that order. <span data-tex="X">X</span> has 3 rows and 2 columns, so it is a <span data-tex="3 \times 2">3 × 2</span> matrix. The <b>entry</b> <span data-tex="x_{ij}">xᵢⱼ</span> is in row <span data-tex="i">i</span> and column <span data-tex="j">j</span>. So <span data-tex="x_{21} = 5">x₂₁ = 5</span> is the second student's hours of study.</p>
+<p>A vector with <span data-tex="n">n</span> components, written as a column, is an <span data-tex="n \times 1">n × 1</span> matrix.</p>
+
+<h3>Basic operations</h3>
+<p>Addition and scalar multiplication work entry by entry, just as they do for vectors. Two matrices can be added only when they have the <b>same size</b>.</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} + \begin{bmatrix} 0 &amp; -1 \\ 5 &amp; 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 1 \\ 8 &amp; 6 \end{bmatrix} \qquad 2\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; 4 \\ 6 &amp; 8 \end{bmatrix}">[1 2; 3 4] + [0 −1; 5 2] = [1 1; 8 6] 2[1 2; 3 4] = [2 4; 6 8]</div>
+<p>The <b>transpose</b> <span data-tex="X^T">Xᵀ</span> turns the rows of <span data-tex="X">X</span> into columns. A <span data-tex="3 \times 2">3 × 2</span> matrix becomes a <span data-tex="2 \times 3">2 × 3</span> matrix:</p>
+<div class="math-display" data-tex-display="X^T = \begin{bmatrix} 2 &amp; 5 &amp; 4 \\ 8 &amp; 6 &amp; 7 \end{bmatrix}">Xᵀ = [2 5 4; 8 6 7]</div>
+
+<h3>Multiplying a matrix by a vector</h3>
+<p>Take the <b>dot product of each row with the vector</b>. Each row gives one component of the answer.</p>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 3 \end{bmatrix} \begin{bmatrix} 4 \\ -1 \end{bmatrix} = \begin{bmatrix} (2)(4) + (1)(-1) \\ (0)(4) + (3)(-1) \end{bmatrix} = \begin{bmatrix} 7 \\ -3 \end{bmatrix}">[2 1; 0 3] [4; −1] = [(2)(4) + (1)(−1); (0)(4) + (3)(−1)] = [7; −3]</div>
+</div>
+</div>
+<p>The rows of the matrix must be as long as the vector. An <span data-tex="m \times n">m × n</span> matrix times a vector with <span data-tex="n">n</span> components gives a vector with <span data-tex="m">m</span> components.</p>
+<p>There is a second way to read the same product: the components of the vector say <b>how much of each column</b> to take.</p>
+<div class="math-display" data-tex-display="4\begin{bmatrix} 2 \\ 0 \end{bmatrix} + (-1)\begin{bmatrix} 1 \\ 3 \end{bmatrix} = \begin{bmatrix} 8 \\ 0 \end{bmatrix} + \begin{bmatrix} -1 \\ -3 \end{bmatrix} = \begin{bmatrix} 7 \\ -3 \end{bmatrix}">4[2; 0] + (−1)[1; 3] = [8; 0] + [−1; −3] = [7; −3]</div>
+
+<h3>What a matrix does to a vector</h3>
+<p>Think of a matrix as a machine, like the functions in Lesson 3.3. A vector <span data-tex="\mathbf{v}">v</span> goes in and a new vector <span data-tex="A\mathbf{v}">Av</span> comes out. The new vector may have a different length, a different direction, or both. Here are four <span data-tex="2 \times 2">2 × 2</span> matrices acting on <span data-tex="\mathbf{v} = (2, 1)">v = (2, 1)</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Matrix</th><th>Result</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 2 \end{bmatrix}">[2 0; 0 2]</span></td><td><span data-tex="(4, 2)">(4, 2)</span></td><td><b>scales</b>: every vector becomes twice as long</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}">[1 0; 0 −1]</span></td><td><span data-tex="(2, -1)">(2, −1)</span></td><td><b>reflects</b> across the <span data-tex="x">x</span>-axis</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}">[0 −1; 1 0]</span></td><td><span data-tex="(-1, 2)">(−1, 2)</span></td><td><b>rotates</b> a quarter turn counterclockwise</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}">[1 0; 0 1]</span></td><td><span data-tex="(2, 1)">(2, 1)</span></td><td><b>changes nothing</b></td></tr>
+</tbody>
+</table></div>
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="v = (2, 1) and Av = (4, 2), in the same direction and twice as long" style="display:block;max-width:340px;margin:auto"><rect x="1" y="1" width="338" height="218" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V210M50.0 10V210M90.0 10V210M130.0 10V210M170.0 10V210M210.0 10V210M250.0 10V210M290.0 10V210M330.0 10V210M10 210.0H330M10 170.0H330M10 130.0H330M10 90.0H330M10 50.0H330M10 10.0H330" stroke="#F1E8DA" stroke-width="1"/><path d="M10 130.0H330M130.0 10V210" stroke="#6E675F" stroke-width="1.5"/><path d="M130.0 130.0L281.4 54.3" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M290.0 50.0L282.0 60.7L276.6 50.0Z" fill="#B4531C"/><path d="M130.0 130.0L201.4 94.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M210.0 90.0L202.0 100.7L196.6 90.0Z" fill="#7A1F2B"/><text x="168.0" y="97.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="308.0" y="41.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av</text></svg>
+<figcaption>Scaling by 2: the direction stays and the length doubles.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="v = (2, 1) and Av = (2, -1), its mirror image below the x-axis" style="display:block;max-width:340px;margin:auto"><rect x="1" y="1" width="338" height="218" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V210M50.0 10V210M90.0 10V210M130.0 10V210M170.0 10V210M210.0 10V210M250.0 10V210M290.0 10V210M330.0 10V210M10 210.0H330M10 170.0H330M10 130.0H330M10 90.0H330M10 50.0H330M10 10.0H330" stroke="#F1E8DA" stroke-width="1"/><path d="M10 130.0H330M130.0 10V210" stroke="#6E675F" stroke-width="1.5"/><path d="M130.0 130.0L201.4 165.7" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M210.0 170.0L196.6 170.0L202.0 159.3Z" fill="#B4531C"/><path d="M130.0 130.0L201.4 94.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M210.0 90.0L202.0 100.7L196.6 90.0Z" fill="#7A1F2B"/><text x="168.0" y="97.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="228.0" y="189.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av</text></svg>
+<figcaption>Reflection across the <span data-tex="x">x</span>-axis: the second component changes sign.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 340 220" role="img" aria-label="v = (2, 1) and Av = (-1, 2), a quarter turn counterclockwise" style="display:block;max-width:340px;margin:auto"><rect x="1" y="1" width="338" height="218" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V210M50.0 10V210M90.0 10V210M130.0 10V210M170.0 10V210M210.0 10V210M250.0 10V210M290.0 10V210M330.0 10V210M10 210.0H330M10 170.0H330M10 130.0H330M10 90.0H330M10 50.0H330M10 10.0H330" stroke="#F1E8DA" stroke-width="1"/><path d="M10 130.0H330M130.0 10V210" stroke="#6E675F" stroke-width="1.5"/><path d="M130.0 130.0L94.3 58.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M90.0 50.0L100.7 58.0L90.0 63.4Z" fill="#B4531C"/><path d="M130.0 130.0L201.4 94.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M210.0 90.0L202.0 100.7L196.6 90.0Z" fill="#7A1F2B"/><text x="168.0" y="97.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="72.0" y="41.0" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">Av</text></svg>
+<figcaption>Rotation by <span data-tex="90^\circ">90°</span>: check that <span data-tex="\mathbf{v} \cdot A\mathbf{v} = (2)(-1) + (1)(2) = 0">v · Av = (2)(−1) + (1)(2) = 0</span>.</figcaption>
+</figure>
+<p>The last matrix in the table is the <b>identity matrix</b> <span data-tex="I">I</span>, with 1s on the diagonal and 0s elsewhere. It works like the number 1: <span data-tex="I\mathbf{v} = \mathbf{v}">Iv = v</span>.</p>
+<div class="block">
+<div class="block-title">Read the columns</div>
+<div class="block-body">
+<p>The <b>first column</b> of <span data-tex="A">A</span> is where <span data-tex="(1, 0)">(1, 0)</span> lands, and the <b>second column</b> is where <span data-tex="(0, 1)">(0, 1)</span> lands. Once you know those two, you know what <span data-tex="A">A</span> does to the whole plane.</p>
+</div>
+</div>
+<figure>
+<svg viewBox="0 0 400 324" role="img" aria-label="The unit square and the parallelogram it becomes, with corners at (2, 0), (3, 2) and (1, 2)" style="display:block;max-width:400px;margin:auto"><rect x="1" y="1" width="398" height="322" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V314M86.0 10V314M162.0 10V314M238.0 10V314M314.0 10V314M390.0 10V314M10 314.0H390M10 238.0H390M10 162.0H390M10 86.0H390M10 10.0H390" stroke="#F1E8DA" stroke-width="1"/><path d="M10 238.0H390M86.0 10V314" stroke="#6E675F" stroke-width="1.5"/><path d="M86.0 238.0L162.0 238.0L162.0 162.0L86.0 162.0Z" fill="#7A1F2B" fill-opacity=".22" stroke="#7A1F2B" stroke-width="1.6"/><path d="M86.0 238.0L238.0 238.0L314.0 86.0L162.0 86.0Z" fill="#B4531C" fill-opacity=".22" stroke="#B4531C" stroke-width="1.6"/><path d="M86.0 238.0L228.4 238.0" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M238.0 238.0L226.0 244.0L226.0 232.0Z" fill="#B4531C"/><path d="M86.0 238.0L157.7 94.6" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M162.0 86.0L162.0 99.4L151.3 94.0Z" fill="#B4531C"/><path d="M86.0 238.0L152.4 238.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M162.0 238.0L150.0 244.0L150.0 232.0Z" fill="#7A1F2B"/><path d="M86.0 238.0L86.0 171.6" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M86.0 162.0L92.0 174.0L80.0 174.0Z" fill="#7A1F2B"/><text x="257.0" y="265.8" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(2, 0)</text><text x="143.0" y="64.4" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">(1, 2)</text></svg>
+<figcaption>The matrix <span data-tex="\begin{bmatrix} 2 &amp; 1 \\ 0 &amp; 2 \end{bmatrix}">[2 1; 0 2]</span> sends <span data-tex="(1, 0)">(1, 0)</span> to its first column, <span data-tex="(2, 0)">(2, 0)</span>, and <span data-tex="(0, 1)">(0, 1)</span> to its second column, <span data-tex="(1, 2)">(1, 2)</span>. The square becomes a slanted shape.</figcaption>
+</figure>
+
+<h3>Multiplying two matrices</h3>
+<p>To find <span data-tex="AB">AB</span>, multiply <span data-tex="A">A</span> by <b>each column</b> of <span data-tex="B">B</span>. The entry in row <span data-tex="i">i</span> and column <span data-tex="j">j</span> of <span data-tex="AB">AB</span> is the dot product of row <span data-tex="i">i</span> of <span data-tex="A">A</span> with column <span data-tex="j">j</span> of <span data-tex="B">B</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} \begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 5 \end{bmatrix} = \begin{bmatrix} (1)(2) + (2)(1) &amp; (1)(0) + (2)(5) \\ (3)(2) + (4)(1) &amp; (3)(0) + (4)(5) \end{bmatrix} = \begin{bmatrix} 4 &amp; 10 \\ 10 &amp; 20 \end{bmatrix}">[1 2; 3 4] [2 0; 1 5] = [(1)(2) + (2)(1) (1)(0) + (2)(5); (3)(2) + (4)(1) (3)(0) + (4)(5)] = [4 10; 10 20]</div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The size rule</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="(m \times n)(n \times p) = m \times p">(m × n)(n × p) = m × p</div>
+<p>The two <b>inner</b> numbers must match, or the product is not defined. The two <b>outer</b> numbers give the size of the answer. A <span data-tex="2 \times 3">2 × 3</span> matrix times a <span data-tex="3 \times 4">3 × 4</span> matrix is a <span data-tex="2 \times 4">2 × 4</span> matrix.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Order matters</div>
+<div class="block-body">
+<p>In general <span data-tex="AB \ne BA">AB ≠ BA</span>. Swap the two matrices from the worked example:</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 5 \end{bmatrix} \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; 4 \\ 16 &amp; 22 \end{bmatrix}">[2 0; 1 5] [1 2; 3 4] = [2 4; 16 22]</div>
+<p>This makes sense if you think of matrices as actions. <span data-tex="AB\mathbf{v}">ABv</span> means “do <span data-tex="B">B</span> first, then <span data-tex="A">A</span>”, and doing two actions in the other order can end somewhere else.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Scoring many examples at once</div>
+<div class="block-body">
+<p>In Lesson 4.2, a dot product with a vector of weights gave one score. Put the examples in the rows of a matrix, and one multiplication scores them all. With the students in <span data-tex="X">X</span> and made-up weights of 6 points per hour of study and 4 per hour of sleep:</p>
+<div class="math-display" data-tex-display="X\mathbf{w} = \begin{bmatrix} 2 &amp; 8 \\ 5 &amp; 6 \\ 4 &amp; 7 \end{bmatrix} \begin{bmatrix} 6 \\ 4 \end{bmatrix} = \begin{bmatrix} 44 \\ 54 \\ 52 \end{bmatrix}">Xw = [2 8; 5 6; 4 7] [6; 4] = [44; 54; 52]</div>
+<p>To compute several kinds of score, give each kind its own column of weights and multiply by a matrix <span data-tex="W">W</span> instead. Much of the work inside today's AI models is matrix multiplication of exactly this kind, with far larger matrices.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Rows first, then columns."
+         data-explain="It has 2 rows and 3 columns, so it is $2 \times 3$.">
+      <div class="prompt"><b class="qn">1.</b> What is the size of <span data-tex="\begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 4 &amp; -1 &amp; 3 \end{bmatrix}">[1 0 2; 4 −1 3]</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="3 \times 2">3 × 2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2 \times 3">2 × 3</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2 \times 2">2 × 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="6 \times 1">6 × 1</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="The first number is the row and the second is the column."
+         data-explain="Row 2, column 1 holds 4.">
+      <div class="prompt"><b class="qn">2.</b> In the same matrix, what is the entry <span data-tex="a_{21}">a₂₁</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="17" data-hint="Dot the second row with the vector."
+         data-explain="The answer is $(5 - 4, \; 15 + 2) = (1, 17)$, so the second component is 17.">
+      <div class="prompt"><b class="qn">3.</b> Compute <span data-tex="\begin{bmatrix} 1 &amp; -2 \\ 3 &amp; 1 \end{bmatrix} \begin{bmatrix} 5 \\ 2 \end{bmatrix}">[1 −2; 3 1] [5; 2]</span>. What is the <b>second</b> component of the answer?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Read the columns: they show where $(1, 0)$ and $(0, 1)$ land."
+         data-explain="The first triples every length. The second changes the sign of the first component, which reflects across the $y$-axis. The third sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$, a quarter turn. The last is the identity.">
+      <div class="prompt"><b class="qn">4.</b> Match each matrix with what it does to a vector.</div>
+      <div class="match">
+        <span><span data-tex="\begin{bmatrix} 3 &amp; 0 \\ 0 &amp; 3 \end{bmatrix}">[3 0; 0 3]</span></span>
+        <select data-answer="s" aria-label="Effect of [3 0; 0 3]"><option value="">Choose…</option><option value="t">rotates a quarter turn</option><option value="i">changes nothing</option><option value="s">makes it 3 times as long</option><option value="r">reflects across the y-axis</option></select>
+        <span><span data-tex="\begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}">[−1 0; 0 1]</span></span>
+        <select data-answer="r" aria-label="Effect of [−1 0; 0 1]"><option value="">Choose…</option><option value="t">rotates a quarter turn</option><option value="i">changes nothing</option><option value="s">makes it 3 times as long</option><option value="r">reflects across the y-axis</option></select>
+        <span><span data-tex="\begin{bmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{bmatrix}">[0 −1; 1 0]</span></span>
+        <select data-answer="t" aria-label="Effect of [0 −1; 1 0]"><option value="">Choose…</option><option value="t">rotates a quarter turn</option><option value="i">changes nothing</option><option value="s">makes it 3 times as long</option><option value="r">reflects across the y-axis</option></select>
+        <span><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}">[1 0; 0 1]</span></span>
+        <select data-answer="i" aria-label="Effect of [1 0; 0 1]"><option value="">Choose…</option><option value="t">rotates a quarter turn</option><option value="i">changes nothing</option><option value="s">makes it 3 times as long</option><option value="r">reflects across the y-axis</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Do the inner numbers match? Then read the outer ones."
+         data-explain="The inner numbers are both 3, so the product is defined. The outer numbers give $2 \times 5$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="A">A</span> is <span data-tex="2 \times 3">2 × 3</span> and <span data-tex="B">B</span> is <span data-tex="3 \times 5">3 × 5</span>. What is the size of <span data-tex="AB">AB</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2 \times 5">2 × 5</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="3 \times 3">3 × 3</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="5 \times 2">5 × 2</span></label>
+      <label class="opt"><input type="radio" value="d"> It is not defined.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-hint="Row 1 of the first matrix with column 2 of the second."
+         data-explain="$(1)(1) + (3)(5) = 16$. The whole product is $\begin{bmatrix} 10 &amp; 16 \\ 8 &amp; 2 \end{bmatrix}$.">
+      <div class="prompt"><b class="qn">6.</b> Let <span data-tex="C = \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 0 \end{bmatrix} \begin{bmatrix} 4 &amp; 1 \\ 2 &amp; 5 \end{bmatrix}">C = [1 3; 2 0] [4 1; 2 5]</span>. What is the entry <span data-tex="c_{12}">c₁₂</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Apply the size rule to $AB$, then to $BA$."
+         data-explain="$AB$ is $(4 \times 2)(2 \times 4) = 4 \times 4$ and $BA$ is $(2 \times 4)(4 \times 2) = 2 \times 2$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="A">A</span> is <span data-tex="4 \times 2">4 × 2</span> and <span data-tex="B">B</span> is <span data-tex="2 \times 4">2 × 4</span>. Which statement is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="AB = BA">AB = BA</span></label>
+      <label class="opt"><input type="radio" value="b"> <span>Only <span data-tex="AB">AB</span> is defined.</span></label>
+      <label class="opt"><input type="radio" value="c"> Neither product is defined.</label>
+      <label class="opt"><input type="radio" value="d"> Both are defined, but they have different sizes.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>In NumPy a matrix is an array with rows and columns, and <code>@</code> multiplies matrices as well as vectors.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A matrix and its size</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+X = np.array([[2, 8],
+              [5, 6],
+              [4, 7]])
+print("Size:", X.shape)
+print("Second student:", X[1])
+print("Hours of study:", X[:, 0])
+print("x21 =", X[1, 0])</textarea></div>
+    <p>Python counts from 0, so <span data-tex="x_{21}">x₂₁</span> is <code>X[1, 0]</code>. A colon means “all of them”: <code>X[:, 0]</code> is the whole first column.</p>
+    <h4>2. Basic operations</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[0, -1], [5, 2]])
+print(A + B)
+print(2 * A)
+
+X = np.array([[2, 8], [5, 6], [4, 7]])
+print(X.T)
+print(X.shape, "becomes", X.T.shape)</textarea></div>
+    <p><code>.T</code> is the transpose.</p>
+    <h4>3. A matrix times a vector</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[2, 1], [0, 3]])
+v = np.array([4, -1])
+print(A @ v)
+print(v[0] * A[:, 0] + v[1] * A[:, 1])    # how much of each column</textarea></div>
+    <p>Both lines give <span data-tex="(7, -3)">(7, −3)</span>: rows dotted with the vector, or a mix of the columns.</p>
+    <h4>4. What a matrix does to a vector</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([[0, -1],
+              [1, 0]])
+v = np.array([2, 1])
+w = A @ v
+
+for vec, color, name in [(v, "#7A1F2B", "v"), (w, "#D9692A", "Av")]:
+    plt.quiver(0, 0, vec[0], vec[1], color=color, label=name,
+               angles="xy", scale_units="xy", scale=1)
+plt.xlim(-5, 5)
+plt.ylim(-5, 5)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+print("v =", v, " Av =", w)</textarea></div>
+    <p>This one rotates. Replace <code>A</code> with <code>[[2, 0], [0, 2]]</code>, then with <code>[[1, 0], [0, -1]]</code>, and compare the pictures with the notes.</p>
+    <h4>5. AB is not BA</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[2, 0], [1, 5]])
+print(A @ B)
+print(B @ A)
+print(A * B)    # entry by entry: not matrix multiplication</textarea></div>
+    <p>Use <code>@</code> for the matrix product. The symbol <code>*</code> only multiplies matching entries, which is a different operation.</p>
+    <h4>Your turn</h4>
+    <p>Each row of <code>X</code> is one message: its number of suspicious words and its number of links. Each column of <code>W</code> holds the weights for one score: spam, then urgent. Replace each <code>None</code>: <code>scores</code> is the matrix product of <code>X</code> and <code>W</code>, <code>spam</code> is its first column, and <code>most_spam</code> is the row number (0, 1 or 2) of the message with the highest spam score. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+X = np.array([[3, 1],
+              [0, 2],
+              [5, 4]])
+W = np.array([[0.5, -1],
+              [1.0, 2]])
+
+scores = None
+spam = None         # the first column of scores
+most_spam = None    # 0, 1 or 2
+
+print("Scores:")
+print(scores)
+print("Spam scores:", spam)
+print("Highest spam score: row", most_spam)</textarea><script type="text/plain" class="check">
+def _check():
+    want = X @ W
+    if scores is None:
+        print("Hint: multiply the matrices with X @ W.")
+        return
+    if np.shape(scores) != (3, 2) or not np.allclose(scores, want):
+        print("Hint: scores should be a 3 by 2 matrix. Use @ and keep the order X, then W.")
+        return
+    if spam is None:
+        print("Hint: scores[:, 0] is the whole first column.")
+        return
+    if np.shape(spam) != (3,) or not np.allclose(spam, want[:, 0]):
+        print("Hint: spam should be the first column of scores, with one number per message.")
+        return
+    if most_spam is None or most_spam != 2:
+        print("Hint: find the largest number in spam and count its row from 0.")
+        return
+    print("\u2713 Correct. One multiplication gave six scores, and the last message (row 2) has the highest spam score, 6.5.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-2.html">4.2 Dot products</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
