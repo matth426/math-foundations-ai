@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12.4: The Central Limit Theorem · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 12.4: The Central Limit Theorem. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-12.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 12 · Statistical Inference</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 12 pages">
+  <ol>
+    <li><a href="index.html">Week 12 overview</a></li>
+    <li><a href="lesson-12-1.html">12.1 Populations and samples</a></li>
+    <li><a href="lesson-12-2.html">12.2 Sampling variability</a></li>
+    <li><a href="lesson-12-3.html">12.3 Law of Large Numbers</a></li>
+    <li><a href="lesson-12-4.html" aria-current="page">12.4 Central Limit Theorem</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 12 · Lesson 12.4</span>
+    <h1>The Central Limit Theorem</h1>
+    <p class="lead">Averages have a favorite shape. It is the bell, no matter where the data comes from. This is why the Normal distribution is so important.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-12-4.svg"><img class="art" src="../../assets/img/lesson-12-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Explain the Central Limit Theorem through simulation, and use it to find probabilities for means, sums and proportions.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week12-lesson12-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 12.4 video: The Central Limit Theorem">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>From flat to bell</h3>
+<p>One die has a flat distribution: all six numbers are equally likely. Now roll two dice and add them. Only one outcome gives 2, but six outcomes give 7. The distribution becomes a triangle. With three dice, the corners become round. With five dice, you can hardly tell it from a bell.</p>
+<p>Why? To get a very large sum, <b>all</b> dice must be high. There are only a few ways to do that. But there are very many ways to mix high and low numbers, and they all give a sum in the middle.</p>
+<figure class="ix" data-fig="dice-sum">
+<div class="ix-static"><svg viewBox="0 0 500 236" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Bars for the sum of several dice. One die gives a flat row of bars, two dice a triangle, and more dice a bell. A curve shows the Normal density with the same mean and variance."><rect x="1" y="1" width="498" height="234" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-dice-sum"><rect x="2" y="2" width="496" height="232" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-dice-sum)"><g></g><g class="ix-live"><rect x="31.2" y="195.8" width="14.6" height="0.2" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="38.5" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><rect x="48.1" y="195.0" width="14.6" height="1.0" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="65.0" y="192.9" width="14.6" height="3.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="82.0" y="188.8" width="14.6" height="7.2" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="89.2" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">8</text><rect x="98.9" y="181.5" width="14.6" height="14.5" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="115.8" y="169.9" width="14.6" height="26.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="132.7" y="153.6" width="14.6" height="42.4" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="140.0" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">11</text><rect x="149.6" y="132.9" width="14.6" height="63.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="166.6" y="109.1" width="14.6" height="86.9" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="183.5" y="84.3" width="14.6" height="111.7" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="190.8" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">14</text><rect x="200.4" y="61.4" width="14.6" height="134.6" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="217.3" y="44.0" width="14.6" height="152.0" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="234.3" y="34.7" width="14.6" height="161.3" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="241.5" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">17</text><rect x="251.2" y="34.7" width="14.6" height="161.3" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="268.1" y="44.0" width="14.6" height="152.0" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="285.0" y="61.4" width="14.6" height="134.6" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="292.3" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><rect x="302.0" y="84.3" width="14.6" height="111.7" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="318.9" y="109.1" width="14.6" height="86.9" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="335.8" y="132.9" width="14.6" height="63.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="343.1" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">23</text><rect x="352.7" y="153.6" width="14.6" height="42.4" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="369.6" y="169.9" width="14.6" height="26.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="386.6" y="181.5" width="14.6" height="14.5" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="393.8" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">26</text><rect x="403.5" y="188.8" width="14.6" height="7.2" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="420.4" y="192.9" width="14.6" height="3.1" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><rect x="437.3" y="195.0" width="14.6" height="1.0" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><text x="444.6" y="213.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">29</text><rect x="454.3" y="195.8" width="14.6" height="0.2" fill="#F0B086" stroke="#B4531C" stroke-width=".8"></rect><path d="M24.0 196.0L476.0 196.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M24.0 195.6L26.8 195.6L29.7 195.5L32.5 195.4L35.3 195.3L38.1 195.2L41.0 195.1L43.8 195.0L46.6 194.8L49.4 194.6L52.3 194.4L55.1 194.2L57.9 194.0L60.7 193.7L63.5 193.4L66.4 193.0L69.2 192.6L72.0 192.2L74.8 191.7L77.7 191.2L80.5 190.6L83.3 190.0L86.2 189.2L89.0 188.5L91.8 187.6L94.6 186.7L97.5 185.6L100.3 184.5L103.1 183.3L105.9 182.0L108.7 180.6L111.6 179.1L114.4 177.4L117.2 175.6L120.0 173.8L122.9 171.7L125.7 169.6L128.5 167.3L131.3 164.9L134.2 162.3L137.0 159.6L139.8 156.7L142.6 153.7L145.5 150.6L148.3 147.3L151.1 143.9L153.9 140.3L156.8 136.6L159.6 132.8L162.4 128.9L165.2 124.9L168.1 120.8L170.9 116.6L173.7 112.3L176.6 107.9L179.4 103.5L182.2 99.1L185.0 94.7L187.8 90.2L190.7 85.8L193.5 81.4L196.3 77.0L199.1 72.7L202.0 68.5L204.8 64.5L207.6 60.5L210.4 56.7L213.3 53.0L216.1 49.6L218.9 46.3L221.8 43.3L224.6 40.5L227.4 38.0L230.2 35.7L233.1 33.7L235.9 32.0L238.7 30.5L241.5 29.4L244.3 28.6L247.2 28.2L250.0 28.0L252.8 28.2L255.6 28.6L258.5 29.4L261.3 30.5L264.1 32.0L266.9 33.7L269.8 35.7L272.6 38.0L275.4 40.5L278.2 43.3L281.1 46.3L283.9 49.6L286.7 53.0L289.5 56.7L292.4 60.5L295.2 64.5L298.0 68.5L300.8 72.7L303.7 77.0L306.5 81.4L309.3 85.8L312.1 90.2L315.0 94.7L317.8 99.1L320.6 103.5L323.4 107.9L326.3 112.3L329.1 116.6L331.9 120.8L334.8 124.9L337.6 128.9L340.4 132.8L343.2 136.6L346.0 140.3L348.9 143.9L351.7 147.3L354.5 150.6L357.4 153.7L360.2 156.7L363.0 159.6L365.8 162.3L368.6 164.9L371.5 167.3L374.3 169.6L377.1 171.7L379.9 173.8L382.8 175.6L385.6 177.4L388.4 179.1L391.3 180.6L394.1 182.0L396.9 183.3L399.7 184.5L402.5 185.6L405.4 186.7L408.2 187.6L411.0 188.5L413.8 189.2L416.7 190.0L419.5 190.6L422.3 191.2L425.1 191.7L428.0 192.2L430.8 192.6L433.6 193.0L436.4 193.4L439.3 193.7L442.1 194.0L444.9 194.2L447.7 194.4L450.6 194.6L453.4 194.8L456.2 195.0L459.0 195.1L461.9 195.2L464.7 195.3L467.5 195.4L470.3 195.5L473.2 195.6L476.0 195.6" fill="none" stroke="#7A1F2B" stroke-width="2.6" stroke-linejoin="round"></path><text x="250.0" y="229.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">sum of 5 dice</text></g></g></svg></div>
+<figcaption>The exact distribution of the sum of several dice, with the Normal curve that has the same mean and the same variance.</figcaption>
+</figure>
+<p>This is not special to dice. It happens with almost every distribution.</p>
+<div class="block">
+<div class="block-title">Theorem: the Central Limit Theorem</div>
+<div class="block-body">
+<p>Let <span data-tex="X_1, \dots, X_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></semantics></math></span> be a random sample from <b>any</b> population with the mean <span data-tex="\mu">μ</span> and a finite standard deviation <span data-tex="\sigma">σ</span>. If <span data-tex="n">n</span> is large, then approximately</p>
+<div class="math-display" data-tex-display="\bar{X} \sim N\left(\mu, \frac{\sigma^2}{n}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>So the z-score of the sample mean is approximately standard Normal:</p>
+<div class="math-display" data-tex-display="Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi><mi>/</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></semantics></math></div>
+<p>The larger <span data-tex="n">n</span> is, the better the approximation. The proof needs more tools than we have in this course, so we test the theorem by simulation.</p>
+</div>
+</div>
+<p>The three results of this week fit together:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Question about <span data-tex="\bar{X}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>X</mi><mo accent="true">‾</mo></mover></semantics></math></span></th><th>Answer</th><th>Lesson</th></tr></thead>
+<tbody>
+<tr><td>Where is its center?</td><td>at <span data-tex="\mu">μ</span></td><td>12.2</td></tr>
+<tr><td>How wide is it?</td><td><span data-tex="\text{SE} = \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>, and this goes to 0</td><td>12.2 and 12.3</td></tr>
+<tr><td>What shape does it have?</td><td>a bell, if <span data-tex="n">n</span> is large</td><td>12.4</td></tr>
+</tbody>
+</table></div>
+<figure class="ix" data-fig="clt">
+<div class="ix-static"><svg viewBox="0 0 500 256" style="display:block;margin:auto;max-width:620px" role="img" aria-label="A histogram of many sample means, measured in standard errors from the population mean, together with the standard Normal curve. For large samples the histogram follows the curve."><rect x="1" y="1" width="498" height="254" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-clt"><rect x="2" y="2" width="496" height="252" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-clt)"><g></g><g class="ix-live"><rect x="81.0" y="209.9" width="10.5" height="0.1" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="92.5" y="209.5" width="10.5" height="0.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="104.0" y="209.0" width="10.5" height="1.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="115.5" y="205.2" width="10.5" height="4.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="127.0" y="197.7" width="10.5" height="12.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="138.5" y="187.2" width="10.5" height="22.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="150.0" y="163.5" width="10.5" height="46.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="161.5" y="141.6" width="10.5" height="68.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="173.0" y="125.1" width="10.5" height="84.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="184.5" y="86.0" width="10.5" height="124.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="196.0" y="64.6" width="10.5" height="145.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="207.5" y="51.8" width="10.5" height="158.2" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="219.0" y="42.0" width="10.5" height="168.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="230.5" y="48.2" width="10.5" height="161.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="242.0" y="62.3" width="10.5" height="147.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="253.5" y="84.8" width="10.5" height="125.2" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="265.0" y="112.7" width="10.5" height="97.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="276.5" y="128.5" width="10.5" height="81.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="288.0" y="153.2" width="10.5" height="56.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="299.5" y="166.1" width="10.5" height="43.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="311.0" y="178.7" width="10.5" height="31.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="322.5" y="190.5" width="10.5" height="19.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="334.0" y="197.2" width="10.5" height="12.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="345.5" y="201.7" width="10.5" height="8.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="357.0" y="205.6" width="10.5" height="4.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="368.5" y="207.1" width="10.5" height="2.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="380.0" y="208.2" width="10.5" height="1.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="391.5" y="209.0" width="10.5" height="1.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="403.0" y="209.2" width="10.5" height="0.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="414.5" y="209.3" width="10.5" height="0.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="426.0" y="209.7" width="10.5" height="0.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="437.5" y="209.6" width="10.5" height="0.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><path d="M38.0 210.0L468.0 210.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M46.0 210.0L46.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="46.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−4</text><path d="M92.0 210.0L92.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="92.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−3</text><path d="M138.0 210.0L138.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="138.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−2</text><path d="M184.0 210.0L184.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="184.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−1</text><path d="M230.0 210.0L230.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="230.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">μ</text><path d="M276.0 210.0L276.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="276.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+1</text><path d="M322.0 210.0L322.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="322.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+2</text><path d="M368.0 210.0L368.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="368.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+3</text><path d="M414.0 210.0L414.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="414.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+4</text><path d="M460.0 210.0L460.0 214.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="460.0" y="228.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">+5</text><path d="M27.6 210.0L30.4 210.0L33.2 210.0L36.1 210.0L38.9 210.0L41.7 210.0L44.5 210.0L47.3 209.9L50.1 209.9L53.0 209.9L55.8 209.9L58.6 209.8L61.4 209.8L64.2 209.8L67.0 209.7L69.9 209.6L72.7 209.5L75.5 209.4L78.3 209.3L81.1 209.1L83.9 208.9L86.8 208.7L89.6 208.5L92.4 208.1L95.2 207.8L98.0 207.3L100.9 206.8L103.7 206.2L106.5 205.6L109.3 204.8L112.1 203.9L114.9 202.9L117.8 201.7L120.6 200.4L123.4 198.9L126.2 197.2L129.0 195.3L131.8 193.3L134.7 191.0L137.5 188.4L140.3 185.6L143.1 182.6L145.9 179.3L148.8 175.7L151.6 171.9L154.4 167.8L157.2 163.4L160.0 158.7L162.8 153.8L165.7 148.7L168.5 143.3L171.3 137.8L174.1 132.1L176.9 126.2L179.7 120.2L182.6 114.2L185.4 108.1L188.2 102.1L191.0 96.1L193.8 90.3L196.7 84.6L199.5 79.2L202.3 74.0L205.1 69.2L207.9 64.7L210.7 60.6L213.6 57.0L216.4 54.0L219.2 51.4L222.0 49.4L224.8 48.0L227.6 47.2L230.5 47.0L233.3 47.4L236.1 48.4L238.9 50.0L241.7 52.2L244.5 54.9L247.4 58.2L250.2 61.9L253.0 66.1L255.8 70.7L258.6 75.7L261.5 80.9L264.3 86.5L267.1 92.2L269.9 98.1L272.7 104.1L275.5 110.1L278.4 116.2L281.2 122.2L284.0 128.1L286.8 133.9L289.6 139.6L292.4 145.1L295.3 150.4L298.1 155.5L300.9 160.3L303.7 164.8L306.5 169.1L309.3 173.2L312.2 176.9L315.0 180.4L317.8 183.6L320.6 186.6L323.4 189.3L326.3 191.7L329.1 194.0L331.9 196.0L334.7 197.8L337.5 199.4L340.3 200.8L343.2 202.1L346.0 203.2L348.8 204.2L351.6 205.1L354.4 205.8L357.2 206.4L360.1 207.0L362.9 207.5L365.7 207.9L368.5 208.2L371.3 208.5L374.2 208.8L377.0 209.0L379.8 209.2L382.6 209.3L385.4 209.5L388.2 209.6L391.1 209.6L393.9 209.7L396.7 209.8L399.5 209.8L402.3 209.9L405.1 209.9L408.0 209.9L410.8 209.9L413.6 209.9L416.4 210.0L419.2 210.0L422.1 210.0L424.9 210.0L427.7 210.0L430.5 210.0L433.3 210.0L436.1 210.0L439.0 210.0L441.8 210.0L444.6 210.0L447.4 210.0L450.2 210.0L453.0 210.0L455.9 210.0L458.7 210.0L461.5 210.0L464.3 210.0L467.1 210.0L469.9 210.0L472.8 210.0L475.6 210.0L478.4 210.0" fill="none" stroke="#7A1F2B" stroke-width="2.8" stroke-linejoin="round"></path><text x="250.0" y="249.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">distance from μ in standard errors</text></g></g></svg></div>
+<figcaption>The distribution of the sample mean for three very different populations, measured in standard errors. For <span data-tex="n = 1">n = 1</span> you see the population itself. The curve is the standard Normal density.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">How large is large enough?</div>
+<div class="block-body">
+<p>It depends on the shape of the population.</p>
+<ul>
+<li>The population is Normal: the mean is exactly Normal for <b>every</b> <span data-tex="n">n</span>, even for <span data-tex="n = 1">n = 1</span>.</li>
+<li>The population is symmetric without extreme values: <span data-tex="n = 10">n = 10</span> is often enough.</li>
+<li>A common rule of thumb for most populations: <span data-tex="n \ge 30">n ≥ 30</span>.</li>
+<li>The population is very skewed, with a few huge values: you may need hundreds of values.</li>
+</ul>
+</div>
+</div>
+
+<h3>Use it: probabilities for a mean</h3>
+<p>The recipe is the one from Lesson 11.4. Only the standard deviation is new: for a mean, use the <b>standard error</b>.</p>
+<ol>
+<li>Find <span data-tex="\mu">μ</span> and <span data-tex="\text{SE} = \frac{\sigma}{\sqrt{n}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac></mrow></semantics></math></span>.</li>
+<li>Compute <span data-tex="z = \frac{\bar{x} - \mu}{\text{SE}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>μ</mi></mrow><mtext mathvariant="normal">SE</mtext></mfrac></mrow></semantics></math></span>.</li>
+<li>Find the area with <span data-tex="\Phi">Φ</span>.</li>
+</ol>
+<div class="block example">
+<div class="block-title">Worked example: waiting times</div>
+<div class="block-body">
+<p>The waiting time on a help line is Exponential with a mean of 4 minutes, so <span data-tex="\sigma">σ</span> is 4 minutes too (Lesson 11.4). How likely is it that the <b>mean</b> of 64 calls is more than 5 minutes?</p>
+<div class="math-display" data-tex-display="\text{SE} = \frac{4}{\sqrt{64}} = 0.5 \qquad z = \frac{5 - 4}{0.5} = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mn>4</mn><msqrt><mn>64</mn></msqrt></mfrac><mo>=</mo><mn>0.5</mn><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>4</mn></mrow><mn>0.5</mn></mfrac><mo>=</mo><mn>2</mn></mrow></semantics></math></div>
+<div class="math-display" data-tex-display="P(\bar{X} &gt; 5) \approx 1 - \Phi(2) = 1 - 0.9772 \approx 0.023"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo>&gt;</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.9772</mn><mo>≈</mo><mn>0.023</mn></mrow></semantics></math></div>
+<p>The exact value is about 0.029, so the bell is already close, although the waiting times themselves are not Normal at all.</p>
+<p>Compare this with <b>one</b> call: <span data-tex="P(X &gt; 5) = e^{-5/4} \approx 0.287">P(X &gt; 5) = e⁻⁵ᐟ⁴ ≈ 0.287</span>. Long single waits are common. A long <b>average</b> is rare.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the same for a sum</div>
+<div class="block-body">
+<p>For large <span data-tex="n">n</span>, the sum <span data-tex="S = X_1 + \dots + X_n"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub></mrow></semantics></math></span> is approximately</p>
+<div class="math-display" data-tex-display="S \sim N(n\mu, \; n\sigma^2)">S ~ N(nμ, nσ²)</div>
+<p>Its standard deviation is <span data-tex="\sigma\sqrt{n}">σ√n</span>. <b>Why:</b> the sum is <span data-tex="n">n</span> times the mean. Multiplying by <span data-tex="n">n</span> gives the mean <span data-tex="n\mu">nμ</span> and the standard deviation <span data-tex="n \cdot \frac{\sigma}{\sqrt{n}} = \sigma\sqrt{n}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>⋅</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mi>σ</mi><msqrt><mi>n</mi></msqrt></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a loaded elevator</div>
+<div class="block-body">
+<p>Boxes weigh 20 kg on average, with <span data-tex="\sigma = 3">σ = 3</span> kg. An elevator can carry 747 kg. Is it safe to load 36 boxes?</p>
+<p>The total weight has the mean <span data-tex="36 \cdot 20 = 720">36 · 20 = 720</span> kg and the standard deviation <span data-tex="3 \cdot \sqrt{36} = 18">3 · √(36) = 18</span> kg.</p>
+<div class="math-display" data-tex-display="z = \frac{747 - 720}{18} = 1.5 \qquad P(S &gt; 747) \approx 1 - \Phi(1.5) \approx 0.067"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>747</mn><mo>−</mo><mn>720</mn></mrow><mn>18</mn></mfrac><mo>=</mo><mn>1.5</mn><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>&gt;</mo><mn>747</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mn>0.067</mn></mrow></semantics></math></div>
+<p>About 1 load in 15 is too heavy. With 35 boxes, the mean is 700 kg and the standard deviation about 17.7 kg. Then <span data-tex="z \approx 2.65">z ≈ 2.65</span>, and the probability falls to about 0.004.</p>
+</div>
+</div>
+
+<h3>Counts and proportions</h3>
+<p>A Binomial variable is a sum of zeros and ones (Lesson 11.3). So the theorem works for it as well.</p>
+<div class="block">
+<div class="block-title">Normal approximation of the Binomial distribution</div>
+<div class="block-body">
+<p>If <span data-tex="X">X</span> is Binomial with <span data-tex="n">n</span> and <span data-tex="p">p</span>, and both <span data-tex="np \ge 10">np ≥ 10</span> and <span data-tex="n(1 - p) \ge 10">n(1 − p) ≥ 10</span>, then approximately</p>
+<div class="math-display" data-tex-display="X \sim N\big(np, \; np(1 - p)\big) \qquad \hat{p} \sim N\left(p, \; \frac{p(1 - p)}{n}\right)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>N</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>n</mi><mi>p</mi><mo>,</mo><mspace width="0.278em"></mspace><mi>n</mi><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="2.0em"></mspace><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>∼</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mspace width="0.278em"></mspace><mfrac><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>The two conditions say that you expect at least 10 successes and at least 10 failures.</p>
+</div>
+</div>
+<figure class="ix" data-fig="binom-normal">
+<div class="ix-static"><svg viewBox="0 0 500 244" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Bars of a Binomial distribution and the Normal curve with the same mean and variance."><rect x="1" y="1" width="498" height="242" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-binom-normal"><rect x="2" y="2" width="496" height="240" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-binom-normal)"><g></g><g class="ix-live"><rect x="34.9" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="40.5" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><rect x="48.0" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="61.1" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="66.7" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><rect x="74.2" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="87.3" y="199.8" width="11.3" height="0.2" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="92.9" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><rect x="100.4" y="199.2" width="11.3" height="0.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="113.5" y="197.5" width="11.3" height="2.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="119.1" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6</text><rect x="126.6" y="193.3" width="11.3" height="6.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="139.6" y="184.6" width="11.3" height="15.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="145.3" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">8</text><rect x="152.7" y="169.3" width="11.3" height="30.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="165.8" y="146.0" width="11.3" height="54.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="171.5" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><rect x="178.9" y="115.9" width="11.3" height="84.1" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="192.0" y="82.9" width="11.3" height="117.1" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="197.6" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">12</text><rect x="205.1" y="53.3" width="11.3" height="146.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="218.2" y="33.8" width="11.3" height="166.2" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="223.8" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">14</text><rect x="231.3" y="29.1" width="11.3" height="170.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="244.4" y="39.8" width="11.3" height="160.2" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="250.0" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">16</text><rect x="257.5" y="62.6" width="11.3" height="137.4" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="270.6" y="92.1" width="11.3" height="107.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="276.2" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">18</text><rect x="283.6" y="122.1" width="11.3" height="77.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="296.7" y="148.3" width="11.3" height="51.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="302.4" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">20</text><rect x="309.8" y="168.3" width="11.3" height="31.7" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="322.9" y="182.1" width="11.3" height="17.9" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="328.5" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">22</text><rect x="336.0" y="190.7" width="11.3" height="9.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="349.1" y="195.5" width="11.3" height="4.5" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="354.7" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">24</text><rect x="362.2" y="198.0" width="11.3" height="2.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="375.3" y="199.2" width="11.3" height="0.8" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="380.9" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">26</text><rect x="388.4" y="199.7" width="11.3" height="0.3" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="401.5" y="199.9" width="11.3" height="0.1" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="407.1" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">28</text><rect x="414.6" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="427.6" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="433.3" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">30</text><rect x="440.7" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><rect x="453.8" y="200.0" width="11.3" height="0.0" fill="#F0B086" stroke="#B4531C" stroke-width=".7"></rect><text x="459.5" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">32</text><path d="M20.0 200.0L480.0 200.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M20.0 200.0L22.9 200.0L25.8 200.0L28.6 200.0L31.5 200.0L34.4 200.0L37.3 200.0L40.1 200.0L43.0 200.0L45.9 200.0L48.8 200.0L51.6 200.0L54.5 200.0L57.4 200.0L60.3 200.0L63.1 200.0L66.0 199.9L68.9 199.9L71.8 199.9L74.6 199.9L77.5 199.9L80.4 199.8L83.3 199.8L86.1 199.7L89.0 199.6L91.9 199.5L94.8 199.4L97.6 199.2L100.5 199.0L103.4 198.8L106.3 198.5L109.1 198.2L112.0 197.7L114.9 197.3L117.8 196.7L120.6 196.0L123.5 195.2L126.4 194.2L129.3 193.1L132.1 191.9L135.0 190.4L137.9 188.7L140.8 186.8L143.6 184.7L146.5 182.3L149.4 179.5L152.3 176.5L155.1 173.2L158.0 169.5L160.9 165.5L163.8 161.1L166.6 156.4L169.5 151.3L172.4 145.9L175.3 140.2L178.1 134.2L181.0 127.8L183.9 121.3L186.8 114.5L189.6 107.6L192.5 100.6L195.4 93.5L198.3 86.5L201.1 79.5L204.0 72.7L206.9 66.1L209.8 59.9L212.6 54.0L215.5 48.6L218.4 43.7L221.3 39.3L224.1 35.6L227.0 32.6L229.9 30.3L232.8 28.8L235.6 28.1L238.5 28.1L241.4 29.0L244.3 30.6L247.1 32.9L250.0 36.0L252.9 39.8L255.8 44.2L258.6 49.1L261.5 54.6L264.4 60.5L267.3 66.8L270.1 73.4L273.0 80.2L275.9 87.2L278.8 94.3L281.6 101.3L284.5 108.3L287.4 115.2L290.3 122.0L293.1 128.5L296.0 134.8L298.9 140.8L301.8 146.5L304.6 151.9L307.5 156.9L310.4 161.6L313.3 165.9L316.1 169.9L319.0 173.6L321.9 176.9L324.8 179.8L327.6 182.5L330.5 184.9L333.4 187.0L336.3 188.9L339.1 190.6L342.0 192.0L344.9 193.3L347.8 194.3L350.6 195.3L353.5 196.1L356.4 196.7L359.3 197.3L362.1 197.8L365.0 198.2L367.9 198.5L370.8 198.8L373.6 199.0L376.5 199.2L379.4 199.4L382.3 199.5L385.1 199.6L388.0 199.7L390.9 199.8L393.8 199.8L396.6 199.9L399.5 199.9L402.4 199.9L405.3 199.9L408.1 200.0L411.0 200.0L413.9 200.0L416.8 200.0L419.6 200.0L422.5 200.0L425.4 200.0L428.3 200.0L431.1 200.0L434.0 200.0L436.9 200.0L439.8 200.0L442.6 200.0L445.5 200.0L448.4 200.0L451.3 200.0L454.1 200.0L457.0 200.0L459.9 200.0L462.8 200.0L465.6 200.0L468.5 200.0L471.4 200.0L474.3 200.0L477.1 200.0L480.0 200.0" fill="none" stroke="#7A1F2B" stroke-width="2.6" stroke-linejoin="round"></path><text x="250.0" y="237.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">number of successes</text></g></g></svg></div>
+<figcaption>The bars are exact, and the curve is the Normal approximation. It fits well when at least 10 successes and 10 failures are expected.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: 100 flips of a coin</div>
+<div class="block-body">
+<p>How likely are at most 57 heads? Here <span data-tex="np = 50">np = 50</span> and <span data-tex="\sigma = \sqrt{100 \cdot 0.25} = 5">σ = √(100 · 0.25) = 5</span>.</p>
+<p>The count jumps in whole steps, but the bell is smooth. The bar for 57 goes from 56.5 to 57.5, so include all of it and use <b>57.5</b>:</p>
+<div class="math-display" data-tex-display="z = \frac{57.5 - 50}{5} = 1.5 \qquad P(X \le 57) \approx \Phi(1.5) = 0.9332"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>57.5</mn><mo>−</mo><mn>50</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>1.5</mn><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mn>57</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≈</mo><mi>Φ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0.9332</mn></mrow></semantics></math></div>
+<p>The exact Binomial sum has 58 terms and gives 0.9334.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the usual range of a score</div>
+<div class="block-body">
+<p>A model has the accuracy <span data-tex="p = 0.9">p = 0.9</span>. You test it with 400 questions. Both conditions hold: 360 expected successes and 40 expected failures.</p>
+<div class="math-display" data-tex-display="\text{SE} = \sqrt{\frac{0.9 \cdot 0.1}{400}} = 0.015"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mn>0.9</mn><mo>⋅</mo><mn>0.1</mn></mrow><mn>400</mn></mfrac></msqrt><mo>=</mo><mn>0.015</mn></mrow></semantics></math></div>
+<p>By the 68-95-99.7 rule, about 95% of all such tests give a score within two standard errors, so between <span data-tex="0.9 - 0.03 = 0.87">0.9 − 0.03 = 0.87</span> and <span data-tex="0.9 + 0.03 = 0.93">0.9 + 0.03 = 0.93</span>.</p>
+<p>In Week 13 you will turn this around: you know the score, and you ask which values of <span data-tex="p">p</span> fit it.</p>
+</div>
+</div>
+
+<h3>Do not misread the theorem</h3>
+<div class="block alert">
+<div class="block-title">It is about means, not about data</div>
+<div class="block-body">
+<ul>
+<li>More data does <b>not</b> make the data Normal. A histogram of a million waiting times still looks like a falling curve. Only the distribution of the <b>mean</b> becomes a bell.</li>
+<li>It does not repair a biased sample. The bell is then in the wrong place.</li>
+<li>The values must be independent, or at least nearly independent.</li>
+</ul>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">An alarm for a slow chatbot</div>
+<div class="block-body">
+<p>The answers of a chatbot take 2 seconds on average, with <span data-tex="\sigma = 1.5">σ = 1.5</span> seconds. Most answers are fast, and a few are very slow. So the times are not Normal, and an alarm for single answers would ring all the time.</p>
+<p>Better: every few minutes, take the mean of 100 answers. By the Central Limit Theorem it is nearly Normal with <span data-tex="\text{SE} = \frac{1.5}{\sqrt{100}} = 0.15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">SE</mtext><mo>=</mo><mfrac><mn>1.5</mn><msqrt><mn>100</mn></msqrt></mfrac><mo>=</mo><mn>0.15</mn></mrow></semantics></math></span> seconds. Ring the alarm if the mean is more than 3 standard errors too high:</p>
+<div class="math-display" data-tex-display="2 + 3 \cdot 0.15 = 2.45 \text{ seconds}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>⋅</mo><mn>0.15</mn><mo>=</mo><mn>2.45</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> seconds</mtext></mrow></mrow></semantics></math></div>
+<p>A healthy system passes this limit with a probability of only about <span data-tex="1 - \Phi(3) \approx 0.001">1 − Φ(3) ≈ 0.001</span>. Because the times are skewed, the exact value is higher, but still only about 0.002 for the times in the Python cell below. But if something slows all answers down by 1 second, the next mean is about 3 seconds, and the alarm rings at once.</p>
+<p>The theorem also explains why the Normal distribution is everywhere: many quantities, such as the error of a sensor, are the sum of many small independent effects.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What is the theorem about?"
+         data-explain="Only the means of the samples become Normal. The values in the population and in each sample stay skewed.">
+      <div class="prompt"><b class="qn">1.</b> A population is very skewed. You take many random samples of size 200. What looks approximately like a bell?</div>
+      <label class="opt"><input type="radio" value="a"> the values in the population</label>
+      <label class="opt"><input type="radio" value="b"> the values in one sample</label>
+      <label class="opt"><input type="radio" value="c"> the means of the samples</label>
+      <label class="opt"><input type="radio" value="d"> all of them</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-hint="Divide by the standard error, not by $\sigma$."
+         data-explain="$\text{SE} = \frac{10}{5} = 2$, so $z = \frac{54 - 50}{2} = 2$.">
+      <div class="prompt"><b class="qn">2.</b> A population has <span data-tex="\mu = 50">μ = 50</span> and <span data-tex="\sigma = 10">σ = 10</span>. For samples of size 25, what is the z-score of the sample mean 54?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.1587" data-tol="0.003" data-hint="What is $z$ for 52?"
+         data-explain="$z = \frac{52 - 50}{2} = 1$, and $1 - 0.8413 = 0.1587$.">
+      <div class="prompt"><b class="qn">3.</b> With the same numbers, about how likely is a sample mean <b>above</b> 52? Use <span data-tex="\Phi(1) = 0.8413">Φ(1) = 0.8413</span>.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="$\sigma\sqrt{n}$"
+         data-explain="$0.5 \cdot \sqrt{100} = 5$ kg. The mean of the total is 200 kg.">
+      <div class="prompt"><b class="qn">4.</b> A package weighs 2 kg on average, with <span data-tex="\sigma = 0.5">σ = 0.5</span> kg. What is the standard deviation of the total weight of 100 packages, in kg?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="You need at least 10 expected successes and 10 expected failures."
+         data-explain="$200 \cdot 0.3 = 60$ and $200 \cdot 0.7 = 140$. The others expect only 2 successes, 5 successes and 5 failures.">
+      <div class="prompt"><b class="qn">5.</b> For which Binomial variable is the Normal approximation good, by the rule in this lesson?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="n = 20">n = 20</span>, <span data-tex="p = 0.1">p = 0.1</span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="n = 1000">n = 1000</span>, <span data-tex="p = 0.005">p = 0.005</span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="n = 100">n = 100</span>, <span data-tex="p = 0.95">p = 0.95</span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="n = 200">n = 200</span>, <span data-tex="p = 0.3">p = 0.3</span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.02" data-tol="0.0006" data-hint="Two standard errors."
+         data-explain="$\text{SE} = \sqrt{\frac{0.16}{1600}} = 0.01$, and two of them are 0.02.">
+      <div class="prompt"><b class="qn">6.</b> A model has the accuracy 0.8, and you test it with 1,600 questions. About 95% of all such tests give a score between <span data-tex="0.8 - e">0.8 − e</span> and <span data-tex="0.8 + e">0.8 + e</span>. What is <span data-tex="e">e</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Center and width, long run, or shape?"
+         data-explain="The standard error is the typical distance from the truth. The Law of Large Numbers says that the mean comes close to the truth. The Central Limit Theorem gives the shape.">
+      <div class="prompt"><b class="qn">7.</b> Which result of this week answers the question?</div>
+      <div class="match">
+        <span>Why does the distribution of a mean look like a bell?</span>
+        <select data-answer="c" aria-label="Match for Why does the distribution of a mean look like a bell?"><option value="">Choose…</option><option value="c">Central Limit Theorem</option><option value="l">Law of Large Numbers</option><option value="s">standard error</option></select>
+        <span>Why does a casino earn money in the long run?</span>
+        <select data-answer="l" aria-label="Match for Why does a casino earn money in the long run?"><option value="">Choose…</option><option value="c">Central Limit Theorem</option><option value="l">Law of Large Numbers</option><option value="s">standard error</option></select>
+        <span>How far is a mean of 100 values from the truth, typically?</span>
+        <select data-answer="s" aria-label="Match for How far is a mean of 100 values from the truth, typically?"><option value="">Choose…</option><option value="c">Central Limit Theorem</option><option value="l">Law of Large Numbers</option><option value="s">standard error</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Take a population that does not look like a bell at all, draw thousands of samples, and look at their means.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Add up dice</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+one = np.full(6, 1/6)               # probabilities of 1 to 6
+p = one
+for dice in range(2, 6):
+    p = np.convolve(p, one)         # add one more die
+    print(dice, "dice: most likely sum has probability", round(p.max(), 4))
+
+plt.bar(np.arange(5, 31), p, color="#F0B086", edgecolor="#B4531C")
+plt.xlabel("sum of 5 dice")
+plt.show()</textarea></div>
+    <p><code>convolve</code> combines two distributions into the distribution of the sum. The last chart is exact, not simulated.</p>
+    <h4>2. From skewed to Normal</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2)
+mu = sigma = 4                                         # Exponential waiting times
+fig, axes = plt.subplots(1, 3, figsize=(9, 3))
+z = np.linspace(-4, 4, 200)
+for ax, n in zip(axes, [1, 5, 50]):
+    means = rng.exponential(mu, size=(20000, n)).mean(axis=1)
+    zs = (means - mu) / (sigma / np.sqrt(n))
+    ax.hist(zs, bins=60, range=(-4, 4), density=True, color="#F0B086")
+    ax.plot(z, np.exp(-z**2 / 2) / np.sqrt(2 * np.pi), color="#7A1F2B")
+    ax.set_title(f"n = {n}")
+    print(f"n = {n:2d}   share within 2 SE: {np.mean(np.abs(zs) &lt;= 2):.3f}")
+plt.show()</textarea></div>
+    <p>The curve is the standard Normal density. For <span data-tex="n = 1">n = 1</span> the histogram has a different shape, although the share within 2 standard errors is already close to 0.954. For <span data-tex="n = 50">n = 50</span> the shape fits as well.</p>
+    <h4>3. Waiting times: formula and simulation</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from statistics import NormalDist
+
+mu, sigma, n = 4, 4, 64
+se = sigma / np.sqrt(n)
+print("Central Limit Theorem:", round(1 - NormalDist(mu, se).cdf(5), 4))
+
+rng = np.random.default_rng(7)
+means = rng.exponential(mu, size=(50000, n)).mean(axis=1)
+print("simulation:           ", round(np.mean(means &gt; 5), 4))
+print("one single call:      ", round(np.exp(-5 / 4), 4))</textarea></div>
+    <p><code>NormalDist</code> needs the standard error here, not <span data-tex="\sigma">σ</span>. The small difference between the first two numbers comes from the skewed population.</p>
+    <h4>4. Binomial and Normal</h4>
+    <div class="py-cell"><textarea>from math import comb, sqrt
+from statistics import NormalDist
+
+def compare(n, p, k):
+    exact = sum(comb(n, i) * p**i * (1 - p)**(n - i) for i in range(k + 1))
+    bell = NormalDist(n * p, sqrt(n * p * (1 - p))).cdf(k + 0.5)
+    print(f"n = {n:3d}, p = {p}, at most {k}: exact {exact:.4f}, Normal {bell:.4f}")
+
+compare(100, 0.5, 57)
+compare(400, 0.9, 354)
+compare(20, 0.05, 0)        # only 1 success expected</textarea></div>
+    <p>The first two fit well. In the last line the conditions are broken, and the bell is clearly wrong.</p>
+    <h4>5. An alarm for the mean</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(11)
+mu, sigma, n = 2, 1.5, 100
+limit = mu + 3 * sigma / np.sqrt(n)
+print("limit:", limit)
+
+shape = (mu / sigma)**2                       # skewed times with this mean and sigma
+scale = sigma**2 / mu
+for block in range(1, 9):
+    slow = 1 if block &gt; 5 else 0              # a problem starts in block 6
+    times = rng.gamma(shape, scale, size=n) + slow
+    m = times.mean()
+    print(block, round(m, 2), "ALARM" if m &gt; limit else "ok")</textarea></div>
+    <p><code>rng.gamma</code> draws skewed times with the mean 2 and the standard deviation 1.5. Single answers vary a lot, but the mean of 100 is steady, so the problem shows at once.</p>
+    <h4>Your turn</h4>
+    <p>A café serves one customer after another. Each one takes 3 minutes on average, with a standard deviation of 2 minutes. Look at <span data-tex="n = 100">n = 100</span> customers. Replace each <code>None</code>: the standard error <code>se</code> of the mean, the probability <code>slow</code> that the mean is more than 3.3 minutes, and the probability <code>on_time</code> that all 100 customers together take at most 320 minutes. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from math import sqrt
+from statistics import NormalDist
+
+mu, sigma, n = 3, 2, 100
+
+se = None         # standard error of the mean
+slow = None       # P(mean &gt; 3.3)
+on_time = None    # P(sum &lt;= 320)
+
+print("se:     ", se)
+print("slow:   ", slow)
+print("on time:", on_time)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-4
+    if not near(se, 0.2):
+        print("Hint: use sigma / sqrt(n)")
+        return
+    if near(slow, 1 - NormalDist(3, 2).cdf(3.3)):
+        print("Hint: this is the probability for one customer. For the mean, use NormalDist(mu, se)")
+        return
+    if not near(slow, 1 - NormalDist(3, 0.2).cdf(3.3)):
+        print("Hint: se is right. Use 1 - NormalDist(mu, se).cdf(3.3)")
+        return
+    if not near(on_time, NormalDist(300, 20).cdf(320)):
+        print("Hint: both are right so far. The sum has the mean n * mu and the standard deviation sigma * sqrt(n).")
+        return
+    print("\u2713 Correct. The mean is above 3.3 minutes in about 7% of the cases, and 100 customers take at most 320 minutes with the probability 0.84.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-12-3.html">12.3 Law of Large Numbers</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
