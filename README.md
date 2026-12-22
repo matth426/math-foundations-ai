@@ -58,7 +58,7 @@ Content is added week by week.
 ## Repository layout
 
 - `index.html`: course landing page
-- `assets/`: shared CSS and JavaScript for the course pages (KaTeX math, self-checking questions, in-page Python via Pyodide), plus the animated illustrations and icons in `assets/img/`
+- `assets/`: shared CSS and JavaScript for the course pages (KaTeX math, self-checking questions, in-page Python via Pyodide), animated and interactive lesson graphs (`assets/js/figures.js`, with one file per week in `assets/js/figures/`), plus the animated illustrations and icons in `assets/img/`
 - `tools/illustrations/build.py`: draws every illustration and icon in the course palette; run it after editing a scene
 - `weeks/week-NN/`: one folder per week, with `slides/`, `videos/`, `lab/` and `openlearning/` subfolders
 - `tools/slides/`: the Beamer-style PowerPoint builder
