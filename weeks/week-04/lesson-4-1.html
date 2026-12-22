@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.1: Vectors and norms · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 4.1: Vectors and norms. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 4 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 4 pages">
+  <ol>
+    <li><a href="index.html">Week 4 overview</a></li>
+    <li><a href="lesson-4-1.html" aria-current="page">4.1 Vectors and norms</a></li>
+    <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
+    <li><a href="lesson-4-3.html">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 4 · Lesson 4.1</span>
+    <h1>Vectors and norms</h1>
+    <p class="lead">Store data as vectors, add and scale them, and measure their length and the distance between them.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-1.svg"><img class="art" src="../../assets/img/lesson-4-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Represent data as vectors, perform basic operations, and compute vector lengths (norms).</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week04-lesson4-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 4.1 video: Vectors and norms">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Data as vectors</h3>
+<p>A <b>vector</b> is an ordered list of numbers. Each number is a <b>component</b>, and the number of components is the <b>dimension</b> of the vector. We write vectors in bold and name their components with a subscript:</p>
+<div class="math-display" data-tex-display="\mathbf{v} = \begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix} = \begin{bmatrix} 5 \\ 7 \\ 82 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐯</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>v</mi><mn>3</mn></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>82</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>This vector could describe one student: 5 hours of study, 7 hours of sleep and a quiz score of 82. It has 3 components, so it belongs to <span data-tex="\mathbb{R}^3">ℝ³</span>, the set of all vectors with three real components. To save space in a sentence, we write the same column as <span data-tex="(5, 7, 82)">(5, 7, 82)</span>.</p>
+<p>Order matters. In Lesson 2.1, the sets {3, 2} and {2, 3} were equal. The vectors <span data-tex="(3, 2)">(3, 2)</span> and <span data-tex="(2, 3)">(2, 3)</span> are different, because each position has its own meaning. Two vectors are equal only when they have the same dimension and every pair of matching components is equal.</p>
+
+<h3>Vectors as arrows</h3>
+<p>A vector with two components can be drawn as an arrow. Start at the origin, move along the <span data-tex="x">x</span>-axis by the first component, then parallel to the <span data-tex="y">y</span>-axis by the second.</p>
+<figure>
+<svg viewBox="0 0 420 320" role="img" aria-label="The vector (3, 2) drawn as an arrow from the origin to the point 3 across and 2 up" style="display:block;max-width:420px;margin:auto"><rect x="1" y="1" width="418" height="318" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V310M76.7 10V310M143.3 10V310M210.0 10V310M276.7 10V310M343.3 10V310M410.0 10V310M10 310.0H410M10 243.3H410M10 176.7H410M10 110.0H410M10 43.3H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 243.3H410M76.7 10V310" stroke="#6E675F" stroke-width="1.5"/><text x="143.3" y="258.3" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="210.0" y="258.3" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="276.7" y="258.3" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="343.3" y="258.3" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="70.7" y="180.7" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="70.7" y="114.0" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="70.7" y="47.3" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><path d="M276.7 243.3L276.7 110.0" stroke="#6E675F" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M76.7 110.0L276.7 110.0" stroke="#6E675F" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M76.7 243.3L268.7 115.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M276.7 110.0L270.0 121.6L263.4 111.7Z" fill="#7A1F2B"/><text x="163.3" y="158.3" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="320.0" y="95.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" paint-order="stroke">(3, 2)</text></svg>
+<figcaption>The vector <span data-tex="\mathbf{v} = (3, 2)">v = (3, 2)</span>: 3 across and 2 up.</figcaption>
+</figure>
+<p>Vectors with three components are arrows in space. With 4 or 400 components you cannot draw the arrow, but every rule in this lesson still works.</p>
+
+<h3>Adding, subtracting and scaling</h3>
+<p>Work <b>component by component</b>. To add or subtract, combine the matching components. To multiply by a number, called a <b>scalar</b>, multiply every component by it.</p>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Let <span data-tex="\mathbf{a} = (3, 1)">a = (3, 1)</span> and <span data-tex="\mathbf{b} = (1, 2)">b = (1, 2)</span>.</p>
+<div class="math-display" data-tex-display="\mathbf{a} + \mathbf{b} = \begin{bmatrix} 3 + 1 \\ 1 + 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 3 \end{bmatrix} \qquad \mathbf{a} - \mathbf{b} = \begin{bmatrix} 3 - 1 \\ 1 - 2 \end{bmatrix} = \begin{bmatrix} 2 \\ -1 \end{bmatrix} \qquad 2\mathbf{a} = \begin{bmatrix} 6 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐚</mi><mo>+</mo><mi>𝐛</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>+</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>+</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>𝐚</mi><mo>−</mo><mi>𝐛</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mn>2</mn><mi>𝐚</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>To combine operations, scale first and then add: <span data-tex="2\mathbf{a} - 3\mathbf{b} = (6, 2) - (3, 6) = (3, -4)">2a − 3b = (6, 2) − (3, 6) = (3, −4)</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: sales data</div>
+<div class="block-body">
+<p>A shop records how many notebooks, pens and folders it sells. Week 1 is <span data-tex="\mathbf{p} = (12, 5, 8)">p = (12, 5, 8)</span> and Week 2 is <span data-tex="\mathbf{q} = (10, 7, 14)">q = (10, 7, 14)</span>.</p>
+<ul>
+<li><b>Total:</b> <span data-tex="\mathbf{p} + \mathbf{q} = (22, 12, 22)">p + q = (22, 12, 22)</span>.</li>
+<li><b>Change:</b> <span data-tex="\mathbf{q} - \mathbf{p} = (-2, 2, 6)">q − p = (−2, 2, 6)</span>. Notebooks went down by 2, pens went up by 2 and folders went up by 6.</li>
+<li><b>Average:</b> <span data-tex="\frac{1}{2}(\mathbf{p} + \mathbf{q}) = (11, 6, 11)">1/2(p + q) = (11, 6, 11)</span>.</li>
+</ul>
+</div>
+</div>
+<p>Each operation has a picture. To add, place the second arrow at the tip of the first. To scale, stretch or shrink the arrow; a negative scalar also turns it around.</p>
+<figure>
+<svg viewBox="0 0 420 315" role="img" aria-label="Tip-to-tail addition: a from the origin to (3, 1), b from there to (4, 3), and a plus b straight from the origin to (4, 3)" style="display:block;max-width:420px;margin:auto"><rect x="1" y="1" width="418" height="313" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V305M71.5 10V305M133.1 10V305M194.6 10V305M256.2 10V305M317.7 10V305M379.2 10V305M10 305.0H410M10 243.5H410M10 181.9H410M10 120.4H410M10 58.8H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 243.5H410M71.5 10V305" stroke="#6E675F" stroke-width="1.5"/><text x="133.1" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="194.6" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="256.2" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="317.7" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="379.2" y="258.5" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="65.5" y="185.9" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="65.5" y="124.4" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="65.5" y="62.8" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><path d="M71.5 243.5L247.0 185.0" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M256.2 181.9L246.7 191.4L242.9 180.0Z" fill="#7A1F2B"/><path d="M256.2 181.9L313.4 67.4" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M317.7 58.8L317.7 72.3L307.0 66.9Z" fill="#B4531C"/><path d="M71.5 243.5L310.0 64.6" stroke="#8F6F10" stroke-width="3.2" fill="none"/><path d="M317.7 58.8L311.7 70.8L304.5 61.2Z" fill="#8F6F10"/><text x="176.2" y="236.2" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="308.5" y="140.8" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="173.1" y="140.8" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" paint-order="stroke">a + b</text></svg>
+<figcaption>Adding tip to tail: <span data-tex="(3, 1) + (1, 2) = (4, 3)">(3, 1) + (1, 2) = (4, 3)</span>.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 420 270" role="img" aria-label="The vector v = (2, 1), the vector 2v = (4, 2) in the same direction and twice as long, and minus v = (-2, -1) in the opposite direction" style="display:block;max-width:420px;margin:auto"><rect x="1" y="1" width="418" height="268" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V260M60.0 10V260M110.0 10V260M160.0 10V260M210.0 10V260M260.0 10V260M310.0 10V260M360.0 10V260M410.0 10V260M10 260.0H410M10 210.0H410M10 160.0H410M10 110.0H410M10 60.0H410M10 10.0H410" stroke="#F1E8DA" stroke-width="1"/><path d="M10 160.0H410M160.0 10V260" stroke="#6E675F" stroke-width="1.5"/><text x="60.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">−2</text><text x="110.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">−1</text><text x="210.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="260.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="310.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="360.0" y="175.0" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="154.0" y="214.0" text-anchor="end" font-size="11.5" fill="#6E675F">−1</text><text x="154.0" y="114.0" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="154.0" y="64.0" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><path d="M160.0 160.0L351.4 64.3" stroke="#8F6F10" stroke-width="3.2" fill="none"/><path d="M360.0 60.0L352.0 70.7L346.6 60.0Z" fill="#8F6F10"/><path d="M160.0 160.0L251.4 114.3" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M260.0 110.0L252.0 120.7L246.6 110.0Z" fill="#7A1F2B"/><path d="M160.0 160.0L68.6 205.7" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M60.0 210.0L68.0 199.3L73.4 210.0Z" fill="#B4531C"/><text x="205.0" y="115.0" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">v</text><text x="310.0" y="62.5" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" paint-order="stroke">2v</text><text x="105.0" y="222.5" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">−v</text></svg>
+<figcaption>Scaling <span data-tex="\mathbf{v} = (2, 1)">v = (2, 1)</span>: <span data-tex="2\mathbf{v}">2v</span> is twice as long, and <span data-tex="-\mathbf{v}">−v</span> points the opposite way.</figcaption>
+</figure>
+<div class="block alert">
+<div class="block-title">Dimensions must match</div>
+<div class="block-body">
+<p>You can add or subtract two vectors only when they have the same dimension. <span data-tex="(1, 2) + (3, 4, 5)">(1, 2) + (3, 4, 5)</span> is <b>not defined</b>.</p>
+</div>
+</div>
+<p>The vector whose components are all 0 is the <b>zero vector</b>, <span data-tex="\mathbf{0}">0</span>. Adding it changes nothing. This is one of several rules that always hold. They look familiar because each component is an ordinary number.</p>
+<div class="block">
+<div class="block-title">Theorem: properties of vector operations</div>
+<div class="block-body">
+<p>For all vectors <span data-tex="\mathbf{u}">u</span>, <span data-tex="\mathbf{v}">v</span>, <span data-tex="\mathbf{w}">w</span> of the same dimension and all scalars <span data-tex="c">c</span>, <span data-tex="d">d</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Property</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}">u + v = v + u</span></td><td>commutative</td></tr>
+<tr><td><span data-tex="(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})">(u + v) + w = u + (v + w)</span></td><td>associative</td></tr>
+<tr><td><span data-tex="\mathbf{v} + \mathbf{0} = \mathbf{v}">v + 0 = v</span> and <span data-tex="\mathbf{v} + (-\mathbf{v}) = \mathbf{0}">v + (−v) = 0</span></td><td>zero and opposite</td></tr>
+<tr><td><span data-tex="c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}">c(u + v) = cu + cv</span></td><td>distributive over vectors</td></tr>
+<tr><td><span data-tex="(c + d)\mathbf{v} = c\mathbf{v} + d\mathbf{v}">(c + d)v = cv + dv</span></td><td>distributive over scalars</td></tr>
+</tbody>
+</table></div>
+<p><b>Why the first one is true:</b> component <span data-tex="i">i</span> of <span data-tex="\mathbf{u} + \mathbf{v}">u + v</span> is <span data-tex="u_i + v_i">uᵢ + vᵢ</span>, and <span data-tex="u_i + v_i = v_i + u_i">uᵢ + vᵢ = vᵢ + uᵢ</span> for ordinary numbers. The other proofs work the same way.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: solving for a vector</div>
+<div class="block-body">
+<p>Find <span data-tex="\mathbf{x}">x</span> if <span data-tex="2\mathbf{x} + (1, -3) = (7, 5)">2x + (1, −3) = (7, 5)</span>. The properties let you solve it like an ordinary equation.</p>
+<ol>
+<li>Subtract <span data-tex="(1, -3)">(1, −3)</span> from both sides: <span data-tex="2\mathbf{x} = (6, 8)">2x = (6, 8)</span>.</li>
+<li>Multiply both sides by <span data-tex="\frac{1}{2}">1/2</span>: <span data-tex="\mathbf{x} = (3, 4)">x = (3, 4)</span>.</li>
+</ol>
+<p><b>Check:</b> <span data-tex="2(3, 4) + (1, -3) = (6, 8) + (1, -3) = (7, 5)">2(3, 4) + (1, −3) = (6, 8) + (1, −3) = (7, 5)</span>.</p>
+</div>
+</div>
+<p></p>
+
+<h3>The length of a vector: the norm</h3>
+<p>The arrow for <span data-tex="(3, 4)">(3, 4)</span> is the longest side of a right triangle with legs 3 and 4. By the Pythagorean theorem its length is <span data-tex="\sqrt{3^2 + 4^2} = \sqrt{25} = 5">√(3² + 4²) = √(25) = 5</span>. The same formula works in every dimension.</p>
+<div class="block">
+<div class="block-title">Norm of a vector</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\lVert \mathbf{v} \rVert = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2} = \sqrt{\sum_{i=1}^{n} v_i^2}">‖ v ‖ = √(v₁² + v₂² + ⋯ + vₙ²) = √(Σᵢ₌₁ⁿ vᵢ²)</div>
+<p>Square every component, add the squares, then take the square root.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three components</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\lVert (2, -1, 2) \rVert = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{4 + 1 + 4} = \sqrt{9} = 3">‖ (2, −1, 2) ‖ = √(2² + (−1)² + 2²) = √(4 + 1 + 4) = √9 = 3</div>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: properties of the norm</div>
+<div class="block-body">
+<p>For all vectors <span data-tex="\mathbf{a}">a</span>, <span data-tex="\mathbf{b}">b</span> of the same dimension and every scalar <span data-tex="c">c</span>:</p>
+<ol>
+<li><span data-tex="\lVert \mathbf{a} \rVert \ge 0">‖ a ‖ ≥ 0</span>, and <span data-tex="\lVert \mathbf{a} \rVert = 0">‖ a ‖ = 0</span> only when <span data-tex="\mathbf{a} = \mathbf{0}">a = 0</span>.</li>
+<li><span data-tex="\lVert c\,\mathbf{a} \rVert = |c| \, \lVert \mathbf{a} \rVert">‖ c a ‖ = |c| ‖ a ‖</span>.</li>
+<li><span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert \le \lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert">‖ a + b ‖ ≤ ‖ a ‖ + ‖ b ‖</span>. This is the <b>triangle inequality</b>.</li>
+</ol>
+</div>
+</div>
+<p>By property 2, <span data-tex="\lVert -2(3, 4) \rVert = 2 \cdot 5 = 10">‖ −2(3, 4) ‖ = 2 · 5 = 10</span>. Property 3 says that going straight is never longer than taking two steps: in the tip-to-tail picture, one side of a triangle cannot be longer than the other two together.</p>
+<div class="block example">
+<div class="block-title">Worked example: the triangle inequality</div>
+<div class="block-body">
+<ul>
+<li><b>Different directions:</b> for <span data-tex="\mathbf{a} = (3, 0)">a = (3, 0)</span> and <span data-tex="\mathbf{b} = (0, 4)">b = (0, 4)</span>, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert = \lVert (3, 4) \rVert = 5">‖ a + b ‖ = ‖ (3, 4) ‖ = 5</span>, but <span data-tex="\lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert = 3 + 4 = 7">‖ a ‖ + ‖ b ‖ = 3 + 4 = 7</span>. The sum is shorter.</li>
+<li><b>Same direction:</b> for <span data-tex="\mathbf{a} = (3, 4)">a = (3, 4)</span> and <span data-tex="\mathbf{b} = (6, 8)">b = (6, 8)</span>, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert = \lVert (9, 12) \rVert = 15">‖ a + b ‖ = ‖ (9, 12) ‖ = 15</span>, and <span data-tex="5 + 10 = 15">5 + 10 = 15</span>. The two sides are equal.</li>
+</ul>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Norms do not simply add</div>
+<div class="block-body">
+<p>In general, <span data-tex="\lVert \mathbf{a} + \mathbf{b} \rVert">‖ a + b ‖</span> is <b>not</b> equal to <span data-tex="\lVert \mathbf{a} \rVert + \lVert \mathbf{b} \rVert">‖ a ‖ + ‖ b ‖</span>. They are equal only when the two vectors point the same way, or when one of them is <span data-tex="\mathbf{0}">0</span>.</p>
+</div>
+</div>
+
+<h3>Unit vectors</h3>
+<p>A <b>unit vector</b> has length 1. Dividing a nonzero vector by its own norm keeps the direction and makes the length 1. This is called <b>normalizing</b>.</p>
+<div class="math-display" data-tex-display="\frac{\mathbf{v}}{\lVert \mathbf{v} \rVert} = \frac{1}{5}\begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 0.6 \\ 0.8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>𝐯</mi><mrow><mo stretchy="false" form="prefix">∥</mo><mi>𝐯</mi><mo stretchy="false" form="postfix">∥</mo></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Check: <span data-tex="\sqrt{0.6^2 + 0.8^2} = \sqrt{0.36 + 0.64} = 1">√(0.6² + 0.8²) = √(0.36 + 0.64) = 1</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: any length you like</div>
+<div class="block-body">
+<p>Find the vector of length 10 in the direction of <span data-tex="(3, 4)">(3, 4)</span>. Take the unit vector and multiply it by 10:</p>
+<div class="math-display" data-tex-display="10 \begin{bmatrix} 0.6 \\ 0.8 \end{bmatrix} = \begin{bmatrix} 6 \\ 8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>With three components, <span data-tex="(2, -1, 2)">(2, −1, 2)</span> has norm 3, so its unit vector is <span data-tex="(\frac{2}{3}, -\frac{1}{3}, \frac{2}{3})">(2/3, −1/3, 2/3)</span>.</p>
+</div>
+</div>
+
+<h3>The distance between two vectors</h3>
+<p>The difference <span data-tex="\mathbf{b} - \mathbf{a}">b − a</span> is the arrow from the tip of <span data-tex="\mathbf{a}">a</span> to the tip of <span data-tex="\mathbf{b}">b</span>. Its length is the <b>distance</b> between them, <span data-tex="\lVert \mathbf{b} - \mathbf{a} \rVert">‖ b − a ‖</span>. The order does not matter, because <span data-tex="\mathbf{a} - \mathbf{b}">a − b</span> has the same length.</p>
+<figure>
+<svg viewBox="0 0 360 409" role="img" aria-label="Vectors a = (1, 2) and b = (4, 6), and the arrow b minus a from the tip of a to the tip of b" style="display:block;max-width:360px;margin:auto"><rect x="1" y="1" width="358" height="407" rx="8" fill="#fff" stroke="#E7DED0"/><path d="M10.0 10V399M58.6 10V399M107.1 10V399M155.7 10V399M204.3 10V399M252.9 10V399M301.4 10V399M350.0 10V399M10 399.0H350M10 350.4H350M10 301.9H350M10 253.3H350M10 204.7H350M10 156.1H350M10 107.6H350M10 59.0H350M10 10.4H350" stroke="#F1E8DA" stroke-width="1"/><path d="M10 350.4H350M58.6 10V399" stroke="#6E675F" stroke-width="1.5"/><text x="107.1" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">1</text><text x="155.7" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">2</text><text x="204.3" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">3</text><text x="252.9" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">4</text><text x="301.4" y="365.4" text-anchor="middle" font-size="11.5" fill="#6E675F">5</text><text x="52.6" y="305.9" text-anchor="end" font-size="11.5" fill="#6E675F">1</text><text x="52.6" y="257.3" text-anchor="end" font-size="11.5" fill="#6E675F">2</text><text x="52.6" y="208.7" text-anchor="end" font-size="11.5" fill="#6E675F">3</text><text x="52.6" y="160.1" text-anchor="end" font-size="11.5" fill="#6E675F">4</text><text x="52.6" y="111.6" text-anchor="end" font-size="11.5" fill="#6E675F">5</text><text x="52.6" y="63.0" text-anchor="end" font-size="11.5" fill="#6E675F">6</text><path d="M58.6 350.4L102.8 261.9" stroke="#7A1F2B" stroke-width="3.2" fill="none"/><path d="M107.1 253.3L107.1 266.7L96.4 261.3Z" fill="#7A1F2B"/><path d="M58.6 350.4L247.5 67.0" stroke="#B4531C" stroke-width="3.2" fill="none"/><path d="M252.9 59.0L251.2 72.3L241.2 65.7Z" fill="#B4531C"/><path d="M107.1 253.3L247.1 66.7" stroke="#8F6F10" stroke-width="3.2" fill="none"/><path d="M252.9 59.0L250.5 72.2L240.9 65.0Z" fill="#8F6F10"/><text x="68.3" y="289.9" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="209.1" y="175.7" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="143.6" y="146.6" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" paint-order="stroke">b − a</text></svg>
+<figcaption>For <span data-tex="\mathbf{a} = (1, 2)">a = (1, 2)</span> and <span data-tex="\mathbf{b} = (4, 6)">b = (4, 6)</span>, <span data-tex="\mathbf{b} - \mathbf{a} = (3, 4)">b − a = (3, 4)</span>, so the distance is 5.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: distance with three components</div>
+<div class="block-body">
+<p>The distance between <span data-tex="(1, 0, 4)">(1, 0, 4)</span> and <span data-tex="(3, 3, -2)">(3, 3, −2)</span> is</p>
+<div class="math-display" data-tex-display="\lVert (2, 3, -6) \rVert = \sqrt{4 + 9 + 36} = \sqrt{49} = 7">‖ (2, 3, −6) ‖ = √(4 + 9 + 36) = √(49) = 7</div>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Finding the closest match</div>
+<div class="block-body">
+<p>Many AI systems describe things as vectors and then look for the closest ones. Suppose a music app scores each song from 0 to 10 for energy and for mood. You liked a song with the vector <span data-tex="(7, 3)">(7, 3)</span>. Which song should come next?</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Song</th><th>Vector</th><th>Difference</th><th>Distance</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><span data-tex="(6, 5)">(6, 5)</span></td><td><span data-tex="(-1, 2)">(−1, 2)</span></td><td><span data-tex="\sqrt{5} \approx 2.24">√5 ≈ 2.24</span></td></tr>
+<tr><td>B</td><td><span data-tex="(2, 8)">(2, 8)</span></td><td><span data-tex="(-5, 5)">(−5, 5)</span></td><td><span data-tex="\sqrt{50} \approx 7.07">√(50) ≈ 7.07</span></td></tr>
+</tbody>
+</table></div>
+<p>Song A is closer, so the app suggests it. The scores here are made up, and real systems use vectors with hundreds of components, but the distance formula is the same.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="Count every entry, including 0."
+         data-explain="There are four entries, and 0 counts as one of them. The vector is in $\mathbb{R}^4$.">
+      <div class="prompt"><b class="qn">1.</b> How many components does the vector <span data-tex="(5, -2, 0, 7)">(5, −2, 0, 7)</span> have?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Add the matching components. The result is a vector."
+         data-explain="$(2 + 3, \; -1 + 4) = (5, 3)$.">
+      <div class="prompt"><b class="qn">2.</b> Let <span data-tex="\mathbf{a} = (2, -1)">a = (2, −1)</span> and <span data-tex="\mathbf{b} = (3, 4)">b = (3, 4)</span>. What is <span data-tex="\mathbf{a} + \mathbf{b}">a + b</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(1, 5)">(1, 5)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(5, 5)">(5, 5)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(5, 3)">(5, 3)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="8">8</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-7" data-hint="Scale first: $3\mathbf{a} = (6, -3)$."
+         data-explain="$3\mathbf{a} - \mathbf{b} = (6, -3) - (3, 4) = (3, -7)$. The second component is $-7$.">
+      <div class="prompt"><b class="qn">3.</b> With the same vectors, what is the <b>second</b> component of <span data-tex="3\mathbf{a} - \mathbf{b}">3a − b</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="13" data-hint="Square each component, add, then take the square root."
+         data-explain="$\sqrt{25 + 144} = \sqrt{169} = 13$.">
+      <div class="prompt"><b class="qn">4.</b> What is <span data-tex="\lVert (5, 12) \rVert">‖ (5, 12) ‖</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="Subtract the vectors first, then find the norm of the difference."
+         data-explain="The difference is $(6, 8)$ and $\sqrt{36 + 64} = 10$.">
+      <div class="prompt"><b class="qn">5.</b> What is the distance between <span data-tex="(2, 1)">(2, 1)</span> and <span data-tex="(8, 9)">(8, 9)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Divide the vector by its norm. A norm is never negative."
+         data-explain="The norm is 4, so the unit vector is $\frac{1}{4}(0, -4) = (0, -1)$.">
+      <div class="prompt"><b class="qn">6.</b> Which unit vector has the same direction as <span data-tex="(0, -4)">(0, −4)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="(0, -1)">(0, −1)</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(0, 1)">(0, 1)</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="(-1, 0)">(−1, 0)</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="(0, -\frac{1}{4})">(0, −1/4)</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-hint="A length cannot be negative. Use $|c|$."
+         data-explain="$\lVert -2\mathbf{v} \rVert = |-2| \cdot 6 = 12$.">
+      <div class="prompt"><b class="qn">7.</b> If <span data-tex="\lVert \mathbf{v} \rVert = 6">‖ v ‖ = 6</span>, what is <span data-tex="\lVert -2\mathbf{v} \rVert">‖ −2v ‖</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>NumPy stores a vector as an <b>array</b> and does the component-by-component work for you. Run the cells in order and compare them with your work on paper.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A vector is an array</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+student = np.array([5, 7, 82])
+print(student)
+print("Dimension:", len(student))
+print("First component:", student[0])</textarea></div>
+    <p>Python counts positions from 0, so <span data-tex="v_1">v₁</span> in the notes is <code>v[0]</code> in the code.</p>
+    <h4>2. Adding and scaling</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+a = np.array([3, 1])
+b = np.array([1, 2])
+print(a + b)
+print(a - b)
+print(2*a - 3*b)
+
+print([3, 1] + [1, 2])    # plain lists, not arrays</textarea></div>
+    <p>The last line is a warning. With plain Python lists, <code>+</code> joins the lists instead of adding the components. Use <code>np.array</code> for vectors.</p>
+    <h4>3. The norm, two ways</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+v = np.array([2, -1, 2])
+print(np.sqrt(np.sum(v**2)))    # the formula: square, add, square root
+print(np.linalg.norm(v))        # the built-in function</textarea></div>
+    <p>Both lines give 3, as in the worked example. From now on you can use <code>np.linalg.norm</code>.</p>
+    <h4>4. Unit vectors and distance</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+v = np.array([3, 4])
+u = v / np.linalg.norm(v)
+print(u, np.linalg.norm(u))
+
+a = np.array([1, 2])
+b = np.array([4, 6])
+print(np.linalg.norm(b - a))
+print(np.linalg.norm(a - b))</textarea></div>
+    <p>The unit vector has length 1, up to a tiny rounding error, and the distance is the same in both directions.</p>
+    <h4>5. Drawing vectors</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+a = np.array([3, 1])
+b = np.array([1, 2])
+
+def arrow(start, v, color, name):
+    plt.quiver(start[0], start[1], v[0], v[1], color=color, label=name,
+               angles="xy", scale_units="xy", scale=1)
+
+arrow([0, 0], a, "#7A1F2B", "a")
+arrow(a, b, "#D9692A", "b, starting at the tip of a")
+arrow([0, 0], a + b, "#C9A227", "a + b")
+plt.xlim(-1, 5)
+plt.ylim(-1, 4)
+plt.gca().set_aspect("equal")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>Change <code>a</code> and <code>b</code> and run it again. The gold arrow always closes the triangle.</p>
+    <h4>Your turn</h4>
+    <p>A music app describes each song by its energy and its mood. Replace each <code>None</code>: find the distance from the song you liked to song C and to song D, then set <code>suggestion</code> to <code>&quot;C&quot;</code> or <code>&quot;D&quot;</code>, the closer one. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+liked = np.array([8, 2])
+song_c = np.array([4, 5])
+song_d = np.array([9, 6])
+
+dist_c = None        # distance from liked to song_c
+dist_d = None        # distance from liked to song_d
+suggestion = None    # "C" or "D"
+
+print("Distance to C:", dist_c)
+print("Distance to D:", dist_d)
+print("Suggest song", suggestion)</textarea><script type="text/plain" class="check">
+def _check():
+    if dist_c is None or dist_d is None:
+        print("Hint: use np.linalg.norm on the difference, for example liked - song_c.")
+        return
+    if abs(dist_c - 5) > 1e-9:
+        print("Hint: dist_c is not right yet. The difference is (4, -3); find its norm.")
+        return
+    if abs(dist_d - 17**0.5) > 1e-9:
+        print("Hint: dist_d is not right yet. The difference is (-1, -4); find its norm.")
+        return
+    if suggestion is None or str(suggestion).strip().upper() != "D":
+        print("Hint: suggest the song with the smaller distance.")
+        return
+    print("\u2713 Correct. Song D is about 4.12 away and song C is 5 away, so the app suggests D.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 4 overview</a><a class="btn" href="lesson-4-2.html">4.2 Dot products</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

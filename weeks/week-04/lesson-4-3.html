@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4.3: Matrices and matrix operations · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 4.3: Matrices and matrix operations. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 4 · Linear Algebra</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 4 pages">
+  <ol>
+    <li><a href="index.html">Week 4 overview</a></li>
+    <li><a href="lesson-4-1.html">4.1 Vectors and norms</a></li>
+    <li><a href="lesson-4-2.html">4.2 Dot products</a></li>
+    <li><a href="lesson-4-3.html" aria-current="page">4.3 Matrix operations</a></li>
+    <li><a href="lesson-4-4.html">4.4 Matrix multiplication</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 4 · Lesson 4.3</span>
+    <h1>Matrices and matrix operations</h1>
+    <p class="lead">Organize data in matrices, then add, subtract, scale and transpose them, and learn the rules these operations follow.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-4-3.svg"><img class="art" src="../../assets/img/lesson-4-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Represent data as matrices and perform basic operations.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week04-lesson4-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 4.3 video: Matrices and matrix operations">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Data as a matrix</h3>
+<p>A <b>matrix</b> is a rectangle of numbers arranged in rows and columns. A data table becomes a matrix when each <b>row</b> is one example and each <b>column</b> is one measurement. Here are three students, with hours of study and hours of sleep:</p>
+<div class="math-display" data-tex-display="X = \begin{bmatrix} 2 &amp; 8 \\ 5 &amp; 6 \\ 4 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>The <b>size</b> of a matrix is <em>rows × columns</em>, always in that order. <span data-tex="X">X</span> has 3 rows and 2 columns, so it is a <span data-tex="3 \times 2">3 × 2</span> matrix. The <b>entry</b> <span data-tex="x_{ij}">xᵢⱼ</span> is in row <span data-tex="i">i</span> and column <span data-tex="j">j</span>. So <span data-tex="x_{21} = 5">x₂₁ = 5</span> is the second student’s hours of study, and <span data-tex="x_{12} = 8">x₁₂ = 8</span> is the first student’s hours of sleep.</p>
+<p>A vector with <span data-tex="n">n</span> components, written as a column, is an <span data-tex="n \times 1">n × 1</span> matrix.</p>
+
+<h3>Matrices with special names</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Name</th><th>What it looks like</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><b>Square</b></td><td>same number of rows and columns</td><td><span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td></tr>
+<tr><td><b>Zero matrix</b> <span data-tex="0">0</span></td><td>every entry is 0</td><td><span data-tex="\begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td></tr>
+<tr><td><b>Diagonal</b></td><td>square, with 0 everywhere off the main diagonal</td><td><span data-tex="\begin{bmatrix} 5 &amp; 0 \\ 0 &amp; -2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td></tr>
+<tr><td><b>Identity</b> <span data-tex="I">I</span></td><td>diagonal, with 1s on the diagonal</td><td><span data-tex="\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p>The <b>main diagonal</b> runs from the top left to the bottom right.</p>
+
+<h3>Equal matrices</h3>
+<p>Two matrices are <b>equal</b> when they have the same size and all matching entries are equal.</p>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Find <span data-tex="x">x</span> and <span data-tex="y">y</span>.</p>
+<div class="math-display" data-tex-display="\begin{bmatrix} x + 1 &amp; 3 \\ 2 &amp; 2y \end{bmatrix} = \begin{bmatrix} 5 &amp; 3 \\ 2 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>x</mi><mo>+</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Match the entries: <span data-tex="x + 1 = 5">x + 1 = 5</span> gives <span data-tex="x = 4">x = 4</span>, and <span data-tex="2y = 6">2y = 6</span> gives <span data-tex="y = 3">y = 3</span>. The other two entries already agree.</p>
+</div>
+</div>
+
+<h3>Adding, subtracting and scaling</h3>
+<p>These operations work <b>entry by entry</b>, just as they do for vectors. To add or subtract, the two matrices must have the <b>same size</b>.</p>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<p>Let <span data-tex="A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> and <span data-tex="B = \begin{bmatrix} 0 &amp; -1 \\ 5 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</p>
+<div class="math-display" data-tex-display="A + B = \begin{bmatrix} 1 &amp; 1 \\ 8 &amp; 6 \end{bmatrix} \qquad A - B = \begin{bmatrix} 1 &amp; 3 \\ -2 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>To combine operations, scale first:</p>
+<div class="math-display" data-tex-display="2A - 3B = \begin{bmatrix} 2 &amp; 4 \\ 6 &amp; 8 \end{bmatrix} - \begin{bmatrix} 0 &amp; -3 \\ 15 &amp; 6 \end{bmatrix} = \begin{bmatrix} 2 &amp; 7 \\ -9 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>−</mo><mn>3</mn><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>15</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: sales of two branches</div>
+<div class="block-body">
+<p>Rows are two branches of a shop and columns are notebooks, pens and folders. <span data-tex="P">P</span> is Week 1 and <span data-tex="Q">Q</span> is Week 2.</p>
+<div class="math-display" data-tex-display="P = \begin{bmatrix} 10 &amp; 4 &amp; 6 \\ 8 &amp; 7 &amp; 5 \end{bmatrix} \qquad Q = \begin{bmatrix} 12 &amp; 6 &amp; 2 \\ 10 &amp; 5 &amp; 9 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<ul>
+<li><b>Total:</b> <span data-tex="P + Q = \begin{bmatrix} 22 &amp; 10 &amp; 8 \\ 18 &amp; 12 &amp; 14 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mi>Q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>22</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>18</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>14</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></li>
+<li><b>Change:</b> <span data-tex="Q - P = \begin{bmatrix} 2 &amp; 2 &amp; -4 \\ 2 &amp; -2 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>−</mo><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></li>
+<li><b>Weekly average:</b> <span data-tex="\frac{1}{2}(P + Q) = \begin{bmatrix} 11 &amp; 5 &amp; 4 \\ 9 &amp; 6 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>+</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>11</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span></li>
+</ul>
+<p>The first branch sold 4 fewer folders in Week 2, and the second branch sold 4 more.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Sizes must match</div>
+<div class="block-body">
+<p><span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} + \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> is <b>not defined</b>, because a <span data-tex="2 \times 2">2 × 2</span> matrix and a <span data-tex="2 \times 3">2 × 3</span> matrix do not have matching entries.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: properties of addition and scalar multiplication</div>
+<div class="block-body">
+<p>For all matrices <span data-tex="A">A</span>, <span data-tex="B">B</span>, <span data-tex="C">C</span> of the same size and all scalars <span data-tex="c">c</span>, <span data-tex="d">d</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Property</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="A + B = B + A">A + B = B + A</span></td><td>commutative</td></tr>
+<tr><td><span data-tex="(A + B) + C = A + (B + C)">(A + B) + C = A + (B + C)</span></td><td>associative</td></tr>
+<tr><td><span data-tex="A + 0 = A">A + 0 = A</span> and <span data-tex="A + (-A) = 0">A + (−A) = 0</span></td><td>zero and opposite</td></tr>
+<tr><td><span data-tex="c(A + B) = cA + cB">c(A + B) = cA + cB</span></td><td>distributive over matrices</td></tr>
+<tr><td><span data-tex="(c + d)A = cA + dA">(c + d)A = cA + dA</span></td><td>distributive over scalars</td></tr>
+<tr><td><span data-tex="c(dA) = (cd)A">c(dA) = (cd)A</span></td><td>scalars combine</td></tr>
+</tbody>
+</table></div>
+<p><b>Why the first one is true:</b> the entry in row <span data-tex="i">i</span> and column <span data-tex="j">j</span> of <span data-tex="A + B">A + B</span> is <span data-tex="a_{ij} + b_{ij}">aᵢⱼ + bᵢⱼ</span>. For ordinary numbers this equals <span data-tex="b_{ij} + a_{ij}">bᵢⱼ + aᵢⱼ</span>, which is the matching entry of <span data-tex="B + A">B + A</span>. The other proofs work the same way.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: solving for a matrix</div>
+<div class="block-body">
+<p>Find <span data-tex="X">X</span> if <span data-tex="2X + \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} = \begin{bmatrix} 5 &amp; 0 \\ 1 &amp; 10 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>X</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. The properties let you solve it like an ordinary equation.</p>
+<ol>
+<li>Subtract the first matrix from both sides: <span data-tex="2X = \begin{bmatrix} 4 &amp; -2 \\ -2 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</li>
+<li>Multiply both sides by <span data-tex="\frac{1}{2}">1/2</span>: <span data-tex="X = \begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</li>
+</ol>
+</div>
+</div>
+
+<h3>The transpose</h3>
+<p>The <b>transpose</b> <span data-tex="A^T">Aᵀ</span> turns the rows of <span data-tex="A">A</span> into columns. The entry in row <span data-tex="i">i</span> and column <span data-tex="j">j</span> moves to row <span data-tex="j">j</span> and column <span data-tex="i">i</span>, so an <span data-tex="m \times n">m × n</span> matrix becomes an <span data-tex="n \times m">n × m</span> matrix.</p>
+<div class="math-display" data-tex-display="X = \begin{bmatrix} 2 &amp; 8 \\ 5 &amp; 6 \\ 4 &amp; 7 \end{bmatrix} \qquad X^T = \begin{bmatrix} 2 &amp; 5 &amp; 4 \\ 8 &amp; 6 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><msup><mi>X</mi><mi>T</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>In <span data-tex="X">X</span> each row is a student. In <span data-tex="X^T">Xᵀ</span> each column is a student.</p>
+<div class="block">
+<div class="block-title">Theorem: properties of the transpose</div>
+<div class="block-body">
+<p>For all matrices <span data-tex="A">A</span>, <span data-tex="B">B</span> of the same size and every scalar <span data-tex="c">c</span>:</p>
+<ol>
+<li><span data-tex="(A^T)^T = A">(Aᵀ)ᵀ = A</span></li>
+<li><span data-tex="(A + B)^T = A^T + B^T">(A + B)ᵀ = Aᵀ + Bᵀ</span></li>
+<li><span data-tex="(cA)^T = c\,A^T">(cA)ᵀ = c Aᵀ</span></li>
+</ol>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: checking property 2</div>
+<div class="block-body">
+<p>Use <span data-tex="A">A</span> and <span data-tex="B">B</span> from the first addition example, where <span data-tex="A + B = \begin{bmatrix} 1 &amp; 1 \\ 8 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</p>
+<div class="math-display" data-tex-display="(A + B)^T = \begin{bmatrix} 1 &amp; 8 \\ 1 &amp; 6 \end{bmatrix} \qquad A^T + B^T = \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 4 \end{bmatrix} + \begin{bmatrix} 0 &amp; 5 \\ -1 &amp; 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 8 \\ 1 &amp; 6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><msup><mi>A</mi><mi>T</mi></msup><mo>+</mo><msup><mi>B</mi><mi>T</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<p>A matrix is <b>symmetric</b> when <span data-tex="A^T = A">Aᵀ = A</span>. It must be square, and it looks the same when you flip it across the main diagonal.</p>
+<div class="block">
+<div class="block-title">Theorem: a symmetric sum</div>
+<div class="block-body">
+<p>For every square matrix <span data-tex="A">A</span>, the matrix <span data-tex="A + A^T">A + Aᵀ</span> is symmetric.</p>
+<p><b>Proof:</b> by properties 2 and 1, <span data-tex="(A + A^T)^T = A^T + (A^T)^T = A^T + A">(A + Aᵀ)ᵀ = Aᵀ + (Aᵀ)ᵀ = Aᵀ + A</span>. By the commutative property, this is <span data-tex="A + A^T">A + Aᵀ</span>.</p>
+<p><b>Example:</b> <span data-tex="\begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix} + \begin{bmatrix} 1 &amp; 3 \\ 2 &amp; 4 \end{bmatrix} = \begin{bmatrix} 2 &amp; 5 \\ 5 &amp; 8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. The two 5s mirror each other.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Images are matrices</div>
+<div class="block-body">
+<p>A computer can store a gray image as a matrix. Each entry is the brightness of one small square, from 0 (black) to 255 (white). AI systems that work with images start from numbers like these. Here is a tiny <span data-tex="2 \times 3">2 × 3</span> image:</p>
+<div class="math-display" data-tex-display="P = \begin{bmatrix} 0 &amp; 100 &amp; 200 \\ 50 &amp; 150 &amp; 250 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>200</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>50</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>150</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>250</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Matrix operations then change the picture:</p>
+<ul>
+<li><span data-tex="\frac{1}{2}P = \begin{bmatrix} 0 &amp; 50 &amp; 100 \\ 25 &amp; 75 &amp; 125 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>P</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>50</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>100</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>25</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>75</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>125</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> is a <b>darker</b> image.</li>
+<li><span data-tex="\frac{1}{2}P + \frac{1}{2}Q">1/2P + 1/2Q</span> <b>blends</b> two images of the same size.</li>
+<li><span data-tex="P^T">Pᵀ</span> flips the image across its main diagonal.</li>
+</ul>
+<p>You will try all three in the Python tutorial.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Rows first, then columns."
+         data-explain="It has 2 rows and 3 columns, so it is $2 \times 3$.">
+      <div class="prompt"><b class="qn">1.</b> What is the size of <span data-tex="\begin{bmatrix} 1 &amp; 0 &amp; 2 \\ 4 &amp; -1 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="3 \times 2">3 × 2</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2 \times 3">2 × 3</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2 \times 2">2 × 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="6 \times 1">6 × 1</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="4" data-hint="The first number is the row and the second is the column."
+         data-explain="Row 2, column 1 holds 4.">
+      <div class="prompt"><b class="qn">2.</b> In the same matrix, what is the entry <span data-tex="a_{21}">a₂₁</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Matching entries must be equal."
+         data-explain="The top left entries give $2x = 10$, so $x = 5$.">
+      <div class="prompt"><b class="qn">3.</b> If <span data-tex="\begin{bmatrix} 2x &amp; 1 \\ 0 &amp; 7 \end{bmatrix} = \begin{bmatrix} 10 &amp; 1 \\ 0 &amp; 7 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>7</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>, what is <span data-tex="x">x</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-3" data-hint="Scale first, then subtract the matching entry."
+         data-explain="$2(1) - 5 = -3$. The whole answer is $\begin{bmatrix} 5 &amp; -3 \\ -6 &amp; 8 \end{bmatrix}$.">
+      <div class="prompt"><b class="qn">4.</b> Let <span data-tex="A = \begin{bmatrix} 3 &amp; 1 \\ -2 &amp; 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> and <span data-tex="B = \begin{bmatrix} 1 &amp; 5 \\ 2 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the entry in row 1, column 2 of <span data-tex="2A - B">2A − B</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Find the size of each transpose first."
+         data-explain="$B^T$ is $2 \times 3$, the same size as $A$. The other two pairs have different sizes.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="A">A</span> is <span data-tex="2 \times 3">2 × 3</span> and <span data-tex="B">B</span> is <span data-tex="3 \times 2">3 × 2</span>. Which sum is defined?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="A + B">A + B</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="A + A^T">A + Aᵀ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="A + B^T">A + Bᵀ</span></label>
+      <label class="opt"><input type="radio" value="d"> None of these</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-hint="Flip each one across its main diagonal."
+         data-explain="Only the first equals its own transpose. The last one is not even square.">
+      <div class="prompt"><b class="qn">6.</b> Which matrix is symmetric?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 1 &amp; 4 \\ 4 &amp; 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 1 &amp; 4 \\ -4 &amp; 1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 3 &amp; 3 &amp; 3 \\ 3 &amp; 3 &amp; 3 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="Use property 2, then property 3."
+         data-explain="$(2A + B)^T = (2A)^T + B^T = 2A^T + B^T$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="A">A</span> and <span data-tex="B">B</span> have the same size. By the theorems, <span data-tex="(2A + B)^T">(2A + B)ᵀ</span> equals…</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="2A + B">2A + B</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2B^T + A^T">2Bᵀ + Aᵀ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2A^T + B">2Aᵀ + B</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="2A^T + B^T">2Aᵀ + Bᵀ</span></label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>In NumPy a matrix is an array with rows and columns. You will use the same operations as on paper, then test the theorems and edit a small image.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A matrix and its size</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+X = np.array([[2, 8],
+              [5, 6],
+              [4, 7]])
+print("Size:", X.shape)
+print("Second student:", X[1])
+print("Hours of study:", X[:, 0])
+print("x21 =", X[1, 0])</textarea></div>
+    <p>Python counts from 0, so <span data-tex="x_{21}">x₂₁</span> is <code>X[1, 0]</code>. A colon means “all of them”: <code>X[:, 0]</code> is the whole first column.</p>
+    <h4>2. Adding, subtracting and scaling</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[0, -1], [5, 2]])
+print(A + B)
+print(A - B)
+print(2*A - 3*B)</textarea></div>
+    <p>The last answer is the combined example from the notes.</p>
+    <h4>3. Special matrices and the transpose</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+print(np.zeros((2, 3)))      # zero matrix
+print(np.eye(2))             # identity matrix
+print(np.diag([5, -2]))      # diagonal matrix
+
+X = np.array([[2, 8], [5, 6], [4, 7]])
+print(X.T)
+print(X.shape, "becomes", X.T.shape)</textarea></div>
+    <p><code>.T</code> is the transpose. NumPy shows <code>0.</code> and <code>1.</code> because these matrices hold decimal numbers.</p>
+    <h4>4. Testing the theorems</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(4)
+A = rng.integers(-9, 10, size=(3, 3))    # random whole numbers from -9 to 9
+B = rng.integers(-9, 10, size=(3, 3))
+print(A)
+print("A + B = B + A:        ", np.array_equal(A + B, B + A))
+print("5(A + B) = 5A + 5B:   ", np.array_equal(5*(A + B), 5*A + 5*B))
+print("(A + B)^T = A^T + B^T:", np.array_equal((A + B).T, A.T + B.T))
+S = A + A.T
+print("A + A^T is symmetric: ", np.array_equal(S, S.T))</textarea></div>
+    <p>Change the 4 in <code>default_rng(4)</code> to test new matrices. A test on examples is not a proof, but it is a good way to catch a wrong rule.</p>
+    <h4>5. Editing an image</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+P = np.array([[0, 0, 200, 0, 0],
+              [0, 200, 200, 200, 0],
+              [0, 0, 200, 0, 0],
+              [0, 0, 200, 250, 250]])
+
+fig, axes = plt.subplots(1, 3, figsize=(8, 3))
+for ax, M, name in zip(axes, [P, 0.5*P, P.T], ["P", "0.5 P (darker)", "P transposed"]):
+    ax.imshow(M, cmap="gray", vmin=0, vmax=255)
+    ax.set_title(name)
+    ax.axis("off")
+plt.show()</textarea></div>
+    <p>Change some numbers in <code>P</code> and run it again to draw your own picture.</p>
+    <h4>Your turn</h4>
+    <p><code>P</code> and <code>Q</code> hold the sales of two branches (rows) for three products (columns) in Week 1 and Week 2. Replace each <code>None</code>: <code>total</code> is the sum, <code>change</code> is Week 2 minus Week 1, and <code>by_product</code> is the transpose of <code>total</code>, with one row for each product. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+P = np.array([[20, 15, 9],
+              [14, 18, 11]])
+Q = np.array([[25, 10, 9],
+              [16, 21, 7]])
+
+total = None
+change = None        # Week 2 minus Week 1
+by_product = None    # the transpose of total
+
+print("Total:")
+print(total)
+print("Change:")
+print(change)
+print("By product:")
+print(by_product)</textarea><script type="text/plain" class="check">
+def _check():
+    if total is None or change is None or by_product is None:
+        print("Hint: replace every None. Use +, - and .T.")
+        return
+    if np.shape(total) != (2, 3) or not np.array_equal(total, P + Q):
+        print("Hint: total should be P + Q.")
+        return
+    if np.shape(change) != (2, 3) or not np.array_equal(change, Q - P):
+        print("Hint: change is Week 2 minus Week 1, so start with Q.")
+        return
+    if np.shape(by_product) != (3, 2) or not np.array_equal(by_product, (P + Q).T):
+        print("Hint: by_product should have 3 rows and 2 columns. Use total.T.")
+        return
+    print("\u2713 Correct. Branch 1 sold 5 more of product 1 in Week 2, and each row of by_product is one product.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-4-2.html">4.2 Dot products</a><a class="btn" href="lesson-4-4.html">4.4 Matrix multiplication</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

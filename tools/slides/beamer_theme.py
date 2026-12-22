@@ -6,14 +6,21 @@ example), an outline slide that shades the other sections, and native
 PowerPoint equations (OMML) converted from LaTeX with pandoc.
 
 Usage: see build_week01.py. Requires python-pptx, lxml and pandoc on PATH.
+Set KATEX_DIR (an unpacked katex npm package) and have Node with Playwright to add
+a typeset picture of each equation for viewers that cannot show PowerPoint equations.
 """
+import base64
 import copy
 import functools
 import io
+import json
 import math
+import os
 import re
 import subprocess
+import sys
 import zipfile
+from pathlib import Path
 
 from lxml import etree
 from pptx import Presentation
@@ -113,7 +120,8 @@ def _omml_for_pptx(latex, size_pt, color):
 
 
 def add_equation(slide, latex, fallback, left, top, width, height, size=26, color=INK):
-    """Native, editable PowerPoint equation. Older viewers show the plain-text fallback."""
+    """Native, editable PowerPoint equation. Other viewers show the fallback:
+    plain text here, replaced by a typeset picture in add_equation_pictures()."""
     tb = slide.shapes.add_textbox(left, top, width, height)
     tf = tb.text_frame
     tf.word_wrap = True
@@ -139,7 +147,31 @@ def add_equation(slide, latex, fallback, left, top, width, height, size=26, colo
     sp.addprevious(ac)
     choice.append(sp)  # moves sp out of spTree into the Choice
     fb.append(fallback_sp)
-    return ac
+    return fb, slide, latex, size, color
+
+
+def add_equation_pictures(pending):
+    """Swap each plain-text fallback for a picture of the typeset equation."""
+    katex = os.environ.get("KATEX_DIR")
+    if not pending:
+        return
+    if not katex:
+        print("KATEX_DIR is not set: equations keep a plain-text fallback", file=sys.stderr)
+        return
+    items = [{"tex": latex, "size": size, "color": _hex(color)} for _, _, latex, size, color in pending]
+    out = subprocess.run(["node", str(Path(__file__).with_name("render_equations.js"))],
+                         input=json.dumps({"katex": os.path.abspath(katex), "items": items}).encode(),
+                         stdout=subprocess.PIPE, check=True).stdout
+    for (fb, slide, latex, _, _), img in zip(pending, json.loads(out), strict=True):
+        xfrm = fb[0].spPr.xfrm  # read now: frames move their content after it is placed
+        left, top, width, height = xfrm.off.x, xfrm.off.y, xfrm.ext.cx, xfrm.ext.cy
+        w, h = Pt(img["w"]), Pt(img["h"])
+        k = min(1, width / w, height / h)
+        w, h = int(w * k), int(h * k)
+        pic = slide.shapes.add_picture(io.BytesIO(base64.b64decode(img["png"])),
+                                       int(left + (width - w) / 2), int(top + (height - h) / 2), w, h)
+        pic._element.nvPicPr.cNvPr.set("descr", latex)
+        fb[:] = [pic._element]
 
 
 # ---------------------------------------------------------------- helpers
@@ -224,6 +256,7 @@ class Deck:
         self.short_title = short_title
         self.lesson_label = lesson_label
         self.slides = []  # (slide, needs_footer)
+        self.equations = []  # waiting for a picture, see add_equation_pictures()
 
     # -- chrome
     def _bg(self, slide):
@@ -387,8 +420,9 @@ class Deck:
             return y + h
         if kind == "eq":
             size = it[3] if len(it) > 3 else 28
-            h = Inches(0.4) + Pt(size) * (2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
-            add_equation(s, it[1], it[2], x, y, w, int(h), size=size)
+            tall = 1.3 * (it[1].count(r"\\") // max(1, it[1].count(r"\begin")) - 1) if "matrix" in it[1] else 0  # rows after 2
+            h = Inches(0.4) + Pt(size) * (max(0, tall) + 2.2 if "frac" in it[1] or "matrix" in it[1] or "sum" in it[1] else 1.3)
+            self.equations.append(add_equation(s, it[1], it[2], x, y, w, int(h), size=size))
             return y + int(h)
         if kind == "block":
             return self._block(s, it[1], it[2], it[3], x, y, w, it[4] if len(it) > 4 else 20)
@@ -428,7 +462,7 @@ class Deck:
         tfill, tcol, bfill = BLOCK_COLORS[kind]
         head_h = Inches(0.5)
         body_lines = sum(est_lines(l, w - Inches(0.5), size) for l in lines if isinstance(l, str))
-        eq_h = lambda l: int(Pt(28) * (2.4 if "sum_" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
+        eq_h = lambda l: int(Pt(28) * (2.4 if "sum_" in l[1] or "matrix" in l[1] else 1.6)) + Inches(0.1)  # noqa: E731
         eq_extra = sum(eq_h(l) for l in lines if not isinstance(l, str))
         body_h = int(body_lines * Pt(size) * 1.35 + body_lines * Inches(0.05) + eq_extra) + Inches(0.25)
         _rect(s, x, y, w, head_h + body_h, bfill, MSO_SHAPE.ROUNDED_RECTANGLE, 0.06)
@@ -449,7 +483,7 @@ class Deck:
                 cy += lh
             else:  # ("eq", latex, fallback)
                 eh = eq_h(l)
-                add_equation(s, l[1], l[2], x + Inches(0.1), cy, w - Inches(0.2), eh, size=24)
+                self.equations.append(add_equation(s, l[1], l[2], x + Inches(0.1), cy, w - Inches(0.2), eh, size=24))
                 cy += eh
         return y + head_h + body_h
 
@@ -647,7 +681,9 @@ class Deck:
         o: x=(lo, hi), y=(lo, hi), curves=[(fn, lo, hi, color)],
            points=[(px, py, text, "left"|"right"|"above"|"below")],
            dashes=[((x1, y1), (x2, y2))], labels=[(px, py, text, color)],
-           tick=spacing of the axis numbers (default 1), aspect=width/height (default 1.4)."""
+           arrows=[((x1, y1), (x2, y2), color)] for vectors, polys=[([(x, y), ...], fill)] for shaded shapes,
+           arcs=[(from_deg, to_deg, radius)] for angles at the origin,
+           tick=spacing of the axis numbers (default 1; 0 hides them), aspect=width/height (default 1.4)."""
         h = Inches(height_in)
         pw = min(int(h * o.get("aspect", 1.4)), int(w))
         px, (x0, x1), (y0, y1) = x + (w - pw) // 2, o["x"], o["y"]
@@ -656,14 +692,22 @@ class Deck:
         frame = _rect(s, px, y, pw, h, WHITE)
         frame.line.color.rgb = RGBColor(0xD8, 0xCC, 0xB8)
         frame.line.width = Pt(1)
+        for pts, fill in o.get("polys", []):
+            ff = s.shapes.build_freeform(int(X(pts[0][0])), int(Y(pts[0][1])), scale=1.0)
+            ff.add_line_segments([(int(X(a)), int(Y(b))) for a, b in pts[1:]], close=True)
+            shp = ff.convert_to_shape()
+            shp.fill.solid()
+            shp.fill.fore_color.rgb = fill
+            shp.line.fill.background()
+            shp.shadow.inherit = False
         self._stroke(s, [(px, Y(0)), (px + pw, Y(0))], MUTED, 1.25)
         self._stroke(s, [(X(0), y), (X(0), y + h)], MUTED, 1.25)
         t = o.get("tick", 1)
-        for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1):
+        for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1) if t else ():
             if k and x0 < k * t < x1:
                 self._stroke(s, [(X(k * t), Y(0) - Pt(3)), (X(k * t), Y(0) + Pt(3))], MUTED, 1)
                 self._label(s, str(k * t).replace("-", "\u2212"), X(k * t), Y(0) + Pt(12), 12, MUTED, width_in=0.4)
-        for k in range(math.ceil(y0 / t), math.floor(y1 / t) + 1):
+        for k in range(math.ceil(y0 / t), math.floor(y1 / t) + 1) if t else ():
             if k and y0 < k * t < y1:
                 self._stroke(s, [(X(0) - Pt(3), Y(k * t)), (X(0) + Pt(3), Y(k * t))], MUTED, 1)
                 self._label(s, str(k * t).replace("-", "\u2212"), X(0) - Pt(6), Y(k * t), 12, MUTED,
@@ -676,6 +720,12 @@ class Deck:
             pts = [(X(a), Y(b)) for a, b in pts if y0 <= b <= y1]  # keep the curve inside the frame
             if len(pts) > 1:
                 self._stroke(s, pts, color, 3)
+        for d0, d1, rad in o.get("arcs", []):
+            turn = [math.radians(d0 + (d1 - d0) * i / 24) for i in range(25)]
+            self._stroke(s, [(X(rad * math.cos(v)), Y(rad * math.sin(v))) for v in turn], INK, 1.5)
+        for a, b, color in o.get("arrows", []):
+            line = self._stroke(s, [(X(a[0]), Y(a[1])), (X(b[0]), Y(b[1]))], color, 3)
+            etree.SubElement(line.line._get_or_add_ln(), qn("a:tailEnd"), type="triangle", w="med", len="med")
         for qx, qy, text, side in o.get("points", []):
             r = Pt(5)
             dot = _rect(s, int(X(qx) - r), int(Y(qy) - r), 2 * r, 2 * r, GOLD, MSO_SHAPE.OVAL)
@@ -716,6 +766,7 @@ class Deck:
         return y + h
 
     def save(self, path):
+        add_equation_pictures(self.equations)
         total = len(self.slides)
         for i, (s, footer) in enumerate(self.slides, 1):
             if footer:

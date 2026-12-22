@@ -70,6 +70,7 @@ def books(x, y, s=1):
 
 
 SIGMA = "M13 -13V-17H-13L3 0L-13 17H13V13"
+PIPS = {1: ((0, 0),), 2: ((-6, -6), (6, 6)), 3: ((-7, -7), (0, 0), (7, 7)), 4: ((-6, -6), (6, -6), (-6, 6), (6, 6))}  # dots on a tile
 PI = "M-16 -10Q-14 -14 -8 -14H16M-6 -14Q-6 6 -11 14M7 -14V8Q7 15 14 13"
 ROOT = "M-17 2H-11L-4 15L4 -14H18"
 INTEGRAL = "M10 -16Q2 -22 0 -8V8Q-2 22 -10 16"
@@ -337,6 +338,64 @@ def scenes():
 .fn{animation-name:fn}@keyframes fn{0%,32%{stroke-dashoffset:1}58%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 .lamp{animation-name:la}@keyframes la{0%,30%,62%,100%{fill-opacity:.4}36%,56%{fill-opacity:1}}""")
 
+    # Week 4: a grid screen where two arrows add up, with a matrix and a sigma beside it
+    head = lambda x, y, r, c, k="": f'<path class="{k}" transform="translate({x} {y}) rotate({r})" d="M4 0L-15 -9V9Z" fill="{c}"/>'
+    scene("week-04", f"""<rect x="92" y="70" width="236" height="172" rx="16" fill="url(#gFrame)"/><rect x="103" y="81" width="214" height="150" rx="8" fill="{CREAM}"/>
+<path d="M131 81V231M159 81V231M187 81V231M215 81V231M243 81V231M271 81V231M299 81V231M103 119H317M103 147H317M103 175H317M103 203H317" stroke="#F3E3D0" stroke-width="1.5"/>
+<path d="M131 88V224M110 203H310" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<g class="a1"><path d="M131 203L235 178" stroke="{MAROON}" stroke-width="6" stroke-linecap="round"/>{head(243, 175, -14, MAROON)}</g>
+<g class="a2"><path d="M243 175L267 127" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round"/>{head(271, 119, -63, ORANGE)}</g>
+<g class="a3"><path d="M131 203L262 125" stroke="{GOLD}" stroke-width="6" stroke-linecap="round"/>{head(271, 119, -31, GOLD)}</g>
+<path d="M188 242h44l8 26h-60Z" fill="{DEEP}"/>"""
+          + chip(92, 74, 30, "M-10 -16H-17V16H-10M10 -16H17V16H10M-5 -6V-5.900M5 -6V-5.900M-5 6V6.100M5 6V6.100", CREAM, MAROON) + chip(340, 92, 27, "M-14 14L12 -12M-2 -13H13V2", GOLD_L, DEEP, "float b"),
+          """.a1,.a2,.a3{animation:8s ease-in-out infinite}.a1{animation-name:a1}.a2{animation-name:a2}.a3{animation-name:a3}
+@keyframes a1{0%{opacity:0}8%,94%{opacity:1}100%{opacity:0}}@keyframes a2{0%,18%{opacity:0;transform:translate(-112px,28px)}28%{opacity:1;transform:translate(-112px,28px)}44%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes a3{0%,50%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}""")
+
+    # 4.1: a map where an arrow stretches from a pin to a flag, over its two components
+    scene("lesson-4-1", f"""<rect x="70" y="52" width="280" height="214" rx="18" fill="{CREAM}"/>
+<path d="M110 52V266M150 52V266M190 52V266M230 52V266M270 52V266M310 52V266M70 92H350M70 132H350M70 172H350M70 212H350" stroke="#F3E3D0" stroke-width="2"/>
+<path class="cx" pathLength="1" d="M110 222H290" stroke="{ORANGE}" stroke-width="8" stroke-linecap="round"/><path class="cy" pathLength="1" d="M290 222V112" stroke="{GOLD}" stroke-width="8" stroke-linecap="round"/>
+<path class="hyp" pathLength="1" d="M110 222L278 119" stroke="{MAROON}" stroke-width="8" stroke-linecap="round"/><g class="tip"><path transform="translate(290 112) rotate(-31.400)" d="M4 0L-20 -12V12Z" fill="{MAROON}"/></g>
+<circle cx="110" cy="222" r="13" fill="{ROSE}"/><circle cx="110" cy="222" r="5" fill="#fff"/>
+<path d="M290 112V62" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/><path class="flag" d="M293 64L334 78L293 92Z" fill="url(#gOrange)"/>""",
+          """.cx,.cy,.hyp{stroke-dasharray:1;animation:8s ease-in-out infinite}.cx{animation-name:cx}.cy{animation-name:cy}.hyp{animation-name:hy}.tip{animation:tp 8s infinite}
+@keyframes cx{0%{stroke-dashoffset:1}18%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes cy{0%,18%{stroke-dashoffset:1;opacity:0}19%{opacity:1}34%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hy{0%,38%{stroke-dashoffset:1;opacity:0}39%{opacity:1}58%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes tp{0%,55%{opacity:0}59%,94%{opacity:1}100%{opacity:0}}
+.flag{transform-origin:293px 78px;animation:fl 1.6s ease-in-out infinite alternate}@keyframes fl{from{transform:skewY(-5deg)}to{transform:skewY(5deg)}}""")
+
+    # 4.2: a protractor; one arrow swings, and the wedge between the two arrows opens and closes with it
+    marks = "".join(f'<path transform="rotate({-a} 210 222)" d="M336 222H{318 if a % 90 else 308}" stroke="{RUST}" stroke-width="{3 if a % 90 else 5}" stroke-linecap="round"/>' for a in range(0, 181, 15))
+    arrow = lambda c: f'<path d="M210 222H288" stroke="{c}" stroke-width="9" stroke-linecap="round"/><path d="M304 222L282 209V235Z" fill="{c}"/>'
+    scene("lesson-4-2", f"""<path d="M64 222A146 146 0 0 1 356 222V240Q356 250 346 250H74Q64 250 64 240Z" fill="{CREAM}"/>{marks}
+<clipPath id="half"><path d="M60 60H360V222H60Z"/></clipPath><g clip-path="url(#half)"><path class="swing" d="M210 222H262A52 52 0 0 1 158 222Z" fill="{GOLD_L}"/></g>
+{arrow(MAROON)}<g class="swing">{arrow(ORANGE)}</g><circle cx="210" cy="222" r="11" fill="{DEEP}"/>""",
+          """.swing{transform-origin:210px 222px;transform:rotate(-60deg);animation:sw 9s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-30deg)}30%,42%{transform:rotate(-90deg)}65%,78%{transform:rotate(-140deg)}}""")
+
+    # 4.3: two grids of numbers slide together and add up, entry by entry
+    tiles = lambda x, vals, fill, ink: "".join(f'<rect x="{x + c*34}" y="{124 + r*34}" width="30" height="30" rx="6" fill="{fill}"/><g fill="{ink}">'
+                                              + "".join(f'<circle cx="{x + 15 + c*34 + dx}" cy="{139 + r*34 + dy}" r="3.2"/>' for dx, dy in PIPS[vals[r][c]]) + "</g>" for r in range(2) for c in range(2))
+    brackets = lambda x: f'<path d="M{x-2} 114H{x-10}V202H{x-2}M{x+66} 114H{x+74}V202H{x+66}" stroke="{MAROON}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+    scene("lesson-4-3", f"""<rect x="40" y="76" width="340" height="164" rx="18" fill="{CREAM}"/>
+<g>{brackets(64)}{tiles(64, ((1, 2), (3, 1)), GOLD_L, DEEP)}</g><path d="M155 148V168M145 158H165" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>
+<g>{brackets(182)}{tiles(182, ((2, 1), (1, 3)), PEACH, DEEP)}</g><path d="M263 152H281M263 164H281" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>
+<g class="sumd">{brackets(298)}{tiles(298, ((3, 3), (4, 4)), ROSE, "#fff")}</g>
+<path d="M176 240h68l10 28h-88Z" fill="{DEEP}"/>""",
+          """.sumd{transform-origin:329px 158px;animation:su 6s ease-in-out infinite}@keyframes su{0%,16%{opacity:0;transform:scale(.7)}32%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}""")
+
+    # 4.4: a matrix sends a square through to a slanted shape
+    dots = "".join(f'<circle class="en" style="animation-delay:{i*.3:.1f}s" cx="{x}" cy="{y}" r="9" fill="{c}"/>' for i, (x, y, c) in enumerate(((110, 128, MAROON), (150, 128, ORANGE), (110, 178, GOLD), (150, 178, ROSE))))
+    scene("lesson-4-4", f"""<rect x="58" y="72" width="306" height="194" rx="18" fill="{CREAM}"/>
+<path d="M92 98H78V208H92M168 98H182V208H168" stroke="{MAROON}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>{dots}
+<path d="M212 92V246M240 92V246M268 92V246M296 92V246M324 92V246M200 120H350M200 148H350M200 176H350M200 204H350" stroke="#F3E3D0" stroke-width="2"/><path d="M212 90V246M200 232H352" stroke="{RUST}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<rect x="212" y="176" width="56" height="56" stroke="{MAROON}" stroke-width="3" stroke-dasharray="6 6"/>
+<g class="shear"><rect x="212" y="176" width="56" height="56" fill="{ORANGE}" fill-opacity=".45" stroke="{RUST}" stroke-width="4" stroke-linejoin="round"/></g>
+<path d="M120 236H150M142 228L151 236L142 244" stroke="{ORANGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>""",
+          """.shear{transform-origin:212px 232px;transform:matrix(1.5,0,-.5,1.5,0,0);animation:sh 7s ease-in-out infinite}
+@keyframes sh{0%,14%,100%{transform:matrix(1,0,0,1,0,0)}42%,82%{transform:matrix(1.5,0,-.5,1.5,0,0)}}
+.en{animation:en 3.5s ease-in-out infinite alternate}@keyframes en{from{fill-opacity:.55}to{fill-opacity:1}}""")
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -377,6 +436,9 @@ ICONS = {
     "balance": "M12 4v16M8 20h8M5 7l7-1.500l7 1.500M5 7l-3 7h6zM19 7l-3 7h6zM2 14a3 2.500 0 0 0 6 0M16 14a3 2.500 0 0 0 6 0",
     "sigma": "M17.500 8V4.500H6.500L13 12l-6.500 7.500h11V16",
     "function": "M4 3v17h17M5 17.500C12 17 16 13 18 4",
+    "angle": "M4 19L18 5M12.500 5H18V10.500M4 19H21M17.500 15.500L21 19l-3.500 3.500M11 19a7 7 0 0 0-2-5",
+    "matrix": "M7 4H4v16h3M17 4h3v16h-3M9 9v.01M15 9v.01M9 15v.01M15 15v.01M12 12v.01",
+    "transform": "M3 14h7v7H3zM12 21l3-9h7l-3 9zM8 9.500C8 5 11 3.500 15 4.500M12.700 2.500L15.300 4.600L13 7",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 
