@@ -202,7 +202,7 @@ def _rect(slide, left, top, width, height, fill, shape=MSO_SHAPE.RECTANGLE, adj=
 
 
 def _rich(p, text, size, color, font=BODY_FONT, bold=False, italic=False):
-    """Add runs to paragraph p. **bold**, *italic* and `code` are supported."""
+    """Add runs to paragraph p. **bold**, *italic*, `code` and subscripts such as f_xy are supported."""
     for part in re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)", text):
         if not part:
             continue
@@ -213,9 +213,16 @@ def _rich(p, text, size, color, font=BODY_FONT, bold=False, italic=False):
             part, fnt, col = part[1:-1], CODE_FONT, MAROON_DEEP
         elif part.startswith("*"):
             part, i = part[1:-1], True
-        r = p.add_run()
-        r.text = part
-        _font(r, fnt, size, col, bold=b, italic=i)
+        # f_xy: a single letter, then one or two lowercase letters set as a subscript
+        bits = [part] if fnt == CODE_FONT else re.split(r"(?<![A-Za-z_])([A-Za-z])_([a-z]{1,2})(?![A-Za-z_])", part)
+        for k, bit in enumerate(bits):
+            if not bit:
+                continue
+            r = p.add_run()
+            r.text = bit
+            _font(r, fnt, size, col, bold=b, italic=i or k % 3 > 0)
+            if k % 3 == 2:
+                r._r.get_or_add_rPr().set("baseline", "-25000")
 
 
 def _set_bullet(p, char, color, size_pct=80, indent_emu=Inches(0.32), level=0):
@@ -685,6 +692,7 @@ class Deck:
            dashes=[((x1, y1), (x2, y2))], labels=[(px, py, text, color)],
            arrows=[((x1, y1), (x2, y2), color)] for vectors, polys=[([(x, y), ...], fill)] for shaded shapes,
            arcs=[(from_deg, to_deg, radius)] for angles at the origin,
+           paths=[([(x, y), ...], color, width_pt)] for any other line, axes=False to hide the axes,
            tick=spacing of the axis numbers (default 1; 0 hides them), aspect=width/height (default 1.4)."""
         h = Inches(height_in)
         pw = min(int(h * o.get("aspect", 1.4)), int(w))
@@ -702,9 +710,10 @@ class Deck:
             shp.fill.fore_color.rgb = fill
             shp.line.fill.background()
             shp.shadow.inherit = False
-        self._stroke(s, [(px, Y(0)), (px + pw, Y(0))], MUTED, 1.25)
-        self._stroke(s, [(X(0), y), (X(0), y + h)], MUTED, 1.25)
-        t = o.get("tick", 1)
+        if o.get("axes", True):
+            self._stroke(s, [(px, Y(0)), (px + pw, Y(0))], MUTED, 1.25)
+            self._stroke(s, [(X(0), y), (X(0), y + h)], MUTED, 1.25)
+        t = o.get("tick", 1) if o.get("axes", True) else 0
         for k in range(math.ceil(x0 / t), math.floor(x1 / t) + 1) if t else ():
             if k and x0 < k * t < x1:
                 self._stroke(s, [(X(k * t), Y(0) - Pt(3)), (X(k * t), Y(0) + Pt(3))], MUTED, 1)
@@ -722,6 +731,8 @@ class Deck:
             pts = [(X(a), Y(b)) for a, b in pts if y0 <= b <= y1]  # keep the curve inside the frame
             if len(pts) > 1:
                 self._stroke(s, pts, color, 3)
+        for pts, color, width in o.get("paths", []):
+            self._stroke(s, [(X(a), Y(b)) for a, b in pts], color, width)
         for d0, d1, rad in o.get("arcs", []):
             turn = [math.radians(d0 + (d1 - d0) * i / 24) for i in range(25)]
             self._stroke(s, [(X(rad * math.cos(v)), Y(rad * math.sin(v))) for v in turn], INK, 1.5)

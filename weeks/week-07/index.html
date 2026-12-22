@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7: Gradients, Maxima and Minima · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 7: Gradients, Maxima and Minima. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html">7.4 Two inputs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Topic 4, part 2 of 3</span>
+    <h1>Calculus: Gradients, Maxima and Minima</h1>
+    <p class="lead">Real problems have more than one input. This week you find how a result reacts to each input, which way it rises fastest, and where it is highest or lowest.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-07.svg"><img class="art" src="../../assets/img/week-07.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Compute partial derivatives and interpret the gradient as the direction of steepest increase. <em>(Lessons 7.1 and 7.2)</em></li>
+    <li>Find maximum and minimum points of a function using derivatives. <em>(Lessons 7.3 and 7.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO2</b>: applying basic concepts of calculus that underlie AI algorithms. It is the second of three weeks on Topic 4. You will need the differentiation rules from <a href="../week-06/lesson-6-3.html">Lessons 6.3</a> and <a href="../week-06/lesson-6-4.html">6.4</a>, dot products from <a href="../week-04/lesson-4-2.html">Lesson 4.2</a>, and systems of equations and determinants from <a href="../week-05/index.html">Week 5</a>.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-7-1.html"><span class="dot"><img src="../../assets/img/icons/partial.svg" alt=""></span><span class="k">Lesson 7.1</span><h3>Partial derivatives</h3><p>Change one input, hold the others still, and measure how the result reacts.</p></a>
+    <a class="card" href="lesson-7-2.html"><span class="dot"><img src="../../assets/img/icons/gradient.svg" alt=""></span><span class="k">Lesson 7.2</span><h3>The gradient</h3><p>One vector that points where a function rises fastest.</p></a>
+    <a class="card" href="lesson-7-3.html"><span class="dot"><img src="../../assets/img/icons/peak.svg" alt=""></span><span class="k">Lesson 7.3</span><h3>Maxima and minima</h3><p>Find the highest and lowest points of a function, and the best value in a real problem.</p></a>
+    <a class="card" href="lesson-7-4.html"><span class="dot"><img src="../../assets/img/icons/saddle.svg" alt=""></span><span class="k">Lesson 7.4</span><h3>Maxima and minima with two inputs</h3><p>Peaks, valleys and saddle points of a surface, and the best line through data.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 7 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 7.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 7.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 7.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 7.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 7.1 to 7.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 7 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week07-lesson7-1-partial-derivatives.pptx">Lesson 7.1</a> ·
+      <a href="slides/week07-lesson7-2-the-gradient.pptx">Lesson 7.2</a> ·
+      <a href="slides/week07-lesson7-3-maxima-and-minima.pptx">Lesson 7.3</a> ·
+      <a href="slides/week07-lesson7-4-maxima-and-minima-with-two-inputs.pptx">Lesson 7.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week07-gradients-and-extrema.ipynb" download>week07-gradients-and-extrema.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="f(x, y) \;\; \frac{\partial f}{\partial x} \;\; f_x \;\; f_{xy} \;\; \nabla f \;\; \mathbf{u} \;\; f^{\prime\prime}(x) \;\; D"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><msub><mi>f</mi><mi>x</mi></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mi>∇</mi><mi>f</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mi>𝐮</mi><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><msup><mi>f</mi><mrow><mi>′</mi><mi>′</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.278em"></mspace><mspace width="0.278em"></mspace><mi>D</mi></mrow></semantics></math></span></p>
+      <p>Each one is introduced in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-06/quiz.html">Week 6 practice quiz</a><a class="btn" href="lesson-7-1.html">7.1 Partial derivatives</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

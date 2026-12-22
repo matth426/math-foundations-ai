@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.2: The gradient · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 7.2: The gradient. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-07.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html" aria-current="page">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html">7.4 Two inputs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Lesson 7.2</span>
+    <h1>The gradient</h1>
+    <p class="lead">Put the partial derivatives into one vector, and it points in the direction in which the function rises fastest.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-7-2.svg"><img class="art" src="../../assets/img/lesson-7-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute the gradient of a function and interpret it as the direction of steepest increase.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week07-lesson7-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 7.2 video: The gradient">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>One vector for all the rates</h3>
+<p>A function of two variables has two partial derivatives. Put them into a vector.</p>
+<div class="block">
+<div class="block-title">The gradient</div>
+<div class="block-body">
+<p>The <b>gradient</b> of <span data-tex="f">f</span> is the vector of its partial derivatives:</p>
+<div class="math-display" data-tex-display="\nabla f = \begin{bmatrix} f_x \\ f_y \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mi>x</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>f</mi><mi>y</mi></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>Read <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> as “gradient of f” or “del f”. A function of <span data-tex="n">n</span> variables has a gradient with <span data-tex="n">n</span> entries. At each point, the gradient is a different vector.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: computing gradients</div>
+<div class="block-body">
+<p><b>Two variables.</b> Let <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span>. Then</p>
+<div class="math-display" data-tex-display="\nabla f = \begin{bmatrix} 2xy \\ x^2 \end{bmatrix} \qquad \nabla f(3, 2) = \begin{bmatrix} 12 \\ 9 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi><mi>y</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msup><mi>x</mi><mn>2</mn></msup></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>∇</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p><b>Three variables.</b> Let <span data-tex="g(x, y, z) = x^2 + yz">g(x, y, z) = x² + yz</span>. Then</p>
+<div class="math-display" data-tex-display="\nabla g = \begin{bmatrix} 2x \\ z \\ y \end{bmatrix} \qquad \nabla g(1, 2, 5) = \begin{bmatrix} 2 \\ 5 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>g</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>z</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>∇</mi><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a linear function</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = 3x + 4y">f(x, y) = 3x + 4y</span>. Then <span data-tex="f_x = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>3</mn></mrow></semantics></math></span> and <span data-tex="f_y = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mn>4</mn></mrow></semantics></math></span> at every point, so</p>
+<div class="math-display" data-tex-display="\nabla f = \begin{bmatrix} 3 \\ 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>This is the only kind of function whose gradient is the same everywhere, just as a line is the only graph with the same slope everywhere.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: gradients of sums and multiples</div>
+<div class="block-body">
+<p>For any number <span data-tex="c">c</span>,</p>
+<div class="math-display" data-tex-display="\nabla (f + g) = \nabla f + \nabla g \qquad \text{and} \qquad \nabla (c\,f) = c\,\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>∇</mi><mi>f</mi><mo>+</mo><mi>∇</mi><mi>g</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="2.0em"></mspace><mi>∇</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mspace width="0.167em"></mspace><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi><mspace width="0.167em"></mspace><mi>∇</mi><mi>f</mi></mrow></semantics></math></div>
+<p><b>Why:</b> each entry is a derivative, and derivatives respect sums and constant factors (Lesson 6.3).</p>
+</div>
+</div>
+
+<h3>Level curves</h3>
+<p>A map shows hills without drawing them in 3D: it joins all points of the same height with a line. Do the same for a function. A <b>level curve</b> of <span data-tex="f">f</span> is the set of all points where <span data-tex="f(x, y)">f(x, y)</span> has one fixed value.</p>
+<p>For <span data-tex="f(x, y) = x^2 + y^2">f(x, y) = x² + y²</span>, the level curve of height 4 is <span data-tex="x^2 + y^2 = 4">x² + y² = 4</span>, a circle with radius 2. Where level curves are close together, the function is steep.</p>
+<figure class="ix" data-fig="gradient-map">
+<div class="ix-static"><svg viewBox="0 0 460 322" style="display:block;margin:auto;max-width:529px" role="img" aria-label="Oval level curves around the point (0, 0). An arrow at a movable point shows the gradient. It crosses the level curve at a right angle."><rect x="1" y="1" width="458" height="320" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-gradient-map"><rect x="2" y="2" width="456" height="318" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-gradient-map)"><g><path d="M41.4 10V312M104.3 10V312M167.1 10V312M230.0 10V312M292.9 10V312M355.7 10V312M418.6 10V312M10 286.9H450M10 224.0H450M10 161.1H450M10 98.3H450M10 35.4H450" stroke="#F1E8DA"></path><path d="M10 161.1H450M230.0 10V312" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="41.4" y="176.1" text-anchor="middle">−3</text><text x="104.3" y="176.1" text-anchor="middle">−2</text><text x="167.1" y="176.1" text-anchor="middle">−1</text><text x="292.9" y="176.1" text-anchor="middle">1</text><text x="355.7" y="176.1" text-anchor="middle">2</text><text x="418.6" y="176.1" text-anchor="middle">3</text><text x="224.0" y="290.9" text-anchor="end">−2</text><text x="224.0" y="228.0" text-anchor="end">−1</text><text x="224.0" y="102.3" text-anchor="end">1</text><text x="224.0" y="39.4" text-anchor="end">2</text></g><path d="M274.4 161.1L274.3 158.4L273.8 155.7L272.9 153.0L271.8 150.4L270.3 147.9L268.5 145.4L266.4 143.1L264.0 140.9L261.4 138.9L258.6 137.1L255.5 135.4L252.2 133.9L248.8 132.7L245.2 131.6L241.5 130.8L237.7 130.2L233.9 129.8L230.0 129.7L226.1 129.8L222.3 130.2L218.5 130.8L214.8 131.6L211.2 132.7L207.8 133.9L204.5 135.4L201.4 137.1L198.6 138.9L196.0 140.9L193.6 143.1L191.5 145.4L189.7 147.9L188.2 150.4L187.1 153.0L186.2 155.7L185.7 158.4L185.6 161.1L185.7 163.9L186.2 166.6L187.1 169.3L188.2 171.9L189.7 174.4L191.5 176.9L193.6 179.2L196.0 181.3L198.6 183.4L201.4 185.2L204.5 186.9L207.8 188.4L211.2 189.6L214.8 190.7L218.5 191.5L222.3 192.1L226.1 192.5L230.0 192.6L233.9 192.5L237.7 192.1L241.5 191.5L245.2 190.7L248.8 189.6L252.2 188.4L255.5 186.9L258.6 185.2L261.4 183.4L264.0 181.3L266.4 179.2L268.5 176.9L270.3 174.4L271.8 171.9L272.9 169.3L273.8 166.6L274.3 163.9L274.4 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M318.9 161.1L318.6 155.7L317.5 150.2L315.9 144.9L313.5 139.6L310.6 134.6L307.0 129.7L302.8 125.1L298.1 120.7L292.9 116.7L287.1 113.0L281.0 109.7L274.4 106.7L267.6 104.2L260.4 102.1L253.0 100.4L245.4 99.2L237.7 98.5L230.0 98.3L222.3 98.5L214.6 99.2L207.0 100.4L199.6 102.1L192.4 104.2L185.6 106.7L179.0 109.7L172.9 113.0L167.1 116.7L161.9 120.7L157.2 125.1L153.0 129.7L149.4 134.6L146.5 139.6L144.1 144.9L142.5 150.2L141.4 155.7L141.1 161.1L141.4 166.6L142.5 172.1L144.1 177.4L146.5 182.6L149.4 187.7L153.0 192.6L157.2 197.2L161.9 201.5L167.1 205.6L172.9 209.3L179.0 212.6L185.6 215.6L192.4 218.1L199.6 220.2L207.0 221.9L214.6 223.0L222.3 223.8L230.0 224.0L237.7 223.8L245.4 223.0L253.0 221.9L260.4 220.2L267.6 218.1L274.4 215.6L281.0 212.6L287.1 209.3L292.9 205.6L298.1 201.5L302.8 197.2L307.0 192.6L310.6 187.7L313.5 182.6L315.9 177.4L317.5 172.1L318.6 166.6L318.9 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M355.7 161.1L355.2 153.4L353.8 145.7L351.4 138.1L348.1 130.7L343.9 123.6L338.9 116.7L333.0 110.2L326.3 104.0L318.9 98.3L310.8 93.0L302.1 88.3L292.9 84.2L283.1 80.6L273.0 77.6L262.5 75.3L251.8 73.6L241.0 72.6L230.0 72.2L219.0 72.6L208.2 73.6L197.5 75.3L187.0 77.6L176.9 80.6L167.1 84.2L157.9 88.3L149.2 93.0L141.1 98.3L133.7 104.0L127.0 110.2L121.1 116.7L116.1 123.6L111.9 130.7L108.6 138.1L106.2 145.7L104.8 153.4L104.3 161.1L104.8 168.9L106.2 176.6L108.6 184.2L111.9 191.5L116.1 198.7L121.1 205.6L127.0 212.1L133.7 218.3L141.1 224.0L149.2 229.2L157.9 234.0L167.1 238.1L176.9 241.7L187.0 244.7L197.5 247.0L208.2 248.7L219.0 249.7L230.0 250.0L241.0 249.7L251.8 248.7L262.5 247.0L273.0 244.7L283.1 241.7L292.9 238.1L302.1 234.0L310.8 229.2L318.9 224.0L326.3 218.3L333.0 212.1L338.9 205.6L343.9 198.7L348.1 191.5L351.4 184.2L353.8 176.6L355.2 168.9L355.7 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M384.0 161.1L383.4 151.7L381.6 142.2L378.7 133.0L374.7 123.9L369.5 115.1L363.3 106.7L356.1 98.7L347.9 91.2L338.9 84.2L329.0 77.7L318.3 72.0L307.0 66.9L295.1 62.5L282.7 58.8L269.8 56.0L256.7 53.9L243.4 52.7L230.0 52.3L216.6 52.7L203.3 53.9L190.2 56.0L177.3 58.8L164.9 62.5L153.0 66.9L141.7 72.0L131.0 77.7L121.1 84.2L112.1 91.2L103.9 98.7L96.7 106.7L90.5 115.1L85.3 123.9L81.3 133.0L78.4 142.2L76.6 151.7L76.0 161.1L76.6 170.6L78.4 180.0L81.3 189.3L85.3 198.4L90.5 207.2L96.7 215.6L103.9 223.6L112.1 231.1L121.1 238.1L131.0 244.5L141.7 250.3L153.0 255.4L164.9 259.8L177.3 263.4L190.2 266.3L203.3 268.4L216.6 269.6L230.0 270.0L243.4 269.6L256.7 268.4L269.8 266.3L282.7 263.4L295.1 259.8L307.0 255.4L318.3 250.3L329.0 244.5L338.9 238.1L347.9 231.1L356.1 223.6L363.3 215.6L369.5 207.2L374.7 198.4L378.7 189.3L381.6 180.0L383.4 170.6L384.0 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M407.8 161.1L407.1 150.2L405.1 139.3L401.7 128.6L397.1 118.1L391.1 108.0L384.0 98.3L375.6 89.0L366.2 80.3L355.7 72.2L344.3 64.8L332.0 58.2L318.9 52.3L305.1 47.2L290.8 43.0L276.0 39.7L260.9 37.3L245.5 35.9L230.0 35.4L214.5 35.9L199.1 37.3L184.0 39.7L169.2 43.0L154.9 47.2L141.1 52.3L128.0 58.2L115.7 64.8L104.3 72.2L93.8 80.3L84.4 89.0L76.0 98.3L68.9 108.0L62.9 118.1L58.3 128.6L54.9 139.3L52.9 150.2L52.2 161.1L52.9 172.1L54.9 183.0L58.3 193.7L62.9 204.1L68.9 214.3L76.0 224.0L84.4 233.2L93.8 242.0L104.3 250.0L115.7 257.4L128.0 264.1L141.1 270.0L154.9 275.1L169.2 279.3L184.0 282.6L199.1 284.9L214.5 286.4L230.0 286.9L245.5 286.4L260.9 284.9L276.0 282.6L290.8 279.3L305.1 275.1L318.9 270.0L332.0 264.1L344.3 257.4L355.7 250.0L366.2 242.0L375.6 233.2L384.0 224.0L391.1 214.3L397.1 204.1L401.7 193.7L405.1 183.0L407.1 172.1L407.8 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M428.8 161.1L428.0 148.9L425.8 136.7L422.0 124.8L416.8 113.1L410.1 101.7L402.1 90.9L392.8 80.5L382.3 70.8L370.6 61.8L357.8 53.5L344.0 46.0L329.4 39.4L314.0 33.8L298.0 29.1L281.4 25.4L264.5 22.7L247.3 21.1L230.0 20.6L212.7 21.1L195.5 22.7L178.6 25.4L162.0 29.1L146.0 33.8L130.6 39.4L116.0 46.0L102.2 53.5L89.4 61.8L77.7 70.8L67.2 80.5L57.9 90.9L49.9 101.7L43.2 113.1L38.0 124.8L34.2 136.7L32.0 148.9L31.2 161.1L32.0 173.4L34.2 185.5L38.0 197.5L43.2 209.2L49.9 220.5L57.9 231.4L67.2 241.8L77.7 251.5L89.4 260.5L102.2 268.8L116.0 276.3L130.6 282.9L146.0 288.5L162.0 293.2L178.6 296.9L195.5 299.6L212.7 301.2L230.0 301.7L247.3 301.2L264.5 299.6L281.4 296.9L298.0 293.2L314.0 288.5L329.4 282.9L344.0 276.3L357.8 268.8L370.6 260.5L382.3 251.5L392.8 241.8L402.1 231.4L410.1 220.5L416.8 209.2L422.0 197.5L425.8 185.5L428.0 173.4L428.8 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><path d="M447.7 161.1L446.9 147.7L444.4 134.4L440.3 121.3L434.6 108.5L427.3 96.1L418.6 84.2L408.4 72.8L396.8 62.2L384.0 52.3L370.0 43.2L354.9 35.0L338.9 27.8L322.0 21.6L304.5 16.5L286.4 12.4L267.8 9.5L249.0 7.8L230.0 7.2L211.0 7.8L192.2 9.5L173.6 12.4L155.5 16.5L138.0 21.6L121.1 27.8L105.1 35.0L90.0 43.2L76.0 52.3L63.2 62.2L51.6 72.8L41.4 84.2L32.7 96.1L25.4 108.5L19.7 121.3L15.6 134.4L13.1 147.7L12.3 161.1L13.1 174.6L15.6 187.9L19.7 201.0L25.4 213.8L32.7 226.2L41.4 238.1L51.6 249.5L63.2 260.1L76.0 270.0L90.0 279.1L105.1 287.3L121.1 294.5L138.0 300.7L155.5 305.8L173.6 309.9L192.2 312.8L211.0 314.5L230.0 315.1L249.0 314.5L267.8 312.8L286.4 309.9L304.5 305.8L322.0 300.7L338.9 294.5L354.9 287.3L370.0 279.1L384.0 270.0L396.8 260.1L408.4 249.5L418.6 238.1L427.3 226.2L434.6 213.8L440.3 201.0L444.4 187.9L446.9 174.6L447.7 161.1" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></g><g class="ix-live"><path d="M384.0 161.1L383.4 151.7L381.6 142.2L378.7 133.0L374.7 123.9L369.5 115.1L363.3 106.7L356.1 98.7L347.9 91.2L338.9 84.2L329.0 77.7L318.3 72.0L307.0 66.9L295.1 62.5L282.7 58.8L269.8 56.0L256.7 53.9L243.4 52.7L230.0 52.3L216.6 52.7L203.3 53.9L190.2 56.0L177.3 58.8L164.9 62.5L153.0 66.9L141.7 72.0L131.0 77.7L121.1 84.2L112.1 91.2L103.9 98.7L96.7 106.7L90.5 115.1L85.3 123.9L81.3 133.0L78.4 142.2L76.6 151.7L76.0 161.1L76.6 170.6L78.4 180.0L81.3 189.3L85.3 198.4L90.5 207.2L96.7 215.6L103.9 223.6L112.1 231.1L121.1 238.1L131.0 244.5L141.7 250.3L153.0 255.4L164.9 259.8L177.3 263.4L190.2 266.3L203.3 268.4L216.6 269.6L230.0 270.0L243.4 269.6L256.7 268.4L269.8 266.3L282.7 263.4L295.1 259.8L307.0 255.4L318.3 250.3L329.0 244.5L338.9 238.1L347.9 231.1L356.1 223.6L363.3 215.6L369.5 207.2L374.7 198.4L378.7 189.3L381.6 180.0L383.4 170.6L384.0 161.1" fill="none" stroke="#7A1F2B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></path><g><path d="M355.7 98.3L390.8 63.2" stroke="#B4531C" stroke-width="3.2" fill="none"></path><path d="M397.6 56.4L393.4 69.1L384.9 60.6Z" fill="#B4531C"></path></g><text x="410.4" y="49.4" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">∇f</text><circle cx="355.7" cy="98.3" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>Level curves of <span data-tex="f(x, y) = \frac{x^2}{2} + y^2">f(x, y) = x²/2 + y²</span> and its gradient (drawn at one third of its length). The arrow always crosses the level curve at a right angle and points uphill.</figcaption>
+</figure>
+
+<h3>How fast in any direction?</h3>
+<p>The partial derivatives tell you the rate in the <span data-tex="x">x</span> direction and in the <span data-tex="y">y</span> direction. What about a direction between them? Describe the direction by a <b>unit vector</b> <span data-tex="\mathbf{u}">u</span>, a vector of length 1 (Lesson 4.1).</p>
+<div class="block">
+<div class="block-title">Theorem: the rate in a direction</div>
+<div class="block-body">
+<p>If the partial derivatives of <span data-tex="f">f</span> are continuous, the rate of change of <span data-tex="f">f</span> in the direction of the unit vector <span data-tex="\mathbf{u}">u</span> is a dot product:</p>
+<div class="math-display" data-tex-display="\nabla f \cdot \mathbf{u} = f_x u_1 + f_y u_2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>⋅</mo><mi>𝐮</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><msub><mi>u</mi><mn>2</mn></msub></mrow></semantics></math></div>
+<p>It is called the <b>directional derivative</b>.</p>
+<p><b>Why:</b> take a small step of length <span data-tex="h">h</span> along <span data-tex="\mathbf{u}">u</span>. Then <span data-tex="\Delta x = hu_1">Δ x = hu₁</span> and <span data-tex="\Delta y = hu_2">Δ y = hu₂</span>. By the small changes theorem of Lesson 7.1, <span data-tex="\Delta f \approx f_x hu_1 + f_y hu_2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>f</mi><mo>≈</mo><msub><mi>f</mi><mi>x</mi></msub><mi>h</mi><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mi>y</mi></msub><mi>h</mi><msub><mi>u</mi><mn>2</mn></msub></mrow></semantics></math></span>. Divide by <span data-tex="h">h</span> and let <span data-tex="h">h</span> go to 0.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three directions from one point</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span> at <span data-tex="(3, 2)">(3, 2)</span>, where <span data-tex="\nabla f = \begin{bmatrix} 12 \\ 9 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Direction <span data-tex="\mathbf{u}">u</span></th><th>Rate <span data-tex="\nabla f \cdot \mathbf{u}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>⋅</mo><mi>𝐮</mi></mrow></semantics></math></span></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\begin{bmatrix} 1 \\ 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="12">12</span></td><td>the partial derivative <span data-tex="f_x"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>x</mi></msub></semantics></math></span></td></tr>
+<tr><td><span data-tex="\begin{bmatrix} 0.8 \\ 0.6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="9.6 + 5.4 = 15">9.6 + 5.4 = 15</span></td><td>rises even faster</td></tr>
+<tr><td><span data-tex="\begin{bmatrix} -0.6 \\ 0.8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></td><td><span data-tex="-7.2 + 7.2 = 0">−7.2 + 7.2 = 0</span></td><td>does not change at first</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: make it a unit vector first</div>
+<div class="block-body">
+<p>How fast does the same function change at <span data-tex="(3, 2)">(3, 2)</span> in the direction of <span data-tex="\mathbf{v} = \begin{bmatrix} 3 \\ -4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐯</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>? The length of <span data-tex="\mathbf{v}">v</span> is <span data-tex="\sqrt{9 + 16} = 5">√(9 + 16) = 5</span>, so divide by 5:</p>
+<div class="math-display" data-tex-display="\mathbf{u} = \begin{bmatrix} 0.6 \\ -0.8 \end{bmatrix} \qquad \nabla f \cdot \mathbf{u} = 12(0.6) + 9(-0.8) = 7.2 - 7.2 = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>∇</mi><mi>f</mi><mo>⋅</mo><mi>𝐮</mi><mo>=</mo><mn>12</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>9</mn><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>0.8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>7.2</mn><mo>−</mo><mn>7.2</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></div>
+<p>This is the opposite of the third direction in the table, and the rate is 0 again.</p>
+</div>
+</div>
+
+<h3>The steepest direction</h3>
+<p>In the table, one direction gave 15. Can any direction do better? No, and the dot product shows why.</p>
+<div class="block">
+<div class="block-title">Theorem: the direction of steepest increase</div>
+<div class="block-body">
+<p>Suppose <span data-tex="\nabla f \ne \mathbf{0}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>≠</mo><mn>𝟎</mn></mrow></semantics></math></span> at a point. Then, from that point:</p>
+<ul>
+<li><span data-tex="f">f</span> increases fastest in the direction of <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span>, at the rate <span data-tex="\lVert \nabla f \rVert"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">∥</mo></mrow></semantics></math></span>;</li>
+<li><span data-tex="f">f</span> decreases fastest in the direction of <span data-tex="-\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>∇</mi><mi>f</mi></mrow></semantics></math></span>, at the rate <span data-tex="-\lVert \nabla f \rVert"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">∥</mo></mrow></semantics></math></span>;</li>
+<li>in the directions at a right angle to <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span>, the rate is 0.</li>
+</ul>
+<p><b>Why:</b> by Lesson 4.2, a dot product is the product of the lengths and the cosine of the angle. Since <span data-tex="\mathbf{u}">u</span> has length 1,</p>
+<div class="math-display" data-tex-display="\nabla f \cdot \mathbf{u} = \lVert \nabla f \rVert \cos \theta"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>⋅</mo><mi>𝐮</mi><mo>=</mo><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">∥</mo><mo>cos</mo><mi>θ</mi></mrow></semantics></math></div>
+<p>where <span data-tex="\theta">θ</span> is the angle between <span data-tex="\mathbf{u}">u</span> and the gradient. The cosine is largest, 1, at <span data-tex="\theta = 0^\circ">θ = 0°</span>. It is <span data-tex="-1">−1</span> at <span data-tex="180^\circ">180°</span> and 0 at <span data-tex="90^\circ">90°</span>.</p>
+</div>
+</div>
+<figure class="ix" data-fig="direction-dial">
+<div class="ix-static"><svg viewBox="0 0 440 330" style="display:block;margin:auto;max-width:505.99999999999994px" role="img" aria-label="Level curves of x squared times y. At the point (3, 2) the gradient points up and to the right. A second arrow of length 1 turns around the point."><rect x="1" y="1" width="438" height="328" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-direction-dial"><rect x="2" y="2" width="436" height="326" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-direction-dial)"><g><path d="M10.0 71.2L13.0 93.3L16.0 112.9L19.0 130.4L22.0 146.0L25.0 160.1L28.0 172.9L31.0 184.4L34.0 194.9L37.0 204.4L40.0 213.2L43.0 221.1L46.0 228.5L49.0 235.3L52.0 241.5L55.0 247.3L58.0 252.6L61.0 257.6L64.0 262.2L67.0 266.5L70.0 270.5L73.0 274.3L76.0 277.8L79.0 281.1L82.0 284.2L85.0 287.1L88.0 289.8L91.0 292.4L94.0 294.8L97.0 297.1L100.0 299.3L103.0 301.3L106.0 303.2L109.0 305.1L112.0 306.8L115.0 308.5L118.0 310.1L121.0 311.6L124.0 313.0L127.0 314.4L130.0 315.7L133.0 316.9L136.0 318.1L139.0 319.2L142.0 320.3L145.0 321.3L148.0 322.3L151.0 323.3L154.0 324.2L157.0 325.1L160.0 325.9L163.0 326.7L166.0 327.5L169.0 328.2L172.0 329.0L175.0 329.7L178.0 330.3L181.0 331.0L184.0 331.6L187.0 332.2L190.0 332.7L193.0 333.3L196.0 333.8L199.0 334.4L202.0 334.9L205.0 335.3L208.0 335.8L211.0 336.3L214.0 336.7L217.0 337.1L220.0 337.5L223.0 337.9L226.0 338.3L229.0 338.7L232.0 339.0L235.0 339.4L238.0 339.7L241.0 340.1L244.0 340.4L247.0 340.7L250.0 341.0L253.0 341.3L256.0 341.6L259.0 341.8L262.0 342.1L265.0 342.4L268.0 342.6L271.0 342.9L274.0 343.1L277.0 343.4L280.0 343.6L283.0 343.8L286.0 344.0L289.0 344.2L292.0 344.4L295.0 344.6L298.0 344.8L301.0 345.0L304.0 345.2L307.0 345.4L310.0 345.6L313.0 345.8L316.0 345.9L319.0 346.1L322.0 346.3L325.0 346.4L328.0 346.6L331.0 346.7L334.0 346.9L337.0 347.0L340.0 347.2L343.0 347.3L346.0 347.4L349.0 347.6L352.0 347.7L355.0 347.8L358.0 347.9L361.0 348.1L364.0 348.2L367.0 348.3L370.0 348.4L373.0 348.5L376.0 348.6L379.0 348.7L382.0 348.8L385.0 348.9L388.0 349.0L391.0 349.1L394.0 349.2L397.0 349.3L400.0 349.4L403.0 349.5L406.0 349.6L409.0 349.7L412.0 349.8L415.0 349.9L418.0 349.9L421.0 350.0L424.0 350.1L427.0 350.2L430.0 350.3" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16.0 -252.6L19.0 -208.9L22.0 -169.7L25.0 -134.4L28.0 -102.6L31.0 -73.8L34.0 -47.6L37.0 -23.7L40.0 -1.9L43.0 18.1L46.0 36.5L49.0 53.4L52.0 69.0L55.0 83.4L58.0 96.8L61.0 109.2L64.0 120.7L67.0 131.5L70.0 141.5L73.0 150.9L76.0 159.7L79.0 167.9L82.0 175.6L85.0 182.9L88.0 189.7L91.0 196.1L94.0 202.2L97.0 207.9L100.0 213.4L103.0 218.5L106.0 223.3L109.0 227.9L112.0 232.3L115.0 236.5L118.0 240.4L121.0 244.2L124.0 247.7L127.0 251.1L130.0 254.4L133.0 257.5L136.0 260.5L139.0 263.3L142.0 266.0L145.0 268.6L148.0 271.1L151.0 273.5L154.0 275.7L157.0 277.9L160.0 280.0L163.0 282.0L166.0 284.0L169.0 285.8L172.0 287.6L175.0 289.4L178.0 291.0L181.0 292.6L184.0 294.2L187.0 295.7L190.0 297.1L193.0 298.5L196.0 299.8L199.0 301.1L202.0 302.3L205.0 303.6L208.0 304.7L211.0 305.8L214.0 306.9L217.0 308.0L220.0 309.0L223.0 310.0L226.0 311.0L229.0 311.9L232.0 312.8L235.0 313.7L238.0 314.5L241.0 315.4L244.0 316.2L247.0 316.9L250.0 317.7L253.0 318.4L256.0 319.1L259.0 319.8L262.0 320.5L265.0 321.2L268.0 321.8L271.0 322.4L274.0 323.0L277.0 323.6L280.0 324.2L283.0 324.7L286.0 325.3L289.0 325.8L292.0 326.3L295.0 326.8L298.0 327.3L301.0 327.8L304.0 328.3L307.0 328.7L310.0 329.2L313.0 329.6L316.0 330.0L319.0 330.4L322.0 330.9L325.0 331.2L328.0 331.6L331.0 332.0L334.0 332.4L337.0 332.7L340.0 333.1L343.0 333.4L346.0 333.8L349.0 334.1L352.0 334.4L355.0 334.7L358.0 335.1L361.0 335.4L364.0 335.7L367.0 335.9L370.0 336.2L373.0 336.5L376.0 336.8L379.0 337.0L382.0 337.3L385.0 337.6L388.0 337.8L391.0 338.1L394.0 338.3L397.0 338.5L400.0 338.8L403.0 339.0L406.0 339.2L409.0 339.4L412.0 339.7L415.0 339.9L418.0 340.1L421.0 340.3L424.0 340.5L427.0 340.7L430.0 340.9" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M43.0 -252.7L46.0 -219.6L49.0 -189.2L52.0 -161.1L55.0 -135.1L58.0 -111.0L61.0 -88.7L64.0 -67.9L67.0 -48.6L70.0 -30.5L73.0 -13.6L76.0 2.2L79.0 17.0L82.0 30.9L85.0 44.0L88.0 56.3L91.0 67.8L94.0 78.8L97.0 89.1L100.0 98.8L103.0 108.1L106.0 116.8L109.0 125.1L112.0 132.9L115.0 140.4L118.0 147.5L121.0 154.3L124.0 160.7L127.0 166.8L130.0 172.7L133.0 178.3L136.0 183.6L139.0 188.7L142.0 193.6L145.0 198.2L148.0 202.7L151.0 207.0L154.0 211.1L157.0 215.0L160.0 218.8L163.0 222.5L166.0 225.9L169.0 229.3L172.0 232.5L175.0 235.6L178.0 238.6L181.0 241.5L184.0 244.3L187.0 247.0L190.0 249.5L193.0 252.0L196.0 254.4L199.0 256.8L202.0 259.0L205.0 261.2L208.0 263.3L211.0 265.3L214.0 267.3L217.0 269.2L220.0 271.0L223.0 272.8L226.0 274.5L229.0 276.2L232.0 277.8L235.0 279.4L238.0 280.9L241.0 282.4L244.0 283.9L247.0 285.3L250.0 286.6L253.0 287.9L256.0 289.2L259.0 290.5L262.0 291.7L265.0 292.9L268.0 294.0L271.0 295.1L274.0 296.2L277.0 297.3L280.0 298.3L283.0 299.3L286.0 300.3L289.0 301.2L292.0 302.2L295.0 303.1L298.0 304.0L301.0 304.8L304.0 305.7L307.0 306.5L310.0 307.3L313.0 308.1L316.0 308.8L319.0 309.6L322.0 310.3L325.0 311.0L328.0 311.7L331.0 312.4L334.0 313.1L337.0 313.7L340.0 314.4L343.0 315.0L346.0 315.6L349.0 316.2L352.0 316.8L355.0 317.3L358.0 317.9L361.0 318.4L364.0 319.0L367.0 319.5L370.0 320.0L373.0 320.5L376.0 321.0L379.0 321.5L382.0 321.9L385.0 322.4L388.0 322.8L391.0 323.3L394.0 323.7L397.0 324.2L400.0 324.6L403.0 325.0L406.0 325.4L409.0 325.8L412.0 326.2L415.0 326.5L418.0 326.9L421.0 327.3L424.0 327.6L427.0 328.0L430.0 328.3" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M64.0 -256.6L67.0 -228.6L70.0 -202.5L73.0 -178.1L76.0 -155.3L79.0 -133.9L82.0 -113.8L85.0 -95.0L88.0 -77.2L91.0 -60.5L94.0 -44.7L97.0 -29.8L100.0 -15.7L103.0 -2.4L106.0 10.2L109.0 22.2L112.0 33.6L115.0 44.4L118.0 54.6L121.0 64.4L124.0 73.7L127.0 82.5L130.0 91.0L133.0 99.1L136.0 106.8L139.0 114.1L142.0 121.2L145.0 127.9L148.0 134.4L151.0 140.5L154.0 146.5L157.0 152.2L160.0 157.6L163.0 162.9L166.0 167.9L169.0 172.7L172.0 177.4L175.0 181.9L178.0 186.2L181.0 190.4L184.0 194.4L187.0 198.3L190.0 202.0L193.0 205.6L196.0 209.1L199.0 212.4L202.0 215.7L205.0 218.8L208.0 221.8L211.0 224.8L214.0 227.6L217.0 230.3L220.0 233.0L223.0 235.6L226.0 238.1L229.0 240.5L232.0 242.9L235.0 245.1L238.0 247.3L241.0 249.5L244.0 251.6L247.0 253.6L250.0 255.5L253.0 257.5L256.0 259.3L259.0 261.1L262.0 262.9L265.0 264.6L268.0 266.2L271.0 267.8L274.0 269.4L277.0 270.9L280.0 272.4L283.0 273.9L286.0 275.3L289.0 276.7L292.0 278.0L295.0 279.3L298.0 280.6L301.0 281.9L304.0 283.1L307.0 284.3L310.0 285.4L313.0 286.5L316.0 287.7L319.0 288.7L322.0 289.8L325.0 290.8L328.0 291.8L331.0 292.8L334.0 293.8L337.0 294.7L340.0 295.6L343.0 296.5L346.0 297.4L349.0 298.2L352.0 299.1L355.0 299.9L358.0 300.7L361.0 301.5L364.0 302.3L367.0 303.0L370.0 303.8L373.0 304.5L376.0 305.2L379.0 305.9L382.0 306.6L385.0 307.2L388.0 307.9L391.0 308.5L394.0 309.2L397.0 309.8L400.0 310.4L403.0 311.0L406.0 311.5L409.0 312.1L412.0 312.7L415.0 313.2L418.0 313.8L421.0 314.3L424.0 314.8L427.0 315.3L430.0 315.8" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M109.0 -260.7L112.0 -239.7L115.0 -219.8L118.0 -200.8L121.0 -182.8L124.0 -165.6L127.0 -149.3L130.0 -133.7L133.0 -118.8L136.0 -104.6L139.0 -91.0L142.0 -78.0L145.0 -65.5L148.0 -53.6L151.0 -42.2L154.0 -31.3L157.0 -20.8L160.0 -10.7L163.0 -1.0L166.0 8.3L169.0 17.3L172.0 25.9L175.0 34.1L178.0 42.1L181.0 49.8L184.0 57.2L187.0 64.3L190.0 71.2L193.0 77.9L196.0 84.3L199.0 90.5L202.0 96.5L205.0 102.3L208.0 107.9L211.0 113.3L214.0 118.5L217.0 123.6L220.0 128.5L223.0 133.3L226.0 137.9L229.0 142.3L232.0 146.7L235.0 150.9L238.0 155.0L241.0 158.9L244.0 162.8L247.0 166.5L250.0 170.1L253.0 173.6L256.0 177.1L259.0 180.4L262.0 183.6L265.0 186.8L268.0 189.8L271.0 192.8L274.0 195.7L277.0 198.5L280.0 201.3L283.0 204.0L286.0 206.6L289.0 209.1L292.0 211.6L295.0 214.0L298.0 216.4L301.0 218.7L304.0 220.9L307.0 223.1L310.0 225.3L313.0 227.3L316.0 229.4L319.0 231.4L322.0 233.3L325.0 235.2L328.0 237.1L331.0 238.9L334.0 240.6L337.0 242.4L340.0 244.1L343.0 245.7L346.0 247.3L349.0 248.9L352.0 250.5L355.0 252.0L358.0 253.5L361.0 254.9L364.0 256.4L367.0 257.7L370.0 259.1L373.0 260.4L376.0 261.8L379.0 263.0L382.0 264.3L385.0 265.5L388.0 266.7L391.0 267.9L394.0 269.1L397.0 270.2L400.0 271.3L403.0 272.4L406.0 273.5L409.0 274.5L412.0 275.6L415.0 276.6L418.0 277.6L421.0 278.6L424.0 279.5L427.0 280.5L430.0 281.4" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M136.0 -258.3L139.0 -240.1L142.0 -222.8L145.0 -206.2L148.0 -190.3L151.0 -175.1L154.0 -160.5L157.0 -146.5L160.0 -133.1L163.0 -120.2L166.0 -107.8L169.0 -95.8L172.0 -84.4L175.0 -73.3L178.0 -62.7L181.0 -52.4L184.0 -42.6L187.0 -33.1L190.0 -23.9L193.0 -15.0L196.0 -6.5L199.0 1.8L202.0 9.8L205.0 17.5L208.0 25.0L211.0 32.2L214.0 39.2L217.0 45.9L220.0 52.5L223.0 58.8L226.0 65.0L229.0 70.9L232.0 76.7L235.0 82.3L238.0 87.8L241.0 93.0L244.0 98.2L247.0 103.1L250.0 108.0L253.0 112.7L256.0 117.2L259.0 121.7L262.0 126.0L265.0 130.2L268.0 134.3L271.0 138.2L274.0 142.1L277.0 145.9L280.0 149.5L283.0 153.1L286.0 156.6L289.0 160.0L292.0 163.3L295.0 166.5L298.0 169.7L301.0 172.7L304.0 175.7L307.0 178.6L310.0 181.5L313.0 184.3L316.0 187.0L319.0 189.6L322.0 192.2L325.0 194.8L328.0 197.2L331.0 199.7L334.0 202.0L337.0 204.3L340.0 206.6L343.0 208.8L346.0 210.9L349.0 213.1L352.0 215.1L355.0 217.1L358.0 219.1L361.0 221.1L364.0 223.0L367.0 224.8L370.0 226.6L373.0 228.4L376.0 230.2L379.0 231.9L382.0 233.5L385.0 235.2L388.0 236.8L391.0 238.4L394.0 239.9L397.0 241.4L400.0 242.9L403.0 244.4L406.0 245.8L409.0 247.2L412.0 248.6L415.0 249.9L418.0 251.3L421.0 252.6L424.0 253.8L427.0 255.1L430.0 256.3" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M166.0 -252.9L169.0 -237.2L172.0 -222.1L175.0 -207.6L178.0 -193.7L181.0 -180.2L184.0 -167.3L187.0 -154.8L190.0 -142.7L193.0 -131.1L196.0 -119.9L199.0 -109.0L202.0 -98.6L205.0 -88.4L208.0 -78.6L211.0 -69.2L214.0 -60.0L217.0 -51.1L220.0 -42.5L223.0 -34.2L226.0 -26.1L229.0 -18.3L232.0 -10.7L235.0 -3.4L238.0 3.8L241.0 10.7L244.0 17.4L247.0 24.0L250.0 30.3L253.0 36.5L256.0 42.5L259.0 48.3L262.0 53.9L265.0 59.5L268.0 64.8L271.0 70.0L274.0 75.1L277.0 80.0L280.0 84.9L283.0 89.6L286.0 94.1L289.0 98.6L292.0 102.9L295.0 107.1L298.0 111.3L301.0 115.3L304.0 119.2L307.0 123.1L310.0 126.8L313.0 130.4L316.0 134.0L319.0 137.5L322.0 140.9L325.0 144.2L328.0 147.5L331.0 150.6L334.0 153.7L337.0 156.8L340.0 159.7L343.0 162.6L346.0 165.5L349.0 168.2L352.0 170.9L355.0 173.6L358.0 176.2L361.0 178.7L364.0 181.2L367.0 183.7L370.0 186.0L373.0 188.4L376.0 190.7L379.0 192.9L382.0 195.1L385.0 197.3L388.0 199.4L391.0 201.5L394.0 203.5L397.0 205.5L400.0 207.4L403.0 209.3L406.0 211.2L409.0 213.1L412.0 214.9L415.0 216.6L418.0 218.4L421.0 220.1L424.0 221.8L427.0 223.4L430.0 225.0" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M196.0 -256.0L199.0 -242.1L202.0 -228.6L205.0 -215.6L208.0 -203.0L211.0 -190.8L214.0 -179.0L217.0 -167.6L220.0 -156.5L223.0 -145.8L226.0 -135.5L229.0 -125.4L232.0 -115.6L235.0 -106.2L238.0 -97.0L241.0 -88.1L244.0 -79.5L247.0 -71.1L250.0 -62.9L253.0 -55.0L256.0 -47.3L259.0 -39.8L262.0 -32.5L265.0 -25.4L268.0 -18.5L271.0 -11.8L274.0 -5.3L277.0 1.1L280.0 7.2L283.0 13.3L286.0 19.1L289.0 24.9L292.0 30.5L295.0 35.9L298.0 41.2L301.0 46.4L304.0 51.4L307.0 56.4L310.0 61.2L313.0 65.9L316.0 70.4L319.0 74.9L322.0 79.3L325.0 83.6L328.0 87.7L331.0 91.8L334.0 95.8L337.0 99.7L340.0 103.5L343.0 107.2L346.0 110.9L349.0 114.4L352.0 117.9L355.0 121.3L358.0 124.7L361.0 127.9L364.0 131.1L367.0 134.3L370.0 137.3L373.0 140.3L376.0 143.3L379.0 146.2L382.0 149.0L385.0 151.8L388.0 154.5L391.0 157.1L394.0 159.8L397.0 162.3L400.0 164.8L403.0 167.3L406.0 169.7L409.0 172.1L412.0 174.4L415.0 176.7L418.0 178.9L421.0 181.1L424.0 183.2L427.0 185.4L430.0 187.4" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M226.0 -263.0L229.0 -250.3L232.0 -238.1L235.0 -226.2L238.0 -214.6L241.0 -203.4L244.0 -192.5L247.0 -181.9L250.0 -171.6L253.0 -161.7L256.0 -152.0L259.0 -142.5L262.0 -133.4L265.0 -124.5L268.0 -115.8L271.0 -107.3L274.0 -99.1L277.0 -91.1L280.0 -83.3L283.0 -75.7L286.0 -68.3L289.0 -61.1L292.0 -54.1L295.0 -47.2L298.0 -40.5L301.0 -34.0L304.0 -27.7L307.0 -21.5L310.0 -15.4L313.0 -9.5L316.0 -3.7L319.0 1.9L322.0 7.4L325.0 12.8L328.0 18.0L331.0 23.2L334.0 28.2L337.0 33.1L340.0 37.9L343.0 42.6L346.0 47.2L349.0 51.7L352.0 56.1L355.0 60.4L358.0 64.6L361.0 68.7L364.0 72.7L367.0 76.7L370.0 80.5L373.0 84.3L376.0 88.0L379.0 91.6L382.0 95.2L385.0 98.7L388.0 102.1L391.0 105.5L394.0 108.7L397.0 112.0L400.0 115.1L403.0 118.2L406.0 121.3L409.0 124.2L412.0 127.2L415.0 130.0L418.0 132.8L421.0 135.6L424.0 138.3L427.0 141.0L430.0 143.6" fill="none" stroke="#F0B086" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M88.0 -244.0L91.0 -220.9L94.0 -199.0L97.0 -178.4L100.0 -158.9L103.0 -140.4L106.0 -122.9L109.0 -106.4L112.0 -90.6L115.0 -75.7L118.0 -61.5L121.0 -48.0L124.0 -35.1L127.0 -22.8L130.0 -11.1L133.0 0.0L136.0 10.7L139.0 20.9L142.0 30.6L145.0 40.0L148.0 48.9L151.0 57.5L154.0 65.7L157.0 73.6L160.0 81.1L163.0 88.4L166.0 95.4L169.0 102.1L172.0 108.5L175.0 114.7L178.0 120.7L181.0 126.5L184.0 132.0L187.0 137.4L190.0 142.5L193.0 147.5L196.0 152.3L199.0 157.0L202.0 161.5L205.0 165.8L208.0 170.0L211.0 174.1L214.0 178.0L217.0 181.8L220.0 185.5L223.0 189.1L226.0 192.5L229.0 195.9L232.0 199.1L235.0 202.3L238.0 205.3L241.0 208.3L244.0 211.2L247.0 214.0L250.0 216.7L253.0 219.4L256.0 221.9L259.0 224.4L262.0 226.8L265.0 229.2L268.0 231.5L271.0 233.7L274.0 235.9L277.0 238.0L280.0 240.1L283.0 242.1L286.0 244.1L289.0 246.0L292.0 247.8L295.0 249.6L298.0 251.4L301.0 253.1L304.0 254.8L307.0 256.5L310.0 258.1L313.0 259.6L316.0 261.2L319.0 262.7L322.0 264.1L325.0 265.5L328.0 266.9L331.0 268.3L334.0 269.6L337.0 270.9L340.0 272.2L343.0 273.4L346.0 274.6L349.0 275.8L352.0 277.0L355.0 278.1L358.0 279.2L361.0 280.3L364.0 281.4L367.0 282.4L370.0 283.5L373.0 284.5L376.0 285.4L379.0 286.4L382.0 287.3L385.0 288.3L388.0 289.2L391.0 290.1L394.0 290.9L397.0 291.8L400.0 292.6L403.0 293.4L406.0 294.2L409.0 295.0L412.0 295.8L415.0 296.6L418.0 297.3L421.0 298.0L424.0 298.8L427.0 299.5L430.0 300.2" fill="none" stroke="#7A1F2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><text x="129.0" y="41.7" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">f = 18</text></g><g class="ix-live"><path d="M302.2 173.9L301.7 164.4L300.2 154.9L297.7 145.7L294.3 136.8L289.9 128.3L284.7 120.2L278.7 112.8L272.0 106.1L264.5 100.0L256.5 94.8L248.0 90.5L239.1 87.1L229.9 84.6L220.4 83.1L210.9 82.6L201.3 83.1L191.9 84.6L182.7 87.1L173.7 90.5L165.2 94.8L157.2 100.0L149.8 106.1L143.0 112.8L137.0 120.2L131.8 128.3L127.5 136.8L124.0 145.7L121.6 154.9L120.1 164.4L119.6 173.9L120.1 183.5L121.6 192.9L124.0 202.1L127.5 211.0L131.8 219.6L137.0 227.6L143.0 235.0L149.8 241.8L157.2 247.8L165.2 253.0L173.7 257.3L182.7 260.7L191.9 263.2L201.3 264.7L210.9 265.2L220.4 264.7L229.9 263.2L239.1 260.7L248.0 257.3L256.5 253.0L264.5 247.8L272.0 241.8L278.7 235.0L284.7 227.6L289.9 219.6L294.3 211.0L297.7 202.1L300.2 192.9L301.7 183.5L302.2 173.9" fill="none" stroke="#6E675F" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="0.600"></path><g><path d="M210.9 173.9L312.8 97.5" stroke="#B4531C" stroke-width="3.2" fill="none"></path><path d="M320.4 91.7L314.4 103.7L307.2 94.1Z" fill="#B4531C"></path></g><text x="335.3" y="86.5" text-anchor="middle" font-size="15" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">∇f</text><g><path d="M210.9 173.9L276.2 124.9" stroke="#7A1F2B" stroke-width="3.2" fill="none"></path><path d="M283.9 119.1L277.9 131.1L270.7 121.5Z" fill="#7A1F2B"></path></g><text x="295.9" y="144.1" text-anchor="middle" font-size="15" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">u</text><circle cx="210.9" cy="173.9" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The rate of change of <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span> from <span data-tex="(3, 2)">(3, 2)</span> in every direction. It is largest, 15, when <span data-tex="\mathbf{u}">u</span> points along the gradient (drawn at one tenth of its length).</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: which way, and how fast?</div>
+<div class="block-body">
+<p>For <span data-tex="f(x, y) = x^2y">f(x, y) = x²y</span> at <span data-tex="(3, 2)">(3, 2)</span>, the length of the gradient is</p>
+<div class="math-display" data-tex-display="\lVert \nabla f \rVert = \sqrt{12^2 + 9^2} = \sqrt{225} = 15"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><msqrt><mrow><msup><mn>12</mn><mn>2</mn></msup><mo>+</mo><msup><mn>9</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mn>225</mn></msqrt><mo>=</mo><mn>15</mn></mrow></semantics></math></div>
+<p>So the largest possible rate is 15, in the direction <span data-tex="\frac{1}{15}\begin{bmatrix} 12 \\ 9 \end{bmatrix} = \begin{bmatrix} 0.8 \\ 0.6 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>15</mn></mfrac><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>12</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>9</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. This is the second direction in the table.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the gradient and level curves</div>
+<div class="block-body">
+<p>Where <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> is not zero, it is <b>perpendicular</b> to the level curve through that point.</p>
+<p><b>Why:</b> along a level curve <span data-tex="f">f</span> does not change, so the rate in that direction is 0. By the theorem above, a rate of 0 means a right angle to the gradient.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a warm spot</div>
+<div class="block-body">
+<p>The temperature on a floor is <span data-tex="T(x, y) = 30 - x^2 - 2y^2">T(x, y) = 30 − x² − 2y²</span> degrees, with <span data-tex="x">x</span> and <span data-tex="y">y</span> in meters. An ant stands at <span data-tex="(2, 1)">(2, 1)</span>. Which way should it walk to get warm fastest?</p>
+<div class="math-display" data-tex-display="\nabla T = \begin{bmatrix} -2x \\ -4y \end{bmatrix} \qquad \nabla T(2, 1) = \begin{bmatrix} -4 \\ -4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mi>∇</mi><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></div>
+<p>It should walk left and down at 45°. At first the floor gets warmer by <span data-tex="\sqrt{16 + 16} \approx 5.66">√(16 + 16) ≈ 5.66</span> degrees per meter.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Steepest here is not the way to the top</div>
+<div class="block-body">
+<p>The gradient knows only what happens <b>near the point</b>. In the last example, the warmest spot is <span data-tex="(0, 0)">(0, 0)</span>. From <span data-tex="(2, 1)">(2, 1)</span> that lies in the direction <span data-tex="\begin{bmatrix} -2 \\ -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>, not <span data-tex="\begin{bmatrix} -4 \\ -4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>. As the ant walks, the gradient changes, and so does the best direction.</p>
+</div>
+</div>
+
+<h3>Where the gradient is zero</h3>
+<p>If <span data-tex="\nabla f = \begin{bmatrix} 0 \\ 0 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span> at a point, the rate is 0 in <b>every</b> direction. The surface is flat there, like the top of a hill or the bottom of a bowl. Those are the points you will look for in Lessons 7.3 and 7.4.</p>
+<div class="block ai">
+<div class="block-title">Which way does the error grow?</div>
+<div class="block-body">
+<p>The model of Lesson 7.1 has the error <span data-tex="E(w, b) = (2w + b - 6)^2">E(w, b) = (2w + b − 6)²</span>. At <span data-tex="w = 2">w = 2</span>, <span data-tex="b = 0">b = 0</span> its gradient is</p>
+<div class="math-display" data-tex-display="\nabla E = \begin{bmatrix} -8 \\ -4 \end{bmatrix} \qquad \lVert \nabla E \rVert = \sqrt{64 + 16} \approx 8.94"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>E</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>E</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><msqrt><mrow><mn>64</mn><mo>+</mo><mn>16</mn></mrow></msqrt><mo>≈</mo><mn>8.94</mn></mrow></semantics></math></div>
+<p>The error grows fastest in this direction, so it <b>falls</b> fastest in the opposite direction, <span data-tex="\begin{bmatrix} 8 \\ 4 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span>: raise both numbers, and raise <span data-tex="w">w</span> twice as much as <span data-tex="b">b</span>. Check it with a small step, from <span data-tex="(2, 0)">(2, 0)</span> to <span data-tex="(2.08, 0.04)">(2.08, 0.04)</span>. The error drops from 4 to <span data-tex="(4.16 + 0.04 - 6)^2 = 3.24">(4.16 + 0.04 − 6)² = 3.24</span>.</p>
+<p>A large model has millions of weights, so its gradient is a vector with millions of entries. You cannot draw it, but it means the same thing: it shows how to change all the weights together so that the error changes fastest.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="The gradient is a vector. First $f_x$, then $f_y$."
+         data-explain="$f_x = 2x$ and $f_y = 5$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x, y) = x^2 + 5y">f(x, y) = x² + 5y</span>. What is <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 2x \\ 5y \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 2x \\ 5 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="2x + 5">2x + 5</span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 5 \\ 2x \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="12" data-hint="The second entry is $f_y$."
+         data-explain="$f_y = 2xy = 2 \cdot 3 \cdot 2 = 12$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="f(x, y) = xy^2">f(x, y) = xy²</span>. What is the <b>second</b> entry of <span data-tex="\nabla f(3, 2)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="It is the length of the gradient."
+         data-explain="$\sqrt{36 + 64} = \sqrt{100} = 10$.">
+      <div class="prompt"><b class="qn">3.</b> At a point, <span data-tex="\nabla f = \begin{bmatrix} 6 \\ 8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the fastest rate at which <span data-tex="f">f</span> can increase from there?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="11" data-hint="Use the dot product."
+         data-explain="$5(0.6) + 10(0.8) = 3 + 8 = 11$.">
+      <div class="prompt"><b class="qn">4.</b> At a point, <span data-tex="\nabla f = \begin{bmatrix} 5 \\ 10 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>10</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the rate of change in the direction <span data-tex="\mathbf{u} = \begin{bmatrix} 0.6 \\ 0.8 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐮</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0.6</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0.8</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="The rate is $7 \cos \theta$."
+         data-explain="$\cos 0^\circ = 1$, $\cos 180^\circ = -1$, $\cos 90^\circ = 0$ and $\cos 60^\circ = 0.5$.">
+      <div class="prompt"><b class="qn">5.</b> At a point, <span data-tex="\lVert \nabla f \rVert = 7"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">∥</mo><mi>∇</mi><mi>f</mi><mo stretchy="false" form="postfix">∥</mo><mo>=</mo><mn>7</mn></mrow></semantics></math></span>. Match each direction with the rate of change of <span data-tex="f">f</span>.</div>
+      <div class="match">
+        <span>along the gradient</span>
+        <select data-answer="p" aria-label="Match for along the gradient"><option value="">Choose…</option><option value="z">0</option><option value="h">3.5</option><option value="m">−7</option><option value="p">7</option></select>
+        <span>opposite to the gradient</span>
+        <select data-answer="m" aria-label="Match for opposite to the gradient"><option value="">Choose…</option><option value="z">0</option><option value="h">3.5</option><option value="m">−7</option><option value="p">7</option></select>
+        <span>at 90° to the gradient</span>
+        <select data-answer="z" aria-label="Match for at 90° to the gradient"><option value="">Choose…</option><option value="z">0</option><option value="h">3.5</option><option value="m">−7</option><option value="p">7</option></select>
+        <span>at 60° to the gradient</span>
+        <select data-answer="h" aria-label="Match for at 60° to the gradient"><option value="">Choose…</option><option value="z">0</option><option value="h">3.5</option><option value="m">−7</option><option value="p">7</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="What does “level” mean?"
+         data-explain="On a level curve the value does not change. The gradient crosses it at a right angle.">
+      <div class="prompt"><b class="qn">6.</b> You walk along a level curve of <span data-tex="f">f</span>. What is true?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="f">f</span> increases as fast as possible.</span></label>
+      <label class="opt"><input type="radio" value="b"> You walk in the direction of the gradient.</label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="f">f</span> stays the same, and the gradient is perpendicular to your path.</span></label>
+      <label class="opt"><input type="radio" value="d"> The gradient is zero.</label>
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="The error falls fastest in the direction opposite to the gradient."
+         data-explain="The opposite direction is $\begin{bmatrix} -3 \\ 1 \end{bmatrix}$: a smaller $w$ and a larger $b$.">
+      <div class="prompt"><b class="qn">7.</b> A model has the error <span data-tex="E(w, b)">E(w, b)</span>, and right now <span data-tex="\nabla E = \begin{bmatrix} 3 \\ -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>E</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. Which small change lowers the error fastest?</div>
+      <label class="opt"><input type="radio" value="a"> <span>Raise <span data-tex="w">w</span> and lower <span data-tex="b">b</span>.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span>Lower <span data-tex="w">w</span> and raise <span data-tex="b">b</span>.</span></label>
+      <label class="opt"><input type="radio" value="c"> Raise both.</label>
+      <label class="opt"><input type="radio" value="d"> Lower both.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A gradient is a NumPy array, so the vector tools of Week 4 work on it: <code>@</code> for dot products and <code>np.linalg.norm</code> for lengths.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A gradient function</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(p):
+    x, y = p
+    return x**2 * y
+
+def grad_f(p):
+    x, y = p
+    return np.array([2*x*y, x**2])
+
+p = np.array([3.0, 2.0])
+g = grad_f(p)
+print("gradient:", g)
+print("length:", np.linalg.norm(g))</textarea></div>
+    <p>The point is now one array <code>p</code> with two entries. The numbers are those of the worked example.</p>
+    <h4>2. Checking a gradient</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def f(p):
+    x, y = p
+    return x**2 * y
+
+def estimate(f, p, h=0.0001):
+    g = np.zeros(len(p))
+    for i in range(len(p)):
+        step = np.zeros(len(p))
+        step[i] = h            # move one input only
+        g[i] = (f(p + step) - f(p - step)) / (2 * h)
+    return g
+
+print(estimate(f, np.array([3.0, 2.0])).round(4))</textarea></div>
+    <p>This works for any number of inputs, because it takes them one at a time.</p>
+    <h4>3. The rate in every direction</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+g = np.array([12, 9])
+angle = np.arange(0, 361)
+rate = g[0] * np.cos(np.radians(angle)) + g[1] * np.sin(np.radians(angle))
+
+best = angle[rate.argmax()]
+print("best angle:", best, "degrees, rate:", round(rate.max(), 3))
+print("angle of the gradient:", round(np.degrees(np.arctan2(g[1], g[0])), 2))
+
+plt.plot(angle, rate, color="#7A1F2B")
+plt.axhline(0, color="gray", linewidth=1)
+plt.axvline(best, color="#D9692A", linestyle="--")
+plt.xlabel("direction in degrees")
+plt.ylabel("rate of change")
+plt.grid(alpha=0.3)
+plt.show()</textarea></div>
+    <p>Trying all the directions finds the same answer as the theorem: along the gradient, at a rate of 15.</p>
+    <h4>4. Level curves and gradients</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x, y = np.meshgrid(np.linspace(-3, 3, 100), np.linspace(-2, 2, 100))
+plt.contour(x, y, x**2 / 2 + y**2, levels=8, cmap="copper")
+
+a, b = np.meshgrid(np.arange(-2.5, 3, 1), np.arange(-1.5, 2, 1))
+plt.quiver(a, b, a, 2*b, color="#7A1F2B")    # gradient: (x, 2y)
+plt.gca().set_aspect("equal")
+plt.show()</textarea></div>
+    <p><code>contour</code> draws the level curves and <code>quiver</code> draws an arrow at each point. Every arrow crosses the curves at a right angle.</p>
+    <h4>5. A small step on the error</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def E(p):
+    w, b = p
+    return (2*w + b - 6)**2
+
+p = np.array([2.0, 0.0])
+g = np.array([-8.0, -4.0])          # gradient at p
+u = g / np.linalg.norm(g)           # unit vector
+
+step = 0.1
+print("now:               ", E(p))
+print("along the gradient:", round(E(p + step * u), 4))
+print("against it:        ", round(E(p - step * u), 4))
+print("only w larger:     ", round(E(p + step * np.array([1, 0])), 4))</textarea></div>
+    <p>All steps have the same length. The step against the gradient lowers the error the most.</p>
+    <h4>Your turn</h4>
+    <p>Let <span data-tex="f(x, y) = x^2 + 3xy">f(x, y) = x² + 3xy</span> at the point <span data-tex="(2, 1)">(2, 1)</span>. Replace each <code>None</code>: the gradient <code>g</code> (use <code>np.array</code>), the fastest rate <code>fastest</code>, and the rate <code>rate</code> in the direction <code>u</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+x, y = 2, 1
+u = np.array([0.6, -0.8])
+
+g = None          # np.array([f_x, f_y]) at (2, 1)
+fastest = None    # length of g
+rate = None       # dot product of g and u
+
+print("gradient:", g)
+print("fastest rate:", fastest)
+print("rate along u:", rate)</textarea><script type="text/plain" class="check">
+def _check():
+    if g is None:
+        print("Hint: f_x = 2x + 3y and f_y = 3x. Put both values into np.array([..., ...]).")
+        return
+    if np.shape(g) != (2,) or not np.allclose(g, [7, 6]):
+        print("Hint: g is not right yet. Find f_x and f_y on paper, then put in x = 2 and y = 1.")
+        return
+    if fastest is None or abs(fastest - np.sqrt(85)) > 1e-3:
+        print("Hint: g is right. The fastest rate is its length: np.linalg.norm(g)")
+        return
+    if rate is None or abs(rate + 0.6) > 1e-6:
+        print("Hint: fastest is right. The rate along u is the dot product: g @ u")
+        return
+    print("\u2713 Correct. The gradient is (7, 6). The function rises fastest at about 9.22, and along u it falls slowly, at 0.6.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-7-1.html">7.1 Partial derivatives</a><a class="btn" href="lesson-7-3.html">7.3 Maxima and minima</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

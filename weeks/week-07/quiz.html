@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 7 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html">7.4 Two inputs</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Practice</span>
+    <h1>Week 7 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="num" data-answer="16" data-points="1"
+         data-explain="$f_x = 8xy$, and $8 \cdot 1 \cdot 2 = 16$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x, y) = 4x^2y - 3y">f(x, y) = 4x²y − 3y</span>. What is <span data-tex="f_x(1, 2)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="The factor $x$ is a constant, and the chain rule gives $2e^{2y}$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="f(x, y) = x\,e^{2y}">f(x, y) = x e²y</span>. What is <span data-tex="f_y"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>y</mi></msub></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="e^{2y}">e²y</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="2x\,e^{2y}">2x e²y</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="x\,e^{2y}">x e²y</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="2y\,e^{2y}">2y e²y</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="24" data-points="1"
+         data-explain="$f_x = 2xy^3$, then $f_{xy} = 6xy^2$, and $6 \cdot 1 \cdot 4 = 24$.">
+      <div class="prompt"><b class="qn">3.</b> <span data-tex="f(x, y) = x^2y^3">f(x, y) = x²y³</span>. What is <span data-tex="f_{xy}(1, 2)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.2" data-tol="0.001" data-points="1"
+         data-explain="$\Delta f \approx 4(0.1) - 1(0.2) = 0.4 - 0.2 = 0.2$.">
+      <div class="prompt"><b class="qn">4.</b> At a point, <span data-tex="f_x = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>=</mo><mn>4</mn></mrow></semantics></math></span> and <span data-tex="f_y = -1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow></semantics></math></span>. About how much does <span data-tex="f">f</span> change when <span data-tex="x">x</span> grows by 0.1 and <span data-tex="y">y</span> grows by 0.2?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="$f_x = 2x - y = 3$ and $f_y = -x = -2$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="f(x, y) = x^2 - xy">f(x, y) = x² − xy</span>. What is <span data-tex="\nabla f(2, 1)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\begin{bmatrix} 3 \\ -2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\begin{bmatrix} 4 \\ -1 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\begin{bmatrix} 3 \\ 2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="d"> <span><span data-tex="\begin{bmatrix} 4 \\ -2 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></semantics></math></span></span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="13" data-points="1"
+         data-explain="The length of the gradient is $\sqrt{25 + 144} = \sqrt{169} = 13$.">
+      <div class="prompt"><b class="qn">6.</b> At a point, <span data-tex="\nabla f = \begin{bmatrix} 5 \\ -12 \end{bmatrix}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mo>−</mo><mn>12</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow></semantics></math></span>. What is the largest rate of increase of <span data-tex="f">f</span> there?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="The rate is $\lVert \nabla f \rVert \cos \theta$. It is 0 only when $\theta = 90^\circ$, along the level curve.">
+      <div class="prompt"><b class="qn">7.</b> The rate of change of <span data-tex="f">f</span> in the direction <span data-tex="\mathbf{u}">u</span> is 0, and <span data-tex="\nabla f"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi></mrow></semantics></math></span> is not zero. What do you know?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\mathbf{u}">u</span> points along the gradient.</span></label>
+      <label class="opt"><input type="radio" value="b"> <span><span data-tex="\mathbf{u}">u</span> points opposite to the gradient.</span></label>
+      <label class="opt"><input type="radio" value="c"> <span><span data-tex="\mathbf{u}">u</span> is at a right angle to the gradient.</span></label>
+      <label class="opt"><input type="radio" value="d"> The point is a maximum.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2" data-points="1"
+         data-explain="$f^{\prime}(x) = 6x^2 - 24 = 0$ at $x = \pm 2$. Since $f^{\prime\prime}(x) = 12x$ is positive at 2, the minimum is at $x = 2$.">
+      <div class="prompt"><b class="qn">8.</b> <span data-tex="f(x) = 2x^3 - 24x">f(x) = 2x³ − 24x</span>. At which <span data-tex="x">x</span> does <span data-tex="f">f</span> have a local <b>minimum</b>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-points="1"
+         data-explain="The critical point $x = 1$ is outside the interval, so compare the endpoints: $f(2) = 3$ and $f(5) = 18$.">
+      <div class="prompt"><b class="qn">9.</b> What is the smallest value of <span data-tex="f(x) = x^2 - 2x + 3">f(x) = x² − 2x + 3</span> for <span data-tex="2 \le x \le 5">2 ≤ x ≤ 5</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-points="1"
+         data-explain="$D = 4 \cdot 1 - 3^2 = -5 &lt; 0$, so it is a saddle point, even though $f_{xx} &gt; 0$.">
+      <div class="prompt"><b class="qn">10.</b> At a critical point, <span data-tex="f_{xx} = 4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>4</mn></mrow></semantics></math></span>, <span data-tex="f_{yy} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>y</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></semantics></math></span> and <span data-tex="f_{xy} = 3"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>3</mn></mrow></semantics></math></span>. What kind of point is it?</div>
+      <label class="opt"><input type="radio" value="a"> a local minimum</label>
+      <label class="opt"><input type="radio" value="b"> a local maximum</label>
+      <label class="opt"><input type="radio" value="c"> a saddle point</label>
+      <label class="opt"><input type="radio" value="d"> not decided by the test</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="3" data-points="1"
+         data-explain="The critical point is $(1, 4)$, and $1 + 16 - 2 - 32 + 20 = 3$. Here $D = 4 &gt; 0$ and $f_{xx} = 2 &gt; 0$, so it is a minimum.">
+      <div class="prompt"><b class="qn">11.</b> <span data-tex="f(x, y) = x^2 + y^2 - 2x - 8y + 20">f(x, y) = x² + y² − 2x − 8y + 20</span>. What is its smallest value?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2.5" data-points="1"
+         data-explain="$E^{\prime}(w) = 2(w - 1) + 2(w - 4) = 4w - 10 = 0$ at $w = 2.5$, and $E^{\prime\prime} = 4 &gt; 0$.">
+      <div class="prompt"><b class="qn">12.</b> A model has the error <span data-tex="E(w) = (w - 1)^2 + (w - 4)^2">E(w) = (w − 1)² + (w − 4)²</span>. Which <span data-tex="w">w</span> gives the smallest error?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-7-4.html">7.4 Two inputs</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

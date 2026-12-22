@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.3: Maxima and minima · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 7.3: Maxima and minima. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-07.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 7 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 7 pages">
+  <ol>
+    <li><a href="index.html">Week 7 overview</a></li>
+    <li><a href="lesson-7-1.html">7.1 Partial derivatives</a></li>
+    <li><a href="lesson-7-2.html">7.2 The gradient</a></li>
+    <li><a href="lesson-7-3.html" aria-current="page">7.3 Maxima and minima</a></li>
+    <li><a href="lesson-7-4.html">7.4 Two inputs</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 7 · Lesson 7.3</span>
+    <h1>Maxima and minima</h1>
+    <p class="lead">Use the derivative to find the highest and lowest points of a function, and to choose the best value in a real problem.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-7-3.svg"><img class="art" src="../../assets/img/lesson-7-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Find and classify the maximum and minimum points of a function of one variable using derivatives.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week07-lesson7-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 7.3 video: Maxima and minima">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Highest and lowest</h3>
+<p>What price earns the most? Which shape uses the least material? Which weight gives the smallest error? Each question asks for the highest or the lowest point of a function.</p>
+<div class="block">
+<div class="block-title">Local and global</div>
+<div class="block-body">
+<ul>
+<li><span data-tex="f">f</span> has a <b>local maximum</b> at <span data-tex="c">c</span> if <span data-tex="f(c) \ge f(x)">f(c) ≥ f(x)</span> for all <span data-tex="x">x</span> near <span data-tex="c">c</span>. It is the top of a hill.</li>
+<li><span data-tex="f">f</span> has a <b>local minimum</b> at <span data-tex="c">c</span> if <span data-tex="f(c) \le f(x)">f(c) ≤ f(x)</span> for all <span data-tex="x">x</span> near <span data-tex="c">c</span>. It is the bottom of a valley.</li>
+<li>The <b>global</b> maximum and minimum are the largest and the smallest value of all.</li>
+</ul>
+<p>The plurals are <b>maxima</b> and <b>minima</b>. Both kinds together are called <b>extrema</b>.</p>
+</div>
+</div>
+
+<h3>The slope is zero at the top</h3>
+<p>Walk over a hill. Before the top you go up, after it you go down, and exactly at the top the path is level.</p>
+<div class="block">
+<div class="block-title">Theorem: the derivative at a maximum or minimum</div>
+<div class="block-body">
+<p>If <span data-tex="f">f</span> has a local maximum or minimum at <span data-tex="c">c</span>, inside its domain, and <span data-tex="f&#x27;(c)">f&#x27;(c)</span> exists, then</p>
+<div class="math-display" data-tex-display="f&#x27;(c) = 0">f&#x27;(c) = 0</div>
+<p>This is <b>Fermat’s theorem</b>.</p>
+<p><b>Why:</b> if <span data-tex="f&#x27;(c)">f&#x27;(c)</span> were positive, the values just to the right of <span data-tex="c">c</span> would be larger and those just to the left would be smaller. Then <span data-tex="c">c</span> would be neither a maximum nor a minimum. A negative <span data-tex="f&#x27;(c)">f&#x27;(c)</span> fails in the same way. Only 0 is left.</p>
+</div>
+</div>
+<p>So you do not have to search everywhere. A <b>critical point</b> is a point <span data-tex="c">c</span> in the domain where <span data-tex="f&#x27;(c) = 0">f&#x27;(c) = 0</span> or <span data-tex="f&#x27;(c)">f&#x27;(c)</span> does not exist. Every local maximum or minimum inside the domain is a critical point.</p>
+<div class="block example">
+<div class="block-title">Worked example: find the critical points</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span>. Differentiate, factor, and solve <span data-tex="f&#x27;(x) = 0">f&#x27;(x) = 0</span>:</p>
+<div class="math-display" data-tex-display="f&#x27;(x) = 3x^2 - 3 = 3(x - 1)(x + 1) = 0">f&#x27;(x) = 3x² − 3 = 3(x − 1)(x + 1) = 0</div>
+<p>The critical points are <span data-tex="x = -1">x = −1</span> and <span data-tex="x = 1">x = 1</span>, with the values <span data-tex="f(-1) = 2">f(−1) = 2</span> and <span data-tex="f(1) = -2">f(1) = −2</span>.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">A zero derivative is not enough</div>
+<div class="block-body">
+<p>The theorem works in one direction only. For <span data-tex="f(x) = x^3">f(x) = x³</span> the derivative <span data-tex="3x^2">3x²</span> is 0 at <span data-tex="x = 0">x = 0</span>, but the graph rises before and after that point. It is neither a maximum nor a minimum. A critical point is only a <b>candidate</b>, so you must test it.</p>
+</div>
+</div>
+
+<h3>Test 1: look at the sign of the derivative</h3>
+<div class="block">
+<div class="block-title">Theorem: increasing and decreasing</div>
+<div class="block-body">
+<p>On an interval,</p>
+<ul>
+<li>if <span data-tex="f&#x27;(x) &gt; 0">f&#x27;(x) &gt; 0</span> everywhere, then <span data-tex="f">f</span> is <b>increasing</b>;</li>
+<li>if <span data-tex="f&#x27;(x) &lt; 0">f&#x27;(x) &lt; 0</span> everywhere, then <span data-tex="f">f</span> is <b>decreasing</b>.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: the first derivative test</div>
+<div class="block-body">
+<p>Let <span data-tex="c">c</span> be a critical point where <span data-tex="f">f</span> is continuous. Going from left to right through <span data-tex="c">c</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Sign of <span data-tex="f&#x27;">f&#x27;</span></th><th>The graph</th><th>At <span data-tex="c">c</span></th></tr></thead>
+<tbody>
+<tr><td>changes from <span data-tex="+">+</span> to <span data-tex="-">−</span></td><td>up, then down</td><td>local maximum</td></tr>
+<tr><td>changes from <span data-tex="-">−</span> to <span data-tex="+">+</span></td><td>down, then up</td><td>local minimum</td></tr>
+<tr><td>does not change</td><td>keeps its direction</td><td>neither</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a sign table</div>
+<div class="block-body">
+<p>For <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span>, test one number in each interval between the critical points:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Interval</th><th>Test point</th><th><span data-tex="f&#x27;(x) = 3x^2 - 3">f&#x27;(x) = 3x² − 3</span></th><th><span data-tex="f">f</span> is</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="x &lt; -1">x &lt; −1</span></td><td><span data-tex="-2">−2</span></td><td><span data-tex="9">9</span>, positive</td><td>increasing</td></tr>
+<tr><td><span data-tex="-1 &lt; x &lt; 1">−1 &lt; x &lt; 1</span></td><td><span data-tex="0">0</span></td><td><span data-tex="-3">−3</span>, negative</td><td>decreasing</td></tr>
+<tr><td><span data-tex="x &gt; 1">x &gt; 1</span></td><td><span data-tex="2">2</span></td><td><span data-tex="9">9</span>, positive</td><td>increasing</td></tr>
+</tbody>
+</table></div>
+<p>So <span data-tex="f">f</span> has a local maximum 2 at <span data-tex="x = -1">x = −1</span> and a local minimum <span data-tex="-2">−2</span> at <span data-tex="x = 1">x = 1</span>.</p>
+</div>
+</div>
+<figure class="ix" data-fig="extrema">
+<div class="ix-static"><svg viewBox="0 0 420 368" style="display:block;margin:auto;max-width:482.99999999999994px" role="img" aria-label="The curve y = x cubed minus 3x with a maximum at (-1, 2) and a minimum at (1, -2). A point with a tangent line moves along it."><rect x="1" y="1" width="418" height="366" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-extrema"><rect x="2" y="2" width="416" height="364" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-extrema)"><g><path d="M50.0 10V358M130.0 10V358M210.0 10V358M290.0 10V358M370.0 10V358M10 347.1H410M10 292.7H410M10 238.3H410M10 183.9H410M10 129.5H410M10 75.1H410M10 20.7H410" stroke="#F1E8DA"></path><path d="M10 183.9H410M210.0 10V358" stroke="#6E675F" stroke-width="1.5"></path><g font-size="11.5" fill="#6E675F"><text x="50.0" y="198.9" text-anchor="middle">−2</text><text x="130.0" y="198.9" text-anchor="middle">−1</text><text x="290.0" y="198.9" text-anchor="middle">1</text><text x="370.0" y="198.9" text-anchor="middle">2</text><text x="204.0" y="351.1" text-anchor="end">−3</text><text x="204.0" y="296.7" text-anchor="end">−2</text><text x="204.0" y="242.3" text-anchor="end">−1</text><text x="204.0" y="133.5" text-anchor="end">1</text><text x="204.0" y="79.1" text-anchor="end">2</text><text x="204.0" y="24.7" text-anchor="end">3</text></g></g><g class="ix-live"><path d="M130.0 183.9L130.0 75.1" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M290.0 183.9L290.0 292.7" stroke="#6E675F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M34.0 404.1L34.7 398.8L35.4 393.5L36.1 388.3L36.7 383.1L37.4 377.9L38.1 372.8L38.8 367.8L39.5 362.8L40.2 357.9L40.9 353.0L41.5 348.2L42.2 343.4L42.9 338.7L43.6 334.0L44.3 329.4L45.0 324.8L45.7 320.3L46.3 315.8L47.0 311.4L47.7 307.0L48.4 302.6L49.1 298.4L49.8 294.1L50.5 289.9L51.1 285.8L51.8 281.7L52.5 277.7L53.2 273.7L53.9 269.7L54.6 265.8L55.3 261.9L55.9 258.1L56.6 254.4L57.3 250.6L58.0 247.0L58.7 243.3L59.4 239.8L60.1 236.2L60.7 232.7L61.4 229.3L62.1 225.9L62.8 222.5L63.5 219.2L64.2 215.9L64.9 212.7L65.5 209.5L66.2 206.4L66.9 203.3L67.6 200.2L68.3 197.2L69.0 194.2L69.7 191.3L70.3 188.4L71.0 185.6L71.7 182.8L72.4 180.0L73.1 177.3L73.8 174.6L74.5 172.0L75.1 169.4L75.8 166.8L76.5 164.3L77.2 161.8L77.9 159.4L78.6 157.0L79.3 154.7L79.9 152.3L80.6 150.1L81.3 147.8L82.0 145.6L82.7 143.5L83.4 141.3L84.1 139.2L84.7 137.2L85.4 135.2L86.1 133.2L86.8 131.3L87.5 129.4L88.2 127.5L88.9 125.7L89.5 123.9L90.2 122.1L90.9 120.4L91.6 118.7L92.3 117.1L93.0 115.5L93.7 113.9L94.3 112.4L95.0 110.9L95.7 109.4L96.4 107.9L97.1 106.5L97.8 105.2L98.5 103.8L99.1 102.5L99.8 101.3L100.5 100.0L101.2 98.8L101.9 97.6L102.6 96.5L103.3 95.4L103.9 94.3L104.6 93.3L105.3 92.3L106.0 91.3L106.7 90.3L107.4 89.4L108.1 88.5L108.7 87.7L109.4 86.8L110.1 86.0L110.8 85.3L111.5 84.5L112.2 83.8L112.9 83.1L113.5 82.5L114.2 81.9L114.9 81.3L115.6 80.7L116.3 80.2L117.0 79.7L117.7 79.2L118.3 78.8L119.0 78.3L119.7 77.9L120.4 77.6L121.1 77.2L121.8 76.9L122.5 76.6L123.1 76.4L123.8 76.1L124.5 75.9L125.2 75.7L125.9 75.6L126.6 75.4L127.3 75.3L127.9 75.2L128.6 75.2L129.3 75.1L130.0 75.1" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M130.0 75.1L131.1 75.2L132.3 75.3L133.4 75.4L134.6 75.6L135.7 75.9L136.9 76.3L138.0 76.7L139.1 77.2L140.3 77.7L141.4 78.3L142.6 78.9L143.7 79.6L144.9 80.4L146.0 81.2L147.1 82.1L148.3 83.0L149.4 84.0L150.6 85.0L151.7 86.1L152.9 87.2L154.0 88.3L155.1 89.6L156.3 90.8L157.4 92.1L158.6 93.5L159.7 94.8L160.9 96.3L162.0 97.8L163.1 99.3L164.3 100.8L165.4 102.4L166.6 104.0L167.7 105.7L168.9 107.4L170.0 109.1L171.1 110.9L172.3 112.7L173.4 114.5L174.6 116.4L175.7 118.3L176.9 120.2L178.0 122.1L179.1 124.1L180.3 126.1L181.4 128.1L182.6 130.2L183.7 132.2L184.9 134.3L186.0 136.4L187.1 138.6L188.3 140.7L189.4 142.9L190.6 145.1L191.7 147.3L192.9 149.5L194.0 151.7L195.1 154.0L196.3 156.2L197.4 158.5L198.6 160.8L199.7 163.1L200.9 165.3L202.0 167.7L203.1 170.0L204.3 172.3L205.4 174.6L206.6 176.9L207.7 179.3L208.9 181.6L210.0 183.9L211.1 186.3L212.3 188.6L213.4 190.9L214.6 193.2L215.7 195.6L216.9 197.9L218.0 200.2L219.1 202.5L220.3 204.8L221.4 207.1L222.6 209.4L223.7 211.6L224.9 213.9L226.0 216.1L227.1 218.4L228.3 220.6L229.4 222.8L230.6 225.0L231.7 227.1L232.9 229.3L234.0 231.4L235.1 233.5L236.3 235.6L237.4 237.7L238.6 239.7L239.7 241.7L240.9 243.7L242.0 245.7L243.1 247.7L244.3 249.6L245.4 251.5L246.6 253.3L247.7 255.2L248.9 257.0L250.0 258.7L251.1 260.5L252.3 262.1L253.4 263.8L254.6 265.4L255.7 267.0L256.9 268.6L258.0 270.1L259.1 271.6L260.3 273.0L261.4 274.4L262.6 275.7L263.7 277.0L264.9 278.3L266.0 279.5L267.1 280.7L268.3 281.8L269.4 282.9L270.6 283.9L271.7 284.8L272.9 285.8L274.0 286.6L275.1 287.4L276.3 288.2L277.4 288.9L278.6 289.5L279.7 290.1L280.9 290.7L282.0 291.1L283.1 291.6L284.3 291.9L285.4 292.2L286.6 292.4L287.7 292.6L288.9 292.7L290.0 292.7" fill="none" stroke="#8F6F10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M290.0 292.7L290.7 292.7L291.4 292.7L292.1 292.6L292.7 292.5L293.4 292.4L294.1 292.3L294.8 292.1L295.5 291.9L296.2 291.7L296.9 291.5L297.5 291.2L298.2 290.9L298.9 290.6L299.6 290.3L300.3 289.9L301.0 289.5L301.7 289.1L302.3 288.6L303.0 288.2L303.7 287.6L304.4 287.1L305.1 286.6L305.8 286.0L306.5 285.3L307.1 284.7L307.8 284.0L308.5 283.3L309.2 282.6L309.9 281.8L310.6 281.0L311.3 280.2L311.9 279.3L312.6 278.4L313.3 277.5L314.0 276.6L314.7 275.6L315.4 274.6L316.1 273.5L316.7 272.5L317.4 271.3L318.1 270.2L318.8 269.0L319.5 267.8L320.2 266.6L320.9 265.3L321.5 264.0L322.2 262.7L322.9 261.3L323.6 259.9L324.3 258.5L325.0 257.0L325.7 255.5L326.3 253.9L327.0 252.4L327.7 250.8L328.4 249.1L329.1 247.4L329.8 245.7L330.5 243.9L331.1 242.2L331.8 240.3L332.5 238.5L333.2 236.6L333.9 234.6L334.6 232.7L335.3 230.6L335.9 228.6L336.6 226.5L337.3 224.4L338.0 222.2L338.7 220.0L339.4 217.8L340.1 215.5L340.7 213.2L341.4 210.8L342.1 208.4L342.8 206.0L343.5 203.5L344.2 201.0L344.9 198.4L345.5 195.8L346.2 193.2L346.9 190.5L347.6 187.8L348.3 185.1L349.0 182.3L349.7 179.4L350.3 176.5L351.0 173.6L351.7 170.6L352.4 167.6L353.1 164.6L353.8 161.5L354.5 158.3L355.1 155.1L355.8 151.9L356.5 148.6L357.2 145.3L357.9 142.0L358.6 138.6L359.3 135.1L359.9 131.6L360.6 128.1L361.3 124.5L362.0 120.9L362.7 117.2L363.4 113.5L364.1 109.7L364.7 105.9L365.4 102.0L366.1 98.1L366.8 94.2L367.5 90.2L368.2 86.1L368.9 82.0L369.5 77.9L370.2 73.7L370.9 69.5L371.6 65.2L372.3 60.9L373.0 56.5L373.7 52.1L374.3 47.6L375.0 43.0L375.7 38.5L376.4 33.8L377.1 29.2L377.8 24.4L378.5 19.7L379.1 14.8L379.8 9.9L380.5 5.0L381.2 0.0L381.9 -5.0L382.6 -10.1L383.3 -15.2L383.9 -20.4L384.6 -25.7L385.3 -30.9L386.0 -36.3" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><text x="130.0" y="60.1" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">maximum</text><text x="290.0" y="317.7" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">minimum</text><path d="M222.0 292.7L358.0 292.7" stroke="#B4531C" stroke-width="5" stroke-linecap="round"></path><circle cx="290.0" cy="292.7" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>The graph of <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span> with its tangent line. The slope goes from positive to 0 at the maximum, is negative between the two points, and is 0 again at the minimum.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: a corner</div>
+<div class="block-body">
+<p>The function <span data-tex="f(x) = |x|">f(x) = |x|</span> has no derivative at 0 (Lesson 6.2), so 0 is a critical point. The slope is <span data-tex="-1">−1</span> on the left and 1 on the right. It changes from <span data-tex="-">−</span> to <span data-tex="+">+</span>, so there is a minimum at 0, even though <span data-tex="f&#x27;(0)">f&#x27;(0)</span> does not exist.</p>
+</div>
+</div>
+
+<h3>Test 2: look at the second derivative</h3>
+<p>The derivative of <span data-tex="f&#x27;">f&#x27;</span> is the <b>second derivative</b> <span data-tex="f&#x27;&#x27;">f&#x27;&#x27;</span>. It tells you how the slope changes. If <span data-tex="f&#x27;&#x27; &gt; 0">f&#x27;&#x27; &gt; 0</span>, the slope grows, and the graph bends upward like a cup. If <span data-tex="f&#x27;&#x27; &lt; 0">f&#x27;&#x27; &lt; 0</span>, the slope falls, and the graph bends downward like a cap.</p>
+<div class="block">
+<div class="block-title">Theorem: the second derivative test</div>
+<div class="block-body">
+<p>Suppose <span data-tex="f&#x27;(c) = 0">f&#x27;(c) = 0</span> and <span data-tex="f&#x27;&#x27;">f&#x27;&#x27;</span> is continuous near <span data-tex="c">c</span>.</p>
+<ul>
+<li>If <span data-tex="f&#x27;&#x27;(c) &gt; 0">f&#x27;&#x27;(c) &gt; 0</span>, then <span data-tex="f">f</span> has a local <b>minimum</b> at <span data-tex="c">c</span>.</li>
+<li>If <span data-tex="f&#x27;&#x27;(c) &lt; 0">f&#x27;&#x27;(c) &lt; 0</span>, then <span data-tex="f">f</span> has a local <b>maximum</b> at <span data-tex="c">c</span>.</li>
+<li>If <span data-tex="f&#x27;&#x27;(c) = 0">f&#x27;&#x27;(c) = 0</span>, the test gives no answer. Use the first derivative test.</li>
+</ul>
+<p><b>Why:</b> if <span data-tex="f&#x27;&#x27;(c) &gt; 0">f&#x27;&#x27;(c) &gt; 0</span>, the slope is increasing and passes 0 at <span data-tex="c">c</span>. So it is negative just before <span data-tex="c">c</span> and positive just after, which is a minimum by the first test.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the same function again</div>
+<div class="block-body">
+<p>For <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span> the second derivative is <span data-tex="f&#x27;&#x27;(x) = 6x">f&#x27;&#x27;(x) = 6x</span>.</p>
+<ul>
+<li><span data-tex="f&#x27;&#x27;(-1) = -6 &lt; 0">f&#x27;&#x27;(−1) = −6 &lt; 0</span>: local maximum at <span data-tex="x = -1">x = −1</span>.</li>
+<li><span data-tex="f&#x27;&#x27;(1) = 6 &gt; 0">f&#x27;&#x27;(1) = 6 &gt; 0</span>: local minimum at <span data-tex="x = 1">x = 1</span>.</li>
+</ul>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three critical points</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = x^4 - 2x^2">f(x) = x⁴ − 2x²</span>.</p>
+<div class="math-display" data-tex-display="f&#x27;(x) = 4x^3 - 4x = 4x(x - 1)(x + 1) \qquad f&#x27;&#x27;(x) = 12x^2 - 4">f&#x27;(x) = 4x³ − 4x = 4x(x − 1)(x + 1) f&#x27;&#x27;(x) = 12x² − 4</div>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Critical point</th><th><span data-tex="f&#x27;&#x27;">f&#x27;&#x27;</span></th><th>Result</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="x = -1">x = −1</span></td><td><span data-tex="8">8</span></td><td>local minimum</td><td><span data-tex="-1">−1</span></td></tr>
+<tr><td><span data-tex="x = 0">x = 0</span></td><td><span data-tex="-4">−4</span></td><td>local maximum</td><td><span data-tex="0">0</span></td></tr>
+<tr><td><span data-tex="x = 1">x = 1</span></td><td><span data-tex="8">8</span></td><td>local minimum</td><td><span data-tex="-1">−1</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: with an exponential</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = xe^{-x}">f(x) = xe⁻ˣ</span>. The product and chain rules give</p>
+<div class="math-display" data-tex-display="f&#x27;(x) = e^{-x} - xe^{-x} = (1 - x)e^{-x}">f&#x27;(x) = e⁻ˣ − xe⁻ˣ = (1 − x)e⁻ˣ</div>
+<p>Since <span data-tex="e^{-x}">e⁻ˣ</span> is never 0, the only critical point is <span data-tex="x = 1">x = 1</span>. The derivative is positive before 1 and negative after it, so there is a maximum at <span data-tex="x = 1">x = 1</span> with the value <span data-tex="\frac{1}{e} \approx 0.368">1/e ≈ 0.368</span>.</p>
+</div>
+</div>
+
+<h3>Highest and lowest on an interval</h3>
+<p>Often only some inputs make sense, such as a number of hours from 0 to 24.</p>
+<div class="block">
+<div class="block-title">Theorem: extreme values on a closed interval</div>
+<div class="block-body">
+<p>A continuous function on a closed interval <span data-tex="a \le x \le b">a ≤ x ≤ b</span> always has a global maximum and a global minimum. Each one is at a <b>critical point</b> or at an <b>endpoint</b>.</p>
+<p>So compute <span data-tex="f">f</span> at the critical points inside the interval and at both endpoints. The largest value is the maximum and the smallest is the minimum.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: compare the candidates</div>
+<div class="block-body">
+<p>Find the extreme values of <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span> for <span data-tex="0 \le x \le 3">0 ≤ x ≤ 3</span>. The only critical point inside is <span data-tex="x = 1">x = 1</span>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span></th><th><span data-tex="0">0</span></th><th><span data-tex="1">1</span></th><th><span data-tex="3">3</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="f(x)">f(x)</span></td><td><span data-tex="0">0</span></td><td><span data-tex="-2">−2</span></td><td><span data-tex="18">18</span></td></tr>
+</tbody>
+</table></div>
+<p>The minimum is <span data-tex="-2">−2</span> at <span data-tex="x = 1">x = 1</span>. The maximum is 18, at the <b>endpoint</b> <span data-tex="x = 3">x = 3</span>, where the slope is not 0.</p>
+</div>
+</div>
+
+<h3>Choosing the best value</h3>
+<p>To solve a word problem: name the variable, write the quantity you want as a function of it, find the critical points, and test them.</p>
+<div class="block example">
+<div class="block-title">Worked example: a fence by a wall</div>
+<div class="block-body">
+<p>You have 40 meters of fence for a rectangular garden along a wall. The wall is one side, so you fence only three. What shape gives the largest area?</p>
+<p>If the two sides that touch the wall have length <span data-tex="x">x</span>, the third is <span data-tex="40 - 2x">40 − 2x</span>. The area is</p>
+<div class="math-display" data-tex-display="A(x) = x(40 - 2x) = 40x - 2x^2 \qquad A&#x27;(x) = 40 - 4x">A(x) = x(40 − 2x) = 40x − 2x² A&#x27;(x) = 40 − 4x</div>
+<p>So <span data-tex="A&#x27;(x) = 0">A&#x27;(x) = 0</span> at <span data-tex="x = 10">x = 10</span>, and <span data-tex="A&#x27;&#x27;(x) = -4 &lt; 0">A&#x27;&#x27;(x) = −4 &lt; 0</span> confirms a maximum. The garden is 10 m by 20 m, with an area of 200 square meters.</p>
+</div>
+</div>
+<figure class="ix" data-fig="fence">
+<div class="ix-static"><svg viewBox="0 0 500 262" style="display:block;margin:auto;max-width:620px" role="img" aria-label="Left: a garden along a wall, x meters deep and 40 minus 2x meters wide. Right: the graph of its area, an arch with its top at x = 10."><rect x="1" y="1" width="498" height="260" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-fence"><rect x="2" y="2" width="496" height="258" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-fence)"><g><g font-size="12" fill="#6E675F"><path d="M262 28V222" stroke="#F1E8DA"></path><text x="262" y="239" text-anchor="middle">0</text><path d="M317 28V222" stroke="#F1E8DA"></path><text x="317" y="239" text-anchor="middle">5</text><path d="M372 28V222" stroke="#F1E8DA"></path><text x="372" y="239" text-anchor="middle">10</text><path d="M427 28V222" stroke="#F1E8DA"></path><text x="427" y="239" text-anchor="middle">15</text><path d="M482 28V222" stroke="#F1E8DA"></path><text x="482" y="239" text-anchor="middle">20</text><path d="M262 222H482" stroke="#F1E8DA"></path><path d="M262 178H482" stroke="#F1E8DA"></path><text x="256" y="182" text-anchor="end">50</text><path d="M262 134H482" stroke="#F1E8DA"></path><text x="256" y="138" text-anchor="end">100</text><path d="M262 90H482" stroke="#F1E8DA"></path><text x="256" y="94" text-anchor="end">150</text><path d="M262 46H482" stroke="#F1E8DA"></path><text x="256" y="50" text-anchor="end">200</text></g><path d="M262 28V222H482" fill="none" stroke="#6E675F" stroke-width="1.5"></path><path d="M262.0 222.0L265.7 210.5L269.3 199.3L273.0 188.6L276.7 178.2L280.3 168.2L284.0 158.6L287.7 149.4L291.3 140.6L295.0 132.2L298.7 124.2L302.3 116.6L306.0 109.4L309.7 102.5L313.3 96.1L317.0 90.0L320.7 84.3L324.3 79.0L328.0 74.2L331.7 69.7L335.3 65.6L339.0 61.8L342.7 58.5L346.3 55.6L350.0 53.0L353.7 50.9L357.3 49.1L361.0 47.8L364.7 46.8L368.3 46.2L372.0 46.0L375.7 46.2L379.3 46.8L383.0 47.8L386.7 49.1L390.3 50.9L394.0 53.0L397.7 55.6L401.3 58.5L405.0 61.8L408.7 65.6L412.3 69.7L416.0 74.2L419.7 79.0L423.3 84.3L427.0 90.0L430.7 96.1L434.3 102.5L438.0 109.4L441.7 116.6L445.3 124.2L449.0 132.2L452.7 140.6L456.3 149.4L460.0 158.6L463.7 168.2L467.3 178.2L471.0 188.6L474.7 199.3L478.3 210.5L482.0 222.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><rect x="16" y="26" width="196" height="16" fill="#F0B086" stroke="#B4531C" stroke-width="1.6"></rect><path d="M44 26v16" stroke="#B4531C" stroke-width="1.6"></path><path d="M72 26v16" stroke="#B4531C" stroke-width="1.6"></path><path d="M100 26v16" stroke="#B4531C" stroke-width="1.6"></path><path d="M128 26v16" stroke="#B4531C" stroke-width="1.6"></path><path d="M156 26v16" stroke="#B4531C" stroke-width="1.6"></path><path d="M184 26v16" stroke="#B4531C" stroke-width="1.6"></path><text x="114.0" y="21.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">wall</text><text x="372.0" y="254.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">x (m)</text><text x="302.0" y="17.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">area (m²)</text></g><g class="ix-live"><rect x="68.0" y="42" width="92.0" height="90.0" fill="#2E6B3A" fill-opacity=".16"></rect><path d="M68.0 42.0L68.0 132.0L160.0 132.0L160.0 42.0" fill="none" stroke="#8F6F10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><text x="114.0" y="153.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">20 m</text><text x="42.0" y="92.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">10 m</text><path d="M326.0 46.0L418.0 46.0" fill="none" stroke="#B4531C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="372.0" cy="46.0" r="6" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.3"></circle></g></g></svg></div>
+<figcaption>With 40 m of fence, the area is largest at <span data-tex="x = 10">x = 10</span>, where the tangent line of the area graph is level.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: the best price</div>
+<div class="block-body">
+<p>A snack costs ₱20 to make. At a price of <span data-tex="p">p</span> pesos, a shop sells <span data-tex="120 - 2p">120 − 2p</span> of them per day. The daily profit is</p>
+<div class="math-display" data-tex-display="P(p) = (p - 20)(120 - 2p) = -2p^2 + 160p - 2400">P(p) = (p − 20)(120 − 2p) = −2p² + 160p − 2400</div>
+<div class="math-display" data-tex-display="P&#x27;(p) = -4p + 160 = 0 \quad \text{at} \quad p = 40"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>−</mo><mn>4</mn><mi>p</mi><mo>+</mo><mn>160</mn><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">at</mtext><mspace width="1.0em"></mspace><mi>p</mi><mo>=</mo><mn>40</mn></mrow></semantics></math></div>
+<p>Since <span data-tex="P&#x27;&#x27; = -4 &lt; 0">P&#x27;&#x27; = −4 &lt; 0</span>, this is a maximum. At ₱40 the shop sells 40 snacks and earns <span data-tex="20 \cdot 40 = 800">20 · 40 = 800</span> pesos per day.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The weight with the smallest error</div>
+<div class="block-body">
+<p>Training a model means finding weights that make the error small. That is a minimum problem. Take the model <span data-tex="p = wx">p = wx</span> and two examples: input 1 with the right answer 2, and input 2 with the right answer 6. Add the two squared errors:</p>
+<div class="math-display" data-tex-display="E(w) = (w - 2)^2 + (2w - 6)^2">E(w) = (w − 2)² + (2w − 6)²</div>
+<div class="math-display" data-tex-display="E&#x27;(w) = 2(w - 2) + 4(2w - 6) = 10w - 28">E&#x27;(w) = 2(w − 2) + 4(2w − 6) = 10w − 28</div>
+<p>So <span data-tex="E&#x27;(w) = 0">E&#x27;(w) = 0</span> at <span data-tex="w = 2.8">w = 2.8</span>, and <span data-tex="E&#x27;&#x27; = 10 &gt; 0">E&#x27;&#x27; = 10 &gt; 0</span> confirms a minimum. The error there is <span data-tex="0.8^2 + (-0.4)^2 = 0.8">0.8² + (−0.4)² = 0.8</span>. No weight fits both examples perfectly (<span data-tex="w = 2">w = 2</span> fits the first and <span data-tex="w = 3">w = 3</span> the second), but 2.8 is the best compromise.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="3" data-hint="Solve $f^{\prime}(x) = 0$."
+         data-explain="$f^{\prime}(x) = 2x - 6 = 0$ at $x = 3$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x) = x^2 - 6x + 1">f(x) = x² − 6x + 1</span>. At which <span data-tex="x">x</span> is the critical point?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Up, then down."
+         data-explain="The graph goes up before 4 and down after it, so 4 is the top of a hill.">
+      <div class="prompt"><b class="qn">2.</b> At <span data-tex="x = 4">x = 4</span>, <span data-tex="f^{\prime}">f&#x27;</span> changes from positive to negative. What does <span data-tex="f">f</span> have there?</div>
+      <label class="opt"><input type="radio" value="a"> a local minimum</label>
+      <label class="opt"><input type="radio" value="b"> a local maximum</label>
+      <label class="opt"><input type="radio" value="c"> neither</label>
+      <label class="opt"><input type="radio" value="d"> not enough information</label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Find $f^{\prime\prime}(c)$. If it is 0, look at the sign of $f^{\prime}$ on both sides."
+         data-explain="$f^{\prime\prime} = 2$ gives a minimum and $f^{\prime\prime} = -2$ a maximum. For $x^3$ the slope $3x^2$ is positive on both sides, so it is neither.">
+      <div class="prompt"><b class="qn">3.</b> Each function has <span data-tex="f^{\prime}(c) = 0">f&#x27;(c) = 0</span> at the given point. Match each one with what happens there.</div>
+      <div class="match">
+        <span><span data-tex="x^2 + 1">x² + 1</span> at 0</span>
+        <select data-answer="min" aria-label="Match for x² + 1$ at 0"><option value="">Choose…</option><option value="max">local maximum</option><option value="no">neither</option><option value="min">local minimum</option></select>
+        <span><span data-tex="5 - x^2">5 − x²</span> at 0</span>
+        <select data-answer="max" aria-label="Match for 5 − x²$ at 0"><option value="">Choose…</option><option value="max">local maximum</option><option value="no">neither</option><option value="min">local minimum</option></select>
+        <span><span data-tex="x^3">x³</span> at 0</span>
+        <select data-answer="no" aria-label="Match for x³$ at 0"><option value="">Choose…</option><option value="max">local maximum</option><option value="no">neither</option><option value="min">local minimum</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="16" data-hint="The critical points are 2 and $-2$. Test both with $f^{\prime\prime}(x) = 6x$."
+         data-explain="$f^{\prime\prime}(-2) = -12 &lt; 0$, so the maximum is at $-2$, and $f(-2) = -8 + 24 = 16$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="f(x) = x^3 - 12x">f(x) = x³ − 12x</span>. What is the value of the local <b>maximum</b>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Compare the critical point and both endpoints."
+         data-explain="$f(0) = 0$, $f(2) = -4$ and $f(5) = 5$. The largest is 5, at an endpoint.">
+      <div class="prompt"><b class="qn">5.</b> What is the largest value of <span data-tex="f(x) = x^2 - 4x">f(x) = x² − 4x</span> for <span data-tex="0 \le x \le 5">0 ≤ x ≤ 5</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-hint="What does the second derivative test say in this case?"
+         data-explain="When $f^{\prime\prime}(c) = 0$ the test gives no answer. All three cases are possible.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="f^{\prime}(2) = 0">f&#x27;(2) = 0</span> and <span data-tex="f^{\prime\prime}(2) = 0">f″(2) = 0</span>. What do you know about <span data-tex="x = 2">x = 2</span>?</div>
+      <label class="opt"><input type="radio" value="a"> It is a local maximum.</label>
+      <label class="opt"><input type="radio" value="b"> It is a local minimum.</label>
+      <label class="opt"><input type="radio" value="c"> It is neither.</label>
+      <label class="opt"><input type="radio" value="d"> <span>Nothing yet. Check the sign of <span data-tex="f^{\prime}">f&#x27;</span> on both sides.</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="100" data-hint="Call the numbers $x$ and $20 - x$."
+         data-explain="$P(x) = 20x - x^2$ has $P^{\prime}(x) = 20 - 2x = 0$ at $x = 10$, and $10 \cdot 10 = 100$.">
+      <div class="prompt"><b class="qn">7.</b> Two numbers have the sum 20. What is their largest possible product?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python can draw the function, solve <span data-tex="f^{\prime}(x) = 0">f&#x27;(x) = 0</span> for polynomials, and compare the candidates. You still decide what the answer means.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Find the critical points of a polynomial</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+p = [1, 0, -3, 0]         # x^3 - 3x
+dp = np.polyder(p)        # first derivative
+ddp = np.polyder(dp)      # second derivative
+
+for c in np.roots(dp):    # where the derivative is 0
+    kind = "minimum" if np.polyval(ddp, c) &gt; 0 else "maximum"
+    print(f"x = {c:.2f}  f(x) = {np.polyval(p, c):.2f}  f'' = {np.polyval(ddp, c):.2f}  local {kind}")</textarea></div>
+    <p><code>roots</code> finds where a polynomial is 0. Both points agree with the notes.</p>
+    <h4>2. The function and its derivative</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.2, 2.2, 200)
+plt.plot(x, x**3 - 3*x, color="#7A1F2B", label="f")
+plt.plot(x, 3*x**2 - 3, color="#D9692A", linestyle="--", label="f'")
+plt.plot([-1, 1], [2, -2], "o", color="#C9A227", markeredgecolor="black")
+plt.axhline(0, color="gray", linewidth=1)
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>The derivative crosses 0 exactly below the maximum and above the minimum of <span data-tex="f">f</span>.</p>
+    <h4>3. A closed interval</h4>
+    <div class="py-cell"><textarea>def f(x):
+    return x**3 - 3*x
+
+candidates = [0, 1, 3]    # endpoint, critical point, endpoint
+values = [f(x) for x in candidates]
+print(values)
+print("maximum:", max(values), "at x =", candidates[values.index(max(values))])
+print("minimum:", min(values), "at x =", candidates[values.index(min(values))])</textarea></div>
+    <p>You find the candidates with calculus, and Python only compares them.</p>
+    <h4>4. The best price</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def profit(p):
+    return (p - 20) * (120 - 2*p)
+
+p = np.arange(20, 61)
+best = p[profit(p).argmax()]
+print("best whole price:", best, " profit:", profit(best))
+
+plt.plot(p, profit(p), color="#7A1F2B")
+plt.plot(best, profit(best), "o", color="#C9A227", markeredgecolor="black")
+plt.xlabel("price in pesos")
+plt.ylabel("profit per day")
+plt.grid(alpha=0.3)
+plt.show()</textarea></div>
+    <p>Trying every whole price gives the same answer as <span data-tex="P^{\prime}(p) = 0">P&#x27;(p) = 0</span>. The derivative gets there in one line and also works when the best price is not a whole number.</p>
+    <h4>5. The best weight</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+x = np.array([1, 2])      # inputs
+y = np.array([2, 6])      # right answers
+
+def E(w):
+    return ((w * x - y)**2).sum()
+
+def dE(w):
+    return (2 * (w * x - y) * x).sum()
+
+for w in [2, 2.8, 3]:
+    print("w =", w, " error:", round(E(w), 4), " slope:", round(dE(w), 4))</textarea></div>
+    <p>At <span data-tex="w = 2.8">w = 2.8</span> the slope is 0 and the error is smallest.</p>
+    <h4>Your turn</h4>
+    <p>A shirt costs ₱100 to print. At a price of <span data-tex="p">p</span> pesos, a club sells <span data-tex="90 - 0.3p">90 − 0.3p</span> shirts. Write the profit, find the best price with a derivative on paper, and replace each <code>None</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>def profit(p):
+    return None    # (price - cost) * number of shirts
+
+def dprofit(p):
+    return None    # derivative of the profit
+
+best_price = None
+
+print("slope at the best price:", None if best_price is None else dprofit(best_price))
+print("profit at the best price:", None if best_price is None else profit(best_price))</textarea><script type="text/plain" class="check">
+def _check():
+    if profit(150) is None:
+        print("Hint: each shirt earns p - 100 pesos, and the club sells 90 - 0.3*p shirts. Multiply the two.")
+        return
+    if any(abs(profit(p) - (p - 100) * (90 - 0.3*p)) > 1e-6 for p in (100, 150, 250)):
+        print("Hint: profit is not right yet. Write return (p - 100) * (90 - 0.3*p)")
+        return
+    if dprofit(150) is None:
+        print("Hint: profit is right. Expand it to -0.3p^2 + 120p - 9000 and differentiate.")
+        return
+    if any(abs(dprofit(p) - (120 - 0.6*p)) > 1e-6 for p in (100, 150, 250)):
+        print("Hint: dprofit is not right yet. The derivative of -0.3p^2 is -0.6p.")
+        return
+    if best_price is None or abs(best_price - 200) > 1e-6:
+        print("Hint: both functions are right. Solve 120 - 0.6p = 0.")
+        return
+    print("\u2713 Correct. At 200 pesos the club sells 30 shirts and earns 3000 pesos. The second derivative is -0.6, so this is a maximum.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-7-2.html">7.2 The gradient</a><a class="btn" href="lesson-7-4.html">7.4 Two inputs</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
