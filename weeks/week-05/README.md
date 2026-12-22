@@ -4,7 +4,7 @@ Topic 3, *Linear Algebra*, runs over Weeks 4 and 5. Week 5 completes it with sys
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-5-1.html` | Systems of linear equations |
 | `lesson-5-2.html` | Determinants |
 | `lesson-5-3.html` | Matrix inverses |

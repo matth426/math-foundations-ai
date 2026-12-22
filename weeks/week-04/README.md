@@ -4,7 +4,7 @@ Topic 3, *Linear Algebra*, runs over Weeks 4 and 5. Week 4 covers vectors, norms
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-4-1.html` | Vectors and norms |
 | `lesson-4-2.html` | Dot products and angles |
 | `lesson-4-3.html` | Matrices and matrix operations |

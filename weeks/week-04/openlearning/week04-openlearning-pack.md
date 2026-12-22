@@ -18,7 +18,7 @@ Copy-ready material for entering Week 4 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 4 Overview | `index.html` | Text, checklist |
+| Week 4 Overview | `index.html` | Text |
 | 4.1 Vectors and norms | `lesson-4-1.html` | Video (your recording), text with the arrow diagrams, quiz widget for the check |
 | 4.2 Dot products and angles | `lesson-4-2.html` | Video, text with the angle diagrams, quiz widget |
 | 4.3 Matrices and matrix operations | `lesson-4-3.html` | Video, text, quiz widget |

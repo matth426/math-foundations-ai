@@ -4,7 +4,7 @@ Topic 4, *Calculus*, runs over Weeks 6 to 8. Week 6 covers limits, the derivativ
 
 | Folder / file | What it is |
 |---|---|
-| `index.html` | Week overview: outcomes, time guide, checklist, materials |
+| `index.html` | Week overview: outcomes, time guide, materials |
 | `lesson-6-1.html` | Limits |
 | `lesson-6-2.html` | The derivative as a rate of change |
 | `lesson-6-3.html` | Differentiation rules |

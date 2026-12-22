@@ -18,7 +18,7 @@ Copy-ready material for entering Week 5 into OpenLearning by hand. The same cont
 
 | OpenLearning page | Source on the website | Widgets |
 |---|---|---|
-| Week 5 Overview | `index.html` | Text, checklist |
+| Week 5 Overview | `index.html` | Text |
 | 5.1 Systems of linear equations | `lesson-5-1.html` | Video (your recording), text with the line graphs, quiz widget for the check |
 | 5.2 Determinants | `lesson-5-2.html` | Video, text with the area diagrams, quiz widget |
 | 5.3 Matrix inverses | `lesson-5-3.html` | Video, text, quiz widget |
