@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6.4: The chain rule · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 6.4: The chain rule. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 6 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 6 pages">
+  <ol>
+    <li><a href="index.html">Week 6 overview</a></li>
+    <li><a href="lesson-6-1.html">6.1 Limits</a></li>
+    <li><a href="lesson-6-2.html">6.2 The derivative</a></li>
+    <li><a href="lesson-6-3.html">6.3 Rules</a></li>
+    <li><a href="lesson-6-4.html" aria-current="page">6.4 The chain rule</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 6 · Lesson 6.4</span>
+    <h1>The chain rule</h1>
+    <p class="lead">Differentiate a function inside another function by multiplying the rates of change.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-6-4.svg"><img class="art" src="../../assets/img/lesson-6-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Differentiate composite functions using the chain rule, alone and together with the other rules.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week06-lesson6-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 6.4 video: The chain rule">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>Rates that multiply</h3>
+<p>A motorcycle uses 0.02 liters of fuel per kilometer, and fuel costs ₱60 per liter. What does one kilometer cost? Multiply the two rates:</p>
+<div class="math-display" data-tex-display="60 \cdot 0.02 = 1.20 \text{ pesos per kilometer}">60 · 0.02 = 1.20 pesos per kilometer</div>
+<p>Distance determines the fuel, and the fuel determines the cost. When one quantity depends on a second, and the second depends on a third, <b>the rates multiply</b>. That is the chain rule.</p>
+<figure>
+<svg viewBox="0 0 576 96" role="img" aria-label="distance, × 0.02, fuel, × 60, cost" style="display:block;max-width:576px;margin:auto"><rect x="10" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#7A1F2B" stroke-width="2.4"/><text x="68.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#7A1F2B">distance</text><path d="M134 54H212" stroke="#2B2B2B" stroke-width="2.4"/><path d="M222 54L210 47.500V60.500Z" fill="#2B2B2B"/><text x="178.0" y="38" text-anchor="middle" font-size="14" fill="#2B2B2B">× 0.02</text><rect x="230" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#8F6F10" stroke-width="2.4"/><text x="288.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#8F6F10">fuel</text><path d="M354 54H432" stroke="#2B2B2B" stroke-width="2.4"/><path d="M442 54L430 47.500V60.500Z" fill="#2B2B2B"/><text x="398.0" y="38" text-anchor="middle" font-size="14" fill="#2B2B2B">× 60</text><rect x="450" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#B4531C" stroke-width="2.4"/><text x="508.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#B4531C">cost</text></svg>
+<figcaption>One extra kilometer needs 0.02 extra liters, and these cost <span data-tex="60 \cdot 0.02 = 1.20">60 · 0.02 = 1.20</span> pesos.</figcaption>
+</figure>
+
+<h3>A function inside a function</h3>
+<p>In <span data-tex="(3x + 1)^5">(3x + 1)⁵</span>, you first compute <span data-tex="3x + 1">3x + 1</span> and then raise the result to the fifth power. One function sits <b>inside</b> another. We write this as <span data-tex="f(g(x))">f(g(x))</span>, where <span data-tex="g">g</span> is the inside and <span data-tex="f">f</span> is the outside. Give the inside its own letter, <span data-tex="u = g(x)">u = g(x)</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Function</th><th>Inside <span data-tex="u">u</span></th><th>Outside</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="(3x + 1)^5">(3x + 1)⁵</span></td><td><span data-tex="3x + 1">3x + 1</span></td><td><span data-tex="u^5">u⁵</span></td></tr>
+<tr><td><span data-tex="e^{-2x}">e⁻²ˣ</span></td><td><span data-tex="-2x">−2x</span></td><td><span data-tex="e^u">eᵘ</span></td></tr>
+<tr><td><span data-tex="\ln(x^2 + 1)">ln(x² + 1)</span></td><td><span data-tex="x^2 + 1">x² + 1</span></td><td><span data-tex="\ln u">ln u</span></td></tr>
+<tr><td><span data-tex="\sqrt{x^2 + 9}">√(x² + 9)</span></td><td><span data-tex="x^2 + 9">x² + 9</span></td><td><span data-tex="\sqrt{u}">√u</span></td></tr>
+</tbody>
+</table></div>
+<p>To find the inside, ask: with a calculator, what would I compute <b>first</b>?</p>
+<div class="block">
+<div class="block-title">Theorem: the chain rule</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\big(f(g(x))\big)&#x27; = f&#x27;(g(x)) \cdot g&#x27;(x)">(f(g(x)))&#x27; = f&#x27;(g(x)) · g&#x27;(x)</div>
+<p>The derivative of the outside, with the inside left alone, <b>times</b> the derivative of the inside. With <span data-tex="y = f(u)">y = f(u)</span> and <span data-tex="u = g(x)">u = g(x)</span>, the same rule is</p>
+<div class="math-display" data-tex-display="\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}">dy/dx = dy/du · du/dx</div>
+<p><b>The idea of the proof:</b> for a small change in <span data-tex="x">x</span>, as long as <span data-tex="\Delta u">Δ u</span> is not 0,</p>
+<div class="math-display" data-tex-display="\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}">(Δ y)/(Δ x) = (Δ y)/(Δ u) · (Δ u)/(Δ x)</div>
+<p>Now let <span data-tex="\Delta x">Δ x</span> go to 0. Then <span data-tex="\Delta u">Δ u</span> goes to 0 too, and each fraction becomes a derivative. (A complete proof also covers the case <span data-tex="\Delta u = 0">Δ u = 0</span>.)</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a power</div>
+<div class="block-body">
+<p>Differentiate <span data-tex="y = (3x + 1)^5">y = (3x + 1)⁵</span>. Let <span data-tex="u = 3x + 1">u = 3x + 1</span>, so <span data-tex="y = u^5">y = u⁵</span>.</p>
+<div class="math-display" data-tex-display="\frac{dy}{dx} = 5u^4 \cdot 3 = 15(3x + 1)^4">dy/dx = 5u⁴ · 3 = 15(3x + 1)⁴</div>
+<p>You could also expand the fifth power, but this takes one line.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: an exponential, a logarithm and a root</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\big(e^{-2x}\big)&#x27; = e^{-2x} \cdot (-2) = -2e^{-2x}">(e⁻²ˣ)&#x27; = e⁻²ˣ · (−2) = −2e⁻²ˣ</div>
+<div class="math-display" data-tex-display="\big(\ln(x^2 + 1)\big)&#x27; = \frac{1}{x^2 + 1} \cdot 2x = \frac{2x}{x^2 + 1}">(ln(x² + 1))&#x27; = 1/(x² + 1) · 2x = 2x/(x² + 1)</div>
+<div class="math-display" data-tex-display="\big(\sqrt{x^2 + 9}\big)&#x27; = \frac{1}{2\sqrt{x^2 + 9}} \cdot 2x = \frac{x}{\sqrt{x^2 + 9}}">(√(x² + 9))&#x27; = 1/(2√(x² + 9)) · 2x = x/(√(x² + 9))</div>
+<p>At <span data-tex="x = 4">x = 4</span> the last one is <span data-tex="\frac{4}{\sqrt{25}} = 0.8">4/√(25) = 0.8</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: checking by expanding</div>
+<div class="block-body">
+<p>The chain rule gives <span data-tex="\big((x^2 + 1)^2\big)&#x27; = 2(x^2 + 1) \cdot 2x = 4x^3 + 4x">((x² + 1)²)&#x27; = 2(x² + 1) · 2x = 4x³ + 4x</span>.</p>
+<p><b>Check:</b> <span data-tex="(x^2 + 1)^2 = x^4 + 2x^2 + 1">(x² + 1)² = x⁴ + 2x² + 1</span>, and its derivative is <span data-tex="4x^3 + 4x">4x³ + 4x</span>.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Two common mistakes</div>
+<div class="block-body">
+<ul>
+<li><b>Forgetting the inside derivative.</b> The derivative of <span data-tex="e^{4x}">e⁴ˣ</span> is <span data-tex="4e^{4x}">4e⁴ˣ</span>, not <span data-tex="e^{4x}">e⁴ˣ</span>.</li>
+<li><b>Changing the inside too early.</b> The derivative of <span data-tex="(x^2 + 1)^3">(x² + 1)³</span> is <span data-tex="3(x^2 + 1)^2 \cdot 2x">3(x² + 1)² · 2x</span>, not <span data-tex="3(2x)^2">3(2x)²</span>. The inside stays as it is in the first factor.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">The chain rule with the common functions</div>
+<div class="block-body">
+<p>For any inside function <span data-tex="u = g(x)">u = g(x)</span>:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Function</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="u^n">uⁿ</span></td><td><span data-tex="n u^{n-1} \cdot u&#x27;">n uⁿ⁻¹ · u&#x27;</span></td></tr>
+<tr><td><span data-tex="e^u">eᵘ</span></td><td><span data-tex="e^u \cdot u&#x27;">eᵘ · u&#x27;</span></td></tr>
+<tr><td><span data-tex="\ln u">ln u</span></td><td><span data-tex="\frac{u&#x27;}{u}">u&#x27;/u</span></td></tr>
+<tr><td><span data-tex="f(ax + b)">f(ax + b)</span></td><td><span data-tex="a\,f&#x27;(ax + b)">a f&#x27;(ax + b)</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+
+<h3>Two results the chain rule explains</h3>
+<div class="block">
+<div class="block-title">Theorem: derivatives of ln x and of aˣ</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\frac{d}{dx} \ln x = \frac{1}{x} \qquad \text{and} \qquad \frac{d}{dx}\, a^x = a^x \ln a \quad (a &gt; 0)">d/dx ln x = 1/x and d/dx aˣ = aˣ ln a (a &gt; 0)</div>
+<p><b>Why, for <span data-tex="\ln x">ln x</span>:</b> start from <span data-tex="e^{\ln x} = x">eˡⁿ ˣ = x</span> and differentiate both sides. The chain rule gives <span data-tex="e^{\ln x} \cdot (\ln x)&#x27; = 1">eˡⁿ ˣ · (ln x)&#x27; = 1</span>, that is, <span data-tex="x \cdot (\ln x)&#x27; = 1">x · (ln x)&#x27; = 1</span>.</p>
+<p><b>Why, for <span data-tex="a^x">aˣ</span>:</b> write <span data-tex="a^x = e^{x \ln a}">aˣ = eˣ ˡⁿ ᵃ</span>. The inside is <span data-tex="x \ln a">x ln a</span>, and its derivative is <span data-tex="\ln a">ln a</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: doubling</div>
+<div class="block-body">
+<p>A file is shared, and the number of copies doubles every day: <span data-tex="N(t) = 100 \cdot 2^t">N(t) = 100 · 2t</span>. After 3 days there are <span data-tex="N(3) = 800">N(3) = 800</span> copies. The number is growing at</p>
+<div class="math-display" data-tex-display="N&#x27;(3) = 100 \cdot 2^3 \cdot \ln 2 = 800 \ln 2 \approx 555 \text{ copies per day}">N&#x27;(3) = 100 · 2³ · ln 2 = 800 ln 2 ≈ 555 copies per day</div>
+</div>
+</div>
+
+<h3>Combining the rules</h3>
+<p>Real formulas often need more than one rule. Decide what the <b>last</b> operation is. If you multiply last, start with the product rule. If you apply an outside function last, start with the chain rule.</p>
+<div class="block example">
+<div class="block-title">Worked example: product and chain</div>
+<div class="block-body">
+<p>Differentiate <span data-tex="y = x\,e^{-x^2}">y = x e⁻ˣ^²</span>. The last step is a multiplication, so start with the product rule:</p>
+<div class="math-display" data-tex-display="y&#x27; = 1 \cdot e^{-x^2} + x \cdot e^{-x^2}(-2x) = (1 - 2x^2)\,e^{-x^2}">y&#x27; = 1 · e⁻ˣ^² + x · e⁻ˣ^²(−2x) = (1 − 2x²) e⁻ˣ^²</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: quotient inside a power</div>
+<div class="block-body">
+<p>Differentiate <span data-tex="y = \left(\frac{x + 1}{x - 1}\right)^2">y = ((x + 1)/(x − 1))²</span>. The outside is a square. The inside needs the quotient rule:</p>
+<div class="math-display" data-tex-display="\left(\frac{x + 1}{x - 1}\right)&#x27; = \frac{(x - 1) - (x + 1)}{(x - 1)^2} = \frac{-2}{(x - 1)^2}">((x + 1)/(x − 1))&#x27; = ((x − 1) − (x + 1))/((x − 1)²) = −2/((x − 1)²)</div>
+<div class="math-display" data-tex-display="y&#x27; = 2 \cdot \frac{x + 1}{x - 1} \cdot \frac{-2}{(x - 1)^2} = \frac{-4(x + 1)}{(x - 1)^3}">y&#x27; = 2 · (x + 1)/(x − 1) · −2/((x − 1)²) = (−4(x + 1))/((x − 1)³)</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: three layers</div>
+<div class="block-body">
+<p>In <span data-tex="y = e^{(2x+1)^2}">y = e⁽²ˣ⁺¹⁾^²</span> there is a function inside a function inside a function. Work from the outside in and multiply all the way:</p>
+<div class="math-display" data-tex-display="y&#x27; = e^{(2x+1)^2} \cdot 2(2x + 1) \cdot 2 = 4(2x + 1)\,e^{(2x+1)^2}">y&#x27; = e⁽²ˣ⁺¹⁾^² · 2(2x + 1) · 2 = 4(2x + 1) e⁽²ˣ⁺¹⁾^²</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a growing circle</div>
+<div class="block-body">
+<p>A drop of water makes a circular ripple. Its radius is <span data-tex="r = 3t">r = 3t</span> centimeters after <span data-tex="t">t</span> seconds. How fast does the area <span data-tex="A = \pi r^2">A = π r²</span> grow at <span data-tex="t = 2">t = 2</span>?</p>
+<div class="math-display" data-tex-display="\frac{dA}{dt} = \frac{dA}{dr} \cdot \frac{dr}{dt} = 2\pi r \cdot 3 = 6\pi r">dA/dt = dA/dr · dr/dt = 2π r · 3 = 6π r</div>
+<p>At <span data-tex="t = 2">t = 2</span> the radius is 6, so the area grows at <span data-tex="36\pi \approx 113">36π ≈ 113</span> square centimeters per second.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">The chain rule inside a model</div>
+<div class="block-body">
+<p>In Lesson 6.2 a small model had the error <span data-tex="E(w) = (2w - 6)^2">E(w) = (2w − 6)²</span>, and a table suggested that <span data-tex="E&#x27;(2) = -8">E&#x27;(2) = −8</span>. The chain rule gives this at once. The model works in steps:</p>
+<figure>
+<svg viewBox="0 0 576 96" role="img" aria-label="w, × 2, p = 2w, (p − 6)², E" style="display:block;max-width:576px;margin:auto"><rect x="10" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#7A1F2B" stroke-width="2.4"/><text x="68.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#7A1F2B">w</text><path d="M134 54H212" stroke="#2B2B2B" stroke-width="2.4"/><path d="M222 54L210 47.500V60.500Z" fill="#2B2B2B"/><text x="178.0" y="38" text-anchor="middle" font-size="14" fill="#2B2B2B">× 2</text><rect x="230" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#8F6F10" stroke-width="2.4"/><text x="288.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#8F6F10">p = 2w</text><path d="M354 54H432" stroke="#2B2B2B" stroke-width="2.4"/><path d="M442 54L430 47.500V60.500Z" fill="#2B2B2B"/><text x="398.0" y="38" text-anchor="middle" font-size="14" fill="#2B2B2B">(p − 6)²</text><rect x="450" y="30" width="116" height="48" rx="10" fill="#fff" stroke="#B4531C" stroke-width="2.4"/><text x="508.0" y="60" text-anchor="middle" font-size="17" font-weight="600" fill="#B4531C">E</text></svg>
+<figcaption>The weight gives the prediction <span data-tex="p">p</span>, and the prediction gives the error <span data-tex="E">E</span>.</figcaption>
+</figure>
+<div class="math-display" data-tex-display="\frac{dE}{dw} = \frac{dE}{dp} \cdot \frac{dp}{dw} = 2(p - 6) \cdot 2">dE/dw = dE/dp · dp/dw = 2(p − 6) · 2</div>
+<p>With <span data-tex="w = 2">w = 2</span> the prediction is <span data-tex="p = 4">p = 4</span>, so <span data-tex="\frac{dE}{dw} = 2(-2) \cdot 2 = -8">dE/dw = 2(−2) · 2 = −8</span>.</p>
+<p>A neural network is a long chain of such steps, called layers. To find how each weight affects the error, a program starts at the error and multiplies the rates backward, one layer at a time. This use of the chain rule is called <b>backpropagation</b>, and it is how neural networks find the rates they need for training.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="What do you compute first?"
+         data-explain="You compute $5x + 2$ first and then take the root.">
+      <div class="prompt"><b class="qn">1.</b> What is the <b>inside</b> function of <span data-tex="\sqrt{5x + 2}">√(5x + 2)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="\sqrt{x}">√x</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="5x + 2">5x + 2</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="5x">5x</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="\sqrt{5x}">√(5x)</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="54" data-hint="$3(2x + 1)^2$ times the derivative of the inside."
+         data-explain="$f^{\prime}(x) = 3(2x + 1)^2 \cdot 2 = 6(2x + 1)^2$, and $6 \cdot 9 = 54$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="f(x) = (2x + 1)^3">f(x) = (2x + 1)³</span>. What is <span data-tex="f^{\prime}(1)">f&#x27;(1)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="The outside is $e^u$, which is its own derivative."
+         data-explain="$e^{4x} \cdot 4 = 4e^{4x}$.">
+      <div class="prompt"><b class="qn">3.</b> What is the derivative of <span data-tex="e^{4x}">e⁴ˣ</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="e^{4x}">e⁴ˣ</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="4xe^{4x-1}">4xe⁴ˣ⁻¹</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="4e^{4x}">4e⁴ˣ</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="4e^x">4eˣ</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-hint="$\frac{u^{\prime}}{u}$."
+         data-explain="$f^{\prime}(x) = \frac{2x}{x^2 + 4}$, and at 2 this is $\frac{4}{8} = 0.5$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="f(x) = \ln(x^2 + 4)">f(x) = ln(x² + 4)</span>. What is <span data-tex="f^{\prime}(2)">f&#x27;(2)</span>? Give a decimal.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="10" data-hint="The outside derivative is taken at $g(1)$, not at 1."
+         data-explain="$f^{\prime}(g(1)) \cdot g^{\prime}(1) = f^{\prime}(3) \cdot 2 = 5 \cdot 2 = 10$. The value $f^{\prime}(1) = 7$ is not needed.">
+      <div class="prompt"><b class="qn">5.</b> You know <span data-tex="g(1) = 3">g(1) = 3</span>, <span data-tex="g^{\prime}(1) = 2">g&#x27;(1) = 2</span>, <span data-tex="f^{\prime}(3) = 5">f&#x27;(3) = 5</span> and <span data-tex="f^{\prime}(1) = 7">f&#x27;(1) = 7</span>. What is the derivative of <span data-tex="f(g(x))">f(g(x))</span> at <span data-tex="x = 1">x = 1</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Find the inside, and do not forget its derivative."
+         data-explain="$3(x^2 + 1)^2 \cdot 2x$, then $e^{-x} \cdot (-1)$, then $\frac{3}{3x} = \frac{1}{x}$, then $\frac{1}{2\sqrt{2x}} \cdot 2$.">
+      <div class="prompt"><b class="qn">6.</b> Match each function with its derivative.</div>
+      <div class="match">
+        <span><span data-tex="(x^2 + 1)^3">(x² + 1)³</span></span>
+        <select data-answer="p" aria-label="Match for (x² + 1)³"><option value="">Choose…</option><option value="l">1/x</option><option value="r">1/√(2x)</option><option value="p">6x(x² + 1)²</option><option value="e">−e⁻ˣ</option></select>
+        <span><span data-tex="e^{-x}">e⁻ˣ</span></span>
+        <select data-answer="e" aria-label="Match for e⁻ˣ"><option value="">Choose…</option><option value="l">1/x</option><option value="r">1/√(2x)</option><option value="p">6x(x² + 1)²</option><option value="e">−e⁻ˣ</option></select>
+        <span><span data-tex="\ln(3x)">ln(3x)</span></span>
+        <select data-answer="l" aria-label="Match for ln(3x)"><option value="">Choose…</option><option value="l">1/x</option><option value="r">1/√(2x)</option><option value="p">6x(x² + 1)²</option><option value="e">−e⁻ˣ</option></select>
+        <span><span data-tex="\sqrt{2x}">√(2x)</span></span>
+        <select data-answer="r" aria-label="Match for √(2x)"><option value="">Choose…</option><option value="l">1/x</option><option value="r">1/√(2x)</option><option value="p">6x(x² + 1)²</option><option value="e">−e⁻ˣ</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-6" data-hint="The rates multiply."
+         data-explain="$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = 3 \cdot (-2) = -6$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="y">y</span> changes 3 times as fast as <span data-tex="u">u</span>, and <span data-tex="\frac{du}{dx} = -2">du/dx = −2</span>. What is <span data-tex="\frac{dy}{dx}">dy/dx</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>The function <code>slope</code> from Lesson 6.3 checks the chain rule here too. The last cell works through a small model step by step, as the notes describe.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Inside and outside</h4>
+    <div class="py-cell"><textarea>def inside(x):
+    return 3*x + 1
+
+def outside(u):
+    return u**5
+
+def y(x):
+    return outside(inside(x))
+
+print(inside(1))    # first step
+print(y(1))         # second step: 4 to the power 5</textarea></div>
+    <p>A function inside a function is one Python function called with the result of another.</p>
+    <h4>2. Checking the chain rule</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def slope(f, x, h=0.00001):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+x = 0.5
+print("(3x+1)^5:     ", round(slope(lambda x: (3*x + 1)**5, x), 4), 15 * (3*x + 1)**4)
+print("e^(-2x):      ", round(slope(lambda x: np.exp(-2*x), x), 4), round(-2 * np.exp(-2*x), 4))
+print("ln(x^2 + 1):  ", round(slope(lambda x: np.log(x**2 + 1), x), 4), 2*x / (x**2 + 1))
+print("sqrt(x^2 + 9):", round(slope(lambda x: np.sqrt(x**2 + 9), x), 4), round(x / np.sqrt(x**2 + 9), 4))</textarea></div>
+    <p>Left is the estimate, right is the chain rule. Change <code>x</code> and they still agree.</p>
+    <h4>3. A forgotten factor</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-1, 0.6, 100)
+h = 0.0001
+estimate = (np.exp(4*(x + h)) - np.exp(4*(x - h))) / (2 * h)
+
+plt.plot(x, estimate, color="#DDB53A", linewidth=7, label="estimated slope of e^(4x)")
+plt.plot(x, 4 * np.exp(4*x), color="#7A1F2B", label="4e^(4x)")
+plt.plot(x, np.exp(4*x), color="#D9692A", linestyle="--", label="e^(4x), factor forgotten")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()</textarea></div>
+    <p>The maroon curve lies on the estimate. Without the factor 4, the dashed curve is 4 times too low.</p>
+    <h4>4. Product and chain together</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def slope(f, x, h=0.00001):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+y = lambda x: x * np.exp(-x**2)
+dy = lambda x: (1 - 2*x**2) * np.exp(-x**2)
+for x in [-1, 0, 0.5, 2]:
+    print(x, round(slope(y, x), 5), round(dy(x), 5))</textarea></div>
+    <p>Two rules in one derivative, and the estimate confirms it.</p>
+    <h4>5. Forward, then backward</h4>
+    <div class="py-cell"><textarea>w = 2.0
+
+# forward: from the weight to the error
+p = 2 * w              # prediction
+E = (p - 6)**2         # squared error
+print("prediction:", p, " error:", E)
+
+# backward: from the error to the weight
+dE_dp = 2 * (p - 6)
+dp_dw = 2
+dE_dw = dE_dp * dp_dw  # chain rule
+print("dE/dp =", dE_dp, "  dp/dw =", dp_dw, "  dE/dw =", dE_dw)
+
+h = 0.0001
+print("estimate:", round(((2*(w + h) - 6)**2 - (2*(w - h) - 6)**2) / (2 * h), 4))</textarea></div>
+    <p>The result is <span data-tex="-8">−8</span>, the number from the table in Lesson 6.2.</p>
+    <h4>Your turn</h4>
+    <p>A model computes a score <span data-tex="z = 3x - 6">z = 3x − 6</span> and then the output <span data-tex="p = \sigma(z)">p = σ(z)</span>, where <span data-tex="\sigma">σ</span> is the sigmoid function. Lesson 6.3 showed that <span data-tex="\frac{dp}{dz} = p(1 - p)">dp/dz = p(1 − p)</span>. Replace each <code>None</code> to find how fast the output changes with <span data-tex="x">x</span> at <span data-tex="x = 3">x = 3</span>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+x = 3
+z = 3*x - 6
+p = sigmoid(z)
+
+dz_dx = None    # derivative of 3x - 6
+dp_dz = None    # use p
+dp_dx = None    # chain rule
+
+h = 0.0001
+estimate = (sigmoid(3*(x + h) - 6) - sigmoid(3*(x - h) - 6)) / (2 * h)
+print("Output p:", round(p, 4))
+print("dp/dx:", dp_dx, "  estimate:", round(estimate, 6))</textarea><script type="text/plain" class="check">
+def _check():
+    if dz_dx is None or dp_dz is None or dp_dx is None:
+        print("Hint: there are three values to fill in. Start with dz_dx, the slope of the line 3x - 6.")
+        return
+    if abs(dz_dx - 3) > 1e-9:
+        print("Hint: dz_dx is the derivative of 3x - 6.")
+        return
+    if abs(dp_dz - p * (1 - p)) > 1e-9:
+        print("Hint: dp_dz = p * (1 - p)")
+        return
+    if abs(dp_dx - 3 * p * (1 - p)) > 1e-9:
+        print("Hint: multiply the two rates.")
+        return
+    print("\u2713 Correct. The output rises by about 0.136 per unit of x at x = 3. The two rates multiply: 0.045 times 3.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-6-3.html">6.3 Rules</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

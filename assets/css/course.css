@@ -151,6 +151,7 @@ picture > source { display: none; }
 table { border-collapse: collapse; width: 100%; margin: 0 0 1.4rem; font-size: .92rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: .55rem .8rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font: 600 .75rem/1.3 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .04em; border-bottom: 2px solid var(--gold); }
+th .katex, th [data-tex] { text-transform: none; }  /* x and X are different variables */
 .tbl-wrap { overflow-x: auto; }
 
 figure { margin: 1.8rem 0; }

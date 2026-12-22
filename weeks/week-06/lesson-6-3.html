@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6.3: Differentiation rules · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 6.3: Differentiation rules. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 6 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 6 pages">
+  <ol>
+    <li><a href="index.html">Week 6 overview</a></li>
+    <li><a href="lesson-6-1.html">6.1 Limits</a></li>
+    <li><a href="lesson-6-2.html">6.2 The derivative</a></li>
+    <li><a href="lesson-6-3.html" aria-current="page">6.3 Rules</a></li>
+    <li><a href="lesson-6-4.html">6.4 The chain rule</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 6 · Lesson 6.3</span>
+    <h1>Differentiation rules</h1>
+    <p class="lead">Find derivatives in one or two lines with the power, product and quotient rules, instead of working out a limit each time.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-6-3.svg"><img class="art" src="../../assets/img/lesson-6-3.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Differentiate common functions using the power, product and quotient rules.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week06-lesson6-3.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 6.3 video: Differentiation rules">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>The power rule</h3>
+<p>To <b>differentiate</b> a function means to find its derivative. In Lesson 6.2 you did this with a limit. The results show a pattern:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="f(x)">f(x)</span></th><th><span data-tex="x">x</span></th><th><span data-tex="x^2">x²</span></th><th><span data-tex="x^3">x³</span></th><th><span data-tex="x^4">x⁴</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="f&#x27;(x)">f&#x27;(x)</span></td><td><span data-tex="1">1</span></td><td><span data-tex="2x">2x</span></td><td><span data-tex="3x^2">3x²</span></td><td><span data-tex="4x^3">4x³</span></td></tr>
+</tbody>
+</table></div>
+<div class="block">
+<div class="block-title">Theorem: the power rule</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\frac{d}{dx}\, x^n = n x^{n-1}">d/dx xⁿ = n xⁿ⁻¹</div>
+<p>Bring the exponent down in front, then lower it by 1. The rule holds for <b>every</b> real number <span data-tex="n">n</span>, including negative numbers and fractions, wherever <span data-tex="x^{n-1}">xⁿ⁻¹</span> is defined.</p>
+<p><b>Why, for <span data-tex="n = 3">n = 3</span>:</b> expand <span data-tex="(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3">(x + h)³ = x³ + 3x²h + 3xh² + h³</span>. Then</p>
+<div class="math-display" data-tex-display="\frac{(x + h)^3 - x^3}{h} = 3x^2 + 3xh + h^2 \quad\longrightarrow\quad 3x^2">((x + h)³ − x³)/h = 3x² + 3xh + h² → 3x²</div>
+<p>For other whole numbers <span data-tex="n">n</span> the same thing happens: only the term <span data-tex="nx^{n-1}h">nxⁿ⁻¹h</span> survives.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: rewrite, then use the rule</div>
+<div class="block-body">
+<p>Write roots and fractions as powers first (Lesson 3.2).</p>
+<ul>
+<li><span data-tex="x^7">x⁷</span> has the derivative <span data-tex="7x^6">7x⁶</span>.</li>
+<li><span data-tex="\frac{1}{x^2} = x^{-2}">1/x² = x⁻²</span> has the derivative <span data-tex="-2x^{-3} = -\frac{2}{x^3}">−2x⁻³ = −2/x³</span>.</li>
+<li><span data-tex="\sqrt{x} = x^{1/2}">√x = x¹ᐟ²</span> has the derivative <span data-tex="\frac{1}{2}x^{-1/2} = \frac{1}{2\sqrt{x}}">1/2x⁻¹ᐟ² = 1/2√x</span>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Sums and constants</h3>
+<div class="block">
+<div class="block-title">Theorem: constants, multiples and sums</div>
+<div class="block-body">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Rule</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\frac{d}{dx}\, c = 0">d/dx c = 0</span></td><td>a constant does not change</td></tr>
+<tr><td><span data-tex="\big(c\,f(x)\big)&#x27; = c\,f&#x27;(x)">(c f(x))&#x27; = c f&#x27;(x)</span></td><td>a constant factor stays</td></tr>
+<tr><td><span data-tex="\big(f(x) + g(x)\big)&#x27; = f&#x27;(x) + g&#x27;(x)">(f(x) + g(x))&#x27; = f&#x27;(x) + g&#x27;(x)</span></td><td>differentiate term by term</td></tr>
+<tr><td><span data-tex="\big(f(x) - g(x)\big)&#x27; = f&#x27;(x) - g&#x27;(x)">(f(x) − g(x))&#x27; = f&#x27;(x) − g&#x27;(x)</span></td><td>the same for a difference</td></tr>
+</tbody>
+</table></div>
+<p><b>Why:</b> the derivative is a limit, and by the limit laws of Lesson 6.1, limits respect sums and constant factors.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a polynomial</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="f(x) = 4x^3 - 5x^2 + 7x - 2">f(x) = 4x³ − 5x² + 7x − 2</div>
+<div class="math-display" data-tex-display="f&#x27;(x) = 4(3x^2) - 5(2x) + 7(1) - 0 = 12x^2 - 10x + 7">f&#x27;(x) = 4(3x²) − 5(2x) + 7(1) − 0 = 12x² − 10x + 7</div>
+<p>At <span data-tex="x = 1">x = 1</span> the slope is <span data-tex="12 - 10 + 7 = 9">12 − 10 + 7 = 9</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: roots and fractions together</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="f(x) = \frac{3}{x^2} + 6\sqrt{x} = 3x^{-2} + 6x^{1/2}">f(x) = 3/x² + 6√x = 3x⁻² + 6x¹ᐟ²</div>
+<div class="math-display" data-tex-display="f&#x27;(x) = -6x^{-3} + 3x^{-1/2} = -\frac{6}{x^3} + \frac{3}{\sqrt{x}}">f&#x27;(x) = −6x⁻³ + 3x⁻¹ᐟ² = −6/x³ + 3/√x</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a tangent line, now quickly</div>
+<div class="block-body">
+<p>Find the tangent line to <span data-tex="f(x) = x^3 - 3x">f(x) = x³ − 3x</span> at <span data-tex="x = 2">x = 2</span>. Here <span data-tex="f(2) = 8 - 6 = 2">f(2) = 8 − 6 = 2</span>, and <span data-tex="f&#x27;(x) = 3x^2 - 3">f&#x27;(x) = 3x² − 3</span> gives <span data-tex="f&#x27;(2) = 9">f&#x27;(2) = 9</span>. So</p>
+<div class="math-display" data-tex-display="y = 2 + 9(x - 2) = 9x - 16">y = 2 + 9(x − 2) = 9x − 16</div>
+</div>
+</div>
+
+<h3>Exponentials and logarithms</h3>
+<div class="block">
+<div class="block-title">Theorem: two special derivatives</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\frac{d}{dx}\, e^x = e^x \qquad \text{and} \qquad \frac{d}{dx} \ln x = \frac{1}{x} \quad (x &gt; 0)">d/dx eˣ = eˣ and d/dx ln x = 1/x (x &gt; 0)</div>
+<p><b>Why, for <span data-tex="e^x">eˣ</span>:</b> since <span data-tex="e^{x+h} = e^x e^h">eˣ⁺ʰ = eˣ eʰ</span>,</p>
+<div class="math-display" data-tex-display="\frac{e^{x+h} - e^x}{h} = e^x \cdot \frac{e^h - 1}{h}">(eˣ⁺ʰ − eˣ)/h = eˣ · (eʰ − 1)/h</div>
+<p>The last fraction is 1.0517 for <span data-tex="h = 0.1">h = 0.1</span>, 1.0050 for <span data-tex="h = 0.01">h = 0.01</span> and 1.0005 for <span data-tex="h = 0.001">h = 0.001</span>. Its limit is 1. The number <span data-tex="e">e</span> is special because of this: the slope of <span data-tex="e^x">eˣ</span> is always equal to its height. Lesson 6.4 shows where the rule for <span data-tex="\ln x">ln x</span> comes from.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="f(x) = 5e^x - 2\ln x + x^2 \qquad f&#x27;(x) = 5e^x - \frac{2}{x} + 2x">f(x) = 5eˣ − 2ln x + x² f&#x27;(x) = 5eˣ − 2/x + 2x</div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Where is the variable?</div>
+<div class="block-body">
+<p>The power rule is for <span data-tex="x^n">xⁿ</span>, where the variable is the <b>base</b>. In <span data-tex="e^x">eˣ</span> the variable is the <b>exponent</b>, so the power rule does not apply. The derivative of <span data-tex="e^x">eˣ</span> is <b>not</b> <span data-tex="xe^{x-1}">xeˣ⁻¹</span>.</p>
+</div>
+</div>
+
+<h3>The product rule</h3>
+<p>For a sum you differentiate each part. For a product this does <b>not</b> work. Test it: <span data-tex="x \cdot x = x^2">x · x = x²</span> has the derivative <span data-tex="2x">2x</span>, but the product of the two derivatives is <span data-tex="1 \cdot 1 = 1">1 · 1 = 1</span>.</p>
+<div class="block">
+<div class="block-title">Theorem: the product rule</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\big(f(x)\,g(x)\big)&#x27; = f&#x27;(x)\,g(x) + f(x)\,g&#x27;(x)">(f(x) g(x))&#x27; = f&#x27;(x) g(x) + f(x) g&#x27;(x)</div>
+<p>Differentiate the first and keep the second, <b>plus</b> keep the first and differentiate the second.</p>
+</div>
+</div>
+<figure>
+<svg viewBox="0 0 330 226" role="img" aria-label="A rectangle with sides f and g that grows by a strip on the right, a strip at the bottom and a tiny corner" style="display:block;max-width:330px;margin:auto"><rect x="40" y="26" width="190" height="120" fill="#7A1F2B" fill-opacity=".14" stroke="#7A1F2B" stroke-width="2"/><rect x="230" y="26" width="52" height="120" fill="#B4531C" fill-opacity=".3" stroke="#B4531C" stroke-width="2"/><rect x="40" y="146" width="190" height="40" fill="#C9A227" fill-opacity=".3" stroke="#8F6F10" stroke-width="2"/><rect x="230" y="146" width="52" height="40" fill="#fff" stroke="#2B2B2B" stroke-width="1.6" stroke-dasharray="4 4"/><text x="135.0" y="92.0" text-anchor="middle" font-size="19" font-weight="600" fill="#7A1F2B">f · g</text><text x="256.0" y="92.0" text-anchor="middle" font-size="14" font-weight="600" fill="#B4531C">Δf · g</text><text x="135.0" y="172.0" text-anchor="middle" font-size="15" font-weight="600" fill="#8F6F10">f · Δg</text><text x="135.0" y="18" text-anchor="middle" font-size="16" font-weight="600" fill="#2B2B2B">f</text><text x="256.0" y="18" text-anchor="middle" font-size="16" font-weight="600" fill="#2B2B2B">Δf</text><text x="24" y="92.0" text-anchor="middle" font-size="16" font-weight="600" fill="#2B2B2B">g</text><text x="22" y="172.0" text-anchor="middle" font-size="16" font-weight="600" fill="#2B2B2B">Δg</text></svg>
+<figcaption><b>Why:</b> think of <span data-tex="f \cdot g">f · g</span> as the area of a rectangle. When both sides grow a little, the area gains two strips, <span data-tex="\Delta f \cdot g">Δ f · g</span> and <span data-tex="f \cdot \Delta g">f · Δ g</span>. The corner is so small that it disappears in the limit.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: checking by expanding</div>
+<div class="block-body">
+<p>Let <span data-tex="y = (x^2 + 1)(3x - 2)">y = (x² + 1)(3x − 2)</span>.</p>
+<div class="math-display" data-tex-display="y&#x27; = 2x(3x - 2) + (x^2 + 1)(3) = 6x^2 - 4x + 3x^2 + 3 = 9x^2 - 4x + 3">y&#x27; = 2x(3x − 2) + (x² + 1)(3) = 6x² − 4x + 3x² + 3 = 9x² − 4x + 3</div>
+<p><b>Check:</b> expanding first gives <span data-tex="y = 3x^3 - 2x^2 + 3x - 2">y = 3x³ − 2x² + 3x − 2</span>, and its derivative is also <span data-tex="9x^2 - 4x + 3">9x² − 4x + 3</span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: when you cannot expand</div>
+<div class="block-body">
+<ul>
+<li><span data-tex="\big(x^2e^x\big)&#x27; = 2x\,e^x + x^2e^x = (x^2 + 2x)e^x">(x²eˣ)&#x27; = 2x eˣ + x²eˣ = (x² + 2x)eˣ</span></li>
+<li><span data-tex="\big(x\ln x\big)&#x27; = 1 \cdot \ln x + x \cdot \frac{1}{x} = \ln x + 1">(xln x)&#x27; = 1 · ln x + x · 1/x = ln x + 1</span></li>
+</ul>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: growing sales</div>
+<div class="block-body">
+<p>A shop sells <span data-tex="n(t) = 100 + 5t">n(t) = 100 + 5t</span> snacks per day at a price of <span data-tex="p(t) = 20 + 2t">p(t) = 20 + 2t</span> pesos, where <span data-tex="t">t</span> is the number of weeks from now. How fast does the daily income <span data-tex="n(t)\,p(t)">n(t) p(t)</span> grow at the start?</p>
+<div class="math-display" data-tex-display="n&#x27;(0)\,p(0) + n(0)\,p&#x27;(0) = 5(20) + 100(2) = 300">n&#x27;(0) p(0) + n(0) p&#x27;(0) = 5(20) + 100(2) = 300</div>
+<p>The income grows by ₱300 per day each week: ₱100 from the extra customers and ₱200 from the higher price.</p>
+</div>
+</div>
+
+<h3>The quotient rule</h3>
+<div class="block">
+<div class="block-title">Theorem: the quotient rule</div>
+<div class="block-body">
+<p>Where <span data-tex="g(x) \ne 0">g(x) ≠ 0</span>,</p>
+<div class="math-display" data-tex-display="\left(\frac{f(x)}{g(x)}\right)&#x27; = \frac{f&#x27;(x)\,g(x) - f(x)\,g&#x27;(x)}{g(x)^2}">(f(x)/g(x))&#x27; = (f&#x27;(x) g(x) − f(x) g&#x27;(x))/g(x)²</div>
+<p><b>Why:</b> let <span data-tex="q = \frac{f}{g}">q = f/g</span>, so <span data-tex="f = qg">f = qg</span>. The product rule gives <span data-tex="f&#x27; = q&#x27;g + qg&#x27;">f&#x27; = q&#x27;g + qg&#x27;</span>. Solve for <span data-tex="q&#x27;">q&#x27;</span>:</p>
+<div class="math-display" data-tex-display="q&#x27; = \frac{f&#x27; - qg&#x27;}{g} = \frac{f&#x27;g - fg&#x27;}{g^2}">q&#x27; = (f&#x27; − qg&#x27;)/g = (f&#x27;g − fg&#x27;)/g²</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\left(\frac{2x + 1}{x - 3}\right)&#x27; = \frac{2(x - 3) - (2x + 1)(1)}{(x - 3)^2} = \frac{-7}{(x - 3)^2}">((2x + 1)/(x − 3))&#x27; = (2(x − 3) − (2x + 1)(1))/((x − 3)²) = −7/((x − 3)²)</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: where is the graph flat?</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\left(\frac{x}{x^2 + 1}\right)&#x27; = \frac{1(x^2 + 1) - x(2x)}{(x^2 + 1)^2} = \frac{1 - x^2}{(x^2 + 1)^2}">(x/(x² + 1))&#x27; = (1(x² + 1) − x(2x))/((x² + 1)²) = (1 − x²)/((x² + 1)²)</div>
+<p>The slope at <span data-tex="x = 0">x = 0</span> is 1. The slope is 0 when <span data-tex="1 - x^2 = 0">1 − x² = 0</span>, that is, at <span data-tex="x = 1">x = 1</span> and <span data-tex="x = -1">x = −1</span>.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">The order matters in a quotient</div>
+<div class="block-body">
+<p>In the product rule you add, so the order does not matter. In the quotient rule you subtract, so it does: <b>start with the derivative of the top</b>. Also look for an easier way first. For <span data-tex="\frac{x^3 + x}{x} = x^2 + 1">(x³ + x)/x = x² + 1</span> you do not need the quotient rule at all.</p>
+</div>
+</div>
+
+<h3>All the rules in one table</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Function</th><th>Derivative</th><th></th><th>Function</th><th>Derivative</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="c">c</span></td><td><span data-tex="0">0</span></td><td></td><td><span data-tex="e^x">eˣ</span></td><td><span data-tex="e^x">eˣ</span></td></tr>
+<tr><td><span data-tex="x^n">xⁿ</span></td><td><span data-tex="nx^{n-1}">nxⁿ⁻¹</span></td><td></td><td><span data-tex="\ln x">ln x</span></td><td><span data-tex="\frac{1}{x}">1/x</span></td></tr>
+<tr><td><span data-tex="\sqrt{x}">√x</span></td><td><span data-tex="\frac{1}{2\sqrt{x}}">1/2√x</span></td><td></td><td><span data-tex="f \cdot g">f · g</span></td><td><span data-tex="f&#x27;g + fg&#x27;">f&#x27;g + fg&#x27;</span></td></tr>
+<tr><td><span data-tex="\frac{1}{x}">1/x</span></td><td><span data-tex="-\frac{1}{x^2}">−1/x²</span></td><td></td><td><span data-tex="\frac{f}{g}">f/g</span></td><td><span data-tex="\frac{f&#x27;g - fg&#x27;}{g^2}">(f&#x27;g − fg&#x27;)/g²</span></td></tr>
+</tbody>
+</table></div>
+<div class="block ai">
+<div class="block-title">How strongly does the sigmoid react?</div>
+<div class="block-body">
+<p>Lesson 6.1 introduced the sigmoid function, which turns a score into a number between 0 and 1. Multiply its top and bottom by <span data-tex="e^x">eˣ</span> and use the quotient rule:</p>
+<div class="math-display" data-tex-display="\sigma(x) = \frac{e^x}{e^x + 1} \qquad \sigma&#x27;(x) = \frac{e^x(e^x + 1) - e^x \cdot e^x}{(e^x + 1)^2} = \frac{e^x}{(e^x + 1)^2}">σ(x) = eˣ/(eˣ + 1) σ&#x27;(x) = (eˣ(eˣ + 1) − eˣ · eˣ)/((eˣ + 1)²) = eˣ/((eˣ + 1)²)</div>
+<p>This is the same as</p>
+<div class="math-display" data-tex-display="\sigma&#x27;(x) = \sigma(x)\big(1 - \sigma(x)\big)">σ&#x27;(x) = σ(x)(1 − σ(x))</div>
+<p>So a program that already has the output <span data-tex="\sigma(x)">σ(x)</span> gets the derivative with one subtraction and one multiplication. At <span data-tex="x = 0">x = 0</span> the slope is <span data-tex="0.5 \cdot 0.5 = 0.25">0.5 · 0.5 = 0.25</span>, the largest it can be. Where the output is 0.99, the slope is only <span data-tex="0.99 \cdot 0.01 = 0.0099">0.99 · 0.01 = 0.0099</span>. A model that is almost certain hardly reacts to a small change in its score.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="80" data-hint="First find $f^{\prime}(x) = 5x^4$."
+         data-explain="$5 \cdot 2^4 = 5 \cdot 16 = 80$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="f(x) = x^5">f(x) = x⁵</span>. What is <span data-tex="f^{\prime}(2)">f&#x27;(2)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="Term by term. What is the derivative of a constant?"
+         data-explain="$3(4x^3) - 2(1) + 0 = 12x^3 - 2$.">
+      <div class="prompt"><b class="qn">2.</b> What is the derivative of <span data-tex="3x^4 - 2x + 9">3x⁴ − 2x + 9</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="12x^3 - 2x">12x³ − 2x</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="12x^3 + 7">12x³ + 7</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="12x^3 - 2">12x³ − 2</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="3x^3 - 2">3x³ − 2</span></label>
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Write the root and the fraction as powers."
+         data-explain="$x^{1/2}$ gives $\frac{1}{2}x^{-1/2}$, $x^{-1}$ gives $-x^{-2}$, $\ln x$ gives $\frac{1}{x}$, $e^x$ is its own derivative, and a constant does not change.">
+      <div class="prompt"><b class="qn">3.</b> Match each function with its derivative.</div>
+      <div class="match">
+        <span><span data-tex="\sqrt{x}">√x</span></span>
+        <select data-answer="r" aria-label="Match for √x"><option value="">Choose…</option><option value="l">1/x</option><option value="z">0</option><option value="e">eˣ</option><option value="f">−1/x²</option><option value="r">1/(2√x)</option></select>
+        <span><span data-tex="\frac{1}{x}">1/x</span></span>
+        <select data-answer="f" aria-label="Match for 1/x"><option value="">Choose…</option><option value="l">1/x</option><option value="z">0</option><option value="e">eˣ</option><option value="f">−1/x²</option><option value="r">1/(2√x)</option></select>
+        <span><span data-tex="\ln x">ln x</span></span>
+        <select data-answer="l" aria-label="Match for ln x"><option value="">Choose…</option><option value="l">1/x</option><option value="z">0</option><option value="e">eˣ</option><option value="f">−1/x²</option><option value="r">1/(2√x)</option></select>
+        <span><span data-tex="e^x">eˣ</span></span>
+        <select data-answer="e" aria-label="Match for eˣ"><option value="">Choose…</option><option value="l">1/x</option><option value="z">0</option><option value="e">eˣ</option><option value="f">−1/x²</option><option value="r">1/(2√x)</option></select>
+        <span><span data-tex="7">7</span></span>
+        <select data-answer="z" aria-label="Match for 7"><option value="">Choose…</option><option value="l">1/x</option><option value="z">0</option><option value="e">eˣ</option><option value="f">−1/x²</option><option value="r">1/(2√x)</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="7" data-hint="Use the product rule, then substitute."
+         data-explain="$f^{\prime}(x) = 1(x^2 + 2) + (x + 1)(2x)$. At 1 this is $3 + 2 \cdot 2 = 7$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="f(x) = (x + 1)(x^2 + 2)">f(x) = (x + 1)(x² + 2)</span>. What is <span data-tex="f^{\prime}(1)">f&#x27;(1)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Two factors: $x$ and $e^x$."
+         data-explain="$1 \cdot e^x + x \cdot e^x = (x + 1)e^x$.">
+      <div class="prompt"><b class="qn">5.</b> What is the derivative of <span data-tex="xe^x">xeˣ</span>?</div>
+      <label class="opt"><input type="radio" value="a"> <span data-tex="e^x">eˣ</span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="(x + 1)e^x">(x + 1)eˣ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="xe^x">xeˣ</span></label>
+      <label class="opt"><input type="radio" value="d"> <span data-tex="x^2e^{x-1}">x²eˣ⁻¹</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.25" data-hint="Start with the derivative of the top."
+         data-explain="$f^{\prime}(x) = \frac{1(x + 1) - x(1)}{(x + 1)^2} = \frac{1}{(x + 1)^2}$, and at 1 this is $\frac{1}{4} = 0.25$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="f(x) = \frac{x}{x + 1}">f(x) = x/(x + 1)</span>. What is <span data-tex="f^{\prime}(1)">f&#x27;(1)</span>? Give a decimal.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="17" data-hint="$f^{\prime}g + fg^{\prime}$ with the numbers."
+         data-explain="$4 \cdot 5 + 3 \cdot (-1) = 20 - 3 = 17$.">
+      <div class="prompt"><b class="qn">7.</b> You know <span data-tex="f(2) = 3">f(2) = 3</span>, <span data-tex="f^{\prime}(2) = 4">f&#x27;(2) = 4</span>, <span data-tex="g(2) = 5">g(2) = 5</span> and <span data-tex="g^{\prime}(2) = -1">g&#x27;(2) = −1</span>. What is the derivative of <span data-tex="f(x)\,g(x)">f(x) g(x)</span> at <span data-tex="x = 2">x = 2</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>You find the rule on paper, and Python checks it. The function <code>slope</code> below estimates a derivative with a tiny step on <b>both</b> sides of <span data-tex="x">x</span>, which is more accurate than a step on one side.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. A checker for derivatives</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def slope(f, x, h=0.0001):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+x = 2.0
+print("x^5:    ", round(slope(lambda x: x**5, x), 4), " rule:", 5 * x**4)
+print("sqrt(x):", round(slope(np.sqrt, x), 4), " rule:", round(1 / (2 * np.sqrt(x)), 4))
+print("1/x^2:  ", round(slope(lambda x: 1 / x**2, x), 4), " rule:", -2 / x**3)
+print("e^x:    ", round(slope(np.exp, x), 4), " rule:", round(np.exp(x), 4))
+print("ln x:   ", round(slope(np.log, x), 4), " rule:", 1 / x)</textarea></div>
+    <p><code>lambda x: x**5</code> is a short way to write a function in one line. Each estimate agrees with its rule.</p>
+    <h4>2. Polynomials</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+p = [4, -5, 7, -2]          # 4x^3 - 5x^2 + 7x - 2
+dp = np.polyder(p)
+print("Derivative:", dp)    # 12x^2 - 10x + 7
+print("Slope at x = 1:", np.polyval(dp, 1))</textarea></div>
+    <p>List the coefficients from the highest power to the constant, with 0 for a missing power. <code>polyder</code> applies the power rule to each term.</p>
+    <h4>3. Testing the product rule</h4>
+    <div class="py-cell"><textarea>def slope(f, x, h=0.0001):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+f = lambda x: x**2 + 1
+g = lambda x: 3*x - 2
+product = lambda x: f(x) * g(x)
+
+x = 1.5
+print("Derivative of the product:", round(slope(product, x), 4))
+print("f'g + fg':                ", round(slope(f, x) * g(x) + f(x) * slope(g, x), 4))
+print("f'g' (wrong):             ", round(slope(f, x) * slope(g, x), 4))</textarea></div>
+    <p>The first two lines agree. The third shows why you cannot just multiply the derivatives.</p>
+    <h4>4. The number e</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+for h in [0.1, 0.01, 0.001, 0.0001]:
+    print(h, round((np.exp(h) - 1) / h, 5), round((2**h - 1) / h, 5))</textarea></div>
+    <p>For base <span data-tex="e">e</span> the values approach 1. For base 2 they approach about 0.693. Only for base <span data-tex="e">e</span> is the slope equal to the height.</p>
+    <h4>5. The sigmoid and its derivative</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+x = np.linspace(-8, 8, 200)
+s = sigmoid(x)
+plt.plot(x, s, color="#D9692A", label="sigmoid")
+plt.plot(x, s * (1 - s), color="#7A1F2B", label="its derivative")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+print("Largest slope:", round((s * (1 - s)).max(), 3))</textarea></div>
+    <p>The slope is largest in the middle and almost 0 at both ends, as the notes explain.</p>
+    <h4>Your turn</h4>
+    <p>Find two derivatives on paper, then enter them. <code>df</code> is the derivative of <span data-tex="f(x) = x^3 \ln x">f(x) = x³ ln x</span> (use <code>np.log</code> for <span data-tex="\ln">ln</span>). <code>dg</code> is the derivative of <span data-tex="g(x) = \frac{2x}{x^2 + 4}">g(x) = 2x/(x² + 4)</span>. Then set <code>flat</code> to the <b>positive</b> <span data-tex="x">x</span> where the graph of <span data-tex="g">g</span> is flat. Press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+def f(x):
+    return x**3 * np.log(x)
+
+def g(x):
+    return 2*x / (x**2 + 4)
+
+def df(x):
+    return None    # product rule
+
+def dg(x):
+    return None    # quotient rule
+
+flat = None        # the positive x where dg(x) = 0
+
+def slope(f, x, h=0.0001):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+print("f'(2):", df(2), " estimate:", round(slope(f, 2), 4))
+print("g'(1):", dg(1), " estimate:", round(slope(g, 1), 4))</textarea><script type="text/plain" class="check">
+def _check():
+    points = np.array([0.5, 1.0, 2.0, 3.0])
+    if df(2.0) is None:
+        print("Hint: the first factor is x**3 and the second is np.log(x). Differentiate one at a time and add.")
+        return
+    if not np.allclose([df(p) for p in points], 3 * points**2 * np.log(points) + points**2):
+        print("Hint: df is not right yet. It should be 3x^2 times ln x, plus x^3 times 1/x.")
+        return
+    if dg(1.0) is None:
+        print("Hint: df is right. For dg, start with the derivative of the top: 2 * (x**2 + 4) - ...")
+        return
+    if not np.allclose([dg(p) for p in points], (8 - 2 * points**2) / (points**2 + 4)**2):
+        print("Hint: dg is not right yet. Check the order in the numerator, and divide by (x**2 + 4)**2.")
+        return
+    if flat is None or abs(flat - 2) > 1e-6:
+        print("Hint: both derivatives are right. Solve 8 - 2x^2 = 0 and take the positive answer.")
+        return
+    print("\u2713 Correct. Both derivatives agree with the estimates, and the graph of g is flat at x = 2.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-6-2.html">6.2 The derivative</a><a class="btn" href="lesson-6-4.html">6.4 The chain rule</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

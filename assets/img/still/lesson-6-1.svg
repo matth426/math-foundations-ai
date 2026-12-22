@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.wl{transform:translateX(104px);animation:wl 8s ease-out infinite}.wr{transform:translateX(-104px);animation:wr 8s ease-out infinite}
+@keyframes wl{0%,6%{transform:none}22%,28%{transform:translateX(52px)}42%,48%{transform:translateX(78px)}60%,66%{transform:translateX(92px)}76%,92%{transform:translateX(104px)}100%{transform:none}}
+@keyframes wr{0%,6%{transform:none}22%,28%{transform:translateX(-52px)}42%,48%{transform:translateX(-78px)}60%,66%{transform:translateX(-92px)}76%,92%{transform:translateX(-104px)}100%{transform:none}}
+.gap{transform-origin:210px 180px;animation:gp 2s ease-in-out infinite alternate}@keyframes gp{from{transform:scale(.94)}to{transform:scale(1.08)}}*{animation:none!important}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<rect x="24" y="266" width="372" height="9" rx="4.5" fill="#2E0910" fill-opacity="0.28"/><path d="M34 262H386" stroke="#EBCB5B" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 14"/>
+<path d="M66 186V262" stroke="#4A111A" stroke-width="12"/><path d="M140 186V262" stroke="#4A111A" stroke-width="12"/><path d="M280 186V262" stroke="#4A111A" stroke-width="12"/><path d="M354 186V262" stroke="#4A111A" stroke-width="12"/>
+<rect x="36" y="170" width="150" height="20" rx="6" fill="url(#gFrame)"/><rect x="234" y="170" width="150" height="20" rx="6" fill="url(#gFrame)"/>
+<circle class="gap" cx="210" cy="180" r="19" fill="#FFFDF8" fill-opacity=".2" stroke="#FFFDF8" stroke-width="5" stroke-dasharray="9 7"/>
+<path d="M210 146V96" stroke="#EBCB5B" stroke-width="5" stroke-linecap="round"/><path d="M210 96H254L243 110L254 124H210Z" fill="#B8404B"/>
+<g class="wl"><circle cx="58" cy="146" r="23" fill="#E0702A"/><path d="M48 146H66M60 139L68 146L60 153" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="wr"><circle cx="362" cy="146" r="23" fill="#C9A227"/><path d="M372 146H354M360 139L352 146L360 153" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

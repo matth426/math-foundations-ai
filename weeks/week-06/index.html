@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6: Limits and Derivatives · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 6: Limits and Derivatives. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 6 · Calculus</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 6 pages">
+  <ol>
+    <li><a href="index.html" aria-current="page">Week 6 overview</a></li>
+    <li><a href="lesson-6-1.html">6.1 Limits</a></li>
+    <li><a href="lesson-6-2.html">6.2 The derivative</a></li>
+    <li><a href="lesson-6-3.html">6.3 Rules</a></li>
+    <li><a href="lesson-6-4.html">6.4 The chain rule</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 6 · Topic 4, part 1 of 3</span>
+    <h1>Calculus: Limits and Derivatives</h1>
+    <p class="lead">Start calculus with one question: how fast is something changing right now? Limits give the answer, and a few rules make it quick to compute.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/week-06.svg"><img class="art" src="../../assets/img/week-06.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Time:</b> 3 hours (2 h lecture + 1 h guided lab)</span><span><b>Lessons:</b> 4</span><span><b>Practice quiz:</b> 12 items</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <h2>Intended learning outcomes</h2>
+  <p>By the end of this week, you should be able to:</p>
+  <ol>
+    <li>Explain limits and the derivative as a rate of change. <em>(Lessons 6.1 and 6.2)</em></li>
+    <li>Differentiate common functions using the power, product, quotient and chain rules. <em>(Lessons 6.3 and 6.4)</em></li>
+  </ol>
+  <p>This week supports <b>CLO2</b>: applying basic concepts of calculus that underlie AI algorithms. It opens Topic 4, which runs over Weeks 6 to 8. You will need functions, graphs and slopes from <a href="../week-03/lesson-3-3.html">Lesson 3.3</a>, and exponents and logarithms from <a href="../week-03/lesson-3-2.html">Lesson 3.2</a>.</p>
+
+  <h2>Lessons</h2>
+  <div class="cards">
+    <a class="card" href="lesson-6-1.html"><span class="dot"><img src="../../assets/img/icons/limit.svg" alt=""></span><span class="k">Lesson 6.1</span><h3>Limits</h3><p>What a function gets close to near a point, even where it has no value.</p></a>
+    <a class="card" href="lesson-6-2.html"><span class="dot"><img src="../../assets/img/icons/tangent.svg" alt=""></span><span class="k">Lesson 6.2</span><h3>The derivative as a rate of change</h3><p>How fast something changes at one exact moment, and the slope of a curve.</p></a>
+    <a class="card" href="lesson-6-3.html"><span class="dot"><img src="../../assets/img/icons/rules.svg" alt=""></span><span class="k">Lesson 6.3</span><h3>Differentiation rules</h3><p>The power, product and quotient rules, plus the exponential and the natural logarithm.</p></a>
+    <a class="card" href="lesson-6-4.html"><span class="dot"><img src="../../assets/img/icons/chain.svg" alt=""></span><span class="k">Lesson 6.4</span><h3>The chain rule</h3><p>A function inside a function: multiply the rates of change.</p></a>
+    <a class="card" href="quiz.html"><span class="dot"><img src="../../assets/img/icons/quiz.svg" alt=""></span><span class="k">Practice</span><h3>Week 6 practice quiz</h3><p>Twelve self-scoring questions across all four lessons. Retake it as often as you like.</p></a>
+  </div>
+
+  <h2>Suggested time guide</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>Activity</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>Lecture</td><td>Lesson 6.1: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 6.2: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 6.3: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Lecture</td><td>Lesson 6.4: discussion or video, then the check</td><td>30 min</td></tr>
+      <tr><td>Guided lab</td><td>Python tutorials of Lessons 6.1 to 6.4, with each “Your turn” exercise</td><td>45 min</td></tr>
+      <tr><td>Guided lab</td><td>Week 6 practice quiz</td><td>15 min</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Before you finish this week</h2>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1" data-key="w6-l1"><label for="c1">Watch Lesson 6.1 and complete its check.</label></li>
+    <li><input type="checkbox" id="c2" data-key="w6-l2"><label for="c2">Watch Lesson 6.2 and complete its check.</label></li>
+    <li><input type="checkbox" id="c3" data-key="w6-l3"><label for="c3">Watch Lesson 6.3 and complete its check.</label></li>
+    <li><input type="checkbox" id="c4" data-key="w6-l4"><label for="c4">Watch Lesson 6.4 and complete its check.</label></li>
+    <li><input type="checkbox" id="c5" data-key="w6-yt"><label for="c5">Run the Python tutorial in each lesson and pass all four “Your turn” exercises.</label></li>
+    <li><input type="checkbox" id="c6" data-key="w6-quiz"><label for="c6">Take the practice quiz and review any item you missed.</label></li>
+  </ul>
+  <p style="font-size:.92rem;color:var(--muted)">Your ticks are saved in this browser only.</p>
+
+  <h2>Materials</h2>
+  <ul>
+    <li><b>Lesson slides (PowerPoint):</b>
+      <a href="slides/week06-lesson6-1-limits.pptx">Lesson 6.1</a> ·
+      <a href="slides/week06-lesson6-2-the-derivative.pptx">Lesson 6.2</a> ·
+      <a href="slides/week06-lesson6-3-differentiation-rules.pptx">Lesson 6.3</a> ·
+      <a href="slides/week06-lesson6-4-the-chain-rule.pptx">Lesson 6.4</a></li>
+    <li><b>Notebook (optional, for Jupyter on your own computer):</b> <a href="lab/week06-limits-and-derivatives.ipynb" download>week06-limits-and-derivatives.ipynb</a>, all four Python tutorials in one file.</li>
+  </ul>
+  <div class="block">
+    <div class="block-title">Symbols you will use this week</div>
+    <div class="block-body">
+      <p><span data-tex="\lim_{x \to a} f(x) \;\; a^- \;\; a^+ \;\; \infty \;\; f^{\prime}(x) \;\; \frac{dy}{dx} \;\; \sigma(x) \;\; f(g(x))">lim[x→a] f(x) a^− a^+ ∞ f&#x27;(x) dy/dx σ(x) f(g(x))</span></p>
+      <p>Each one is introduced in the lesson where it first appears.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="../week-05/quiz.html">Week 5 practice quiz</a><a class="btn" href="lesson-6-1.html">6.1 Limits</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
