@@ -703,6 +703,50 @@ def scenes():
 .e1{animation:e1 9s ease-in infinite}@keyframes e1{0%,10%{transform:translateY(-90px);opacity:0}14%{opacity:1}22%,92%{transform:none;opacity:1}98%,100%{opacity:0}}
 .e2{animation:e2 9s ease-in infinite}@keyframes e2{0%,38%{transform:translateY(-90px);opacity:0}42%{opacity:1}50%,92%{transform:none;opacity:1}98%,100%{opacity:0}}""", leaves=False)
 
+    # Week 11: balls drop into columns, and the columns form a bell
+    hill = (34, 74, 124, 150, 124, 74, 34)
+    cols = "".join(f'<rect class="col" style="animation-delay:{abs(i-3)*.25:.2f}s" x="{76+i*39}" y="{238-h}" width="33" height="{h}" rx="5" fill="{c}"/>' for i, (h, c) in enumerate(zip(hill, (GOLD, ORANGE, ROSE, MAROON, ROSE, ORANGE, GOLD))))
+    drops = "".join(f'<circle class="drop" style="animation-delay:{t}s" cx="{92+i*39}" cy="{222-hill[i]}" r="10" fill="{c}"/>' for i, t, c in ((1, .6, GOLD_L), (4, 1.6, PEACH), (3, 2.6, GOLD_L)))
+    curve = "M66 232C120 228 138 72 209.500 72S299 228 354 232"
+    scene("week-11", f"""<rect x="42" y="38" width="336" height="232" rx="22" fill="url(#gFrame)"/><rect x="58" y="54" width="304" height="200" rx="13" fill="{CREAM}"/>
+<path d="M70 240H350" stroke="{DEEP}" stroke-width="5" stroke-linecap="round"/>{cols}{drops}<path class="crv" pathLength="1" d="{curve}" stroke="{DEEP}" stroke-width="6" stroke-linecap="round"/>""",
+          """.col{transform-origin:0 238px;animation:cg 7s ease-in-out infinite}@keyframes cg{0%{transform:scaleY(.12)}40%,90%{transform:none}100%{transform:scaleY(.12)}}
+.drop{opacity:0;animation:dp 3.5s ease-in infinite}@keyframes dp{0%{transform:translateY(-90px);opacity:0}12%{opacity:1}45%{transform:none;opacity:1}60%,100%{transform:none;opacity:0}}
+.crv{stroke-dasharray:1;animation:cv 7s ease-in-out infinite}@keyframes cv{0%,34%{stroke-dashoffset:1}58%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}""", leaves=False)
+
+    # 11.1: three coins flip above a display that shows a number
+    def coin(x, y, r, mark, cls):
+        face = f'<path d="M-10 -14V14M10 -14V14M-10 0H10" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>' if mark == "H" else f'<path d="M-12 -13H12M0 -13V14" stroke="{RUST}" stroke-width="6" stroke-linecap="round"/>'
+        return f'<g transform="translate({x} {y})"><g class="coin {cls}"><circle r="{r}" fill="{GOLD}"/><circle r="{r-7}" fill="{GOLD_L}"/>{face}</g></g>'
+    scene("lesson-11-1", f"""{coin(112, 96, 40, "H", "c1")}{coin(210, 80, 40, "T", "c2")}{coin(308, 96, 40, "H", "c3")}
+<path d="M112 150Q116 176 164 188M210 134V176M308 150Q304 176 256 188" stroke="{CREAM}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/>
+<rect x="146" y="184" width="128" height="86" rx="18" fill="url(#gFrame)"/><rect x="158" y="195" width="104" height="64" rx="11" fill="{DEEP}"/><path class="two" d="M192 217Q194 205 210 205Q227 205 227 219Q227 229 192 249H229" stroke="{GOLD_L}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>""",
+          """.coin{animation:cf 5s ease-in-out infinite}.c2{animation-delay:.25s}.c3{animation-delay:.5s}@keyframes cf{0%,8%{transform:none}14%{transform:translateY(-16px) scaleX(.08)}20%{transform:translateY(-26px)}26%{transform:translateY(-26px) scaleX(.08)}32%{transform:translateY(-16px)}38%{transform:translateY(-6px) scaleX(.08)}46%,100%{transform:none}}
+.two{animation:tw 5s ease-in-out infinite}@keyframes tw{0%,8%{opacity:1}14%,54%{opacity:.12}64%,100%{opacity:1}}""", leaves=False)
+
+    # 11.2: a beam with weights; the support slides until the beam is level
+    load = "".join(f'<rect x="{x}" y="{170-h}" width="40" height="{h}" rx="6" fill="{c}"/>' for x, h, c in ((62, 34, GOLD_L), (118, 58, PEACH), (246, 88, "url(#gRose)"), (302, 50, "url(#gOrange)")))
+    scene("lesson-11-2", f"""<g class="bm">{load}<rect x="42" y="170" width="320" height="15" rx="7.500" fill="{CREAM}"/></g>
+<g class="sup"><path d="M218 187L188 252H248Z" fill="url(#gGold)" stroke="{GOLD_L}" stroke-width="4" stroke-linejoin="round"/><circle cx="218" cy="228" r="8" fill="{DEEP}"/></g><rect x="60" y="254" width="290" height="11" rx="5.500" fill="{DEEP}"/>""",
+          """.bm{transform-origin:218px 185px;animation:bb 8s ease-in-out infinite}@keyframes bb{0%,10%,100%{transform:rotate(9deg)}30%{transform:rotate(-7deg)}46%{transform:rotate(3deg)}56%,88%{transform:none}}
+.sup{animation:sp 8s ease-in-out infinite}@keyframes sp{0%,10%,100%{transform:translateX(-46px)}30%{transform:translateX(38px)}46%{transform:translateX(-12px)}56%,88%{transform:none}}""", leaves=False)
+
+    # 11.3: a ball flies into a hoop; five tries, hit or miss, on the board below
+    marks = "".join(f'<g class="mk" style="animation-delay:{i*.5:.1f}s"><circle cx="{74+i*46}" cy="238" r="16" fill="{CREAM if ok else ROSE}"/><path d="{f"M{66+i*46} 238l6 7l11 -13" if ok else f"M{68+i*46} 232l12 12m0 -12l-12 12"}" stroke="{MAROON if ok else CREAM}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>' for i, ok in enumerate((1, 0, 1, 1, 0)))
+    scene("lesson-11-3", f"""<rect x="330" y="66" width="14" height="204" rx="6" fill="{DEEP}"/><rect x="272" y="36" width="104" height="82" rx="10" fill="{CREAM}"/><rect x="298" y="62" width="48" height="36" rx="4" stroke="{ORANGE}" stroke-width="5"/>
+<path d="M238 122L250 164H286L298 122M252 122L272 164M284 122L264 164M244 142H292" stroke="{CREAM}" stroke-width="3.500"/><g class="ball"><circle cx="84" cy="176" r="25" fill="url(#gOrange)"/><path d="M59 176H109M84 151V201M66 159Q80 176 66 193M102 159Q88 176 102 193" stroke="{DEEP}" stroke-width="3"/></g>
+<path d="M232 122H304" stroke="{ORANGE}" stroke-width="9" stroke-linecap="round"/><rect x="46" y="212" width="240" height="52" rx="14" fill="{DEEP}"/>{marks}""",
+          """.ball{animation:bl 5s infinite}@keyframes bl{0%,12%{transform:none;opacity:1;animation-timing-function:ease-out}26%{transform:translate(96px,-116px);animation-timing-function:ease-in}40%{transform:translate(184px,-62px)}50%{transform:translate(184px,6px);opacity:1}56%{transform:translate(184px,24px);opacity:0}57%{transform:none;opacity:0}66%,100%{transform:none;opacity:1}}
+.mk{animation:mk 5s ease-in-out infinite}@keyframes mk{0%,100%{opacity:.35}25%,85%{opacity:1}}""", leaves=False)
+
+    # 11.4: a bell with a slider that sweeps over it; the part it has passed fills up
+    hump = "M52 236C126 232 150 74 210 74S294 232 368 236Z"
+    scene("lesson-11-4", f"""<rect x="28" y="40" width="364" height="230" rx="22" fill="url(#gFrame)"/><rect x="42" y="54" width="336" height="202" rx="13" fill="{CREAM}"/>
+<path d="{hump}" fill="{PEACH}" fill-opacity=".45"/><clipPath id="fill"><rect class="sw" x="-190" y="54" width="460" height="190"/></clipPath><path clip-path="url(#fill)" d="{hump}" fill="url(#gRose)"/>
+<path d="M52 236C126 232 150 74 210 74S294 232 368 236" stroke="{MAROON}" stroke-width="6" stroke-linecap="round"/><path d="M52 240H368" stroke="{DEEP}" stroke-width="5" stroke-linecap="round"/>
+<g class="sw"><path d="M270 70V240" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/><circle cx="270" cy="240" r="11" fill="{GOLD_L}" stroke="{DEEP}" stroke-width="4"/></g>""",
+          ".sw{animation:sw 8s ease-in-out infinite}@keyframes sw{0%,100%{transform:translateX(-190px)}50%,60%{transform:translateX(80px)}80%{transform:none}}", leaves=False)
+
     # Practice quiz: a clipboard ticking off, and an alarm clock
     items = "".join(f'<rect x="122" y="{100+i*40}" width="24" height="24" rx="6" fill="#F6E3CF" stroke="{RUST}" stroke-width="2.5"/><rect x="158" y="{104+i*40}" width="{w}" height="7" rx="3.5" fill="#EBD6BE"/><rect x="158" y="{116+i*40}" width="{w-24}" height="7" rx="3.5" fill="#F3E3D0"/>'
                     f'<path class="tk" style="animation-delay:{i*.8:.1f}s" pathLength="1" d="M{127} {112+i*40}l6 7l12 -16" stroke="{MAROON}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' for i, w in enumerate((84, 70, 88, 62)))
@@ -765,6 +809,8 @@ ICONS = {
     "tree": "M4 12L11 6.500M4 12L11 17.500M11 6.500L19 4M11 6.500L19 9M11 17.500L19 15M11 17.500L19 20M4 12v.01M19 4v.01M19 9v.01M19 15v.01M19 20v.01",
     "given": "M3 4.500h18l-7 8.500v6.500l-4 1.500v-8zM7.500 8.500h9",
     "bayes": "M4 8h13M13.500 4.500L17 8l-3.500 3.500M20 16H7M10.500 12.500L7 16l3.500 3.500",
+    "tonumber": "M6 8.500a3.500 3.500 0 1 0 .01 0M11.500 12h4M13.500 9.500l2.500 2.500l-2.500 2.500M18 9q.3-2 2-2q1.800 0 1.800 1.900q0 1.600-3.800 7.600h4",
+    "tries": "M5 5a2.500 2.500 0 1 0 .01 0M12 5a2.500 2.500 0 1 0 .01 0M19 5a2.500 2.500 0 1 0 .01 0M4 20h16M7 20v-4M12 20v-7M17 20v-3",
     "flag": "M6 21V4M6 5c4-2.500 7 2 12 0v8c-5 2-8-2.500-12 0",
 }
 

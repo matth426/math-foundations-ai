@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11.4: The Normal and other distributions · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 11.4: The Normal and other distributions. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-11.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 11 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 11 pages">
+  <ol>
+    <li><a href="index.html">Week 11 overview</a></li>
+    <li><a href="lesson-11-1.html">11.1 Random variables</a></li>
+    <li><a href="lesson-11-2.html">11.2 Expected value and variance</a></li>
+    <li><a href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></li>
+    <li><a href="lesson-11-4.html" aria-current="page">11.4 Normal and others</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 11 · Lesson 11.4</span>
+    <h1>The Normal and other distributions</h1>
+    <p class="lead">Meet the bell curve, learn to compare values on any scale, and find out which distribution fits which situation.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-11-4.svg"><img class="art" src="../../assets/img/lesson-11-4.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Use the Normal distribution and z-scores to find probabilities, and recognize the Uniform, Exponential, Poisson and categorical distributions.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week11-lesson11-4.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 11.4 video: The Normal and other distributions">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>The bell curve</h3>
+<p>Measure the height of many people, the weight of many packages, or the small errors of a sensor. The results often look the same: most values are close to the mean, and values far away are rare on both sides. The curve looks like a bell.</p>
+<div class="block">
+<div class="block-title">Normal distribution</div>
+<div class="block-body">
+<p><span data-tex="X">X</span> has a <b>Normal</b> distribution with the mean <span data-tex="\mu">μ</span> and the standard deviation <span data-tex="\sigma">σ</span> if its density is</p>
+<div class="math-display" data-tex-display="f(x) = \frac{1}{\sigma\sqrt{2\pi}} \cdot e^{-\frac{(x - \mu)^2}{2\sigma^2}}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><msqrt><mrow><mn>2</mn><mi>π</mi></mrow></msqrt></mrow></mfrac><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></semantics></math></div>
+<p>Write <span data-tex="X \sim N(\mu, \sigma^2)">X ~ N(μ, σ²)</span>. The second number is the <b>variance</b>. The symbol <span data-tex="\sim">~</span> means “has the distribution”.</p>
+</div>
+</div>
+<p>You do not have to learn this formula by heart. Read it from the inside:</p>
+<ul>
+<li><span data-tex="(x - \mu)^2">(x − μ)²</span> is the squared distance from the mean. It is the same on both sides, so the curve is symmetric.</li>
+<li>The minus sign makes the curve fall as the distance grows. The top is at <span data-tex="x = \mu">x = μ</span>.</li>
+<li><span data-tex="\sigma">σ</span> in the exponent sets the width. A large <span data-tex="\sigma">σ</span> gives a wide bell.</li>
+<li>The fraction in front makes the total area 1. A wide bell must therefore be low.</li>
+</ul>
+<figure class="ix" data-fig="bell">
+<div class="ix-static"><svg viewBox="0 0 500 250" style="display:block;margin:auto;max-width:620px" role="img" aria-label="The Normal density for the chosen mean and standard deviation. The dashed curve is the standard Normal density."><rect x="1" y="1" width="498" height="248" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-bell"><rect x="2" y="2" width="496" height="246" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-bell)"><g><path d="M26.0 212.0L474.0 212.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M34.0 212.0L34.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="34.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−6</text><path d="M70.0 212.0L70.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="70.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−5</text><path d="M106.0 212.0L106.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="106.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−4</text><path d="M142.0 212.0L142.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="142.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−3</text><path d="M178.0 212.0L178.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="178.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−2</text><path d="M214.0 212.0L214.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="214.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−1</text><path d="M250.0 212.0L250.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M286.0 212.0L286.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="286.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M322.0 212.0L322.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="322.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M358.0 212.0L358.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="358.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M394.0 212.0L394.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="394.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><path d="M430.0 212.0L430.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="430.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><path d="M466.0 212.0L466.0 216.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="466.0" y="230.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6</text><path d="M34.0 212.0L36.7 212.0L39.4 212.0L42.1 212.0L44.8 212.0L47.5 212.0L50.2 212.0L52.9 212.0L55.6 212.0L58.3 212.0L61.0 212.0L63.7 212.0L66.4 212.0L69.1 212.0L71.8 212.0L74.5 212.0L77.2 212.0L79.9 212.0L82.6 212.0L85.3 212.0L88.0 212.0L90.7 212.0L93.4 212.0L96.1 212.0L98.8 212.0L101.5 212.0L104.2 212.0L106.9 212.0L109.6 212.0L112.3 211.9L115.0 211.9L117.7 211.9L120.4 211.9L123.1 211.8L125.8 211.8L128.5 211.7L131.2 211.6L133.9 211.5L136.6 211.4L139.3 211.2L142.0 211.0L144.7 210.8L147.4 210.5L150.1 210.1L152.8 209.7L155.5 209.2L158.2 208.6L160.9 207.9L163.6 207.1L166.3 206.1L169.0 205.0L171.7 203.8L174.4 202.3L177.1 200.7L179.8 198.9L182.5 196.9L185.2 194.6L187.9 192.2L190.6 189.5L193.3 186.6L196.0 183.5L198.7 180.2L201.4 176.7L204.1 173.1L206.8 169.3L209.5 165.4L212.2 161.4L214.9 157.4L217.6 153.5L220.3 149.5L223.0 145.7L225.7 142.1L228.4 138.7L231.1 135.5L233.8 132.7L236.5 130.2L239.2 128.1L241.9 126.4L244.6 125.2L247.3 124.5L250.0 124.2L252.7 124.5L255.4 125.2L258.1 126.4L260.8 128.1L263.5 130.2L266.2 132.7L268.9 135.5L271.6 138.7L274.3 142.1L277.0 145.7L279.7 149.5L282.4 153.5L285.1 157.4L287.8 161.4L290.5 165.4L293.2 169.3L295.9 173.1L298.6 176.7L301.3 180.2L304.0 183.5L306.7 186.6L309.4 189.5L312.1 192.2L314.8 194.6L317.5 196.9L320.2 198.9L322.9 200.7L325.6 202.3L328.3 203.8L331.0 205.0L333.7 206.1L336.4 207.1L339.1 207.9L341.8 208.6L344.5 209.2L347.2 209.7L349.9 210.1L352.6 210.5L355.3 210.8L358.0 211.0L360.7 211.2L363.4 211.4L366.1 211.5L368.8 211.6L371.5 211.7L374.2 211.8L376.9 211.8L379.6 211.9L382.3 211.9L385.0 211.9L387.7 211.9L390.4 212.0L393.1 212.0L395.8 212.0L398.5 212.0L401.2 212.0L403.9 212.0L406.6 212.0L409.3 212.0L412.0 212.0L414.7 212.0L417.4 212.0L420.1 212.0L422.8 212.0L425.5 212.0L428.2 212.0L430.9 212.0L433.6 212.0L436.3 212.0L439.0 212.0L441.7 212.0L444.4 212.0L447.1 212.0L449.8 212.0L452.5 212.0L455.2 212.0L457.9 212.0L460.6 212.0L463.3 212.0L466.0 212.0" fill="none" stroke="#6E675F" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 5"></path></g><g class="ix-live"><path d="M232.0 185.4L232.9 185.1L233.8 184.7L234.7 184.4L235.6 184.1L236.5 183.7L237.4 183.4L238.3 183.1L239.2 182.7L240.1 182.4L241.0 182.1L241.9 181.7L242.8 181.4L243.7 181.1L244.6 180.8L245.5 180.5L246.4 180.1L247.3 179.8L248.2 179.5L249.1 179.2L250.0 178.9L250.9 178.6L251.8 178.3L252.7 178.0L253.6 177.7L254.5 177.4L255.4 177.1L256.3 176.8L257.2 176.5L258.1 176.2L259.0 175.9L259.9 175.6L260.8 175.3L261.7 175.1L262.6 174.8L263.5 174.5L264.4 174.3L265.3 174.0L266.2 173.8L267.1 173.5L268.0 173.3L268.9 173.0L269.8 172.8L270.7 172.6L271.6 172.3L272.5 172.1L273.4 171.9L274.3 171.7L275.2 171.5L276.1 171.3L277.0 171.1L277.9 170.9L278.8 170.7L279.7 170.5L280.6 170.4L281.5 170.2L282.4 170.0L283.3 169.9L284.2 169.7L285.1 169.6L286.0 169.5L286.9 169.3L287.8 169.2L288.7 169.1L289.6 169.0L290.5 168.9L291.4 168.8L292.3 168.7L293.2 168.6L294.1 168.5L295.0 168.5L295.9 168.4L296.8 168.3L297.7 168.3L298.6 168.2L299.5 168.2L300.4 168.2L301.3 168.1L302.2 168.1L303.1 168.1L304.0 168.1L304.9 168.1L305.8 168.1L306.7 168.1L307.6 168.2L308.5 168.2L309.4 168.2L310.3 168.3L311.2 168.3L312.1 168.4L313.0 168.5L313.9 168.5L314.8 168.6L315.7 168.7L316.6 168.8L317.5 168.9L318.4 169.0L319.3 169.1L320.2 169.2L321.1 169.3L322.0 169.5L322.9 169.6L323.8 169.7L324.7 169.9L325.6 170.0L326.5 170.2L327.4 170.4L328.3 170.5L329.2 170.7L330.1 170.9L331.0 171.1L331.9 171.3L332.8 171.5L333.7 171.7L334.6 171.9L335.5 172.1L336.4 172.3L337.3 172.6L338.2 172.8L339.1 173.0L340.0 173.3L340.9 173.5L341.8 173.8L342.7 174.0L343.6 174.3L344.5 174.5L345.4 174.8L346.3 175.1L347.2 175.3L348.1 175.6L349.0 175.9L349.9 176.2L350.8 176.5L351.7 176.8L352.6 177.1L353.5 177.4L354.4 177.7L355.3 178.0L356.2 178.3L357.1 178.6L358.0 178.9L358.9 179.2L359.8 179.5L360.7 179.8L361.6 180.1L362.5 180.5L363.4 180.8L364.3 181.1L365.2 181.4L366.1 181.7L367.0 182.1L367.9 182.4L368.8 182.7L369.7 183.1L370.6 183.4L371.5 183.7L372.4 184.1L373.3 184.4L374.2 184.7L375.1 185.1L376.0 185.4L376.0 212.0L232.0 212.0Z" fill="#F0B086" fill-opacity="0.55"></path><path d="M19.6 212.0L22.5 212.0L25.4 212.0L28.2 212.0L31.1 212.0L34.0 212.0L36.9 212.0L39.8 211.9L42.6 211.9L45.5 211.9L48.4 211.9L51.3 211.9L54.2 211.9L57.0 211.9L59.9 211.9L62.8 211.8L65.7 211.8L68.6 211.8L71.4 211.8L74.3 211.7L77.2 211.7L80.1 211.7L83.0 211.6L85.8 211.6L88.7 211.5L91.6 211.4L94.5 211.4L97.4 211.3L100.2 211.2L103.1 211.1L106.0 211.0L108.9 210.9L111.8 210.8L114.6 210.6L117.5 210.5L120.4 210.3L123.3 210.1L126.2 209.9L129.0 209.7L131.9 209.5L134.8 209.2L137.7 209.0L140.6 208.7L143.4 208.3L146.3 208.0L149.2 207.6L152.1 207.3L155.0 206.8L157.8 206.4L160.7 205.9L163.6 205.4L166.5 204.9L169.4 204.4L172.2 203.8L175.1 203.2L178.0 202.5L180.9 201.8L183.8 201.1L186.6 200.4L189.5 199.6L192.4 198.8L195.3 198.0L198.2 197.1L201.0 196.2L203.9 195.3L206.8 194.4L209.7 193.4L212.6 192.4L215.4 191.4L218.3 190.4L221.2 189.3L224.1 188.3L227.0 187.2L229.8 186.2L232.7 185.1L235.6 184.1L238.5 183.0L241.4 181.9L244.2 180.9L247.1 179.9L250.0 178.9L252.9 177.9L255.8 176.9L258.6 176.0L261.5 175.1L264.4 174.3L267.3 173.5L270.2 172.7L273.0 172.0L275.9 171.3L278.8 170.7L281.7 170.2L284.6 169.7L287.4 169.3L290.3 168.9L293.2 168.6L296.1 168.4L299.0 168.2L301.8 168.1L304.7 168.1L307.6 168.2L310.5 168.3L313.4 168.5L316.2 168.7L319.1 169.1L322.0 169.5L324.9 169.9L327.8 170.4L330.6 171.0L333.5 171.7L336.4 172.3L339.3 173.1L342.2 173.9L345.0 174.7L347.9 175.6L350.8 176.5L353.7 177.4L356.6 178.4L359.4 179.4L362.3 180.4L365.2 181.4L368.1 182.5L371.0 183.5L373.8 184.6L376.7 185.6L379.6 186.7L382.5 187.8L385.4 188.8L388.2 189.9L391.1 190.9L394.0 191.9L396.9 192.9L399.8 193.9L402.6 194.8L405.5 195.8L408.4 196.7L411.3 197.5L414.2 198.4L417.0 199.2L419.9 200.0L422.8 200.8L425.7 201.5L428.6 202.2L431.4 202.8L434.3 203.5L437.2 204.1L440.1 204.6L443.0 205.2L445.8 205.7L448.7 206.2L451.6 206.6L454.5 207.1L457.4 207.5L460.2 207.8L463.1 208.2L466.0 208.5L468.9 208.8L471.8 209.1L474.6 209.4L477.5 209.6L480.4 209.8" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round"></path><path d="M304.0 212.0L304.0 168.1" stroke="#B4531C" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"></path><path d="M304.0 185.4L376.0 185.4" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><text x="340.0" y="176.4" text-anchor="middle" font-size="16" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">σ</text><text x="304.0" y="241.0" text-anchor="middle" font-size="17" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ</text></g></g></svg></div>
+<figcaption>The mean <span data-tex="\mu">μ</span> moves the bell, and the standard deviation <span data-tex="\sigma">σ</span> makes it wide and low or narrow and high. The area stays 1.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: the 68-95-99.7 rule</div>
+<div class="block-body">
+<p>For every Normal distribution,</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Interval</th><th>Probability</th></tr></thead>
+<tbody>
+<tr><td>from <span data-tex="\mu - \sigma">μ − σ</span> to <span data-tex="\mu + \sigma">μ + σ</span></td><td>about <span data-tex="0.68">0.68</span></td></tr>
+<tr><td>from <span data-tex="\mu - 2\sigma">μ − 2σ</span> to <span data-tex="\mu + 2\sigma">μ + 2σ</span></td><td>about <span data-tex="0.95">0.95</span></td></tr>
+<tr><td>from <span data-tex="\mu - 3\sigma">μ − 3σ</span> to <span data-tex="\mu + 3\sigma">μ + 3σ</span></td><td>about <span data-tex="0.997">0.997</span></td></tr>
+</tbody>
+</table></div>
+<p>These are areas under the bell. They are the same for every <span data-tex="\mu">μ</span> and <span data-tex="\sigma">σ</span>, and the next theorem shows why.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: test scores</div>
+<div class="block-body">
+<p>The scores of a large test are Normal with <span data-tex="\mu = 70">μ = 70</span> and <span data-tex="\sigma = 8">σ = 8</span>.</p>
+<ul>
+<li>Between 62 and 78 (<span data-tex="\mu \pm \sigma">μ ± σ</span>): about 68% of the students.</li>
+<li>Between 54 and 86 (<span data-tex="\mu \pm 2\sigma">μ ± 2σ</span>): about 95%.</li>
+<li><b>Above</b> 86: about 5% are outside of 54 to 86. By symmetry, half of them are above, so about 2.5%.</li>
+</ul>
+</div>
+</div>
+<figure class="ix" data-fig="bell-area">
+<div class="ix-static"><svg viewBox="0 0 500 262" style="display:block;margin:auto;max-width:640px" role="img" aria-label="A bell curve of test scores with the mean 70. The area between two scores is filled. A second scale shows the z-scores."><rect x="1" y="1" width="498" height="260" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-bell-area"><rect x="2" y="2" width="496" height="258" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-bell-area)"><g><path d="M56.0 194.0L444.0 194.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M64.0 194.0L64.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="64.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">46</text><path d="M126.0 194.0L126.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="126.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">54</text><path d="M188.0 194.0L188.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="188.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">62</text><path d="M250.0 194.0L250.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">70</text><path d="M312.0 194.0L312.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="312.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">78</text><path d="M374.0 194.0L374.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="374.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">86</text><path d="M436.0 194.0L436.0 198.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="436.0" y="212.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">94</text><path d="M56.0 228.0L444.0 228.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M64.0 228.0L64.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="64.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−3</text><path d="M126.0 228.0L126.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="126.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−2</text><path d="M188.0 228.0L188.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="188.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">−1</text><path d="M250.0 228.0L250.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="250.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M312.0 228.0L312.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="312.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M374.0 228.0L374.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="374.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M436.0 228.0L436.0 232.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="436.0" y="246.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><text x="23.4" y="211.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">score</text><text x="20.0" y="245.0" text-anchor="middle" font-size="14" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">z</text></g><g class="ix-live"><path d="M188.0 92.4L188.8 91.1L189.6 89.8L190.3 88.6L191.1 87.3L191.9 86.0L192.7 84.8L193.4 83.5L194.2 82.2L195.0 81.0L195.8 79.7L196.5 78.5L197.3 77.2L198.1 76.0L198.8 74.8L199.6 73.5L200.4 72.3L201.2 71.1L201.9 69.9L202.7 68.7L203.5 67.5L204.3 66.3L205.1 65.2L205.8 64.0L206.6 62.9L207.4 61.7L208.2 60.6L208.9 59.5L209.7 58.4L210.5 57.3L211.3 56.2L212.0 55.1L212.8 54.0L213.6 53.0L214.3 52.0L215.1 51.0L215.9 50.0L216.7 49.0L217.4 48.0L218.2 47.1L219.0 46.1L219.8 45.2L220.6 44.3L221.3 43.4L222.1 42.6L222.9 41.7L223.7 40.9L224.4 40.1L225.2 39.3L226.0 38.6L226.8 37.8L227.5 37.1L228.3 36.4L229.1 35.7L229.8 35.1L230.6 34.4L231.4 33.8L232.2 33.2L232.9 32.7L233.7 32.1L234.5 31.6L235.3 31.1L236.1 30.6L236.8 30.2L237.6 29.8L238.4 29.4L239.2 29.0L239.9 28.6L240.7 28.3L241.5 28.0L242.3 27.7L243.0 27.5L243.8 27.3L244.6 27.1L245.3 26.9L246.1 26.8L246.9 26.7L247.7 26.6L248.4 26.5L249.2 26.5L250.0 26.4L250.8 26.5L251.5 26.5L252.3 26.6L253.1 26.7L253.9 26.8L254.7 26.9L255.4 27.1L256.2 27.3L257.0 27.5L257.8 27.7L258.5 28.0L259.3 28.3L260.1 28.6L260.9 29.0L261.6 29.4L262.4 29.8L263.2 30.2L263.9 30.6L264.7 31.1L265.5 31.6L266.3 32.1L267.1 32.7L267.8 33.2L268.6 33.8L269.4 34.4L270.1 35.1L270.9 35.7L271.7 36.4L272.5 37.1L273.3 37.8L274.0 38.6L274.8 39.3L275.6 40.1L276.4 40.9L277.1 41.7L277.9 42.6L278.7 43.4L279.4 44.3L280.2 45.2L281.0 46.1L281.8 47.1L282.6 48.0L283.3 49.0L284.1 50.0L284.9 51.0L285.6 52.0L286.4 53.0L287.2 54.0L288.0 55.1L288.8 56.2L289.5 57.3L290.3 58.4L291.1 59.5L291.9 60.6L292.6 61.7L293.4 62.9L294.2 64.0L294.9 65.2L295.7 66.3L296.5 67.5L297.3 68.7L298.1 69.9L298.8 71.1L299.6 72.3L300.4 73.5L301.1 74.8L301.9 76.0L302.7 77.2L303.5 78.5L304.3 79.7L305.0 81.0L305.8 82.2L306.6 83.5L307.4 84.8L308.1 86.0L308.9 87.3L309.7 88.6L310.4 89.8L311.2 91.1L312.0 92.4L312.0 194.0L188.0 194.0Z" fill="#F0B086" fill-opacity="0.8"></path><path d="M26.8 193.7L29.6 193.7L32.4 193.6L35.2 193.6L38.0 193.5L40.8 193.4L43.5 193.3L46.3 193.2L49.1 193.1L51.9 193.0L54.7 192.8L57.5 192.6L60.3 192.4L63.1 192.2L65.9 192.0L68.7 191.7L71.4 191.4L74.2 191.0L77.0 190.6L79.8 190.1L82.6 189.6L85.4 189.1L88.2 188.4L91.0 187.8L93.8 187.0L96.5 186.2L99.3 185.3L102.1 184.3L104.9 183.2L107.7 182.0L110.5 180.7L113.3 179.3L116.1 177.7L118.9 176.1L121.7 174.3L124.4 172.4L127.2 170.4L130.0 168.2L132.8 165.9L135.6 163.5L138.4 160.8L141.2 158.1L144.0 155.2L146.8 152.1L149.6 148.9L152.3 145.5L155.1 142.0L157.9 138.4L160.7 134.6L163.5 130.7L166.3 126.6L169.1 122.5L171.9 118.2L174.7 113.9L177.5 109.5L180.3 105.0L183.0 100.5L185.8 95.9L188.6 91.4L191.4 86.8L194.2 82.2L197.0 77.7L199.8 73.3L202.6 69.0L205.4 64.7L208.2 60.6L210.9 56.6L213.7 52.8L216.5 49.2L219.3 45.8L222.1 42.6L224.9 39.6L227.7 37.0L230.5 34.6L233.3 32.4L236.0 30.6L238.8 29.1L241.6 28.0L244.4 27.1L247.2 26.6L250.0 26.4L252.8 26.6L255.6 27.1L258.4 28.0L261.2 29.1L263.9 30.6L266.7 32.4L269.5 34.6L272.3 37.0L275.1 39.6L277.9 42.6L280.7 45.8L283.5 49.2L286.3 52.8L289.1 56.6L291.9 60.6L294.6 64.7L297.4 69.0L300.2 73.3L303.0 77.7L305.8 82.2L308.6 86.8L311.4 91.4L314.2 95.9L317.0 100.5L319.8 105.0L322.5 109.5L325.3 113.9L328.1 118.2L330.9 122.5L333.7 126.6L336.5 130.7L339.3 134.6L342.1 138.4L344.9 142.0L347.6 145.5L350.4 148.9L353.2 152.1L356.0 155.2L358.8 158.1L361.6 160.8L364.4 163.5L367.2 165.9L370.0 168.2L372.8 170.4L375.6 172.4L378.3 174.3L381.1 176.1L383.9 177.7L386.7 179.3L389.5 180.7L392.3 182.0L395.1 183.2L397.9 184.3L400.7 185.3L403.5 186.2L406.2 187.0L409.0 187.8L411.8 188.4L414.6 189.1L417.4 189.6L420.2 190.1L423.0 190.6L425.8 191.0L428.6 191.4L431.4 191.7L434.1 192.0L436.9 192.2L439.7 192.4L442.5 192.6L445.3 192.8L448.1 193.0L450.9 193.1L453.7 193.2L456.5 193.3L459.3 193.4L462.0 193.5L464.8 193.6L467.6 193.6L470.4 193.7L473.2 193.7" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round"></path><path d="M188.0 194.0L188.0 92.4" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M312.0 194.0L312.0 92.4" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><text x="250.0" y="171.0" text-anchor="middle" font-size="16" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.683</text></g></g></svg></div>
+<figcaption>Test scores with <span data-tex="\mu = 70">μ = 70</span> and <span data-tex="\sigma = 8">σ = 8</span>. The area from 62 to 78 is about 0.683.</figcaption>
+</figure>
+
+<h3>One scale for everything</h3>
+<p>How good is a score of 82? It depends on the mean and on the spread. So measure the distance from the mean in standard deviations.</p>
+<div class="block">
+<div class="block-title">Theorem: z-scores</div>
+<div class="block-body">
+<p>The <b>z-score</b> of a value <span data-tex="x">x</span> is</p>
+<div class="math-display" data-tex-display="z = \frac{x - \mu}{\sigma}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></semantics></math></div>
+<p>If <span data-tex="X \sim N(\mu, \sigma^2)">X ~ N(μ, σ²)</span>, then <span data-tex="Z = \frac{X - \mu}{\sigma}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow></semantics></math></span> has the <b>standard Normal</b> distribution <span data-tex="N(0, 1)">N(0, 1)</span>.</p>
+<p><b>Why:</b> by the rules of Lesson 11.2, <span data-tex="E(Z) = \frac{\mu - \mu}{\sigma} = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>μ</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>=</mo><mn>0</mn></mrow></semantics></math></span> and <span data-tex="\text{Var}(Z) = \frac{1}{\sigma^2} \cdot \sigma^2 = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msup><mi>σ</mi><mn>2</mn></msup></mfrac><mo>⋅</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></semantics></math></span>. Shifting and scaling a bell gives another bell.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: which result is better?</div>
+<div class="block-body">
+<p>Ana has 82 points in a test with <span data-tex="\mu = 70">μ = 70</span> and <span data-tex="\sigma = 8">σ = 8</span>. Ben has 78 points in another test with <span data-tex="\mu = 60">μ = 60</span> and <span data-tex="\sigma = 10">σ = 10</span>.</p>
+<div class="math-display" data-tex-display="z_{\text{Ana}} = \frac{82 - 70}{8} = 1.5 \qquad z_{\text{Ben}} = \frac{78 - 60}{10} = 1.8"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mtext mathvariant="normal">Ana</mtext></msub><mo>=</mo><mfrac><mrow><mn>82</mn><mo>−</mo><mn>70</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>1.5</mn><mspace width="2.0em"></mspace><msub><mi>z</mi><mtext mathvariant="normal">Ben</mtext></msub><mo>=</mo><mfrac><mrow><mn>78</mn><mo>−</mo><mn>60</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>1.8</mn></mrow></semantics></math></div>
+<p>Ben has fewer points, but this result is further above the mean of its group.</p>
+</div>
+</div>
+<p>No antiderivative of the bell can be written with the functions you know. So the areas are computed numerically, once, for <span data-tex="N(0, 1)">N(0, 1)</span>. The function <span data-tex="\Phi(z) = P(Z \le z)">Φ(z) = P(Z ≤ z)</span> (the Greek letter “phi”) is in every table and in Python:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="z">z</span></th><th><span data-tex="0">0</span></th><th><span data-tex="0.5">0.5</span></th><th><span data-tex="1">1</span></th><th><span data-tex="1.5">1.5</span></th><th><span data-tex="2">2</span></th><th><span data-tex="2.5">2.5</span></th><th><span data-tex="3">3</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="\Phi(z)">Φ(z)</span></td><td><span data-tex="0.5">0.5</span></td><td><span data-tex="0.6915">0.6915</span></td><td><span data-tex="0.8413">0.8413</span></td><td><span data-tex="0.9332">0.9332</span></td><td><span data-tex="0.9772">0.9772</span></td><td><span data-tex="0.9938">0.9938</span></td><td><span data-tex="0.9987">0.9987</span></td></tr>
+</tbody>
+</table></div>
+<p>For negative values use the symmetry: <span data-tex="\Phi(-z) = 1 - \Phi(z)">Φ(−z) = 1 − Φ(z)</span>.</p>
+<div class="block example">
+<div class="block-title">Worked example: from a score to a probability</div>
+<div class="block-body">
+<p>Use <span data-tex="\mu = 70">μ = 70</span> and <span data-tex="\sigma = 8">σ = 8</span> again.</p>
+<p><b>At most 82 points:</b> <span data-tex="z = 1.5">z = 1.5</span>, so <span data-tex="P(X \le 82) = \Phi(1.5) \approx 0.933">P(X ≤ 82) = Φ(1.5) ≈ 0.933</span>.</p>
+<p><b>More than 82 points:</b> <span data-tex="1 - 0.933 = 0.067">1 − 0.933 = 0.067</span>.</p>
+<p><b>Between 66 and 78 points:</b> the z-scores are <span data-tex="\frac{66 - 70}{8} = -0.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>66</mn><mo>−</mo><mn>70</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mo>−</mo><mn>0.5</mn></mrow></semantics></math></span> and <span data-tex="\frac{78 - 70}{8} = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>78</mn><mo>−</mo><mn>70</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>1</mn></mrow></semantics></math></span>.</p>
+<div class="math-display" data-tex-display="P(66 \le X \le 78) = \Phi(1) - \Phi(-0.5) = 0.8413 - (1 - 0.6915) \approx 0.533">P(66 ≤ X ≤ 78) = Φ(1) − Φ(−0.5) = 0.8413 − (1 − 0.6915) ≈ 0.533</div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Not everything is Normal</div>
+<div class="block-body">
+<p>Incomes, waiting times and numbers of clicks are not symmetric. Most values are small, and a few are huge. The 68-95-99.7 rule is wrong for them. Look at a chart of your data before you use the bell.</p>
+</div>
+</div>
+
+<h3>Four more distributions you will meet</h3>
+<div class="block">
+<div class="block-title">Uniform: all values equally likely</div>
+<div class="block-body">
+<p><span data-tex="X">X</span> is <b>Uniform</b> from <span data-tex="a">a</span> to <span data-tex="b">b</span> if its density is flat, <span data-tex="f(x) = \frac{1}{b - a}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></semantics></math></span> between <span data-tex="a">a</span> and <span data-tex="b">b</span>.</p>
+<div class="math-display" data-tex-display="E(X) = \frac{a + b}{2} \qquad \text{Var}(X) = \frac{(b - a)^2}{12}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></mfrac><mspace width="2.0em"></mspace><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mn>12</mn></mfrac></mrow></semantics></math></div>
+<p><b>Example:</b> the bus of Lesson 11.1, from 0 to 10 minutes. The mean is 5 minutes, and <span data-tex="\sigma = \sqrt{\frac{100}{12}} \approx 2.89"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mfrac><mn>100</mn><mn>12</mn></mfrac></msqrt><mo>≈</mo><mn>2.89</mn></mrow></semantics></math></span> minutes.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Exponential: the time until the next event</div>
+<div class="block-body">
+<p>If events happen at a steady rate of <span data-tex="\lambda">λ</span> per unit of time, the waiting time <span data-tex="X">X</span> until the next one is <b>Exponential</b>. For <span data-tex="x \ge 0">x ≥ 0</span>,</p>
+<div class="math-display" data-tex-display="f(x) = \lambda e^{-\lambda x} \qquad P(X \le x) = 1 - e^{-\lambda x} \qquad E(X) = \sigma = \frac{1}{\lambda}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mspace width="2.0em"></mspace><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>x</mi></mrow></msup><mspace width="2.0em"></mspace><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>σ</mi><mo>=</mo><mfrac><mn>1</mn><mi>λ</mi></mfrac></mrow></semantics></math></div>
+<p><b>Example:</b> a server gets 3 requests per minute, so <span data-tex="\lambda = 3">λ = 3</span>. The mean waiting time is <span data-tex="\frac{1}{3}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac></semantics></math></span> minute. The probability to wait more than 1 minute is <span data-tex="e^{-3} \approx 0.050">e⁻³ ≈ 0.050</span>. You saw the case <span data-tex="\lambda = 1">λ = 1</span> in Lesson 8.4.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Poisson: how many events in a fixed time</div>
+<div class="block-body">
+<p>If events happen independently and at a steady rate, with <span data-tex="\lambda">λ</span> expected in the given time, their number <span data-tex="X">X</span> is <b>Poisson</b>. For <span data-tex="k = 0, 1, 2, \dots">k = 0, 1, 2, …</span></p>
+<div class="math-display" data-tex-display="P(X = k) = e^{-\lambda} \cdot \frac{\lambda^k}{k!} \qquad E(X) = \text{Var}(X) = \lambda"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup><mo>⋅</mo><mfrac><msup><mi>λ</mi><mi>k</mi></msup><mrow><mi>k</mi><mi>!</mi></mrow></mfrac><mspace width="2.0em"></mspace><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>λ</mi></mrow></semantics></math></div>
+<p><b>Example:</b> the same server with <span data-tex="\lambda = 3">λ = 3</span> requests per minute.</p>
+<ul>
+<li>No request in a minute: <span data-tex="e^{-3} \approx 0.050">e⁻³ ≈ 0.050</span>. This is the same event as “wait more than 1 minute”.</li>
+<li>Exactly 2 requests: <span data-tex="e^{-3} \cdot \frac{3^2}{2!} = 4.5 \cdot e^{-3} \approx 0.224"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>⋅</mo><mfrac><msup><mn>3</mn><mn>2</mn></msup><mrow><mn>2</mn><mi>!</mi></mrow></mfrac><mo>=</mo><mn>4.5</mn><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo>≈</mo><mn>0.224</mn></mrow></semantics></math></span>.</li>
+</ul>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Categorical: one of several labels</div>
+<div class="block-body">
+<p>A <b>categorical</b> variable takes one of <span data-tex="K">K</span> labels with the probabilities <span data-tex="p_1, p_2, \dots, p_K">p₁, p₂, …, pK</span>, which add up to 1. With <span data-tex="K = 2">K = 2</span> it is a Bernoulli variable. The output of an image classifier (Lesson 10.2) and the next word of a language model (Lesson 11.1) are categorical.</p>
+</div>
+</div>
+<figure class="ix" data-fig="gallery">
+<div class="ix-static"><svg viewBox="0 0 480 252" style="display:block;margin:auto;max-width:600px" role="img" aria-label="The graph of the chosen distribution: a flat line, a falling curve, bars for counts, or bars for four labels. A triangle marks the mean."><rect x="1" y="1" width="478" height="250" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-gallery"><rect x="2" y="2" width="476" height="248" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-gallery)"><g></g><g class="ix-live"><path d="M40.0 112.0L42.6 118.6L45.3 124.6L47.9 130.3L50.5 135.5L53.2 140.3L55.8 144.7L58.4 148.8L61.1 152.7L63.7 156.2L66.3 159.5L69.0 162.5L71.6 165.3L74.3 167.9L76.9 170.3L79.5 172.5L82.2 174.5L84.8 176.4L87.4 178.2L90.1 179.8L92.7 181.3L95.3 182.7L98.0 184.0L100.6 185.2L103.2 186.3L105.9 187.3L108.5 188.3L111.1 189.1L113.8 190.0L116.4 190.7L119.1 191.4L121.7 192.0L124.3 192.6L127.0 193.2L129.6 193.7L132.2 194.2L134.9 194.6L137.5 195.0L140.1 195.4L142.8 195.7L145.4 196.0L148.0 196.3L150.7 196.6L153.3 196.9L155.9 197.1L158.6 197.3L161.2 197.5L163.8 197.7L166.5 197.9L169.1 198.0L171.8 198.2L174.4 198.3L177.0 198.4L179.7 198.6L182.3 198.7L184.9 198.8L187.6 198.9L190.2 198.9L192.8 199.0L195.5 199.1L198.1 199.2L200.7 199.2L203.4 199.3L206.0 199.3L208.6 199.4L211.3 199.4L213.9 199.5L216.5 199.5L219.2 199.5L221.8 199.6L224.4 199.6L227.1 199.6L229.7 199.7L232.4 199.7L235.0 199.7L237.6 199.7L240.3 199.8L242.9 199.8L245.5 199.8L248.2 199.8L250.8 199.8L253.4 199.8L256.1 199.8L258.7 199.9L261.3 199.9L264.0 199.9L266.6 199.9L269.2 199.9L271.9 199.9L274.5 199.9L277.1 199.9L279.8 199.9L282.4 199.9L285.1 199.9L287.7 199.9L290.3 199.9L293.0 199.9L295.6 200.0L298.2 200.0L300.9 200.0L303.5 200.0L306.1 200.0L308.8 200.0L311.4 200.0L314.0 200.0L316.7 200.0L319.3 200.0L321.9 200.0L324.6 200.0L327.2 200.0L329.9 200.0L332.5 200.0L335.1 200.0L337.8 200.0L340.4 200.0L343.0 200.0L345.7 200.0L348.3 200.0L350.9 200.0L353.6 200.0L356.2 200.0L358.8 200.0L361.5 200.0L364.1 200.0L366.7 200.0L369.4 200.0L372.0 200.0L374.6 200.0L377.3 200.0L379.9 200.0L382.6 200.0L385.2 200.0L387.8 200.0L390.5 200.0L393.1 200.0L395.7 200.0L398.4 200.0L401.0 200.0L403.6 200.0L406.3 200.0L408.9 200.0L411.5 200.0L414.2 200.0L416.8 200.0L419.4 200.0L422.1 200.0L424.7 200.0L427.3 200.0L430.0 200.0L432.6 200.0L435.3 200.0L437.9 200.0L440.5 200.0L443.2 200.0L445.8 200.0L448.4 200.0L451.1 200.0L453.7 200.0L456.3 200.0L459.0 200.0L461.6 200.0L461.6 200.0L40.0 200.0Z" fill="#F0B086" fill-opacity="0.6"></path><path d="M40.0 112.0L42.6 118.6L45.3 124.6L47.9 130.3L50.5 135.5L53.2 140.3L55.8 144.7L58.4 148.8L61.1 152.7L63.7 156.2L66.3 159.5L69.0 162.5L71.6 165.3L74.3 167.9L76.9 170.3L79.5 172.5L82.2 174.5L84.8 176.4L87.4 178.2L90.1 179.8L92.7 181.3L95.3 182.7L98.0 184.0L100.6 185.2L103.2 186.3L105.9 187.3L108.5 188.3L111.1 189.1L113.8 190.0L116.4 190.7L119.1 191.4L121.7 192.0L124.3 192.6L127.0 193.2L129.6 193.7L132.2 194.2L134.9 194.6L137.5 195.0L140.1 195.4L142.8 195.7L145.4 196.0L148.0 196.3L150.7 196.6L153.3 196.9L155.9 197.1L158.6 197.3L161.2 197.5L163.8 197.7L166.5 197.9L169.1 198.0L171.8 198.2L174.4 198.3L177.0 198.4L179.7 198.6L182.3 198.7L184.9 198.8L187.6 198.9L190.2 198.9L192.8 199.0L195.5 199.1L198.1 199.2L200.7 199.2L203.4 199.3L206.0 199.3L208.6 199.4L211.3 199.4L213.9 199.5L216.5 199.5L219.2 199.5L221.8 199.6L224.4 199.6L227.1 199.6L229.7 199.7L232.4 199.7L235.0 199.7L237.6 199.7L240.3 199.8L242.9 199.8L245.5 199.8L248.2 199.8L250.8 199.8L253.4 199.8L256.1 199.8L258.7 199.9L261.3 199.9L264.0 199.9L266.6 199.9L269.2 199.9L271.9 199.9L274.5 199.9L277.1 199.9L279.8 199.9L282.4 199.9L285.1 199.9L287.7 199.9L290.3 199.9L293.0 199.9L295.6 200.0L298.2 200.0L300.9 200.0L303.5 200.0L306.1 200.0L308.8 200.0L311.4 200.0L314.0 200.0L316.7 200.0L319.3 200.0L321.9 200.0L324.6 200.0L327.2 200.0L329.9 200.0L332.5 200.0L335.1 200.0L337.8 200.0L340.4 200.0L343.0 200.0L345.7 200.0L348.3 200.0L350.9 200.0L353.6 200.0L356.2 200.0L358.8 200.0L361.5 200.0L364.1 200.0L366.7 200.0L369.4 200.0L372.0 200.0L374.6 200.0L377.3 200.0L379.9 200.0L382.6 200.0L385.2 200.0L387.8 200.0L390.5 200.0L393.1 200.0L395.7 200.0L398.4 200.0L401.0 200.0L403.6 200.0L406.3 200.0L408.9 200.0L411.5 200.0L414.2 200.0L416.8 200.0L419.4 200.0L422.1 200.0L424.7 200.0L427.3 200.0L430.0 200.0L432.6 200.0L435.3 200.0L437.9 200.0L440.5 200.0L443.2 200.0L445.8 200.0L448.4 200.0L451.1 200.0L453.7 200.0L456.3 200.0L459.0 200.0L461.6 200.0" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round"></path><path d="M32.0 200.0L456.0 200.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M40.0 200.0L40.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="40.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">0</text><path d="M74.0 200.0L74.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="74.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">1</text><path d="M108.0 200.0L108.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="108.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">2</text><path d="M142.0 200.0L142.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="142.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">3</text><path d="M176.0 200.0L176.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="176.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">4</text><path d="M210.0 200.0L210.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="210.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">5</text><path d="M244.0 200.0L244.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="244.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">6</text><path d="M278.0 200.0L278.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="278.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">7</text><path d="M312.0 200.0L312.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="312.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">8</text><path d="M346.0 200.0L346.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="346.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">9</text><path d="M380.0 200.0L380.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="380.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">10</text><path d="M414.0 200.0L414.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="414.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">11</text><path d="M448.0 200.0L448.0 204.0" stroke="#6E675F" stroke-width="1.2" stroke-linecap="round"></path><text x="448.0" y="218.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F">12</text><path d="M74.0 222l-7 13h14z" fill="#C9A227" stroke="#2B2B2B"></path><text x="122.0" y="231.0" text-anchor="middle" font-size="13" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean 1</text></g></g></svg></div>
+<figcaption>Four distributions with their mean. For the Exponential distribution with <span data-tex="\lambda = 1">λ = 1</span>, the mean is 1.</figcaption>
+</figure>
+
+<h3>Which one fits?</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Question</th><th>Distribution</th><th>Where in AI</th></tr></thead>
+<tbody>
+<tr><td>One try: yes or no?</td><td>Bernoulli</td><td>spam or not</td></tr>
+<tr><td>One of several labels?</td><td>Categorical</td><td>image classes, next word</td></tr>
+<tr><td>How many successes in <span data-tex="n">n</span> tries?</td><td>Binomial</td><td>right answers in a test</td></tr>
+<tr><td>How many events in a fixed time?</td><td>Poisson</td><td>requests to a chatbot per minute</td></tr>
+<tr><td>How long until the next event?</td><td>Exponential</td><td>time between two requests</td></tr>
+<tr><td>Any value in a range, equally likely?</td><td>Uniform</td><td>random draws, random starting values</td></tr>
+<tr><td>A measured value around a mean?</td><td>Normal</td><td>sensor noise, random starting values</td></tr>
+</tbody>
+</table></div>
+<div class="block ai">
+<div class="block-title">Find what is unusual</div>
+<div class="block-body">
+<p>The temperature of a healthy server is Normal with <span data-tex="\mu = 60">μ = 60</span> °C and <span data-tex="\sigma = 2">σ = 2</span> °C. A program should warn you when something is wrong. A common rule is: warn if the reading is more than 3 standard deviations from the mean.</p>
+<p>A reading of 67 °C has <span data-tex="z = \frac{67 - 60}{2} = 3.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>67</mn><mo>−</mo><mn>60</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3.5</mn></mrow></semantics></math></span>, so the program warns you.</p>
+<p>How many false alarms will there be? A healthy server is outside of <span data-tex="\mu \pm 3\sigma">μ ± 3σ</span> with the probability <span data-tex="1 - 0.9973 = 0.0027">1 − 0.9973 = 0.0027</span>. With 1,000 readings a day, you expect <span data-tex="np = 1000 \cdot 0.0027 = 2.7">np = 1000 · 0.0027 = 2.7</span> false alarms <b>every day</b>. With 4 standard deviations there would be about one in 16 days, but the program would miss more real problems.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="2" data-hint="Distance from the mean, divided by the standard deviation."
+         data-explain="$\frac{58 - 50}{4} = 2$.">
+      <div class="prompt"><b class="qn">1.</b> A value of 58 comes from a Normal distribution with <span data-tex="\mu = 50">μ = 50</span> and <span data-tex="\sigma = 4">σ = 4</span>. What is its z-score?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.683" data-tol="0.006" data-hint="How many standard deviations are 46 and 54 from the mean?"
+         data-explain="This is $\mu \pm \sigma$, so about 0.68.">
+      <div class="prompt"><b class="qn">2.</b> Same distribution, <span data-tex="\mu = 50">μ = 50</span> and <span data-tex="\sigma = 4">σ = 4</span>. About what share of the values is between 46 and 54? Give a number between 0 and 1.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.0228" data-tol="0.003" data-hint="Outside of $\mu \pm 2\sigma$ there is about 5% in total, on two sides."
+         data-explain="58 is $\mu + 2\sigma$. Half of the 5% is above: about 0.025. The exact value is $1 - \Phi(2) \approx 0.0228$.">
+      <div class="prompt"><b class="qn">3.</b> And about what share is <b>above</b> 58?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="The total area must stay 1."
+         data-explain="The values spread more, so the bell is wider. The area is still 1, so the bell must be lower.">
+      <div class="prompt"><b class="qn">4.</b> You make <span data-tex="\sigma">σ</span> of a Normal distribution larger. What happens to the curve?</div>
+      <label class="opt"><input type="radio" value="a"> It moves to the right.</label>
+      <label class="opt"><input type="radio" value="b"> It gets wider and higher.</label>
+      <label class="opt"><input type="radio" value="c"> It gets wider and lower.</label>
+      <label class="opt"><input type="radio" value="d"> It gets narrower and higher.</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.2" data-hint="Find the area of a rectangle."
+         data-explain="$(30 - 24) \cdot \frac{1}{30} = 0.2$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="X">X</span> is Uniform from 0 to 30. What is <span data-tex="P(X &gt; 24)">P(X &gt; 24)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="match" data-hint="Is it a count or a measurement? Is the number of tries fixed?"
+         data-explain="One yes or no is Bernoulli. A count out of a fixed number of tries is Binomial, and a count in a fixed time is Poisson. A waiting time is Exponential, and a small measurement error is Normal.">
+      <div class="prompt"><b class="qn">6.</b> Match each quantity with the distribution that fits best.</div>
+      <div class="match">
+        <span>Is this email spam?</span>
+        <select data-answer="b" aria-label="Match for Is this email spam?"><option value="">Choose…</option><option value="b">Bernoulli</option><option value="n">Binomial</option><option value="e">Exponential</option><option value="g">Normal</option><option value="p">Poisson</option></select>
+        <span>number of right answers in 20 questions</span>
+        <select data-answer="n" aria-label="Match for number of right answers in 20 questions"><option value="">Choose…</option><option value="b">Bernoulli</option><option value="n">Binomial</option><option value="e">Exponential</option><option value="g">Normal</option><option value="p">Poisson</option></select>
+        <span>number of requests in one minute</span>
+        <select data-answer="p" aria-label="Match for number of requests in one minute"><option value="">Choose…</option><option value="b">Bernoulli</option><option value="n">Binomial</option><option value="e">Exponential</option><option value="g">Normal</option><option value="p">Poisson</option></select>
+        <span>time until the next request</span>
+        <select data-answer="e" aria-label="Match for time until the next request"><option value="">Choose…</option><option value="b">Bernoulli</option><option value="n">Binomial</option><option value="e">Exponential</option><option value="g">Normal</option><option value="p">Poisson</option></select>
+        <span>small error of a good sensor</span>
+        <select data-answer="g" aria-label="Match for small error of a good sensor"><option value="">Choose…</option><option value="b">Bernoulli</option><option value="n">Binomial</option><option value="e">Exponential</option><option value="g">Normal</option><option value="p">Poisson</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.1353" data-tol="0.004" data-hint="Put $k = 0$ into the formula. $\lambda^0 = 1$ and $0! = 1$."
+         data-explain="$e^{-2} \cdot \frac{2^0}{0!} = e^{-2} \approx 0.135$.">
+      <div class="prompt"><b class="qn">7.</b> A help desk gets 2 calls per hour on average (Poisson). What is the probability of no call in one hour?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>Python has the Normal distribution built in: <code>NormalDist</code> from the module <code>statistics</code>. Its method <code>cdf</code> gives the area to the left of a value.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Areas under the bell</h4>
+    <div class="py-cell"><textarea>from statistics import NormalDist
+
+X = NormalDist(mu=70, sigma=8)
+print("P(X &lt;= 82)       =", round(X.cdf(82), 4))
+print("P(X &gt; 82)        =", round(1 - X.cdf(82), 4))
+print("P(66 &lt;= X &lt;= 78) =", round(X.cdf(78) - X.cdf(66), 4))
+print("90% are below    ", round(X.inv_cdf(0.9), 2))
+
+Z = NormalDist(0, 1)
+print("same with z = 1.5:", round(Z.cdf(1.5), 4))</textarea></div>
+    <p><code>inv_cdf</code> goes backwards: you give an area, and it finds the value. Here, 90% of the scores are below 80.25.</p>
+    <h4>2. Draw three bells</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, mu, sigma):
+    return np.exp(-(x - mu)**2 / (2 * sigma**2)) / (sigma * np.sqrt(2 * np.pi))
+
+x = np.linspace(-6, 8, 400)
+for mu, sigma, color in [(0, 1, "#7A1F2B"), (0, 2, "#B4531C"), (3, 1, "#C9A227")]:
+    y = f(x, mu, sigma)
+    area = np.sum(y) * (x[1] - x[0])
+    print(f"mu = {mu}, sigma = {sigma}: top {y.max():.3f}, area {area:.3f}")
+    plt.plot(x, y, color=color, label=f"mu = {mu}, sigma = {sigma}")
+plt.legend()
+plt.show()</textarea></div>
+    <p>The bell with <span data-tex="\sigma = 2">σ = 2</span> is twice as wide and half as high. All the areas are 1, up to a tiny part outside of the picture.</p>
+    <h4>3. Check the 68-95-99.7 rule</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from statistics import NormalDist
+
+rng = np.random.default_rng(6)
+x = rng.normal(70, 8, size=100000)
+z = (x - 70) / 8                         # z-scores
+
+Z = NormalDist()
+for k in [1, 2, 3]:
+    print(k, "sigma: data", round(np.mean(np.abs(z) &lt;= k), 4), "  exact", round(Z.cdf(k) - Z.cdf(-k), 4))</textarea></div>
+    <p>Change the mean and the standard deviation in <b>both</b> lines. The three shares stay the same.</p>
+    <h4>4. Requests to a server</h4>
+    <div class="py-cell"><textarea>from math import exp, factorial
+import numpy as np
+
+lam = 3                                             # 3 requests per minute
+for k in range(6):
+    print("P(X =", k, ") =", round(exp(-lam) * lam**k / factorial(k), 4))
+
+rng = np.random.default_rng(8)
+counts = rng.poisson(lam, size=100000)              # requests per minute
+waits = rng.exponential(1 / lam, size=100000)       # minutes until the next one
+print("Poisson:     mean", round(counts.mean(), 2), "  variance", round(counts.var(), 2))
+print("Exponential: mean", round(waits.mean(), 3), "  std", round(waits.std(), 3))
+print("no request:", round(np.mean(counts == 0), 3), "  wait &gt; 1 minute:", round(np.mean(waits &gt; 1), 3))</textarea></div>
+    <p>The last line shows the same event in two ways: as a count of 0, and as a waiting time above 1 minute. Both are close to 0.050.</p>
+    <h4>5. A simple alarm</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+mu, sigma = 60, 2                     # a healthy server
+readings = np.array([59.1, 61.8, 60.4, 67.0, 58.7, 63.5, 52.9])
+
+z = (readings - mu) / sigma
+for r, zi in zip(readings, z):
+    print(f"{r:5.1f}  z = {zi:5.2f}  {'WARNING' if abs(zi) &gt; 3 else 'ok'}")</textarea></div>
+    <p>A value far <b>below</b> the mean is unusual too, so the program looks at the absolute value of <span data-tex="z">z</span>.</p>
+    <h4>Your turn</h4>
+    <p>Delivery times are Normal with a mean of 30 minutes and a standard deviation of 5 minutes. Replace each <code>None</code>: the probability <code>late</code> of more than 40 minutes, the probability <code>normal</code> of 25 to 35 minutes, and the time <code>promise</code> that 90% of all deliveries keep. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from statistics import NormalDist
+
+T = NormalDist(30, 5)
+
+late = None       # P(T &gt; 40)
+normal = None     # P(25 &lt;= T &lt;= 35)
+promise = None    # 90% of the deliveries take at most this long
+
+print("late:   ", late)
+print("normal: ", normal)
+print("promise:", promise)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-4
+    if near(late, T.cdf(40)):
+        print("Hint: this is the area to the left of 40. You want the area to the right.")
+        return
+    if not near(late, 1 - T.cdf(40)):
+        print("Hint: use 1 - T.cdf(40)")
+        return
+    if not near(normal, T.cdf(35) - T.cdf(25)):
+        print("Hint: late is right. For an interval, subtract two values of T.cdf")
+        return
+    if not near(promise, T.inv_cdf(0.9)):
+        print("Hint: both are right so far. Go from an area to a value with T.inv_cdf(0.9)")
+        return
+    print("\u2713 Correct. About 2.3% are late, 68% take 25 to 35 minutes, and 90% arrive within 36.4 minutes.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-11-3.html">11.3 Bernoulli and Binomial</a><a class="btn" href="quiz.html">Practice quiz</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

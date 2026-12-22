@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" fill="none">
+<style>
+.sway{animation:sway 5s ease-in-out infinite alternate}
+.sway.b{animation-duration:6.5s;animation-delay:-2s}
+.sway.c{animation-duration:7.5s;animation-delay:-4s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.float{animation:float 4s ease-in-out infinite alternate}
+.float.b{animation-duration:5s;animation-delay:-2s}
+.float.c{animation-duration:5.6s;animation-delay:-3.4s}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+.ball{animation:bl 5s infinite}@keyframes bl{0%,12%{transform:none;opacity:1;animation-timing-function:ease-out}26%{transform:translate(96px,-116px);animation-timing-function:ease-in}40%{transform:translate(184px,-62px)}50%{transform:translate(184px,6px);opacity:1}56%{transform:translate(184px,24px);opacity:0}57%{transform:none;opacity:0}66%,100%{transform:none;opacity:1}}
+.mk{animation:mk 5s ease-in-out infinite}@keyframes mk{0%,100%{opacity:.35}25%,85%{opacity:1}}</style>
+<defs><linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4606A"/><stop offset="1" stop-color="#7A1F2B"/></linearGradient>
+<linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B37A"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#EBCB5B"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs>
+<rect x="24" y="266" width="372" height="9" rx="4.5" fill="#2E0910" fill-opacity="0.28"/><rect x="330" y="66" width="14" height="204" rx="6" fill="#4A111A"/><rect x="272" y="36" width="104" height="82" rx="10" fill="#FFFDF8"/><rect x="298" y="62" width="48" height="36" rx="4" stroke="#E0702A" stroke-width="5"/>
+<path d="M238 122L250 164H286L298 122M252 122L272 164M284 122L264 164M244 142H292" stroke="#FFFDF8" stroke-width="3.500"/><g class="ball"><circle cx="84" cy="176" r="25" fill="url(#gOrange)"/><path d="M59 176H109M84 151V201M66 159Q80 176 66 193M102 159Q88 176 102 193" stroke="#4A111A" stroke-width="3"/></g>
+<path d="M232 122H304" stroke="#E0702A" stroke-width="9" stroke-linecap="round"/><rect x="46" y="212" width="240" height="52" rx="14" fill="#4A111A"/><g class="mk" style="animation-delay:0.0s"><circle cx="74" cy="238" r="16" fill="#FFFDF8"/><path d="M66 238l6 7l11 -13" stroke="#7A1F2B" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mk" style="animation-delay:0.5s"><circle cx="120" cy="238" r="16" fill="#B8404B"/><path d="M114 232l12 12m0 -12l-12 12" stroke="#FFFDF8" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mk" style="animation-delay:1.0s"><circle cx="166" cy="238" r="16" fill="#FFFDF8"/><path d="M158 238l6 7l11 -13" stroke="#7A1F2B" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mk" style="animation-delay:1.5s"><circle cx="212" cy="238" r="16" fill="#FFFDF8"/><path d="M204 238l6 7l11 -13" stroke="#7A1F2B" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mk" style="animation-delay:2.0s"><circle cx="258" cy="238" r="16" fill="#B8404B"/><path d="M252 232l12 12m0 -12l-12 12" stroke="#FFFDF8" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

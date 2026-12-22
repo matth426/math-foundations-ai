@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11.1: Random variables · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 11.1: Random variables. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-11.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 11 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 11 pages">
+  <ol>
+    <li><a href="index.html">Week 11 overview</a></li>
+    <li><a href="lesson-11-1.html" aria-current="page">11.1 Random variables</a></li>
+    <li><a href="lesson-11-2.html">11.2 Expected value and variance</a></li>
+    <li><a href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></li>
+    <li><a href="lesson-11-4.html">11.4 Normal and others</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 11 · Lesson 11.1</span>
+    <h1>Random variables</h1>
+    <p class="lead">Turn the result of an experiment into a number. Then describe with a table or a curve how likely each number is.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-11-1.svg"><img class="art" src="../../assets/img/lesson-11-1.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Describe discrete and continuous random variables with a probability function, a cumulative distribution function or a density.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week11-lesson11-1.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 11.1 video: Random variables">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>From outcomes to numbers</h3>
+<p>Flip a coin three times. The outcome is a list such as HTH. Often you do not care about the list. You only want to know <b>how many</b> heads there were. That is a number, and it depends on chance.</p>
+<div class="block">
+<div class="block-title">Random variable</div>
+<div class="block-body">
+<p>A <b>random variable</b> is a function that gives a number to every outcome in the sample space:</p>
+<div class="math-display" data-tex-display="X: S \to \mathbb{R}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>:</mo><mi>S</mi><mo>→</mo><mi>ℝ</mi></mrow></semantics></math></div>
+<p>Capital letters such as <span data-tex="X">X</span> stand for the random variable. Small letters such as <span data-tex="x">x</span> stand for one of its values. So <span data-tex="P(X = 2)">P(X = 2)</span> is the probability that <span data-tex="X">X</span> takes the value 2.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: heads in three flips</div>
+<div class="block-body">
+<p>Let <span data-tex="X">X</span> be the number of heads. The <span data-tex="2^3 = 8">2³ = 8</span> outcomes are equally likely (Lesson 10.2). Sort them by the number of heads:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span></th><th>Outcomes</th><th><span data-tex="P(X = x)">P(X = x)</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="0">0</span></td><td>TTT</td><td><span data-tex="\frac{1}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>8</mn></mfrac></semantics></math></span></td></tr>
+<tr><td><span data-tex="1">1</span></td><td>HTT, THT, TTH</td><td><span data-tex="\frac{3}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>8</mn></mfrac></semantics></math></span></td></tr>
+<tr><td><span data-tex="2">2</span></td><td>HHT, HTH, THH</td><td><span data-tex="\frac{3}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>8</mn></mfrac></semantics></math></span></td></tr>
+<tr><td><span data-tex="3">3</span></td><td>HHH</td><td><span data-tex="\frac{1}{8}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>8</mn></mfrac></semantics></math></span></td></tr>
+</tbody>
+</table></div>
+<p>“<span data-tex="X = 2">X = 2</span>” is an event: the set of the three outcomes in its row. So all rules of Week 10 still work.</p>
+</div>
+</div>
+<figure class="ix" data-fig="coins-map">
+<div class="ix-static"><svg viewBox="0 0 500 290" style="display:block;margin:auto;max-width:620px" role="img" aria-label="All results of several coin flips as small cards. Each card falls into the column of its number of heads. The columns become the bars of the distribution."><rect x="1" y="1" width="498" height="288" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-coins-map"><rect x="2" y="2" width="496" height="286" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-coins-map)"><g></g><g class="ix-live"><path d="M26.0 252.0L474.0 252.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="106.0" y="270.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">0</text><text x="202.0" y="270.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">1</text><text x="298.0" y="270.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">2</text><text x="394.0" y="270.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">3</text><rect x="365.0" y="223.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="394.0" y="241.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">HHH</text><rect x="269.0" y="223.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="298.0" y="241.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">HHT</text><rect x="269.0" y="195.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="298.0" y="213.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">HTH</text><rect x="173.0" y="223.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="202.0" y="241.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">HTT</text><rect x="269.0" y="167.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="298.0" y="185.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">THH</text><rect x="173.0" y="195.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="202.0" y="213.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">THT</text><rect x="173.0" y="167.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="202.0" y="185.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">TTH</text><rect x="77.0" y="223.0" width="58.0" height="26.0" fill="#F3DDB0" rx="5" stroke="#C9A227" stroke-width="1.4"></rect><text x="106.0" y="241.2" text-anchor="middle" font-size="14" font-weight="600" fill="#7A1F2B">TTT</text><text x="250.0" y="283.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">number of heads</text></g></g></svg></div>
+<figcaption>Every outcome drops into the column of its number. The height of a column shows how likely the number is.</figcaption>
+</figure>
+
+<h3>Two kinds: counting and measuring</h3>
+<div class="block">
+<div class="block-title">Discrete and continuous</div>
+<div class="block-body">
+<ul>
+<li>A <b>discrete</b> random variable has separate values that you can list, such as 0, 1, 2, 3. You usually get it by <b>counting</b>.</li>
+<li>A <b>continuous</b> random variable can take every value in an interval. You usually get it by <b>measuring</b>.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Discrete</th><th>Continuous</th></tr></thead>
+<tbody>
+<tr><td>number of messages today</td><td>time until the next message</td></tr>
+<tr><td>number of wrong answers</td><td>weight of a package</td></tr>
+<tr><td>label that a model picks, as a number</td><td>temperature of a computer chip</td></tr>
+</tbody>
+</table></div>
+</div>
+</div>
+
+<h3>Discrete: the probability function</h3>
+<div class="block">
+<div class="block-title">Probability function</div>
+<div class="block-body">
+<p>The <b>probability function</b> of a discrete random variable <span data-tex="X">X</span> gives the probability of each value:</p>
+<div class="math-display" data-tex-display="p(x) = P(X = x)">p(x) = P(X = x)</div>
+<p>All values together with their probabilities are called the <b>distribution</b> of <span data-tex="X">X</span>.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: when is a table a distribution?</div>
+<div class="block-body">
+<p>A list of numbers <span data-tex="p(x)">p(x)</span> is a probability function exactly when</p>
+<ol>
+<li><span data-tex="p(x) \ge 0">p(x) ≥ 0</span> for every <span data-tex="x">x</span>, and</li>
+<li><span data-tex="\sum_{x} p(x) = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>x</mi></msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></semantics></math></span>.</li>
+</ol>
+<p><b>Why:</b> the events “<span data-tex="X = x">X = x</span>” are disjoint, and one of them must happen. So their probabilities add up to 1 (Lesson 10.2).</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the missing number</div>
+<div class="block-body">
+<p>A shop counts how many days a delivery takes.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span> (days)</th><th><span data-tex="1">1</span></th><th><span data-tex="2">2</span></th><th><span data-tex="3">3</span></th><th><span data-tex="4">4</span></th><th><span data-tex="5">5</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="p(x)">p(x)</span></td><td><span data-tex="0.10">0.10</span></td><td><span data-tex="0.30">0.30</span></td><td>?</td><td><span data-tex="0.20">0.20</span></td><td><span data-tex="0.05">0.05</span></td></tr>
+</tbody>
+</table></div>
+<p>The probabilities must add up to 1, so <span data-tex="p(3) = 1 - (0.10 + 0.30 + 0.20 + 0.05) = 0.35">p(3) = 1 − (0.10 + 0.30 + 0.20 + 0.05) = 0.35</span>.</p>
+<p>What is the probability of at most 2 days? The values are disjoint, so add: <span data-tex="P(X \le 2) = 0.10 + 0.30 = 0.40">P(X ≤ 2) = 0.10 + 0.30 = 0.40</span>.</p>
+</div>
+</div>
+
+<h3>Add up from the left</h3>
+<p>Questions such as “at most 2 days” are so common that there is a function for them.</p>
+<div class="block">
+<div class="block-title">Cumulative distribution function</div>
+<div class="block-body">
+<p>For any random variable <span data-tex="X">X</span>,</p>
+<div class="math-display" data-tex-display="F(x) = P(X \le x)">F(x) = P(X ≤ x)</div>
+<p>For a discrete variable, <span data-tex="F(x)">F(x)</span> is the sum of all <span data-tex="p">p</span> up to and including <span data-tex="x">x</span>. It never goes down, and it climbs from 0 to 1.</p>
+</div>
+</div>
+<div class="block">
+<div class="block-title">Theorem: probabilities from F</div>
+<div class="block-body">
+<p>If <span data-tex="a &lt; b">a &lt; b</span>, then</p>
+<div class="math-display" data-tex-display="P(a &lt; X \le b) = F(b) - F(a) \qquad P(X &gt; a) = 1 - F(a)">P(a &lt; X ≤ b) = F(b) − F(a) P(X &gt; a) = 1 − F(a)</div>
+<p><b>Why:</b> “at most <span data-tex="b">b</span>” splits into two disjoint parts, “at most <span data-tex="a">a</span>” and “more than <span data-tex="a">a</span>, but at most <span data-tex="b">b</span>”. So <span data-tex="F(b) = F(a) + P(a &lt; X \le b)">F(b) = F(a) + P(a &lt; X ≤ b)</span>. The second rule is the complement rule.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: delivery times</div>
+<div class="block-body">
+<p>Add up the table of the deliveries from the left:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th><span data-tex="x">x</span> (days)</th><th><span data-tex="1">1</span></th><th><span data-tex="2">2</span></th><th><span data-tex="3">3</span></th><th><span data-tex="4">4</span></th><th><span data-tex="5">5</span></th></tr></thead>
+<tbody>
+<tr><td><span data-tex="p(x)">p(x)</span></td><td><span data-tex="0.10">0.10</span></td><td><span data-tex="0.30">0.30</span></td><td><span data-tex="0.35">0.35</span></td><td><span data-tex="0.20">0.20</span></td><td><span data-tex="0.05">0.05</span></td></tr>
+<tr><td><span data-tex="F(x)">F(x)</span></td><td><span data-tex="0.10">0.10</span></td><td><span data-tex="0.40">0.40</span></td><td><span data-tex="0.75">0.75</span></td><td><span data-tex="0.95">0.95</span></td><td><span data-tex="1">1</span></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>More than 3 days: <span data-tex="P(X &gt; 3) = 1 - F(3) = 1 - 0.75 = 0.25">P(X &gt; 3) = 1 − F(3) = 1 − 0.75 = 0.25</span>.</li>
+<li>From 2 to 4 days: <span data-tex="P(2 \le X \le 4) = F(4) - F(1) = 0.95 - 0.10 = 0.85">P(2 ≤ X ≤ 4) = F(4) − F(1) = 0.95 − 0.10 = 0.85</span>.</li>
+</ul>
+<p>In the second question the 2 must stay <b>in</b>, so subtract <span data-tex="F(1)">F(1)</span> and not <span data-tex="F(2)">F(2)</span>.</p>
+</div>
+</div>
+
+<h3>Continuous: the area under a curve</h3>
+<p>A bus comes every 10 minutes, and you arrive at a random moment. How long do you wait? Any time from 0 to 10 minutes is possible: 3 minutes, 3.7 minutes, 3.7128 minutes. There are infinitely many values, so you cannot put them in a table.</p>
+<p>Instead, ask for the probability of an <b>interval</b>, and show it as an area. You know how to find areas from Week 8.</p>
+<div class="block">
+<div class="block-title">Density</div>
+<div class="block-body">
+<p>A continuous random variable <span data-tex="X">X</span> is described by a <b>density</b> <span data-tex="f">f</span>. This is a function with</p>
+<ol>
+<li><span data-tex="f(x) \ge 0">f(x) ≥ 0</span> for every <span data-tex="x">x</span>, and</li>
+<li>a total area of 1 under its graph.</li>
+</ol>
+<p>The probability of an interval is the area above it:</p>
+<div class="math-display" data-tex-display="P(a \le X \le b) = \int_{a}^{b} f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>≤</mo><mi>X</mi><mo>≤</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: waiting for the bus</div>
+<div class="block-body">
+<p>No waiting time from 0 to 10 is more likely than another, so the density is flat. The area must be 1. A rectangle with the width 10 has the area 1 if its height is <span data-tex="\frac{1}{10}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>10</mn></mfrac></semantics></math></span>:</p>
+<div class="math-display" data-tex-display="f(x) = \frac{1}{10} \quad \text{for } 0 \le x \le 10"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for </mtext><mspace width="0.333em"></mspace></mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>10</mn></mrow></semantics></math></div>
+<p>The probability to wait between 3 and 7 minutes is the area <span data-tex="(7 - 3) \cdot \frac{1}{10} = 0.4"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>=</mo><mn>0.4</mn></mrow></semantics></math></span>.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a density that rises</div>
+<div class="block-body">
+<p>Let <span data-tex="f(x) = 2x">f(x) = 2x</span> for <span data-tex="0 \le x \le 1">0 ≤ x ≤ 1</span>, and 0 everywhere else.</p>
+<p><b>Is it a density?</b> It is not negative, and by the fundamental theorem (Lesson 8.3) the total area is</p>
+<div class="math-display" data-tex-display="\int_{0}^{1} 2x\,dx = 1^2 - 0^2 = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>−</mo><msup><mn>0</mn><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></semantics></math></div>
+<p>So yes. An antiderivative of <span data-tex="2x">2x</span> is <span data-tex="x^2">x²</span>, so <span data-tex="F(x) = x^2">F(x) = x²</span> from 0 to 1.</p>
+<ul>
+<li><span data-tex="P(X \le 0.5) = 0.5^2 = 0.25">P(X ≤ 0.5) = 0.5² = 0.25</span></li>
+<li><span data-tex="P(0.5 \le X \le 0.8) = 0.8^2 - 0.5^2 = 0.64 - 0.25 = 0.39">P(0.5 ≤ X ≤ 0.8) = 0.8² − 0.5² = 0.64 − 0.25 = 0.39</span></li>
+</ul>
+<p>Values near 1 are more likely than values near 0.</p>
+</div>
+</div>
+<figure class="ix" data-fig="density">
+<div class="ix-static"><svg viewBox="0 0 480 250" style="display:block;margin:auto;max-width:600px" role="img" aria-label="The graph of a density. The area above the interval from a to b is filled, and its size is the probability of the interval."><rect x="1" y="1" width="478" height="248" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-density"><rect x="2" y="2" width="476" height="246" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-density)"><g></g><g class="ix-live"><path d="M30.0 214.0L464.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><path d="M44.0 20.0L44.0 214.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="44.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" style="font-weight:400">0</text><text x="144.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" style="font-weight:400">0.25</text><text x="244.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" style="font-weight:400">0.5</text><text x="344.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" style="font-weight:400">0.75</text><text x="444.0" y="232.0" text-anchor="middle" font-size="12" font-weight="600" fill="#6E675F" style="font-weight:400">1</text><path d="M244.0 135.7L244.7 135.4L245.5 135.2L246.3 134.9L247.0 134.6L247.8 134.3L248.5 134.0L249.3 133.7L250.0 133.4L250.8 133.1L251.5 132.8L252.3 132.5L253.0 132.2L253.8 131.9L254.5 131.6L255.2 131.3L256.0 131.0L256.8 130.8L257.5 130.5L258.3 130.2L259.0 129.9L259.8 129.6L260.5 129.3L261.3 129.0L262.0 128.7L262.8 128.4L263.5 128.1L264.3 127.8L265.0 127.5L265.8 127.2L266.5 126.9L267.3 126.6L268.0 126.3L268.8 126.1L269.5 125.8L270.3 125.5L271.0 125.2L271.8 124.9L272.5 124.6L273.3 124.3L274.0 124.0L274.8 123.7L275.5 123.4L276.3 123.1L277.0 122.8L277.8 122.5L278.5 122.2L279.3 121.9L280.0 121.7L280.8 121.4L281.5 121.1L282.3 120.8L283.0 120.5L283.8 120.2L284.5 119.9L285.3 119.6L286.0 119.3L286.8 119.0L287.5 118.7L288.3 118.4L289.0 118.1L289.8 117.8L290.5 117.5L291.3 117.2L292.0 117.0L292.8 116.7L293.5 116.4L294.3 116.1L295.0 115.8L295.8 115.5L296.5 115.2L297.3 114.9L298.0 114.6L298.8 114.3L299.5 114.0L300.3 113.7L301.0 113.4L301.8 113.1L302.5 112.8L303.3 112.6L304.0 112.3L304.8 112.0L305.5 111.7L306.3 111.4L307.0 111.1L307.8 110.8L308.5 110.5L309.3 110.2L310.0 109.9L310.8 109.6L311.5 109.3L312.3 109.0L313.0 108.7L313.8 108.4L314.5 108.2L315.3 107.9L316.0 107.6L316.8 107.3L317.5 107.0L318.3 106.7L319.0 106.4L319.8 106.1L320.5 105.8L321.3 105.5L322.0 105.2L322.8 104.9L323.5 104.6L324.3 104.3L325.0 104.0L325.8 103.8L326.5 103.5L327.3 103.2L328.0 102.9L328.8 102.6L329.5 102.3L330.3 102.0L331.0 101.7L331.8 101.4L332.5 101.1L333.3 100.8L334.0 100.5L334.8 100.2L335.5 99.9L336.3 99.6L337.0 99.3L337.8 99.1L338.5 98.8L339.3 98.5L340.0 98.2L340.8 97.9L341.5 97.6L342.3 97.3L343.0 97.0L343.8 96.7L344.5 96.4L345.3 96.1L346.0 95.8L346.8 95.5L347.5 95.2L348.3 94.9L349.0 94.7L349.8 94.4L350.5 94.1L351.3 93.8L352.0 93.5L352.8 93.2L353.5 92.9L354.3 92.6L355.0 92.3L355.8 92.0L356.5 91.7L357.3 91.4L358.0 91.1L358.8 90.8L359.5 90.5L360.3 90.2L361.0 90.0L361.8 89.7L362.5 89.4L363.3 89.1L364.0 88.8L364.0 214.0L244.0 214.0Z" fill="#F0B086" fill-opacity="0.75"></path><path d="M44.0 214.0L46.5 213.0L49.0 212.0L51.5 211.1L54.0 210.1L56.5 209.1L59.0 208.1L61.5 207.2L64.0 206.2L66.5 205.2L69.0 204.2L71.5 203.2L74.0 202.3L76.5 201.3L79.0 200.3L81.5 199.3L84.0 198.3L86.5 197.4L89.0 196.4L91.5 195.4L94.0 194.4L96.5 193.5L99.0 192.5L101.5 191.5L104.0 190.5L106.5 189.5L109.0 188.6L111.5 187.6L114.0 186.6L116.5 185.6L119.0 184.7L121.5 183.7L124.0 182.7L126.5 181.7L129.0 180.7L131.5 179.8L134.0 178.8L136.5 177.8L139.0 176.8L141.5 175.8L144.0 174.9L146.5 173.9L149.0 172.9L151.5 171.9L154.0 171.0L156.5 170.0L159.0 169.0L161.5 168.0L164.0 167.0L166.5 166.1L169.0 165.1L171.5 164.1L174.0 163.1L176.5 162.2L179.0 161.2L181.5 160.2L184.0 159.2L186.5 158.2L189.0 157.3L191.5 156.3L194.0 155.3L196.5 154.3L199.0 153.3L201.5 152.4L204.0 151.4L206.5 150.4L209.0 149.4L211.5 148.5L214.0 147.5L216.5 146.5L219.0 145.5L221.5 144.5L224.0 143.6L226.5 142.6L229.0 141.6L231.5 140.6L234.0 139.7L236.5 138.7L239.0 137.7L241.5 136.7L244.0 135.7L246.5 134.8L249.0 133.8L251.5 132.8L254.0 131.8L256.5 130.8L259.0 129.9L261.5 128.9L264.0 127.9L266.5 126.9L269.0 126.0L271.5 125.0L274.0 124.0L276.5 123.0L279.0 122.0L281.5 121.1L284.0 120.1L286.5 119.1L289.0 118.1L291.5 117.2L294.0 116.2L296.5 115.2L299.0 114.2L301.5 113.2L304.0 112.3L306.5 111.3L309.0 110.3L311.5 109.3L314.0 108.3L316.5 107.4L319.0 106.4L321.5 105.4L324.0 104.4L326.5 103.5L329.0 102.5L331.5 101.5L334.0 100.5L336.5 99.5L339.0 98.6L341.5 97.6L344.0 96.6L346.5 95.6L349.0 94.7L351.5 93.7L354.0 92.7L356.5 91.7L359.0 90.7L361.5 89.8L364.0 88.8L366.5 87.8L369.0 86.8L371.5 85.8L374.0 84.9L376.5 83.9L379.0 82.9L381.5 81.9L384.0 81.0L386.5 80.0L389.0 79.0L391.5 78.0L394.0 77.0L396.5 76.1L399.0 75.1L401.5 74.1L404.0 73.1L406.5 72.2L409.0 71.2L411.5 70.2L414.0 69.2L416.5 68.2L419.0 67.3L421.5 66.3L424.0 65.3L426.5 64.3L429.0 63.3L431.5 62.4L434.0 61.4L436.5 60.4L439.0 59.4L441.5 58.5L444.0 57.5" fill="none" stroke="#7A1F2B" stroke-width="3" stroke-linejoin="round"></path><path d="M444.0 57.5L444.0 214.0" stroke="#7A1F2B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M244.0 214.0L244.0 135.7" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><path d="M364.0 214.0L364.0 88.8" stroke="#B4531C" stroke-width="2.4" stroke-linecap="round"></path><text x="304.0" y="201.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.39</text></g></g></svg></div>
+<figcaption>The probability of an interval is the area above it. Here <span data-tex="f(x) = 2x">f(x) = 2x</span>, and the area from 0.5 to 0.8 is 0.39.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: single values of a continuous variable</div>
+<div class="block-body">
+<p>If <span data-tex="X">X</span> is continuous, then <span data-tex="P(X = a) = 0">P(X = a) = 0</span> for every single number <span data-tex="a">a</span>. So</p>
+<div class="math-display" data-tex-display="P(a \le X \le b) = P(a &lt; X &lt; b)">P(a ≤ X ≤ b) = P(a &lt; X &lt; b)</div>
+<p><b>Why:</b> the area above one point has the width 0, so it is <span data-tex="\int_{a}^{a} f(x)\,dx = 0"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>a</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>.</p>
+<p>You will never wait <b>exactly</b> 3 minutes, down to the last digit. But you can wait between 2.9 and 3.1 minutes. For a discrete variable this is different: there, <span data-tex="\le">≤</span> and <span data-tex="&lt;">&lt;</span> can give different answers.</p>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">A density is not a probability</div>
+<div class="block-body">
+<p>For <span data-tex="f(x) = 2x">f(x) = 2x</span> we have <span data-tex="f(1) = 2">f(1) = 2</span>. A probability can never be 2, but a density can. Only the <b>area</b> is a probability. The height only tells you where values are packed more closely.</p>
+</div>
+</div>
+
+<h3>Side by side</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th></th><th>Discrete</th><th>Continuous</th></tr></thead>
+<tbody>
+<tr><td>described by</td><td>probability function <span data-tex="p(x)">p(x)</span></td><td>density <span data-tex="f(x)">f(x)</span></td></tr>
+<tr><td>total</td><td><span data-tex="\sum_{x} p(x) = 1"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>x</mi></msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></semantics></math></span></td><td>area under <span data-tex="f">f</span> is 1</td></tr>
+<tr><td>probability</td><td>add the values of <span data-tex="p">p</span></td><td>find the area under <span data-tex="f">f</span></td></tr>
+<tr><td><span data-tex="P(X = a)">P(X = a)</span></td><td><span data-tex="p(a)">p(a)</span></td><td><span data-tex="0">0</span></td></tr>
+<tr><td><span data-tex="F(x) = P(X \le x)">F(x) = P(X ≤ x)</span></td><td>sum up to <span data-tex="x">x</span></td><td>area up to <span data-tex="x">x</span></td></tr>
+</tbody>
+</table></div>
+<div class="block ai">
+<div class="block-title">How a chatbot picks the next word</div>
+<div class="block-body">
+<p>In Lesson 10.3, a language model gave a probability to every possible next word. How does the computer now pick one? It uses both kinds of random variables. Say the model gives</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Word</th><th>tea</th><th>coffee</th><th>water</th></tr></thead>
+<tbody>
+<tr><td><span data-tex="p">p</span></td><td><span data-tex="0.5">0.5</span></td><td><span data-tex="0.3">0.3</span></td><td><span data-tex="0.2">0.2</span></td></tr>
+<tr><td><span data-tex="F">F</span></td><td><span data-tex="0.5">0.5</span></td><td><span data-tex="0.8">0.8</span></td><td><span data-tex="1">1</span></td></tr>
+</tbody>
+</table></div>
+<p>The computer draws a number <span data-tex="U">U</span> between 0 and 1 with a flat density, and takes the first word whose <span data-tex="F">F</span> is at least <span data-tex="U">U</span>. For <span data-tex="U = 0.62">U = 0.62</span> this is “coffee”.</p>
+<p>This works because the interval from 0.5 to 0.8 has the length 0.3. So <span data-tex="P(0.5 &lt; U \le 0.8) = 0.3">P(0.5 &lt; U ≤ 0.8) = 0.3</span>, exactly the probability of “coffee”.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="match" data-hint="Do you count it or measure it?"
+         data-explain="You count messages and sixes, so you can list their values. Time and weight are measured, and every value in an interval is possible.">
+      <div class="prompt"><b class="qn">1.</b> Is the random variable discrete or continuous?</div>
+      <div class="match">
+        <span>number of messages you get today</span>
+        <select data-answer="d" aria-label="Match for number of messages you get today"><option value="">Choose…</option><option value="c">continuous</option><option value="d">discrete</option></select>
+        <span>time until the next message</span>
+        <select data-answer="c" aria-label="Match for time until the next message"><option value="">Choose…</option><option value="c">continuous</option><option value="d">discrete</option></select>
+        <span>number of sixes in 10 rolls</span>
+        <select data-answer="d" aria-label="Match for number of sixes in 10 rolls"><option value="">Choose…</option><option value="c">continuous</option><option value="d">discrete</option></select>
+        <span>exact weight of a package</span>
+        <select data-answer="c" aria-label="Match for exact weight of a package"><option value="">Choose…</option><option value="c">continuous</option><option value="d">discrete</option></select>
+      </div>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.2" data-hint="What must all the probabilities add up to?"
+         data-explain="$1 - (0.1 + 0.4 + 0.3) = 0.2$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="X">X</span> has the values 0, 1, 2 and 3 with <span data-tex="p(0) = 0.1">p(0) = 0.1</span>, <span data-tex="p(1) = 0.4">p(1) = 0.4</span> and <span data-tex="p(2) = 0.3">p(2) = 0.3</span>. What is <span data-tex="p(3)">p(3)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-hint="List the 4 outcomes."
+         data-explain="HT and TH are 2 of the 4 outcomes: $\frac{2}{4} = 0.5$.">
+      <div class="prompt"><b class="qn">3.</b> You flip a coin twice, and <span data-tex="X">X</span> is the number of heads. What is <span data-tex="P(X = 1)">P(X = 1)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.45" data-hint="This is $P(2 &lt; X \le 4)$."
+         data-explain="$F(4) - F(2) = 0.7 - 0.25 = 0.45$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="X">X</span> has whole-number values, <span data-tex="F(2) = 0.25">F(2) = 0.25</span> and <span data-tex="F(4) = 0.7">F(4) = 0.7</span>. What is the probability that <span data-tex="X">X</span> is 3 or 4?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.05" data-hint="The rectangle must have the area 1."
+         data-explain="$20 \cdot h = 1$, so $h = \frac{1}{20} = 0.05$.">
+      <div class="prompt"><b class="qn">5.</b> A random variable has a flat density from 0 to 20. How high is the density?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.25" data-hint="An antiderivative of $\frac{x}{2}$ is $\frac{x^2}{4}$."
+         data-explain="$\frac{1^2}{4} - \frac{0^2}{4} = 0.25$. You can also use the triangle: $\frac{1}{2} \cdot 1 \cdot \frac{1}{2}$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="f(x) = \frac{x}{2}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>x</mi><mn>2</mn></mfrac></mrow></semantics></math></span> for <span data-tex="0 \le x \le 2">0 ≤ x ≤ 2</span> is a density. What is <span data-tex="P(X \le 1)">P(X ≤ 1)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="c" data-hint="How wide is the area above a single point?"
+         data-explain="A single point has no width, so the area above it is 0. The number 0.3 is the height of the density and not a probability.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="X">X</span> is a continuous random variable with <span data-tex="f(5) = 0.3">f(5) = 0.3</span>. What is <span data-tex="P(X = 5)">P(X = 5)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> 0.3</label>
+      <label class="opt"><input type="radio" value="b"> 0.5</label>
+      <label class="opt"><input type="radio" value="c"> 0</label>
+      <label class="opt"><input type="radio" value="d"> You cannot know it.</label>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>A discrete random variable is a list of values and a list of probabilities. A continuous one is a function, and its probabilities are areas.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. Sort the outcomes by their number</h4>
+    <div class="py-cell"><textarea>from itertools import product
+from collections import Counter
+
+S = list(product("HT", repeat=3))
+X = [s.count("H") for s in S]          # one number for each outcome
+
+for s, x in zip(S, X):
+    print("".join(s), "-&gt;", x)
+count = Counter(X)
+for x in sorted(count):
+    print(f"P(X = {x}) = {count[x]}/{len(S)} = {count[x] / len(S)}")</textarea></div>
+    <p><code>X</code> is a function: each outcome goes in, and a number comes out. Change <code>repeat</code> to 4 and look at the new probabilities.</p>
+    <h4>2. A distribution and its running sum</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([1, 2, 3, 4, 5])
+p = np.array([0.10, 0.30, 0.35, 0.20, 0.05])
+F = np.cumsum(p)
+
+print("total:   ", round(p.sum(), 4))
+print("F:       ", F.round(2))
+print("P(X &gt; 3) =", round(1 - F[2], 2))        # F[2] belongs to x = 3
+print("P(2 &lt;= X &lt;= 4) =", round(F[3] - F[0], 2))
+plt.bar(x, p, color="#F0B086", edgecolor="#B4531C", label="p")
+plt.step(x, F, where="post", color="#7A1F2B", label="F")
+plt.legend()
+plt.show()</textarea></div>
+    <p><code>cumsum</code> adds from the left. Python counts positions from 0, so <code>F[2]</code> is the third entry.</p>
+    <h4>3. The area under a density</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+def area(f, a, b, n=10000):
+    dx = (b - a) / n
+    x = a + (np.arange(n) + 0.5) * dx      # the middle of each strip
+    return np.sum(f(x)) * dx
+
+f = lambda x: 2 * x                        # density from 0 to 1
+print("total area:       ", round(area(f, 0, 1), 4))
+print("P(X &lt;= 0.5):      ", round(area(f, 0, 0.5), 4))
+print("P(0.5 &lt;= X &lt;= 0.8):", round(area(f, 0.5, 0.8), 4))
+print("P(X = 0.5):       ", area(f, 0.5, 0.5))</textarea></div>
+    <p>These are the strips of Lesson 8.1. For a single value, the strips have no width, and the area is 0.</p>
+    <h4>4. From data to a density</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+u = rng.random(20000)        # flat between 0 and 1
+x = np.sqrt(u)               # these numbers have the density 2x
+
+print("share from 0.5 to 0.8:", round(np.mean((x &gt;= 0.5) &amp; (x &lt;= 0.8)), 3))
+plt.hist(x, bins=25, density=True, color="#F0B086", edgecolor="white")
+t = np.linspace(0, 1, 50)
+plt.plot(t, 2 * t, color="#7A1F2B")
+plt.show()</textarea></div>
+    <p>With <code>density=True</code>, the bars have the total area 1. The more data you have, the closer they follow the curve. Why does the square root work? Because <span data-tex="P(\sqrt{U} \le x) = P(U \le x^2) = x^2">P(√U ≤ x) = P(U ≤ x²) = x²</span>, and this is the <span data-tex="F">F</span> of the density <span data-tex="2x">2x</span>.</p>
+    <h4>5. Pick the next word</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+words = np.array(["tea", "coffee", "water"])
+F = np.cumsum([0.5, 0.3, 0.2])
+
+rng = np.random.default_rng(3)
+u = rng.random(10000)
+picks = words[np.searchsorted(F, u)]     # the first word with F &gt;= u
+
+print("first picks:", picks[:6])
+for w in words:
+    print(f"{w:7s} {np.mean(picks == w):.3f}")</textarea></div>
+    <p>The shares are close to 0.5, 0.3 and 0.2. This is how a program draws from any list of probabilities.</p>
+    <h4>Your turn</h4>
+    <p>Roll two dice, and let <span data-tex="X">X</span> be the <b>larger</b> of the two numbers (for a double, the number itself). Replace each <code>None</code>: <code>p6</code> <span data-tex="= P(X = 6)">= P(X = 6)</span>, <code>F4</code> <span data-tex="= P(X \le 4)">= P(X ≤ 4)</span>, and <code>high</code> <span data-tex="= P(X \ge 5)">= P(X ≥ 5)</span>, which you can find from <code>F4</code>. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>from itertools import product
+
+S = list(product(range(1, 7), repeat=2))
+X = [max(s) for s in S]        # the larger number of each roll
+
+p6 = None       # P(X = 6)
+F4 = None       # P(X &lt;= 4)
+high = None     # P(X &gt;= 5), from F4
+
+print("P(X = 6)  =", p6)
+print("P(X &lt;= 4) =", F4)
+print("P(X &gt;= 5) =", high)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(p6, 11/36):
+        print("Hint: count the sixes in X and divide by the number of outcomes: X.count(6) / len(S)")
+        return
+    if not near(F4, 16/36):
+        print("Hint: p6 is right. For F4, count the values that are at most 4: sum(x <= 4 for x in X) / len(S)")
+        return
+    if not near(high, 20/36):
+        print("Hint: both are right so far. At least 5 is the opposite of at most 4.")
+        return
+    print("\u2713 Correct. Both dice show at most 4 in 4 * 4 = 16 of the 36 rolls, so P(X >= 5) = 20/36, about 0.556.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="index.html">Week 11 overview</a><a class="btn" href="lesson-11-2.html">11.2 Expected value and variance</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

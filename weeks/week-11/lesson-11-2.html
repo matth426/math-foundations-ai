@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11.2: Expected value and variance · Mathematical Foundations for AI</title>
+<meta name="description" content="Lesson 11.2: Expected value and variance. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+<script defer src="../../assets/js/figures.js"></script>
+<script defer src="../../assets/js/figures/week-11.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 11 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 11 pages">
+  <ol>
+    <li><a href="index.html">Week 11 overview</a></li>
+    <li><a href="lesson-11-1.html">11.1 Random variables</a></li>
+    <li><a href="lesson-11-2.html" aria-current="page">11.2 Expected value and variance</a></li>
+    <li><a href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></li>
+    <li><a href="lesson-11-4.html">11.4 Normal and others</a></li>
+    <li><a href="quiz.html">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 11 · Lesson 11.2</span>
+    <h1>Expected value and variance</h1>
+    <p class="lead">Describe a whole distribution with two numbers: where its center is, and how far the values spread around it.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/lesson-11-2.svg"><img class="art" src="../../assets/img/lesson-11-2.svg" width="420" height="300" alt=""></picture>
+    <div class="meta"><span><b>Outcome:</b> Compute the expected value, the variance and the standard deviation, and use their rules.</span><span><b>Time:</b> about 30 minutes of discussion + 10 minutes of Python</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head"><span class="step-num">1</span><h2 id="s1">Discussion</h2></div>
+    <!-- Add the recorded video: data-youtube="VIDEO_ID" or data-src="videos/week11-lesson11-2.mp4" -->
+    <div class="video" data-youtube="" data-src="" data-title="Lesson 11.2 video: Expected value and variance">
+      <div><span class="ph-title">Video coming soon</span>The recorded lesson will play here. Until then, read the notes below.</div>
+    </div>
+    <p class="video-note">Start with the video. The notes below cover the same material, so use them to review or to catch anything you missed.</p>
+    <div class="notes">
+<h3>The average you expect</h3>
+<p>A game pays 10 points with the probability 0.1, 5 points with 0.3, and nothing with 0.6. How many points do you get per round on average?</p>
+<p>Think of 100 rounds. In the long run (Lesson 10.2) you expect about 10 rounds with 10 points, 30 with 5 points and 60 with nothing. The average is</p>
+<div class="math-display" data-tex-display="\frac{10 \cdot 10 + 30 \cdot 5 + 60 \cdot 0}{100} = 10 \cdot 0.1 + 5 \cdot 0.3 + 0 \cdot 0.6 = 2.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>10</mn><mo>⋅</mo><mn>10</mn><mo>+</mo><mn>30</mn><mo>⋅</mo><mn>5</mn><mo>+</mo><mn>60</mn><mo>⋅</mo><mn>0</mn></mrow><mn>100</mn></mfrac><mo>=</mo><mn>10</mn><mo>⋅</mo><mn>0.1</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mn>0.3</mn><mo>+</mo><mn>0</mn><mo>⋅</mo><mn>0.6</mn><mo>=</mo><mn>2.5</mn></mrow></semantics></math></div>
+<p>The 100 cancels. What stays is each value times its probability.</p>
+<div class="block">
+<div class="block-title">Expected value</div>
+<div class="block-body">
+<p>The <b>expected value</b> of a discrete random variable <span data-tex="X">X</span> is</p>
+<div class="math-display" data-tex-display="E(X) = \sum_{x} x \cdot p(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mi>x</mi></msub><mi>x</mi><mo>⋅</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>If <span data-tex="X">X</span> is continuous with the density <span data-tex="f">f</span>, the sum becomes an integral over all values:</p>
+<div class="math-display" data-tex-display="E(X) = \int x \cdot f(x)\,dx"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>∫</mo><mi>x</mi><mo>⋅</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></semantics></math></div>
+<p>It is also called the <b>mean</b> and written <span data-tex="\mu">μ</span> (the Greek letter “mu”).</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: one die</div>
+<div class="block-body">
+<p>Each number from 1 to 6 has the probability <span data-tex="\frac{1}{6}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac></semantics></math></span>:</p>
+<div class="math-display" data-tex-display="E(X) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3.5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>21</mn><mn>6</mn></mfrac><mo>=</mo><mn>3.5</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Expected does not mean likely</div>
+<div class="block-body">
+<p>A die never shows 3.5. The expected value is the average over many rolls, and it does not have to be a possible value. Do not round it.</p>
+</div>
+</div>
+<figure class="ix" data-fig="balance-point">
+<div class="ix-static"><svg viewBox="0 0 460 260" style="display:block;margin:auto;max-width:560px" role="img" aria-label="Bars for the values 1 to 6 stand on a beam. The beam rests on one support that can be moved. It is level when the support is at the expected value."><rect x="1" y="1" width="458" height="258" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-balance-point"><rect x="2" y="2" width="456" height="256" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-balance-point)"><g></g><g class="ix-live"><g transform="rotate(0.00 230.0 186)"><rect x="36.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="55.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">1</text><rect x="106.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="125.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">2</text><rect x="176.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="195.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">3</text><rect x="246.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="265.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">4</text><rect x="316.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="335.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">5</text><rect x="386.0" y="143.7" width="38.0" height="38.3" fill="#F0B086" stroke="#B4531C" stroke-width="1.5"></rect><text x="405.0" y="207.0" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B2B">6</text><rect x="20.0" y="182.0" width="420.0" height="8.0" fill="#2E6B3A" rx="4"></rect></g><path d="M230.0 190l-17 42h34z" fill="#C9A227" stroke="#2B2B2B" stroke-width="1.4"></path><text x="230.0" y="251.0" text-anchor="middle" font-size="14" font-weight="600" fill="#2B2B2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3.5</text></g></g></svg></div>
+<figcaption>Put the probabilities on a beam as weights. The beam balances at the expected value.</figcaption>
+</figure>
+<div class="block example">
+<div class="block-title">Worked example: is the game worth it?</div>
+<div class="block-body">
+<p>A ticket costs 2 pesos. It wins 10 pesos with the probability 0.1 and 3 pesos with the probability 0.2. The expected prize is</p>
+<div class="math-display" data-tex-display="10 \cdot 0.1 + 3 \cdot 0.2 + 0 \cdot 0.7 = 1.60">10 · 0.1 + 3 · 0.2 + 0 · 0.7 = 1.60</div>
+<p>You pay 2.00 pesos, so you expect to <b>lose</b> 0.40 pesos per ticket. You can win once, but the seller wins in the long run.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a density</div>
+<div class="block-body">
+<p>For the density <span data-tex="f(x) = 2x">f(x) = 2x</span> from 0 to 1 (Lesson 11.1),</p>
+<div class="math-display" data-tex-display="E(X) = \int_{0}^{1} x \cdot 2x\,dx = \int_{0}^{1} 2x^2\,dx = \frac{2}{3} \approx 0.667"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mi>x</mi><mo>⋅</mo><mn>2</mn><mi>x</mi><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>≈</mo><mn>0.667</mn></mrow></semantics></math></div>
+<p>This is more than 0.5, because large values are more likely.</p>
+</div>
+</div>
+
+<h3>Rules for the expected value</h3>
+<div class="block">
+<div class="block-title">Theorem: linearity</div>
+<div class="block-body">
+<p>For numbers <span data-tex="a">a</span> and <span data-tex="b">b</span> and <b>any</b> random variables <span data-tex="X">X</span> and <span data-tex="Y">Y</span>,</p>
+<div class="math-display" data-tex-display="E(aX + b) = a \cdot E(X) + b">E(aX + b) = a · E(X) + b</div>
+<div class="math-display" data-tex-display="E(X + Y) = E(X) + E(Y)">E(X + Y) = E(X) + E(Y)</div>
+<p><b>Why (first rule):</b> <span data-tex="\sum_{x} (ax + b)\,p(x) = a \sum_{x} x\,p(x) + b \sum_{x} p(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>x</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msub><mo>∑</mo><mi>x</mi></msub><mi>x</mi><mspace width="0.167em"></mspace><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><msub><mo>∑</mo><mi>x</mi></msub><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>, and the last sum is 1.</p>
+<p>The second rule is always true, even if <span data-tex="X">X</span> and <span data-tex="Y">Y</span> depend on each other.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: a fee and two dice</div>
+<div class="block-body">
+<ul>
+<li>A driver gets 40 pesos per day plus 15 pesos per delivery, and expects <span data-tex="E(X) = 12">E(X) = 12</span> deliveries. The expected pay is <span data-tex="E(15X + 40) = 15 \cdot 12 + 40 = 220">E(15X + 40) = 15 · 12 + 40 = 220</span> pesos.</li>
+<li>The expected sum of two dice is <span data-tex="3.5 + 3.5 = 7">3.5 + 3.5 = 7</span>. You do not need the table with 36 outcomes.</li>
+</ul>
+</div>
+</div>
+
+<h3>How far do the values spread?</h3>
+<p>Two delivery services both need 3 days on average.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Days</th><th><span data-tex="1">1</span></th><th><span data-tex="2">2</span></th><th><span data-tex="3">3</span></th><th><span data-tex="4">4</span></th><th><span data-tex="5">5</span></th></tr></thead>
+<tbody>
+<tr><td>Service A</td><td><span data-tex="0">0</span></td><td><span data-tex="0.2">0.2</span></td><td><span data-tex="0.6">0.6</span></td><td><span data-tex="0.2">0.2</span></td><td><span data-tex="0">0</span></td></tr>
+<tr><td>Service B</td><td><span data-tex="0.4">0.4</span></td><td><span data-tex="0">0</span></td><td><span data-tex="0.2">0.2</span></td><td><span data-tex="0">0</span></td><td><span data-tex="0.4">0.4</span></td></tr>
+</tbody>
+</table></div>
+<p>With A you can plan. With B you cannot. The mean does not show the difference, so you need a second number. It uses the distance of each value from the mean, <span data-tex="x - \mu">x − μ</span>. Below the mean this is negative, so square it.</p>
+<div class="block">
+<div class="block-title">Variance and standard deviation</div>
+<div class="block-body">
+<p>Let <span data-tex="\mu = E(X)">μ = E(X)</span>. The <b>variance</b> is the expected squared distance from the mean:</p>
+<div class="math-display" data-tex-display="\text{Var}(X) = E\big((X - \mu)^2\big) = \sum_{x} (x - \mu)^2 \cdot p(x)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>x</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>⋅</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>The <b>standard deviation</b> is its square root:</p>
+<div class="math-display" data-tex-display="\sigma = \sqrt{\text{Var}(X)}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msqrt></mrow></semantics></math></div>
+<p>If <span data-tex="X">X</span> is in days, the variance is in days squared. The standard deviation is in days again, so it is easier to read.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the two services</div>
+<div class="block-body">
+<p>Both have <span data-tex="\mu = 3">μ = 3</span>.</p>
+<p><b>A:</b> <span data-tex="(2 - 3)^2 \cdot 0.2 + (3 - 3)^2 \cdot 0.6 + (4 - 3)^2 \cdot 0.2 = 0.2 + 0 + 0.2 = 0.4">(2 − 3)² · 0.2 + (3 − 3)² · 0.6 + (4 − 3)² · 0.2 = 0.2 + 0 + 0.2 = 0.4</span>, so <span data-tex="\sigma = \sqrt{0.4} \approx 0.63">σ = √(0.4) ≈ 0.63</span> days.</p>
+<p><b>B:</b> <span data-tex="(1 - 3)^2 \cdot 0.4 + (3 - 3)^2 \cdot 0.2 + (5 - 3)^2 \cdot 0.4 = 1.6 + 0 + 1.6 = 3.2">(1 − 3)² · 0.4 + (3 − 3)² · 0.2 + (5 − 3)² · 0.4 = 1.6 + 0 + 1.6 = 3.2</span>, so <span data-tex="\sigma = \sqrt{3.2} \approx 1.79">σ = √(3.2) ≈ 1.79</span> days.</p>
+<p>Service B spreads almost three times as far.</p>
+</div>
+</div>
+<figure class="ix" data-fig="spread">
+<div class="ix-static"><svg viewBox="0 0 480 250" style="display:block;margin:auto;max-width:580px" role="img" aria-label="Three bars: one at the mean 3 and one on each side. A band shows the distance of one standard deviation on both sides of the mean."><rect x="1" y="1" width="478" height="248" rx="8" fill="#fff" stroke="#E7DED0"></rect><clipPath id="st-spread"><rect x="2" y="2" width="476" height="246" rx="7"></rect></clipPath><g aria-hidden="true" clip-path="url(#st-spread)"><g></g><g class="ix-live"><rect x="132.7" y="22.0" width="214.7" height="178.0" fill="#C9A227" fill-opacity=".2"></rect><path d="M132.7 22.0L132.7 200.0" stroke="#8F6F10" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M347.3 22.0L347.3 200.0" stroke="#8F6F10" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"></path><path d="M30.0 200.0L450.0 200.0" stroke="#6E675F" stroke-width="1.5" stroke-linecap="round"></path><text x="60.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">0</text><text x="120.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">1</text><text x="180.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">2</text><text x="240.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">3</text><text x="300.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">4</text><text x="360.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">5</text><text x="420.0" y="218.0" text-anchor="middle" font-size="13" font-weight="600" fill="#6E675F">6</text><rect x="223.0" y="167.0" width="34.0" height="33.0" fill="#7A1F2B" fill-opacity=".85"></rect><text x="240.0" y="157.0" text-anchor="middle" font-size="13" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.2</text><rect x="103.0" y="134.0" width="34.0" height="66.0" fill="#B4531C" fill-opacity=".85"></rect><text x="120.0" y="124.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.4</text><rect x="343.0" y="134.0" width="34.0" height="66.0" fill="#B4531C" fill-opacity=".85"></rect><text x="360.0" y="124.0" text-anchor="middle" font-size="13" font-weight="600" fill="#B4531C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">0.4</text><text x="240.0" y="237.0" text-anchor="middle" font-size="17" font-weight="600" fill="#7A1F2B" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ</text><text x="132.7" y="237.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ − σ</text><text x="347.3" y="237.0" text-anchor="middle" font-size="14" font-weight="600" fill="#8F6F10" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">μ + σ</text></g></g></svg></div>
+<figcaption>The mean stays at 3. When more probability moves away from it, the variance and the band from <span data-tex="\mu - \sigma">μ − σ</span> to <span data-tex="\mu + \sigma">μ + σ</span> grow.</figcaption>
+</figure>
+<div class="block">
+<div class="block-title">Theorem: a shorter way</div>
+<div class="block-body">
+<div class="math-display" data-tex-display="\text{Var}(X) = E(X^2) - \mu^2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>μ</mi><mn>2</mn></msup></mrow></semantics></math></div>
+<p>In words: the mean of the squares minus the square of the mean.</p>
+<p><b>Why:</b> expand the square and use linearity.</p>
+<div class="math-display" data-tex-display="E(X^2 - 2\mu X + \mu^2) = E(X^2) - 2\mu \cdot \mu + \mu^2 = E(X^2) - \mu^2">E(X² − 2μ X + μ²) = E(X²) − 2μ · μ + μ² = E(X²) − μ²</div>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: the variance of a die</div>
+<div class="block-body">
+<p>First the mean of the squares:</p>
+<div class="math-display" data-tex-display="E(X^2) = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15.17"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>X</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>36</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>91</mn><mn>6</mn></mfrac><mo>≈</mo><mn>15.17</mn></mrow></semantics></math></div>
+<p>Then subtract <span data-tex="\mu^2 = 3.5^2 = 12.25">μ² = 3.5² = 12.25</span>:</p>
+<div class="math-display" data-tex-display="\text{Var}(X) = \frac{91}{6} - 12.25 = \frac{35}{12} \approx 2.92 \qquad \sigma \approx 1.71"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>91</mn><mn>6</mn></mfrac><mo>−</mo><mn>12.25</mn><mo>=</mo><mfrac><mn>35</mn><mn>12</mn></mfrac><mo>≈</mo><mn>2.92</mn><mspace width="2.0em"></mspace><mi>σ</mi><mo>≈</mo><mn>1.71</mn></mrow></semantics></math></div>
+</div>
+</div>
+<div class="block alert">
+<div class="block-title">Two different squares</div>
+<div class="block-body">
+<p><span data-tex="E(X^2)">E(X²)</span> and <span data-tex="\big(E(X)\big)^2">(E(X))²</span> are not the same. For the die they are 15.17 and 12.25. The difference is the variance. If you ever get a <b>negative</b> variance, you have subtracted in the wrong order.</p>
+</div>
+</div>
+
+<h3>Rules for the variance</h3>
+<div class="block">
+<div class="block-title">Theorem: scaling, shifting and adding</div>
+<div class="block-body">
+<p>For numbers <span data-tex="a">a</span> and <span data-tex="b">b</span>,</p>
+<div class="math-display" data-tex-display="\text{Var}(aX + b) = a^2 \cdot \text{Var}(X)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>X</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>⋅</mo><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p>If <span data-tex="X">X</span> and <span data-tex="Y">Y</span> are <b>independent</b>, then</p>
+<div class="math-display" data-tex-display="\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></div>
+<p><b>Why (first rule):</b> adding <span data-tex="b">b</span> moves the values and the mean together, so no distance changes. Multiplying by <span data-tex="a">a</span> makes every distance <span data-tex="a">a</span> times as large, and the squared distance <span data-tex="a^2">a²</span> times.</p>
+<p>So the standard deviation of <span data-tex="aX + b">aX + b</span> is <span data-tex="\lvert a \rvert \cdot \sigma">| a | · σ</span>. Two random variables are independent if knowing the value of one tells you nothing about the other, as with two dice.</p>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: Celsius to Fahrenheit</div>
+<div class="block-body">
+<p>The temperature at noon has the mean 28 °C and the standard deviation 2 °C. In Fahrenheit it is <span data-tex="1.8X + 32">1.8X + 32</span>.</p>
+<ul>
+<li>Mean: <span data-tex="1.8 \cdot 28 + 32 = 82.4">1.8 · 28 + 32 = 82.4</span> °F.</li>
+<li>Standard deviation: <span data-tex="1.8 \cdot 2 = 3.6">1.8 · 2 = 3.6</span> °F. The 32 does not matter.</li>
+</ul>
+</div>
+</div>
+<div class="block example">
+<div class="block-title">Worked example: two dice</div>
+<div class="block-body">
+<p>The dice are independent, so the variance of the sum is <span data-tex="\frac{35}{12} + \frac{35}{12} = \frac{35}{6} \approx 5.83"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>35</mn><mn>12</mn></mfrac><mo>+</mo><mfrac><mn>35</mn><mn>12</mn></mfrac><mo>=</mo><mfrac><mn>35</mn><mn>6</mn></mfrac><mo>≈</mo><mn>5.83</mn></mrow></semantics></math></span>, and <span data-tex="\sigma \approx 2.42">σ ≈ 2.42</span>.</p>
+<p>Add the <b>variances</b>, never the standard deviations: <span data-tex="1.71 + 1.71 = 3.42">1.71 + 1.71 = 3.42</span> would be wrong.</p>
+</div>
+</div>
+<div class="block ai">
+<div class="block-title">Choose the action with the lower expected cost</div>
+<div class="block-body">
+<p>A spam filter believes that an email is spam with the probability <span data-tex="p">p</span>. What should it do? The two possible mistakes are not equally bad. Say that hiding a normal email costs 10, and showing a spam email costs 1.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Action</th><th>Expected cost</th></tr></thead>
+<tbody>
+<tr><td>hide the email</td><td><span data-tex="10 \cdot (1 - p)">10 · (1 − p)</span></td></tr>
+<tr><td>show the email</td><td><span data-tex="1 \cdot p">1 · p</span></td></tr>
+</tbody>
+</table></div>
+<p>For <span data-tex="p = 0.8">p = 0.8</span>, hiding costs <span data-tex="10 \cdot 0.2 = 2">10 · 0.2 = 2</span> and showing costs <span data-tex="0.8">0.8</span>. So the filter should <b>show</b> the email, although it is probably spam.</p>
+<p>Hiding is better when <span data-tex="10(1 - p) &lt; p">10(1 − p) &lt; p</span>, so when <span data-tex="p &gt; \frac{10}{11} \approx 0.91"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mfrac><mn>10</mn><mn>11</mn></mfrac><mo>≈</mo><mn>0.91</mn></mrow></semantics></math></span>. A model gives the probabilities. The expected value turns them into a decision.</p>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head"><span class="step-num">2</span><h2 id="s2">Check your understanding</h2></div>
+    <p>Work each one on paper first, then type or choose your answer. For numeric answers, a minus sign and decimals are fine.</p>
+
+    <div class="q" data-kind="num" data-answer="0.7" data-hint="Multiply each value by its probability, then add."
+         data-explain="$0 \cdot 0.5 + 1 \cdot 0.3 + 2 \cdot 0.2 = 0.7$.">
+      <div class="prompt"><b class="qn">1.</b> <span data-tex="X">X</span> is 0, 1 or 2 with the probabilities 0.5, 0.3 and 0.2. What is <span data-tex="E(X)">E(X)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.61" data-tol="0.001" data-hint="Find $E(X^2)$ first, then subtract $0.7^2$."
+         data-explain="$E(X^2) = 0 + 1 \cdot 0.3 + 4 \cdot 0.2 = 1.1$, and $1.1 - 0.49 = 0.61$.">
+      <div class="prompt"><b class="qn">2.</b> What is the variance of the same <span data-tex="X">X</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="-10" data-hint="Find the expected prize, then subtract the price."
+         data-explain="The expected prize is $500 \cdot 0.01 + 50 \cdot 0.1 = 10$. So the gain is $10 - 20 = -10$.">
+      <div class="prompt"><b class="qn">3.</b> A ticket costs 20. It wins 500 with the probability 0.01 and 50 with the probability 0.1. What is your expected gain per ticket? Use a minus sign for a loss.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="14" data-hint="Use linearity."
+         data-explain="$3 \cdot 4 + 2 = 14$.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="E(X) = 4">E(X) = 4</span>. What is <span data-tex="E(3X + 2)">E(3X + 2)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="20" data-hint="What does a shift do? What does a factor of 2 do?"
+         data-explain="The shift by $-7$ changes nothing, and the factor is squared: $2^2 \cdot 5 = 20$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="\text{Var}(X) = 5"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow></semantics></math></span>. What is <span data-tex="\text{Var}(2X - 7)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>X</mi><mo>−</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-hint="Which one takes a square root?"
+         data-explain="$E(X^2)$ and the variance are in minutes squared. The square root brings $\sigma$ back to minutes.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="X">X</span> is a waiting time in minutes. Which number is also in minutes?</div>
+      <label class="opt"><input type="radio" value="a"> <span><span data-tex="\text{Var}(X)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span></span></label>
+      <label class="opt"><input type="radio" value="b"> <span data-tex="\sigma">σ</span></label>
+      <label class="opt"><input type="radio" value="c"> <span data-tex="E(X^2)">E(X²)</span></label>
+      <label class="opt"><input type="radio" value="d"> None of them</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="5" data-hint="Add the variances, not the standard deviations."
+         data-explain="$\sqrt{3^2 + 4^2} = \sqrt{25} = 5$.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="X">X</span> and <span data-tex="Y">Y</span> are independent. Their standard deviations are 3 and 4. What is the standard deviation of <span data-tex="X + Y">X + Y</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head"><span class="step-num">3</span><h2 id="s3">Python tutorial</h2></div>
+    <p>The expected value is a dot product: values times probabilities, added up (Lesson 4.2). The variance needs only one more line.</p>
+    <p class="py-status">Python loads the first time you press Run (10–30 seconds). After that, cells run instantly.</p>
+    <h4>1. The mean and the variance of a die</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+x = np.array([1, 2, 3, 4, 5, 6])
+p = np.full(6, 1/6)
+
+mu = x @ p                      # dot product
+var = (x - mu)**2 @ p
+print("mean:    ", round(mu, 4))
+print("variance:", round(var, 4))
+print("shorter: ", round(x**2 @ p - mu**2, 4))
+print("std:     ", round(np.sqrt(var), 4))</textarea></div>
+    <p>Both ways give the same variance. Change <code>p</code> to a loaded die, for example <code>np.array([0.1, 0.1, 0.1, 0.1, 0.1, 0.5])</code>.</p>
+    <h4>2. Same mean, different spread</h4>
+    <div class="py-cell"><textarea>import numpy as np
+import matplotlib.pyplot as plt
+
+days = np.array([1, 2, 3, 4, 5])
+services = {"A": np.array([0, 0.2, 0.6, 0.2, 0]),
+            "B": np.array([0.4, 0, 0.2, 0, 0.4])}
+
+for k, (name, p) in enumerate(services.items()):
+    mu = days @ p
+    sd = np.sqrt((days - mu)**2 @ p)
+    print(name, " mean", round(mu, 2), "  std", round(sd, 2))
+    plt.bar(days + 0.4*k - 0.2, p, width=0.4, label="service " + name, color=["#F0B086", "#7A1F2B"][k])
+plt.legend()
+plt.show()</textarea></div>
+    <p>The chart shows what the standard deviation measures: the bars of B are far from the center.</p>
+    <h4>3. Compare with a simulation</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+rng = np.random.default_rng(5)
+prize = np.array([10, 3, 0])
+p = np.array([0.1, 0.2, 0.7])
+
+gain = rng.choice(prize, size=100000, p=p) - 2     # each ticket costs 2
+print("first gains:    ", gain[:10])
+print("average gain:   ", round(gain.mean(), 3))
+print("expected value: ", round(prize @ p - 2, 3))</textarea></div>
+    <p><code>choice</code> draws values with the given probabilities. Most tickets lose 2, a few win 8, and the average is close to -0.40.</p>
+    <h4>4. The rules for a sum</h4>
+    <div class="py-cell"><textarea>import numpy as np
+from itertools import product
+
+sums = np.array([a + b for a, b in product(range(1, 7), repeat=2)])
+print("from the 36 outcomes:", sums.mean(), " ", round(sums.var(), 4))
+print("from the rules:      ", 3.5 + 3.5, " ", round(35/12 + 35/12, 4))
+
+double = np.array([2 * a for a in range(1, 7)])    # one die, doubled
+print("one die, doubled:    ", double.mean(), " ", round(double.var(), 4))</textarea></div>
+    <p>One doubled die has the same mean as two dice, but twice the variance. With two dice, a high roll and a low roll can even out.</p>
+    <h4>5. A continuous variable</h4>
+    <div class="py-cell"><textarea>import numpy as np
+
+n = 10000
+dx = 1 / n
+x = (np.arange(n) + 0.5) * dx
+f = 2 * x                              # density from 0 to 1
+
+mu = np.sum(x * f) * dx
+var = np.sum((x - mu)**2 * f) * dx
+print("mean:    ", round(mu, 4), "  exact 2/3")
+print("variance:", round(var, 4), "  exact 1/18")</textarea></div>
+    <p>The sum over thin strips takes the place of the integral. The exact variance is <span data-tex="\frac{1}{2} - \frac{4}{9} = \frac{1}{18}"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>18</mn></mfrac></mrow></semantics></math></span>.</p>
+    <h4>Your turn</h4>
+    <p><span data-tex="X">X</span> is the number of repairs a machine needs in a month. Replace each <code>None</code>: the mean <code>mu</code> and the standard deviation <code>sd</code> of <span data-tex="X">X</span>. A month costs <span data-tex="500X + 200">500X + 200</span>. Use the rules to find the mean <code>cost_mean</code> and the standard deviation <code>cost_sd</code> of the cost. Then press Run.</p>
+    <div class="py-cell" data-label="Your turn"><textarea>import numpy as np
+
+x = np.array([0, 1, 2, 3])
+p = np.array([0.2, 0.4, 0.3, 0.1])
+
+mu = None           # mean of X
+sd = None           # standard deviation of X
+cost_mean = None    # mean of 500 X + 200
+cost_sd = None      # standard deviation of 500 X + 200
+
+print("repairs:", mu, sd)
+print("cost:   ", cost_mean, cost_sd)</textarea><script type="text/plain" class="check">
+def _check():
+    near = lambda u, v: u is not None and abs(u - v) < 1e-6
+    if not near(mu, 1.3):
+        print("Hint: multiply the values by the probabilities and add: x @ p")
+        return
+    if near(sd, 0.81):
+        print("Hint: this is the variance. Take the square root.")
+        return
+    if not near(sd, 0.9):
+        print("Hint: mu is right. For sd, use np.sqrt(x**2 @ p - mu**2)")
+        return
+    if not near(cost_mean, 850):
+        print("Hint: the first two are right. Use linearity: 500 * mu + 200")
+        return
+    if not near(cost_sd, 450):
+        print("Hint: a shift does not change the spread. Only the factor 500 matters.")
+        return
+    print("\u2713 Correct. E(X^2) = 2.5, so Var(X) = 2.5 - 1.69 = 0.81. A month costs 850 on average, with a standard deviation of 450.")
+_check()
+</script></div>
+  </section>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-11-1.html">11.1 Random variables</a><a class="btn" href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>

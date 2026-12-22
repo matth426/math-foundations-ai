@@ -58,6 +58,7 @@ Content is added week by week.
 | 8 | [Calculus: Area Under a Curve](weeks/week-08/) (Topic 4, part 3) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 | 9 | Midterm (Topics 1 to 4) | Given in class; not published here |
 | 10 | [Probability: Counting, Rules and Bayes](weeks/week-10/) (Topic 5, part 1) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
+| 11 | [Probability: Random Variables and Distributions](weeks/week-11/) (Topic 5, part 2) | Pages, slides, practice quiz, notebook and OpenLearning pack ready; videos to be recorded |
 
 ## Repository layout
 

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 practice quiz · Mathematical Foundations for AI</title>
+<meta name="description" content="Week 11 practice quiz. Open courseware for Mathematical Foundations for AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237A1F2B'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23C9A227'%3E%CE%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../../assets/css/course.css">
+<script defer src="../../assets/js/course.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 3Q8 0 14 4V25Q8 21 0 24ZM30 3Q22 0 16 4V25Q22 21 30 24Z" fill="#fff"/></svg>Mathematical Foundations for AI</a>
+    <span class="crumb">Week 11 · Probability</span>
+  </div>
+</header>
+<nav class="stepper" aria-label="Week 11 pages">
+  <ol>
+    <li><a href="index.html">Week 11 overview</a></li>
+    <li><a href="lesson-11-1.html">11.1 Random variables</a></li>
+    <li><a href="lesson-11-2.html">11.2 Expected value and variance</a></li>
+    <li><a href="lesson-11-3.html">11.3 Bernoulli and Binomial</a></li>
+    <li><a href="lesson-11-4.html">11.4 Normal and others</a></li>
+    <li><a href="quiz.html" aria-current="page">Practice quiz</a></li>
+  </ol>
+</nav>
+<main id="main">
+<section class="pagehead">
+  <img class="cloud a" src="../../assets/img/cloud.svg" alt=""><img class="cloud b" src="../../assets/img/cloud.svg" alt="">
+  <div class="wrap">
+    <div class="copy">
+    <span class="eyebrow">Week 11 · Practice</span>
+    <h1>Week 11 practice quiz</h1>
+    <p class="lead">Twelve questions across all four lessons. Answer them all, then press <b>Submit</b> to see your score and an explanation for each item. This quiz is for practice only and is not graded.</p>
+    </div>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="../../assets/img/still/quiz.svg"><img class="art" src="../../assets/img/quiz.svg" width="420" height="300" alt=""></picture>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="quiz" novalidate>
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="A time is measured, and every value in an interval is possible. The others are counts or have separate values.">
+      <div class="prompt"><b class="qn">1.</b> Which of these is a continuous random variable?</div>
+      <label class="opt"><input type="radio" value="a"> the number of students in a room</label>
+      <label class="opt"><input type="radio" value="b"> the time a program needs to run</label>
+      <label class="opt"><input type="radio" value="c"> the number of errors in a text</label>
+      <label class="opt"><input type="radio" value="d"> the result of a die</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.4" data-points="1"
+         data-explain="$1 - (0.15 + 0.35 + 0.1) = 0.4$.">
+      <div class="prompt"><b class="qn">2.</b> <span data-tex="X">X</span> has the values 1, 2, 3 and 4 with <span data-tex="p(1) = 0.15">p(1) = 0.15</span>, <span data-tex="p(2) = 0.35">p(2) = 0.35</span> and <span data-tex="p(4) = 0.1">p(4) = 0.1</span>. What is <span data-tex="p(3)">p(3)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.5" data-points="1"
+         data-explain="$P(X = 2) + P(X = 3) = \frac{3}{8} + \frac{1}{8} = 0.5$.">
+      <div class="prompt"><b class="qn">3.</b> You flip a fair coin 3 times, and <span data-tex="X">X</span> is the number of heads. What is <span data-tex="P(X \ge 2)">P(X ≥ 2)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="a" data-points="1"
+         data-explain="$F(7) - F(3) = 0.7$. A single value has the probability 0, so it does not matter if 3 is included.">
+      <div class="prompt"><b class="qn">4.</b> <span data-tex="X">X</span> is a continuous variable with <span data-tex="F(3) = 0.2">F(3) = 0.2</span> and <span data-tex="F(7) = 0.9">F(7) = 0.9</span>. What is <span data-tex="P(3 \le X \le 7)">P(3 ≤ X ≤ 7)</span>?</div>
+      <label class="opt"><input type="radio" value="a"> 0.7</label>
+      <label class="opt"><input type="radio" value="b"> 1.1</label>
+      <label class="opt"><input type="radio" value="c"> 0.18</label>
+      <label class="opt"><input type="radio" value="d"> <span>You also need <span data-tex="P(X = 3)">P(X = 3)</span>.</span></label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="2.1" data-points="1"
+         data-explain="$1 \cdot 0.5 + 2 \cdot 0.3 + 5 \cdot 0.2 = 0.5 + 0.6 + 1 = 2.1$.">
+      <div class="prompt"><b class="qn">5.</b> <span data-tex="X">X</span> is 1, 2 or 5 with the probabilities 0.5, 0.3 and 0.2. What is <span data-tex="E(X)">E(X)</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="25" data-points="1"
+         data-explain="The mean is 5, and both values have the distance 5. So the variance is $5^2 = 25$. Or: $E(X^2) - \mu^2 = 50 - 25 = 25$.">
+      <div class="prompt"><b class="qn">6.</b> <span data-tex="X">X</span> is 0 or 10, each with the probability 0.5. What is <span data-tex="\text{Var}(X)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="18" data-points="1"
+         data-explain="$3^2 \cdot 2 = 18$. Adding 1 changes nothing.">
+      <div class="prompt"><b class="qn">7.</b> <span data-tex="\text{Var}(X) = 2"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn></mrow></semantics></math></span>. What is <span data-tex="\text{Var}(3X + 1)"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>X</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math></span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="d" data-points="1"
+         data-explain="Expected values always add up. Independence is needed for adding the variances.">
+      <div class="prompt"><b class="qn">8.</b> When is <span data-tex="E(X + Y) = E(X) + E(Y)">E(X + Y) = E(X) + E(Y)</span> true?</div>
+      <label class="opt"><input type="radio" value="a"> <span>only if <span data-tex="X">X</span> and <span data-tex="Y">Y</span> are independent</span></label>
+      <label class="opt"><input type="radio" value="b"> <span>only if <span data-tex="X">X</span> and <span data-tex="Y">Y</span> are discrete</span></label>
+      <label class="opt"><input type="radio" value="c"> <span>only if <span data-tex="X">X</span> and <span data-tex="Y">Y</span> have the same mean</span></label>
+      <label class="opt"><input type="radio" value="d"> always</label>
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.3456" data-tol="0.003" data-points="1"
+         data-explain="$\binom{5}{2} \cdot 0.4^2 \cdot 0.6^3 = 10 \cdot 0.16 \cdot 0.216 = 0.3456$.">
+      <div class="prompt"><b class="qn">9.</b> A game character hits a target with the probability 0.4 in each independent try. What is the probability of exactly 2 hits in 5 tries?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="9.5" data-points="1"
+         data-explain="$np(1 - p) = 200 \cdot 0.05 \cdot 0.95 = 9.5$. The mean is 10.">
+      <div class="prompt"><b class="qn">10.</b> <span data-tex="X">X</span> is Binomial with <span data-tex="n = 200">n = 200</span> and <span data-tex="p = 0.05">p = 0.05</span>. What is the <b>variance</b> of <span data-tex="X">X</span>?</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="num" data-answer="0.954" data-tol="0.006" data-points="1"
+         data-explain="70 and 130 are $\mu \pm 2\sigma$, so about 0.95.">
+      <div class="prompt"><b class="qn">11.</b> Test scores are Normal with <span data-tex="\mu = 100">μ = 100</span> and <span data-tex="\sigma = 15">σ = 15</span>. About what share is between 70 and 130? Give a number between 0 and 1.</div>
+      <input type="text" inputmode="decimal" aria-label="Answer">
+    </div>
+
+    <div class="q" data-kind="mc" data-answer="b" data-points="1"
+         data-explain="It is a count of events in a fixed time. The time until the next order would be Exponential.">
+      <div class="prompt"><b class="qn">12.</b> A website gets 4 orders per hour on average, independently of each other. Which distribution fits the <b>number</b> of orders in the next hour?</div>
+      <label class="opt"><input type="radio" value="a"> Exponential</label>
+      <label class="opt"><input type="radio" value="b"> Poisson</label>
+      <label class="opt"><input type="radio" value="c"> Uniform</label>
+      <label class="opt"><input type="radio" value="d"> Bernoulli</label>
+    </div>
+
+    <div class="scorebox">
+      <span class="score" aria-live="polite">Score: – / 12</span>
+      <span><button type="reset" class="btn ghost">Try again</button> <button type="submit" class="btn">Submit</button></span>
+    </div>
+  </form>
+</div>
+<div class="wrap"><nav class="pager" aria-label="Previous and next"><a class="btn ghost" href="lesson-11-4.html">11.4 Normal and others</a><a class="btn" href="../../index.html#roadmap">Course roadmap</a></nav></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    Mathematical Foundations for AI · open courseware licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <a href="../../index.html">Course home</a>
+  </div>
+</footer>
+</body>
+</html>
